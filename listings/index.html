@@ -3,22 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Featured Listings &amp; Private Alerts | Ken Morgan, REALTOR&reg;</title>
-    <meta name="description" content="Explore featured listings and register for private early-access property alerts across Burlington, Oakville, Waterdown, Hamilton, and Ancaster with Ken Morgan, REALTOR® (Casora Realty Inc.).">
+    <title>Live MLS&reg; Listings &amp; Private Alerts | Ken Morgan, REALTOR&reg;</title>
+    <meta name="description" content="Explore active residential MLS® listings across Burlington, Oakville, Waterdown, Hamilton, Ancaster, and surrounding Ontario markets, or register for private early-access alerts with Ken Morgan, REALTOR® (Casora Realty Inc.).">
 
     <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 
+    <!-- Leaflet & MarkerCluster (Interactive Map View — $0, no API key required) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
+
     <!-- Tailwind CSS & Shared Brand Configuration -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../assets/js/tailwind-config.js"></script>
     <link rel="stylesheet" href="../assets/css/brand.css">
 
+    <style>
+        .mls-price-pin-wrapper { background: transparent; border: none; }
+        .mls-price-pin {
+            display: inline-block;
+            background: #002A5C;
+            color: #FFFFFF;
+            border: 1.5px solid #A4C214;
+            padding: 3px 8px;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(0, 30, 66, 0.32);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .mls-price-pin:hover { background: #A4C214; color: #002A5C; transform: translateY(-2px); }
+        .mls-cluster-wrapper { background: transparent; border: none; }
+        .mls-cluster-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background: #002A5C;
+            color: #FFFFFF;
+            border: 2.5px solid #A4C214;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(0, 30, 66, 0.35);
+        }
+        .mls-leaflet-popup .leaflet-popup-content-wrapper { border-radius: 2px; padding: 2px; }
+        .mls-leaflet-popup .leaflet-popup-content { margin: 10px 12px; width: 264px !important; }
+    </style>
+
     <!-- Lucide Icons & Shared Site Scripts -->
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="../assets/js/site.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
+    <script src="../assets/js/listings.js" defer></script>
 </head>
 <body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
 
@@ -86,22 +131,138 @@
             <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-24 md:py-32">
                 <div class="max-w-3xl reveal-element is-visible border-l-2 border-brand-lime pl-6 sm:pl-8">
                     <span class="block text-brand-lime text-[11px] font-semibold uppercase tracking-[0.28em] mb-5">
-                        Exclusive Portfolio &middot; Early Access
+                        Live MLS&reg; Property Search &middot; Early Access
                     </span>
                     <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-light tracking-tight leading-[1.08] mb-7">
-                        Curated Properties.<br>
-                        <i class="font-serif text-brand-lime">Unmatched Presentation.</i>
+                        Local Active Homes.<br>
+                        <i class="font-serif text-brand-lime">Live Map &amp; Grid Search.</i>
                     </h1>
                     <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
-                        Every featured listing receives its own bespoke digital showcase with cinematic film and interactive virtual staging. Register below for private early-access alerts before new homes hit the open market.
+                        Browse active residential MLS&reg; listings across 11 Halton &amp; Hamilton markets—updated automatically every 12 hours via CREA DDF&reg;—or register below for private early-access alerts.
                     </p>
-                    <a href="#buyer-alerts" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
-                        <span>Get Private Listing Alerts</span>
-                        <i data-lucide="bell" class="w-4 h-4"></i>
-                    </a>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#mls-search" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                            <span>Search Live MLS&reg; Listings</span>
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#buyer-alerts" class="inline-flex items-center justify-center gap-3 border border-white/40 hover:border-brand-lime text-white hover:text-brand-lime px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                            <span>Private Area Alerts</span>
+                            <i data-lucide="bell" class="w-4 h-4"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <!-- LIVE CREA DDF® MLS® PROPERTY SEARCH (GRID + INTERACTIVE MAP) -->
+        <section id="mls-search" class="bg-stone-50 py-16 md:py-24 border-b border-stone-200 scroll-mt-24">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-3">11 Halton &amp; Hamilton Markets</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-light text-brand-navy leading-tight">
+                            Active Residential MLS&reg; Listings
+                        </h2>
+                        <p id="mls-last-updated" class="text-xs text-stone-500 font-light tracking-wide mt-2">Checking feed sync status...</p>
+                    </div>
+                    <a href="https://www.realtor.ca/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-navy hover:text-brand-lime transition-colors self-start lg:self-auto">
+                        <span>Looking outside Halton &amp; Hamilton? Explore all of Canada on REALTOR.ca &rarr;</span>
+                    </a>
+                </div>
+
+                <!-- Filter & View Switcher Toolbar -->
+                <div class="bg-white border border-stone-200 shadow-sm p-5 sm:p-6 mb-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+                        <div class="lg:col-span-2">
+                            <label for="mls-filter-keyword" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-navy mb-1.5">Keyword / Address / MLS&reg; #</label>
+                            <input id="mls-filter-keyword" type="search" placeholder="e.g. Waterdown, Lakeshore, X1234567" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3.5 py-2.5 text-sm font-light bg-stone-50" />
+                        </div>
+                        <div>
+                            <label for="mls-filter-city" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-navy mb-1.5">City</label>
+                            <select id="mls-filter-city" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3 py-2.5 text-sm font-light bg-stone-50">
+                                <option value="">All 11 Markets</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="mls-filter-price" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-navy mb-1.5">Price Range</label>
+                            <select id="mls-filter-price" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3 py-2.5 text-sm font-light bg-stone-50">
+                                <option value="">Any Price</option>
+                                <option value="0-750000">Under $750,000</option>
+                                <option value="750000-1000000">$750K &ndash; $1M</option>
+                                <option value="1000000-1500000">$1M &ndash; $1.5M</option>
+                                <option value="1500000-2000000">$1.5M &ndash; $2M</option>
+                                <option value="2000000-">$2M+</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="mls-filter-beds" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-navy mb-1.5">Min Bedrooms</label>
+                            <select id="mls-filter-beds" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3 py-2.5 text-sm font-light bg-stone-50">
+                                <option value="0">Any Beds</option>
+                                <option value="1">1+ Beds</option>
+                                <option value="2">2+ Beds</option>
+                                <option value="3">3+ Beds</option>
+                                <option value="4">4+ Beds</option>
+                                <option value="5">5+ Beds</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="mls-filter-type" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-navy mb-1.5">Property Type</label>
+                            <select id="mls-filter-type" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3 py-2.5 text-sm font-light bg-stone-50">
+                                <option value="">All Property Types</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-stone-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-4">
+                            <p id="mls-results-summary" class="text-xs font-medium uppercase tracking-[0.16em] text-brand-navy">Loading...</p>
+                            <div class="flex items-center gap-2">
+                                <label for="mls-filter-sort" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-400">Sort:</label>
+                                <select id="mls-filter-sort" class="border border-stone-300 focus:border-brand-navy focus:outline-none px-2.5 py-1.5 text-xs bg-stone-50 text-brand-navy">
+                                    <option value="newest">Newest Updated</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                </select>
+                            </div>
+                            <button id="mls-filter-reset" type="button" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500 hover:text-brand-navy underline cursor-pointer">
+                                Reset Filters
+                            </button>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2" role="group" aria-label="Switch listing display view">
+                            <button id="mls-view-grid" type="button" aria-pressed="true" class="inline-flex items-center gap-2 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] border bg-brand-navy text-white border-brand-navy transition-colors cursor-pointer">
+                                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                                <span>Grid View</span>
+                            </button>
+                            <button id="mls-view-map" type="button" aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] border bg-white text-brand-navy border-stone-300 hover:border-brand-navy transition-colors cursor-pointer">
+                                <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                                <span>Interactive Map View</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid View -->
+                <div id="mls-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- Pagination -->
+                <nav id="mls-pagination" aria-label="Listing search pagination" class="mt-12 flex flex-wrap items-center justify-center gap-2"></nav>
+
+                <!-- Interactive Map View (Lazy-initialized on first open) -->
+                <div id="mls-map-wrapper" class="hidden">
+                    <div id="mls-map-banner" class="bg-brand-navy text-white text-xs font-light tracking-wide px-5 py-3 border-b-2 border-brand-lime"></div>
+                    <div id="mls-map" class="w-full h-[560px] md:h-[640px] border border-stone-200 bg-stone-100 z-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LISTING DETAIL MODAL -->
+        <div id="mls-modal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Property Listing Details">
+            <div class="relative w-full max-w-5xl bg-white shadow-2xl border-t-4 border-brand-lime overflow-hidden max-h-[92vh]">
+                <button id="mls-modal-close" type="button" aria-label="Close listing details" class="absolute top-3 right-3 z-20 w-10 h-10 bg-white/95 hover:bg-brand-lime text-brand-navy border border-stone-200 flex items-center justify-center text-lg font-light shadow cursor-pointer transition-colors">&times;</button>
+                <div id="mls-modal-body"></div>
+            </div>
+        </div>
 
         <!-- FEATURED & UPCOMING LISTINGS + PRIVATE ALERT FORM -->
         <section id="buyer-alerts" class="bg-white py-24 md:py-28">
@@ -345,9 +506,20 @@
                     <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc.<br>Independently Owned &amp; Operated</p>
                 </div>
             </div>
-            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+            <div class="text-xs text-center max-w-4xl mx-auto text-stone-500 tracking-wider font-light space-y-3">
                 <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
                 <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+                <div class="pt-4 mt-4 border-t border-white/10 text-[11px] text-stone-400 normal-case tracking-normal leading-relaxed space-y-2">
+                    <p>
+                        The trademarks MLS&reg;, Multiple Listing Service&reg; and the associated logos are owned by The Canadian Real Estate Association (CREA) and identify the quality of services provided by real estate professionals who are members of CREA.
+                    </p>
+                    <p>
+                        REALTOR&reg;, REALTORS&reg;, and the REALTOR&reg; logo are certification marks that are owned by REALTOR&reg; Canada Inc. and licensed exclusively to The Canadian Real Estate Association (CREA). These certification marks identify real estate professionals who are members of CREA and who must abide by enforced standards of business practices and a strict Code of Ethics.
+                    </p>
+                    <p class="pt-1">
+                        Data is provided for personal, non-commercial use only and is deemed reliable but not guaranteed. By using this site you agree to our <a href="../terms/" class="text-brand-lime hover:underline font-medium">Terms of Use &amp; Privacy Policy</a>.
+                    </p>
+                </div>
             </div>
         </div>
     </footer>

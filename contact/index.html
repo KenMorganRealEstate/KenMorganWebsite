@@ -175,6 +175,7 @@
                         </p>
 
                         <form id="contact-page-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+                            <div id="listing-inquiry-banner" class="hidden mb-2 border-l-4 border-brand-lime bg-stone-50 px-5 py-4 text-sm text-brand-navy font-light"></div>
                             <!-- Live Web3Forms Access Key (delivers to sales@kenmorgan.ca) -->
                             <input type="hidden" name="access_key" value="603499e7-1839-4fb6-b948-7654608b8ef1">
                             <input type="hidden" name="subject" value="New Contact Page Inquiry — KenMorgan.ca">
@@ -345,6 +346,40 @@
         document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('contact-page-form');
             const statusBox = document.getElementById('contact-status');
+
+            // Pre-fill showing/info inquiry when coming from a live MLS® listing card
+            const params = new URLSearchParams(window.location.search);
+            const mlsParam = (params.get('mls') || '').trim();
+            const addressParam = (params.get('address') || '').trim();
+            if (mlsParam || addressParam) {
+                const inquiryTypeSelect = document.getElementById('contact-type');
+                if (inquiryTypeSelect) inquiryTypeSelect.value = 'Buying a Home';
+
+                const subjectInput = form ? form.querySelector('input[name="subject"]') : null;
+                if (subjectInput) {
+                    const subjectParts = ['Listing Inquiry'];
+                    if (mlsParam) subjectParts.push(`MLS® #${mlsParam}`);
+                    if (addressParam) subjectParts.push(addressParam);
+                    subjectInput.value = `${subjectParts.join(' — ')} | KenMorgan.ca`;
+                }
+
+                const messageInput = document.getElementById('contact-message');
+                if (messageInput && !messageInput.value.trim()) {
+                    const desc = addressParam && mlsParam
+                        ? `${addressParam} (MLS® #${mlsParam})`
+                        : addressParam || `MLS® #${mlsParam}`;
+                    messageInput.value = `I would like to request more information / book a showing for ${desc}.`;
+                }
+
+                const banner = document.getElementById('listing-inquiry-banner');
+                if (banner) {
+                    const label = addressParam && mlsParam
+                        ? `${addressParam} (MLS® #${mlsParam})`
+                        : addressParam || `MLS® #${mlsParam}`;
+                    banner.textContent = `Inquiring about: ${label}`;
+                    banner.classList.remove('hidden');
+                }
+            }
 
             const showStatus = (message, tone) => {
                 if (!statusBox) return;
