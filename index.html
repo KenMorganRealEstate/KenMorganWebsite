@@ -653,8 +653,8 @@
                         </p>
 
                         <form id="consultation-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
-                            <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your live Web3Forms key -->
-                            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                            <!-- Live Web3Forms Access Key (delivers to sales@kenmorgan.ca) -->
+                            <input type="hidden" name="access_key" value="603499e7-1839-4fb6-b948-7654608b8ef1">
                             <input type="hidden" name="subject" value="New Website Inquiry — KenMorgan.ca">
                             <input type="hidden" name="from_name" value="KenMorgan.ca Website">
                             <!-- Honeypot anti-spam field -->
@@ -888,10 +888,10 @@
                     const accessKeyInput = form.querySelector('input[name="access_key"]');
                     const keyValue = accessKeyInput ? accessKeyInput.value.trim() : '';
 
-                    if (!keyValue || keyValue === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+                    if (!keyValue) {
                         showStatus(
-                            'Preview mode: this form is ready for your live Web3Forms Access Key. Once connected, inquiries will email directly to ken@kenmorgan.ca.',
-                            'info'
+                            'Form configuration missing. Please call 905-630-1225 or email ken@kenmorgan.ca.',
+                            'error'
                         );
                         return;
                     }

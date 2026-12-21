@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sold Showcases Portfolio | Ken Morgan, REALTOR&reg;</title>
+    <meta name="description" content="Explore past sale digital showcases crafted by Ken Morgan, REALTOR® (Casora Realty Inc.) — custom property microsites, cinematic video tours, and interactive virtual staging.">
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Shared Brand Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/brand.css">
+
+    <!-- Lucide Icons & Shared Site Scripts -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+    <!-- STICKY FLAGSHIP NAVIGATION HEADER (Past Sales stays intentionally omitted from top nav) -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+                <a href="../index.html" class="flex-shrink-0 flex items-center" aria-label="Ken Morgan Real Estate Home">
+                    <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-12 md:h-16 w-auto object-contain transition-transform duration-500 hover:scale-105" />
+                </a>
+
+                <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-7 xl:gap-9">
+                    <a href="../index.html" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Home</a>
+                    <a href="../listings/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Listings</a>
+                    <a href="../sellers/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Sellers</a>
+                    <a href="../buyers/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Buyers</a>
+                    <a href="../tools/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Client Tools</a>
+                    <a href="../testimonials/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Testimonials</a>
+                    <a href="../about/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">About</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy border border-brand-navy hover:border-brand-lime px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                        <span>Contact</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-brand-navy hover:border-brand-lime hover:bg-stone-50 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-mobile-menu class="hidden lg:hidden bg-white border-t border-stone-200 shadow-lg">
+            <nav aria-label="Mobile navigation" class="px-6 py-6 flex flex-col gap-4">
+                <a href="../index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Home</a>
+                <a href="../listings/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Listings</a>
+                <a href="../sellers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Sellers</a>
+                <a href="../buyers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Buyers</a>
+                <a href="../tools/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Client Tools</a>
+                <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Testimonials</a>
+                <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">About</a>
+                <a href="../contact/" class="mt-2 inline-flex items-center justify-center gap-2 bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- PORTFOLIO HERO -->
+        <section class="relative bg-brand-navy text-white py-24 md:py-28 overflow-hidden">
+            <div class="ambient-glow w-[40rem] h-[40rem] top-[-14rem] right-[-10rem]"></div>
+            <div class="ambient-glow ambient-glow-white w-[30rem] h-[30rem] bottom-[-12rem] left-[-8rem]"></div>
+
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center reveal-element is-visible">
+                <span class="inline-block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] border-b border-brand-lime/40 pb-2 mb-6">
+                    Marketing Portfolio
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-white leading-tight mb-6">
+                    Sold Showcases.<br>
+                    <i class="font-serif text-brand-lime">Proven Presentation.</i>
+                </h1>
+                <p class="text-stone-300 text-lg font-light max-w-2xl mx-auto">
+                    Explore the bespoke digital experiences crafted for past sales&mdash;designed to show prospective sellers exactly how their home can stand out.
+                </p>
+            </div>
+        </section>
+
+        <!-- SOLD SHOWCASES GRID -->
+        <section class="bg-white py-24 md:py-28">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-element">
+                    <!-- Showcase Card #1: 18-1750 Creek Way Drive -->
+                    <article class="group bg-stone-50 border border-stone-200 hover:border-brand-lime transition-all duration-500 flex flex-col overflow-hidden shadow-sm">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-brand-navy">
+                            <img
+                                src="18-1750-creek-way/images/exterior-hero.jpg"
+                                alt="18-1750 Creek Way Drive, Burlington"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                            <span class="absolute top-4 left-4 bg-brand-lime text-brand-navy text-[10px] font-bold uppercase tracking-[0.22em] px-3 py-1.5 shadow">Sold</span>
+                        </div>
+                        <div class="p-8 flex flex-col flex-1">
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-400 mb-2">Corporate, Burlington</p>
+                            <h2 class="font-serif text-2xl font-light text-brand-navy mb-2">18-1750 Creek Way Drive</h2>
+                            <p class="text-sm text-brand-navy font-medium mb-4">Listed At $749,900 &middot; <span class="text-stone-500 font-light">3 Bed &middot; 3 Bath &middot; 1,393 Sq Ft</span></p>
+                            <ul class="space-y-2 text-xs text-stone-600 font-light border-t border-stone-200 pt-5 mb-8">
+                                <li class="flex items-center gap-2"><i data-lucide="film" class="w-3.5 h-3.5 text-brand-lime"></i> Cinematic Video Tour</li>
+                                <li class="flex items-center gap-2"><i data-lucide="layers" class="w-3.5 h-3.5 text-brand-lime"></i> 3-View Interactive Staging Gallery</li>
+                                <li class="flex items-center gap-2"><i data-lucide="globe" class="w-3.5 h-3.5 text-brand-lime"></i> Custom Single-Property Microsite</li>
+                            </ul>
+                            <a href="18-1750-creek-way/" class="mt-auto inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                                <span>Open Full Showcase</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!--
+                    FUTURE SOLD SHOWCASE CARD TEMPLATE (Duplicate when adding more past sales)
+                    <article class="group bg-stone-50 border border-stone-200 hover:border-brand-lime transition-all duration-500 flex flex-col overflow-hidden shadow-sm">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-brand-navy">
+                            <img src="SLUG/images/exterior-hero.jpg" alt="ADDRESS" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <span class="absolute top-4 left-4 bg-brand-lime text-brand-navy text-[10px] font-bold uppercase tracking-[0.22em] px-3 py-1.5 shadow">Sold</span>
+                        </div>
+                        <div class="p-8 flex flex-col flex-1">
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-400 mb-2">NEIGHBOURHOOD, CITY</p>
+                            <h2 class="font-serif text-2xl font-light text-brand-navy mb-2">ADDRESS</h2>
+                            <p class="text-sm text-brand-navy font-medium mb-4">Listed At $PRICE &middot; <span class="text-stone-500 font-light">BEDS Bed &middot; BATHS Bath &middot; SQFT Sq Ft</span></p>
+                            <a href="SLUG/" class="mt-auto inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                                <span>Open Full Showcase</span>
+                            </a>
+                        </div>
+                    </article>
+                    -->
+
+                    <!-- Subtle Placeholder Card Indicating Growing Portfolio -->
+                    <div class="border border-dashed border-stone-300 bg-stone-50/50 p-10 flex flex-col items-center justify-center text-center">
+                        <i data-lucide="plus-circle" class="w-8 h-8 text-brand-lime mb-4"></i>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">More Showcases Coming Soon</h3>
+                        <p class="text-stone-500 text-sm font-light max-w-xs">
+                            Additional sold case studies are being curated to highlight our luxury marketing across Halton and Hamilton.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELLER CONVERSION BAND -->
+        <section class="relative bg-brand-navy text-white py-24 overflow-hidden text-center">
+            <div class="ambient-glow w-[36rem] h-[36rem] top-[-12rem] left-1/2 -translate-x-1/2"></div>
+            <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 reveal-element">
+                <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">Elevate Your Listing</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-light text-white leading-tight mb-8">
+                    Want Your Property Showcased at This Level?
+                </h2>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="../sellers/" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-9 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                        <span>Explore Seller Strategy</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="../contact/" class="inline-flex items-center justify-center gap-3 bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-brand-lime px-9 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                        <span>Contact Ken</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL OBSIDIAN FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-20 overflow-hidden border-t-4 border-brand-lime">
+        <div class="ambient-glow w-[48rem] h-[48rem] top-[-24rem] left-1/2 -translate-x-1/2"></div>
+        <video src="../assets/video/ambient-bg.mp4" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" autoplay loop muted playsinline aria-hidden="true"></video>
+
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center border-b border-white/10 pb-14 mb-10">
+                <div class="flex justify-center md:justify-start">
+                    <a href="../index.html"><img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-16 w-auto opacity-80 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0" /></a>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-2 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-5">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+                    <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:ken@kenmorgan.ca" class="hover:text-white transition-colors">ken@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.linkedin.com/in/kenmorganrealty/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="https://www.instagram.com/kenmorganrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-10 w-auto opacity-65 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0 mb-3" />
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc.<br>Independently Owned &amp; Operated</p>
+                </div>
+            </div>
+            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+                <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
+                <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scrollToTopBtn" type="button" aria-label="Scroll back to top" class="fixed bottom-24 md:bottom-10 right-6 md:right-10 bg-white/90 backdrop-blur-md border border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy p-4 rounded-none shadow-2xl z-40 opacity-0 pointer-events-none transition-all duration-500 hover:-translate-y-1 focus:outline-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- MOBILE STICKY CTA BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 flex gap-3 z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+        <a href="tel:9056301225" class="flex-1 flex justify-center items-center gap-2 bg-transparent text-brand-navy border border-brand-navy py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i><span>Call</span>
+        </a>
+        <a href="../contact/" class="flex-1 flex justify-center items-center gap-2 bg-brand-navy text-white py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Inquire</span>
+        </a>
+    </div>
+</body>
+</html>

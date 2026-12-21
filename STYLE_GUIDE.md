@@ -97,7 +97,7 @@ Keep the **brand DNA consistent**, while making **every page feel purpose-built*
 - **Social Links:**
   - LinkedIn: `https://www.linkedin.com/in/kenmorganrealty/`
   - Instagram: `https://www.instagram.com/kenmorganrealtor/`
-- **Forms:** Powered by **Web3Forms** (250 free submissions/month). Never commit private credentials; restrict allowed domains to `kenmorgan.ca` in the Web3Forms dashboard.
+- **Forms:** Powered by **Web3Forms** (250 free submissions/month), configured to deliver inquiries directly to `sales@kenmorgan.ca`. Restrict allowed domains to `kenmorgan.ca` (and `kenmorganrealestate.github.io` during preview) in the Web3Forms dashboard.
 - **Footer Compliance Line:**
   > `© [YEAR] Ken Morgan Real Estate. All rights reserved.`
   > `Casora Realty Inc., Independently Owned & Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.`
@@ -125,6 +125,11 @@ Always reference local files using **relative paths** (never external GitHub raw
 - `assets/images/shared/showcase-living-staged.jpg` — 18-1750 Creek Way staged living room
 - `assets/images/shared/showcase-living-empty.jpg` — 18-1750 Creek Way empty living room
 - `assets/images/shared/showcase-kitchen-staged.jpg` — 18-1750 Creek Way staged kitchen/dining
+- `assets/images/shared/showcase-bedroom-staged.jpg` — 18-1750 Creek Way staged primary bedroom
+- `assets/images/shared/showcase-bedroom-empty.jpg` — 18-1750 Creek Way empty primary bedroom
+- `assets/images/shared/valuation-blueprint.png` — Architectural wireframe hero for Sellers page
+- `assets/images/shared/market-intelligence-network.png` — Data network hero for Buyers page
+- `assets/images/shared/roi-investment-matrix.png` — ROI glass bars hero for Client Tools page
 - `assets/video/ambient-bg.mp4` — Ambient dark background video loop
 
 ### Standard Shared Script/CSS Includes
