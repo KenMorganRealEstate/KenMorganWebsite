@@ -92,7 +92,7 @@ Keep the **brand DNA consistent**, while making **every page feel purpose-built*
 - **Direct / Mobile:** `905-630-1225` (`href="tel:9056301225"`)
 - **Office Phone:** `905-332-4111` (`href="tel:9053324111"`)
 - **Office Address:** `2465 Walkers Line, Burlington, Ontario, L7M 4K4`
-- **Email:** `ken@kenmorgan.ca` (`href="mailto:ken@kenmorgan.ca"`)
+- **Email:** `sales@kenmorgan.ca` (`href="mailto:sales@kenmorgan.ca"`)
 - **Website:** `www.kenmorgan.ca`
 - **Social Links:**
   - LinkedIn: `https://www.linkedin.com/in/kenmorganrealty/`

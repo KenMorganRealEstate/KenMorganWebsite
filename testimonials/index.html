@@ -244,7 +244,7 @@
                     <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
                         <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
                         <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
-                        <a href="mailto:ken@kenmorgan.ca" class="hover:text-white transition-colors">ken@kenmorgan.ca</a>
+                        <a href="mailto:sales@kenmorgan.ca" class="hover:text-white transition-colors">sales@kenmorgan.ca</a>
                         <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
                     </div>
                     <div class="flex items-center gap-4">
@@ -313,10 +313,10 @@
                             showStatus('Thank you so much for sharing your experience! Ken has received your review privately.', 'success');
                             form.reset();
                         } else {
-                            showStatus(data.message || 'Unable to submit right now. Please email ken@kenmorgan.ca.', 'error');
+                            showStatus(data.message || 'Unable to submit right now. Please email sales@kenmorgan.ca.', 'error');
                         }
                     } catch (err) {
-                        showStatus('Connection error. Please email ken@kenmorgan.ca.', 'error');
+                        showStatus('Connection error. Please email sales@kenmorgan.ca.', 'error');
                     } finally {
                         if (submitBtn) {
                             submitBtn.disabled = false;

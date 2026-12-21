@@ -129,13 +129,13 @@
                                     </span>
                                 </a>
 
-                                <a href="mailto:ken@kenmorgan.ca" class="flex items-center gap-4 text-stone-200 hover:text-brand-lime transition-colors group">
+                                <a href="mailto:sales@kenmorgan.ca" class="flex items-center gap-4 text-stone-200 hover:text-brand-lime transition-colors group">
                                     <span class="w-10 h-10 border border-white/20 group-hover:border-brand-lime flex items-center justify-center shrink-0">
                                         <i data-lucide="mail" class="w-4 h-4 text-brand-lime"></i>
                                     </span>
                                     <span>
                                         <span class="block text-[10px] uppercase tracking-[0.2em] text-stone-400">Email</span>
-                                        <span class="text-base font-light tracking-wide">ken@kenmorgan.ca</span>
+                                        <span class="text-base font-light tracking-wide">sales@kenmorgan.ca</span>
                                     </span>
                                 </a>
 
@@ -301,7 +301,7 @@
                     <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
                         <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
                         <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
-                        <a href="mailto:ken@kenmorgan.ca" class="hover:text-white transition-colors">ken@kenmorgan.ca</a>
+                        <a href="mailto:sales@kenmorgan.ca" class="hover:text-white transition-colors">sales@kenmorgan.ca</a>
                         <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
                     </div>
                     <div class="flex items-center gap-4">
@@ -357,7 +357,7 @@
                     const keyValue = keyInput ? keyInput.value.trim() : '';
 
                     if (!keyValue) {
-                        showStatus('Form configuration missing. Please call 905-630-1225 or email ken@kenmorgan.ca.', 'error');
+                        showStatus('Form configuration missing. Please call 905-630-1225 or email sales@kenmorgan.ca.', 'error');
                         return;
                     }
 
@@ -379,10 +379,10 @@
                             showStatus('Thank you for reaching out! Your message has been sent and Ken will follow up personally.', 'success');
                             form.reset();
                         } else {
-                            showStatus(data.message || 'Unable to send right now. Please call 905-630-1225 or email ken@kenmorgan.ca.', 'error');
+                            showStatus(data.message || 'Unable to send right now. Please call 905-630-1225 or email sales@kenmorgan.ca.', 'error');
                         }
                     } catch (err) {
-                        showStatus('Connection error. Please call 905-630-1225 or email ken@kenmorgan.ca.', 'error');
+                        showStatus('Connection error. Please call 905-630-1225 or email sales@kenmorgan.ca.', 'error');
                     } finally {
                         if (submitBtn) {
                             submitBtn.disabled = false;

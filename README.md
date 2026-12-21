@@ -68,5 +68,5 @@ Do **not** add a `CNAME` file until Phase 5, when you are ready to switch `kenmo
 
 1. Build and test the full site on GitHub's preview URL (`https://kenmorganrealestate.github.io/KenMorganWebsite/`).
 2. Add the `CNAME` file containing `kenmorgan.ca` (via GitHub Pages settings).
-3. At your domain registrar (formerly iPowerWeb), update **only** the website DNS records (`A` records for the apex domain and `CNAME` record for `www`) — **leave your Google Workspace `MX` records untouched** so `ken@kenmorgan.ca` email keeps working uninterrupted.
+3. At your domain registrar (formerly iPowerWeb), update **only** the website DNS records (`A` records for the apex domain and `CNAME` record for `www`) — **leave your Google Workspace `MX` records untouched** so `sales@kenmorgan.ca` email keeps working uninterrupted.
 4. Once DNS propagates, enable **Enforce HTTPS** in GitHub Pages settings.
