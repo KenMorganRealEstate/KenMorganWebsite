@@ -72,20 +72,22 @@
     </header>
 
     <main>
-        <!-- LIGHT EDITORIAL HERO -->
-        <section class="bg-stone-50 border-b border-stone-200 py-20 md:py-24">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center reveal-element is-visible">
+        <!-- PHOTOGRAPHIC EDITORIAL HERO -->
+        <section class="relative bg-brand-navy text-white py-24 md:py-28 overflow-hidden">
+            <img src="../assets/images/shared/showcase-living-staged.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-navyDeep/90 via-brand-navy/80 to-brand-navyDeep/95 pointer-events-none"></div>
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center reveal-element is-visible">
                 <span class="inline-block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] border-b border-brand-lime/50 pb-2 mb-7">
                     Client Resource Hub
                 </span>
-                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-brand-navy leading-[1.1] mb-6">
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-white leading-[1.1] mb-6">
                     Real Estate Guides &amp;<br>
                     <i class="font-serif text-brand-lime">Local Playbooks.</i>
                 </h1>
-                <p class="text-stone-600 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+                <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
                     Straightforward, practical insights drawn from 25 years across Burlington, Oakville, Waterdown, Hamilton, and Ancaster.
                 </p>
-                <div class="editorial-line w-24 mx-auto mt-9"></div>
+                <div class="editorial-line-light w-24 mx-auto mt-9"></div>
             </div>
         </section>
 
@@ -124,6 +126,9 @@
             </div>
 
             <div class="px-6 sm:px-10 py-8 sm:py-10 max-h-[72vh] overflow-y-auto space-y-6">
+                <div class="aspect-[21/9] w-full overflow-hidden border border-stone-200 bg-brand-navy">
+                    <img id="guide-modal-img" src="../assets/images/shared/showcase-living-staged.jpg" alt="" class="w-full h-full object-cover" />
+                </div>
                 <h2 id="guide-modal-title" class="font-serif text-3xl sm:text-4xl font-light text-brand-navy leading-tight"></h2>
                 <p id="guide-modal-intro" class="text-lg text-stone-600 font-light leading-relaxed border-l-2 border-brand-lime pl-5"></p>
                 <div id="guide-modal-body" class="space-y-6 text-slate-700 font-light leading-relaxed text-[15px]"></div>
@@ -193,6 +198,7 @@
             const guides = [
                 {
                     category: "Selling",
+                    image: "../assets/images/shared/showcase-living-staged.jpg",
                     readTime: "4 min read",
                     title: "Preparing Your Home for Maximum Sale Value",
                     summary: "Focus your prep budget where buyers actually look first—high-impact lighting, fresh paint, curb appeal, and effortless decluttering.",
@@ -207,6 +213,7 @@
                 },
                 {
                     category: "Selling",
+                    image: "../assets/images/shared/showcase-bedroom-staged.jpg",
                     readTime: "3 min read",
                     title: "Virtual Staging vs. Physical Staging: Turning Online Clicks Into Showings",
                     summary: "How pairing real architectural photography with interactive Real / Staged / Empty views helps buyers truly understand room scale.",
@@ -221,6 +228,7 @@
                 },
                 {
                     category: "Financing",
+                    image: "../assets/images/shared/roi-investment-matrix.png",
                     readTime: "5 min read",
                     title: "Ontario Closing Costs & First-Time Buyer Rebates Explained",
                     summary: "Budget accurately beyond your down payment—including provincial Land Transfer Tax, legal fees, title insurance, and up to $4,000 in Ontario rebates.",
@@ -235,6 +243,7 @@
                 },
                 {
                     category: "Buying",
+                    image: "../assets/images/shared/showcase-kitchen-staged.jpg",
                     readTime: "4 min read",
                     title: "Buying & Selling Together: How to Time Your Move Without Stress",
                     summary: "Should you buy first or sell first? Weigh bridge financing, closing gaps, and market speed before making your first move.",
@@ -249,6 +258,7 @@
                 },
                 {
                     category: "Local Living",
+                    image: "../assets/images/communities/burlington.jpg",
                     readTime: "4 min read",
                     title: "Golden Horseshoe Commuter Guide: GO Transit, QEW/403 & Lifestyle",
                     summary: "Balance commute times with lifestyle priorities across Burlington, Oakville, Waterdown, Hamilton, Ancaster, and Milton.",
@@ -263,6 +273,7 @@
                 },
                 {
                     category: "Selling",
+                    image: "../assets/images/shared/valuation-blueprint.png",
                     readTime: "3 min read",
                     title: "The First 14 Days on Market: Why Strategic Pricing Wins",
                     summary: "Buyer activity peaks immediately after launch. Understand the pricing sweet spot that protects your equity instead of chasing the market downward.",
@@ -285,6 +296,7 @@
             const mTitle = document.getElementById('guide-modal-title');
             const mIntro = document.getElementById('guide-modal-intro');
             const mBody = document.getElementById('guide-modal-body');
+            const mImg = document.getElementById('guide-modal-img');
             const mCta = document.getElementById('guide-modal-cta');
             const mClose = document.getElementById('guide-modal-close');
 
@@ -296,18 +308,22 @@
                 list.forEach((g) => {
                     const card = document.createElement('button');
                     card.type = 'button';
-                    card.className = 'group text-left bg-white border border-stone-200 hover:border-brand-lime p-8 md:p-9 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-lime';
+                    card.className = 'group text-left bg-white border border-stone-200 hover:border-brand-lime shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-lime';
                     card.innerHTML = `
-                        <div class="flex items-center justify-between gap-2 w-full mb-5">
-                            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] bg-brand-navy text-brand-lime px-3 py-1">${g.category}</span>
-                            <span class="text-[11px] text-stone-400 font-medium">${g.readTime}</span>
+                        <div class="relative aspect-[16/9] w-full overflow-hidden bg-brand-navy border-b-2 border-brand-lime">
+                            <img src="${g.image}" alt="${g.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/70 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 text-[10px] font-semibold uppercase tracking-[0.22em] bg-brand-navy text-brand-lime px-3 py-1">${g.category}</span>
+                            <span class="absolute bottom-3 right-3 text-[10px] font-semibold text-white bg-brand-navyDeep/80 px-2.5 py-1">${g.readTime}</span>
                         </div>
-                        <h2 class="font-serif text-2xl font-light text-brand-navy group-hover:text-brand-lime transition-colors leading-snug mb-4">${g.title}</h2>
-                        <p class="text-sm text-stone-500 font-light leading-relaxed mb-8">${g.summary}</p>
-                        <span class="mt-auto inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-navy group-hover:text-brand-lime transition-colors">
-                            <span>Read Full Guide</span>
-                            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-                        </span>
+                        <div class="p-7 md:p-8 flex flex-col flex-1">
+                            <h2 class="font-serif text-2xl font-light text-brand-navy group-hover:text-brand-lime transition-colors leading-snug mb-3">${g.title}</h2>
+                            <p class="text-sm text-stone-500 font-light leading-relaxed mb-7">${g.summary}</p>
+                            <span class="mt-auto inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-navy group-hover:text-brand-lime transition-colors">
+                                <span>Read Full Guide</span>
+                                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                            </span>
+                        </div>
                     `;
                     card.addEventListener('click', () => openGuide(g));
                     grid.appendChild(card);
@@ -319,6 +335,7 @@
                 mTime.textContent = g.readTime;
                 mTitle.textContent = g.title;
                 mIntro.textContent = g.intro;
+                if (mImg) { mImg.src = g.image; mImg.alt = g.title; }
                 mBody.innerHTML = g.sections.map((s) => `
                     <div>
                         <h3 class="font-serif text-xl font-medium text-brand-navy mb-2">${s.heading}</h3>

@@ -206,18 +206,19 @@
                 </button>
             </div>
 
-            <!-- Modal Hero Banner -->
-            <div class="relative px-6 sm:px-10 py-10 bg-brand-navy border-b border-white/10 overflow-hidden">
-                <div class="ambient-glow w-[28rem] h-[28rem] top-[-10rem] right-[-8rem]"></div>
+            <!-- Modal Hero Banner With Full-Bleed Community Photograph -->
+            <div class="relative px-6 sm:px-10 py-14 sm:py-20 bg-brand-navy border-b border-white/10 overflow-hidden">
+                <img id="modal-hero-img" src="../assets/images/communities/burlington.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDeep via-brand-navyDeep/65 to-brand-navyDeep/35"></div>
                 <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div>
                         <span id="modal-region" class="inline-block text-[10px] font-semibold uppercase tracking-[0.26em] text-brand-navy bg-brand-lime px-3 py-1 mb-4">Halton Region</span>
-                        <h2 id="modal-community-name" class="font-serif text-4xl sm:text-5xl font-light text-white leading-tight">Burlington</h2>
-                        <p id="modal-tagline" class="font-serif italic text-lg text-stone-300 mt-1"></p>
+                        <h2 id="modal-community-name" class="font-serif text-4xl sm:text-5xl font-light text-white leading-tight drop-shadow">Burlington</h2>
+                        <p id="modal-tagline" class="font-serif italic text-lg text-stone-200 mt-1 drop-shadow"></p>
                     </div>
                     <div class="md:text-right shrink-0">
-                        <span class="block text-[10px] uppercase tracking-[0.22em] text-stone-400">Approx. Population</span>
-                        <p id="modal-population" class="font-serif text-3xl text-brand-lime font-light mt-0.5"></p>
+                        <span class="block text-[10px] uppercase tracking-[0.22em] text-stone-200">Approx. Population</span>
+                        <p id="modal-population" class="font-serif text-3xl text-brand-lime font-light mt-0.5 drop-shadow"></p>
                     </div>
                 </div>
             </div>
@@ -332,6 +333,7 @@
             const communities = [
                 {
                     name: "Burlington",
+                    image: "../assets/images/communities/burlington.jpg",
                     region: "Halton Region",
                     tagline: "Waterfront Polish Meets Escarpment Calm",
                     population: "186,948",
@@ -344,6 +346,7 @@
                 },
                 {
                     name: "Oakville",
+                    image: "../assets/images/communities/oakville.jpg",
                     region: "Halton Region",
                     tagline: "Harbour Heritage & Architectural Distinction",
                     population: "182,520",
@@ -356,6 +359,7 @@
                 },
                 {
                     name: "Hamilton",
+                    image: "../assets/images/communities/hamilton.jpg",
                     region: "Hamilton Area",
                     tagline: "Bold Character, Culture & Escarpment Views",
                     population: "490,268",
@@ -368,6 +372,7 @@
                 },
                 {
                     name: "Ancaster",
+                    image: "../assets/images/communities/ancaster.jpg",
                     region: "Hamilton Area",
                     tagline: "Historic Village Grace Atop the Escarpment",
                     population: "33,000",
@@ -380,6 +385,7 @@
                 },
                 {
                     name: "Waterdown",
+                    image: "../assets/images/communities/waterdown.jpg",
                     region: "Hamilton Area",
                     tagline: "Growing Escarpment Hub With Small-Town Warmth",
                     population: "30,000+",
@@ -392,6 +398,7 @@
                 },
                 {
                     name: "Stoney Creek",
+                    image: "../assets/images/communities/stoney-creek.jpg",
                     region: "Hamilton Area",
                     tagline: "Lakeside Roots & Escarpment Horizons",
                     population: "62,292",
@@ -404,6 +411,7 @@
                 },
                 {
                     name: "Dundas",
+                    image: "../assets/images/communities/dundas.jpg",
                     region: "Hamilton Area",
                     tagline: "Artistic Valley Town Framed by Nature",
                     population: "20,000",
@@ -416,6 +424,7 @@
                 },
                 {
                     name: "Grimsby",
+                    image: "../assets/images/communities/grimsby.jpg",
                     region: "Niagara Region",
                     tagline: "Lakeside Gateway to Niagara Wine Country",
                     population: "27,000",
@@ -428,6 +437,7 @@
                 },
                 {
                     name: "Flamborough",
+                    image: "../assets/images/communities/flamborough.jpg",
                     region: "Hamilton Area",
                     tagline: "Expansive Countryside Minutes From City Life",
                     population: "30,000",
@@ -440,6 +450,7 @@
                 },
                 {
                     name: "Carlisle",
+                    image: "../assets/images/communities/carlisle.jpg",
                     region: "Hamilton Area",
                     tagline: "Quiet Country Living, Effortlessly Connected",
                     population: "2,500",
@@ -452,6 +463,7 @@
                 },
                 {
                     name: "Milton",
+                    image: "../assets/images/communities/milton.jpg",
                     region: "Halton Region",
                     tagline: "Dynamic Growth Beside the Escarpment",
                     population: "84,362",
@@ -464,6 +476,7 @@
                 },
                 {
                     name: "Mississauga",
+                    image: "../assets/images/communities/mississauga.jpg",
                     region: "Peel Region",
                     tagline: "Waterfront Urbanity & Global Connectivity",
                     population: "713,443",
@@ -476,6 +489,7 @@
                 },
                 {
                     name: "Toronto",
+                    image: "../assets/images/communities/toronto.jpg",
                     region: "Greater Toronto Area",
                     tagline: "Canada's Dynamic Cultural & Financial Capital",
                     population: "2,615,060",
@@ -488,6 +502,7 @@
                 },
                 {
                     name: "Niagara-on-the-Lake",
+                    image: "../assets/images/communities/niagara-on-the-lake.jpg",
                     region: "Niagara Region",
                     tagline: "Timeless Vineyards & Historic Elegance",
                     population: "19,088",
@@ -500,6 +515,7 @@
                 },
                 {
                     name: "St. Catharines",
+                    image: "../assets/images/communities/st-catharines.jpg",
                     region: "Niagara Region",
                     tagline: "Four-Season Trails & Garden City Value",
                     population: "136,803",
@@ -512,6 +528,7 @@
                 },
                 {
                     name: "Guelph",
+                    image: "../assets/images/communities/guelph.jpg",
                     region: "Wellington County",
                     tagline: "Limestone Heritage & Riverfront Vitality",
                     population: "143,740",
@@ -533,6 +550,7 @@
             const modal = document.getElementById('community-modal');
             const modalCounter = document.getElementById('modal-counter');
             const modalRegion = document.getElementById('modal-region');
+            const modalHeroImg = document.getElementById('modal-hero-img');
             const modalName = document.getElementById('modal-community-name');
             const modalTagline = document.getElementById('modal-tagline');
             const modalPop = document.getElementById('modal-population');
@@ -576,12 +594,14 @@
                     card.type = 'button';
                     card.className = 'group text-left bg-white border border-stone-200 hover:border-brand-lime transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-lime';
                     card.innerHTML = `
-                        <div class="relative bg-brand-navy px-6 py-5 border-b-2 border-brand-lime overflow-hidden w-full">
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-[9px] font-semibold uppercase tracking-[0.22em] text-brand-lime">${c.region}</span>
-                                <span class="text-[10px] font-medium text-stone-300">Pop. ${c.population}</span>
+                        <div class="relative aspect-[16/10] bg-brand-navy overflow-hidden w-full border-b-2 border-brand-lime">
+                            <img src="${c.image}" alt="${c.name}, Ontario" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/95 via-brand-navy/35 to-transparent"></div>
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="text-[9px] font-semibold uppercase tracking-[0.2em] bg-brand-lime text-brand-navy px-2.5 py-1">${c.region}</span>
+                                <span class="text-[10px] font-semibold text-white bg-brand-navyDeep/80 backdrop-blur-sm px-2.5 py-1">Pop. ${c.population}</span>
                             </div>
-                            <h2 class="font-serif text-2xl font-light text-white group-hover:text-brand-lime transition-colors">${c.name}</h2>
+                            <h2 class="absolute bottom-3 left-4 right-4 font-serif text-2xl font-light text-white group-hover:text-brand-lime transition-colors drop-shadow">${c.name}</h2>
                         </div>
                         <div class="p-6 flex flex-col flex-1 w-full">
                             <p class="font-serif italic text-sm text-brand-navy/80 mb-4">"${c.tagline}"</p>
@@ -609,6 +629,7 @@
                     ? `${globalPos} / ${communities.length}`
                     : `${currentIndex + 1} / ${filtered.length} (Filtered)`;
                 modalRegion.textContent = c.region;
+                if (modalHeroImg) { modalHeroImg.src = c.image; modalHeroImg.alt = `${c.name}, Ontario`; }
                 modalName.textContent = c.name;
                 modalTagline.textContent = `"${c.tagline}"`;
                 modalPop.textContent = c.population;
