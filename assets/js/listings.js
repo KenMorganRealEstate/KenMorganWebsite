@@ -5,6 +5,7 @@
     const BADGE_URL = '../assets/images/logos/powered-by-realtor-ca.svg';
     const HEADSHOT_URL = '../assets/images/shared/ken-morgan-headshot.png';
     const PLACEHOLDER_IMG = '../assets/images/shared/showcase-living-staged.jpg';
+    const WEB3FORMS_KEY = '603499e7-1839-4fb6-b948-7654608b8ef1';
     const PAGE_SIZE = 24;
     const DEFAULT_CENTER = [43.3255, -79.7990]; // Burlington / Hamilton corridor
     const DEFAULT_ZOOM = 10;
@@ -33,8 +34,9 @@
         map: null,
         clusterGroup: null,
         detailMap: null,
-        modalListing: null,
-        modalPhotoIndex: 0,
+        activeListing: null,
+        activePhotoIndex: 0,
+        savedScrollY: 0,
         lightboxOpen: false,
         calcDownPct: 20,
         calcRatePct: 4.79,
@@ -44,6 +46,8 @@
     const el = {};
 
     function cacheElements() {
+        el.browseView = document.getElementById('mls-browse-view');
+        el.detailView = document.getElementById('mls-detail-view');
         el.statusBar = document.getElementById('mls-last-updated');
         el.resultsSummary = document.getElementById('mls-results-summary');
         el.searchInput = document.getElementById('mls-filter-keyword');
@@ -52,6 +56,7 @@
         el.bedsSelect = document.getElementById('mls-filter-beds');
         el.typeSelect = document.getElementById('mls-filter-type');
         el.sortSelect = document.getElementById('mls-filter-sort');
+        el.applyBtn = document.getElementById('mls-filter-apply');
         el.resetBtn = document.getElementById('mls-filter-reset');
         el.viewGridBtn = document.getElementById('mls-view-grid');
         el.viewMapBtn = document.getElementById('mls-view-map');
@@ -60,9 +65,6 @@
         el.mapWrapper = document.getElementById('mls-map-wrapper');
         el.mapBanner = document.getElementById('mls-map-banner');
         el.mapCanvas = document.getElementById('mls-map');
-        el.modal = document.getElementById('mls-modal');
-        el.modalClose = document.getElementById('mls-modal-close');
-        el.modalBody = document.getElementById('mls-modal-body');
         el.lightbox = document.getElementById('mls-lightbox');
         el.lightboxClose = document.getElementById('mls-lightbox-close');
         el.lightboxPrev = document.getElementById('mls-lightbox-prev');
@@ -101,9 +103,7 @@
         if (!raw) return fallback;
         try {
             const parsed = new URL(raw, window.location.href);
-            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-                return parsed.href;
-            }
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
         } catch (_) {
             // Fall through
         }
@@ -118,20 +118,12 @@
         const stripped = token.replace(/^[.,;:()]+|[.,;:()]+$/g, '');
         if (!stripped) return token;
         const upper = stripped.toUpperCase();
-        if (KEEP_UPPER.has(upper)) {
-            return token.replace(stripped, upper);
-        }
-        if (/^\d+(st|nd|rd|th)$/i.test(stripped)) {
-            return token.replace(stripped, stripped.toLowerCase());
-        }
-        if (/^#?\d+[A-Za-z]?$/.test(stripped)) {
-            return token.toUpperCase();
-        }
+        if (KEEP_UPPER.has(upper)) return token.replace(stripped, upper);
+        if (/^\d+(st|nd|rd|th)$/i.test(stripped)) return token.replace(stripped, stripped.toLowerCase());
+        if (/^#?\d+[A-Za-z]?$/.test(stripped)) return token.toUpperCase();
         if (stripped === upper && stripped.length > 1 && /[A-Z]/.test(stripped)) {
             const lower = stripped.toLowerCase();
-            if (!isFirst && KEEP_LOWER.has(lower)) {
-                return token.replace(stripped, lower);
-            }
+            if (!isFirst && KEEP_LOWER.has(lower)) return token.replace(stripped, lower);
             const titled = lower.replace(/[a-z]+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1));
             return token.replace(stripped, titled);
         }
@@ -141,27 +133,27 @@
     function formatCleanAddress(addr) {
         let text = String(addr ?? '').replace(/\s+/g, ' ').trim();
         if (!text) return 'Address Available Upon Request';
-        // Normalize "Unit# 30" / "Unit #30" / "Apt# 5"
         text = text.replace(/\s+\b(unit|apt|suite)\s*#\s*/gi, (_, word) => {
             return `, ${word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()} #`;
         });
         const parts = text.split(/(\s+|\/|-)/);
         let wordIdx = 0;
-        const cleaned = parts
+        return parts
             .map((part) => {
                 if (!part || /^(\s+|\/|-)$/.test(part)) return part;
                 const result = smartTitleToken(part, wordIdx === 0);
                 wordIdx += 1;
                 return result;
             })
-            .join('');
-        return cleaned.replace(/,\s*,/g, ', ').replace(/\s+/g, ' ').trim();
+            .join('')
+            .replace(/,\s*,/g, ', ')
+            .replace(/\s+/g, ' ')
+            .trim();
     }
 
     function formatCleanSubdivision(sub) {
         let text = String(sub ?? '').replace(/\s+/g, ' ').trim();
         if (!text) return '';
-        // Strip leading MLS board numeric codes like "153 - SOUTHAM/DONNINGTON"
         text = text.replace(/^\d{1,4}\s*[-–:]\s*/, '').trim();
         if (!text) return '';
         text = text.replace(/\s*\/\s*/g, ' / ');
@@ -242,8 +234,7 @@
         const annual = Math.max(0, Number(annualRatePct) || 0) / 100;
         if (loan <= 0) return 0;
         if (annual <= 0) return loan / n;
-        const semiAnnual = annual / 2;
-        const monthlyRate = Math.pow(1 + semiAnnual, 2 / 12) - 1;
+        const monthlyRate = Math.pow(1 + annual / 2, 2 / 12) - 1;
         return (loan * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -n));
     }
 
@@ -282,15 +273,13 @@
         return !state.lastUpdatedUtc && state.allListings.length === 0;
     }
 
-    function updateUrlListingParam(listingId) {
-        try {
-            const url = new URL(window.location.href);
-            if (listingId) url.searchParams.set('listing', String(listingId));
-            else url.searchParams.delete('listing');
-            window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-        } catch (_) {
-            // Ignore in restricted environments
-        }
+    function findListingByKey(key) {
+        if (!key) return null;
+        return (
+            state.allListings.find(
+                (item) => String(item.key || item.id) === String(key) || String(item.id) === String(key)
+            ) || null
+        );
     }
 
     // -----------------------------------------------------------------------
@@ -306,9 +295,10 @@
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
             state.lastUpdatedUtc = data.last_updated_utc || null;
-            state.targetCities = Array.isArray(data.target_cities) && data.target_cities.length
-                ? data.target_cities
-                : FALLBACK_CITIES.slice();
+            state.targetCities =
+                Array.isArray(data.target_cities) && data.target_cities.length
+                    ? data.target_cities
+                    : FALLBACK_CITIES.slice();
             state.allListings = Array.isArray(data.listings) ? data.listings : [];
         } catch (_) {
             renderErrorState();
@@ -324,10 +314,8 @@
         // Auto-open shared direct listing URL (?listing=<id>)
         const sharedId = (new URLSearchParams(window.location.search).get('listing') || '').trim();
         if (sharedId) {
-            const found = state.allListings.find(
-                (item) => String(item.id) === sharedId || String(item.key) === sharedId
-            );
-            if (found) openModalByKey(found.key || found.id, false);
+            const found = findListingByKey(sharedId);
+            if (found) openDetailByKey(found.key || found.id, 'none');
         }
     }
 
@@ -344,7 +332,7 @@
         sortedCities.forEach((city) => {
             const cnt = counts.get(city) || 0;
             const label = state.allListings.length > 0 ? `${city} (${cnt})` : city;
-            options.push(`<option value="${escapeHtml(city)}">${escapeHtml(label)}</option>`);
+            options.push(`<option value="${escapeHtml(city)}" class="text-slate-900 bg-white">${escapeHtml(label)}</option>`);
         });
         el.citySelect.innerHTML = options.join('');
     }
@@ -356,16 +344,16 @@
             const t = String(item.property_type || '').trim();
             if (t) types.add(t);
         });
-        const base = ['<option value="">All Property Types</option>'];
+        const base = ['<option value="">All Types</option>'];
         if (types.size === 0) {
             ['Single Family', 'Condo / Apartment', 'Townhouse', 'Semi-Detached', 'Vacant Land'].forEach((t) => {
-                base.push(`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`);
+                base.push(`<option value="${escapeHtml(t)}" class="text-slate-900 bg-white">${escapeHtml(t)}</option>`);
             });
         } else {
             Array.from(types)
                 .sort((a, b) => a.localeCompare(b))
                 .forEach((t) => {
-                    base.push(`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`);
+                    base.push(`<option value="${escapeHtml(t)}" class="text-slate-900 bg-white">${escapeHtml(t)}</option>`);
                 });
         }
         el.typeSelect.innerHTML = base.join('');
@@ -463,9 +451,10 @@
         }
         const total = state.filteredListings.length;
         const all = state.allListings.length;
-        el.resultsSummary.textContent = total === all
-            ? `${total.toLocaleString('en-CA')} active residential listing${total === 1 ? '' : 's'}`
-            : `Showing ${total.toLocaleString('en-CA')} of ${all.toLocaleString('en-CA')} active listing${all === 1 ? '' : 's'}`;
+        el.resultsSummary.textContent =
+            total === all
+                ? `${total.toLocaleString('en-CA')} properties found`
+                : `Showing ${total.toLocaleString('en-CA')} of ${all.toLocaleString('en-CA')} properties`;
     }
 
     function resetFilters() {
@@ -512,12 +501,12 @@
     }
 
     // -----------------------------------------------------------------------
-    // Luxury Grid Cards, Empty States & Pagination
+    // Ultra-Clean Rounded Luxury Listing Cards
     // -----------------------------------------------------------------------
     function renderLoadingState() {
         if (!el.gridContainer) return;
         el.gridContainer.innerHTML = `
-            <div class="col-span-full bg-white border border-stone-200 p-12 text-center">
+            <div class="col-span-full rounded-xl bg-white border border-stone-200 p-12 text-center">
                 <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">Loading Inventory</p>
                 <p class="font-serif text-2xl font-light text-brand-navy">Fetching active MLS&reg; listings...</p>
             </div>
@@ -528,15 +517,15 @@
         if (!el.gridContainer) return;
         if (el.resultsSummary) el.resultsSummary.textContent = 'Live feed temporarily unavailable';
         el.gridContainer.innerHTML = `
-            <div class="col-span-full bg-white border border-stone-200 p-10 md:p-14 text-center">
+            <div class="col-span-full rounded-xl bg-white border border-stone-200 p-10 md:p-14 text-center">
                 <p class="text-xs font-semibold uppercase tracking-[0.24em] text-brand-lime mb-3">Feed Notice</p>
                 <h3 class="font-serif text-3xl font-light text-brand-navy mb-4">Unable to Load Listing Data</h3>
                 <p class="text-stone-500 text-sm font-light max-w-xl mx-auto mb-8">
                     Please refresh in a moment, browse Canada-wide listings directly on REALTOR.ca, or request custom alerts below.
                 </p>
                 <div class="flex flex-wrap justify-center gap-4">
-                    <a href="#buyer-alerts" class="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Get Private Alerts</a>
-                    <a href="https://www.realtor.ca/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-brand-navy text-brand-navy hover:bg-stone-50 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Explore REALTOR.ca &rarr;</a>
+                    <a href="#buyer-alerts" class="rounded-lg inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Get Private Alerts</a>
+                    <a href="https://www.realtor.ca/" target="_blank" rel="noopener noreferrer" class="rounded-lg inline-flex items-center gap-2 border border-brand-navy text-brand-navy hover:bg-stone-50 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Explore REALTOR.ca &rarr;</a>
                 </div>
             </div>
         `;
@@ -544,30 +533,30 @@
 
     function renderPreSyncState() {
         const citiesChips = state.targetCities
-            .map((city) => `<span class="border border-stone-200 bg-stone-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-navy">${escapeHtml(city)}</span>`)
+            .map((city) => `<span class="rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-navy">${escapeHtml(city)}</span>`)
             .join('');
         return `
-            <div class="col-span-full bg-white border border-stone-200 border-t-4 border-t-brand-lime p-8 md:p-14 text-center shadow-sm">
+            <div class="col-span-full rounded-xl bg-white border border-stone-200 border-t-4 border-t-brand-lime p-8 md:p-14 text-center shadow-sm">
                 <span class="block text-brand-lime text-[11px] font-semibold uppercase tracking-[0.26em] mb-3">CREA DDF&reg; Integration Ready</span>
                 <h3 class="font-serif text-3xl md:text-4xl font-light text-brand-navy mb-4">Live MLS&reg; Sync Awaiting First Workflow Run</h3>
                 <p class="text-stone-500 text-sm md:text-base font-light max-w-2xl mx-auto leading-relaxed mb-7">
-                    Your automated twice-daily CREA DDF&reg; listing feed is wired for all 11 local Ontario markets. Once the first GitHub Actions sync runs, live properties will appear here automatically.
+                    Your automated twice-daily CREA DDF&reg; listing feed is wired for all 11 local Ontario markets.
                 </p>
                 <div class="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto mb-9">${citiesChips}</div>
-                <a href="#buyer-alerts" class="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">Get Private Area Alerts</a>
+                <a href="#buyer-alerts" class="rounded-lg inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">Get Private Area Alerts</a>
             </div>
         `;
     }
 
     function renderNoMatchesState() {
         return `
-            <div class="col-span-full bg-white border border-stone-200 p-10 md:p-14 text-center">
+            <div class="col-span-full rounded-xl bg-white border border-stone-200 p-10 md:p-14 text-center">
                 <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">No Matches</p>
                 <h3 class="font-serif text-3xl font-light text-brand-navy mb-3">No Properties Match Those Filters</h3>
                 <p class="text-stone-500 text-sm font-light max-w-lg mx-auto mb-7">
                     Try widening your price range, lowering the minimum bedrooms, or clearing filters to view all active listings in Halton &amp; Hamilton.
                 </p>
-                <button type="button" data-action="reset-filters" class="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer">
+                <button type="button" data-action="reset-filters" class="rounded-lg inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer">
                     Reset All Filters
                 </button>
             </div>
@@ -576,79 +565,65 @@
 
     function buildCardHtml(listing) {
         const photoUrl = getPrimaryPhoto(listing);
-        const inquiryHref = getInquiryHref(listing);
         const office = listing.office || 'MLS® Participating Brokerage';
         const cleanAddr = formatCleanAddress(listing.address);
         const cleanSub = formatCleanSubdivision(listing.subdivision);
         const locationLabel = [cleanSub, listing.city ? `${listing.city}, ON` : 'Ontario'].filter(Boolean).join(' · ');
         const keyAttr = escapeHtml(listing.key || listing.id || '');
 
-        const iconBed = '<svg class="w-3.5 h-3.5 text-brand-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>';
-        const iconBath = '<svg class="w-3.5 h-3.5 text-brand-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" x2="8" y1="5" y2="7"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="7" x2="7" y1="19" y2="21"/><line x1="17" x2="17" y1="19" y2="21"/></svg>';
-        const iconSqft = '<svg class="w-3.5 h-3.5 text-brand-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>';
-        const iconHome = '<svg class="w-3.5 h-3.5 text-brand-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
+        const iconBed = '<svg class="w-3.5 h-3.5 text-stone-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>';
+        const iconBath = '<svg class="w-3.5 h-3.5 text-stone-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" x2="8" y1="5" y2="7"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="7" x2="7" y1="19" y2="21"/><line x1="17" x2="17" y1="19" y2="21"/></svg>';
+        const iconSqft = '<svg class="w-3.5 h-3.5 text-stone-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>';
+        const iconHome = '<svg class="w-3.5 h-3.5 text-stone-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
 
         const specItems = [];
         if (listing.beds != null) specItems.push(`<span class="inline-flex items-center gap-1.5">${iconBed}<span>${escapeHtml(listing.beds)} Bd</span></span>`);
         if (listing.baths != null) specItems.push(`<span class="inline-flex items-center gap-1.5">${iconBath}<span>${escapeHtml(listing.baths)} Ba</span></span>`);
         if (listing.sqft) specItems.push(`<span class="inline-flex items-center gap-1.5">${iconSqft}<span>${escapeHtml(Number(listing.sqft).toLocaleString('en-CA'))} Sq Ft</span></span>`);
-        if (listing.property_type) specItems.push(`<span class="inline-flex items-center gap-1.5 text-stone-500">${iconHome}<span class="truncate max-w-[120px]">${escapeHtml(listing.property_type)}</span></span>`);
+        if (listing.property_type) specItems.push(`<span class="inline-flex items-center gap-1.5 text-stone-500">${iconHome}<span class="truncate max-w-[115px]">${escapeHtml(listing.property_type)}</span></span>`);
 
         return `
-            <article class="bg-white border border-stone-200 hover:border-brand-navy/35 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group">
-                <!-- Native 3:2 landscape framing; overlays stay away from top-left REALTOR® watermark -->
-                <button type="button" data-action="open-modal" data-listing-key="${keyAttr}" class="relative block w-full aspect-[3/2] bg-brand-navyDeep overflow-hidden text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-lime">
+            <article
+                data-action="open-detail"
+                data-listing-key="${keyAttr}"
+                role="button"
+                tabindex="0"
+                aria-label="View details for ${escapeHtml(cleanAddr)} — ${escapeHtml(formatCurrency(listing.price))}"
+                class="rounded-xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-lime"
+            >
+                <!-- Native 3:2 landscape photo; top-left REALTOR® watermark remains uncovered -->
+                <div class="relative w-full aspect-[3/2] bg-brand-navyDeep overflow-hidden">
                     <img
                         src="${escapeHtml(photoUrl)}"
                         alt="${escapeHtml(cleanAddr)}"
                         loading="lazy"
                         class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent pointer-events-none"></div>
-                    <span class="absolute top-0 right-0 bg-brand-lime text-brand-navy text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 shadow">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+                    <span class="absolute top-0 right-0 rounded-bl-lg bg-brand-lime text-brand-navy text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 shadow">
                         For Sale
                     </span>
-                    <span class="absolute bottom-3 left-3 bg-brand-navy/95 backdrop-blur-sm text-white border-l-2 border-brand-lime px-3.5 py-1.5 text-base font-semibold tracking-tight shadow-lg">
+                    <span class="absolute bottom-3 left-3 rounded-r-md bg-brand-navy/95 backdrop-blur-sm text-white border-l-2 border-brand-lime px-3.5 py-1.5 text-base font-semibold tracking-tight shadow-lg">
                         ${escapeHtml(formatCurrency(listing.price))}
                     </span>
-                    ${listing.id ? `<span class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white/95 text-[10px] font-medium tracking-[0.12em] px-2.5 py-1">MLS&reg; ${escapeHtml(listing.id)}</span>` : ''}
-                </button>
+                    ${listing.id ? `<span class="absolute bottom-3 right-3 rounded bg-black/55 backdrop-blur-sm text-white/90 text-[10px] font-medium tracking-[0.1em] px-2 py-0.5 opacity-85 group-hover:opacity-100 transition-opacity">MLS&reg; ${escapeHtml(listing.id)}</span>` : ''}
+                </div>
 
+                <!-- Clean Uncluttered Editorial Card Body -->
                 <div class="p-5 flex flex-col flex-1">
-                    <h3 class="font-serif text-xl font-normal text-brand-navy leading-snug mb-1 line-clamp-1">
-                        <button type="button" data-action="open-modal" data-listing-key="${keyAttr}" class="text-left hover:text-brand-lime transition-colors cursor-pointer" title="${escapeHtml(cleanAddr)}">
-                            ${escapeHtml(cleanAddr)}
-                        </button>
+                    <h3 class="font-serif text-lg font-medium text-brand-navy group-hover:text-brand-lime transition-colors leading-snug mb-1 line-clamp-1" title="${escapeHtml(cleanAddr)}">
+                        ${escapeHtml(cleanAddr)}
                     </h3>
-                    <p class="text-xs text-stone-500 font-light tracking-wide mb-3.5 truncate" title="${escapeHtml(locationLabel)}">${escapeHtml(locationLabel)}</p>
+                    <p class="text-xs text-stone-500 font-light tracking-wide mb-3.5 truncate" title="${escapeHtml(locationLabel)}">
+                        ${escapeHtml(locationLabel)}
+                    </p>
 
-                    ${specItems.length ? `<div class="border-t border-stone-100 pt-3 mb-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-700">${specItems.join('')}</div>` : '<div class="mb-3.5"></div>'}
+                    ${specItems.length ? `<div class="border-t border-stone-100 pt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-600">${specItems.join('')}</div>` : ''}
 
-                    <!-- Refined CREA-Compliant Brokerage Attribution & Compact Actions -->
-                    <div class="mt-auto border-t border-stone-100 pt-3 flex items-center justify-between gap-2.5">
-                        <p class="text-[11px] text-stone-400 font-light truncate min-w-0 flex-1" title="Listed by ${escapeHtml(office)}">
-                            Listed by <span class="text-stone-500 font-normal">${escapeHtml(office)}</span>
-                        </p>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <a
-                                href="${escapeHtml(inquiryHref)}"
-                                data-action="open-inquiry"
-                                data-listing-key="${keyAttr}"
-                                class="text-[10px] font-semibold uppercase tracking-[0.15em] text-brand-navy hover:text-brand-lime transition-colors whitespace-nowrap"
-                            >
-                                Book Showing
-                            </a>
-                            <span class="h-3 w-px bg-stone-200" aria-hidden="true"></span>
-                            <button
-                                type="button"
-                                data-action="open-modal"
-                                data-listing-key="${keyAttr}"
-                                class="text-[10px] font-semibold uppercase tracking-[0.15em] bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-2.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap"
-                            >
-                                Details &rarr;
-                            </button>
-                        </div>
-                    </div>
+                    <!-- Whisper-subtle Ontario RECO/CREA brokerage attribution -->
+                    <p class="mt-auto pt-2.5 mt-3 border-t border-stone-100 text-[10px] text-stone-400/90 font-light truncate" title="Listing Brokerage: ${escapeHtml(office)}">
+                        ${escapeHtml(office)}
+                    </p>
                 </div>
             </article>
         `;
@@ -683,12 +658,12 @@
         const buttons = [];
         const makeBtn = (label, page, disabled, active) => {
             if (disabled) {
-                return `<button type="button" disabled class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] border border-stone-200 text-stone-300 cursor-not-allowed">${label}</button>`;
+                return `<button type="button" disabled class="rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] border border-stone-200 text-stone-300 cursor-not-allowed">${label}</button>`;
             }
             const cls = active
                 ? 'bg-brand-navy text-white border-brand-navy'
                 : 'bg-white text-brand-navy border-stone-300 hover:border-brand-navy';
-            return `<button type="button" data-action="goto-page" data-page="${page}" class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] border ${cls} transition-colors cursor-pointer">${label}</button>`;
+            return `<button type="button" data-action="goto-page" data-page="${page}" class="rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] border ${cls} transition-colors cursor-pointer">${label}</button>`;
         };
         buttons.push(makeBtn('&larr; Prev', cur - 1, cur === 1, false));
         const pagesToShow = new Set([1, totalPages, cur - 1, cur, cur + 1]);
@@ -706,7 +681,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // Interactive Leaflet Map View (All Matching Listings)
+    // Interactive Leaflet Map View
     // -----------------------------------------------------------------------
     function ensureMapInitialized() {
         if (state.map || !el.mapCanvas || typeof window.L === 'undefined') return;
@@ -723,11 +698,12 @@
             state.clusterGroup = window.L.markerClusterGroup({
                 maxClusterRadius: 48,
                 showCoverageOnHover: false,
-                iconCreateFunction: (cluster) => window.L.divIcon({
-                    html: `<div class="mls-cluster-icon"><span>${cluster.getChildCount()}</span></div>`,
-                    className: 'mls-cluster-wrapper',
-                    iconSize: [42, 42],
-                }),
+                iconCreateFunction: (cluster) =>
+                    window.L.divIcon({
+                        html: `<div class="mls-cluster-icon"><span>${cluster.getChildCount()}</span></div>`,
+                        className: 'mls-cluster-wrapper',
+                        iconSize: [42, 42],
+                    }),
             });
             map.addLayer(state.clusterGroup);
         } else {
@@ -749,7 +725,7 @@
 
         return `
             <div class="mls-popup-card">
-                <div class="relative w-full aspect-[4/3] bg-brand-navyDeep overflow-hidden mb-2.5">
+                <div class="relative w-full aspect-[4/3] bg-brand-navyDeep rounded-lg overflow-hidden mb-2.5">
                     <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(cleanAddr)}" class="w-full h-full object-contain" />
                 </div>
                 <p class="font-serif text-lg font-medium text-brand-navy leading-tight m-0">${escapeHtml(formatCurrency(listing.price))}</p>
@@ -765,10 +741,10 @@
                     </a>
                 </div>
                 <div class="flex gap-1.5">
-                    <button type="button" data-action="open-modal" data-listing-key="${keyAttr}" class="flex-1 bg-white border border-brand-navy text-brand-navy px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider cursor-pointer hover:bg-stone-50">
+                    <button type="button" data-action="open-detail" data-listing-key="${keyAttr}" class="flex-1 rounded-md bg-white border border-brand-navy text-brand-navy px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider cursor-pointer hover:bg-stone-50">
                         Details
                     </button>
-                    <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="flex-1 bg-brand-navy text-white text-center px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider hover:bg-brand-lime hover:text-brand-navy">
+                    <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="flex-1 rounded-md bg-brand-navy text-white text-center px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider hover:bg-brand-lime hover:text-brand-navy">
                         Showing
                     </a>
                 </div>
@@ -788,7 +764,7 @@
         });
         if (el.mapBanner) {
             el.mapBanner.textContent = isPreSyncState()
-                ? 'Interactive map is ready and centered on Burlington & Hamilton — live MLS® pins will appear after the first GitHub Actions sync.'
+                ? 'Interactive map is ready and centered on Burlington & Hamilton.'
                 : `Showing ${mappable.length.toLocaleString('en-CA')} mapped listing${mappable.length === 1 ? '' : 's'} out of ${totalMatching.toLocaleString('en-CA')} matching propert${totalMatching === 1 ? 'y' : 'ies'}.`;
         }
         if (mappable.length === 0) {
@@ -821,7 +797,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // Full-Screen Luxury Property Detail Showcase (#mls-modal)
+    // In-Page Property Detail View (#mls-detail-view — Header Stays Visible!)
     // -----------------------------------------------------------------------
     function destroyDetailMap() {
         if (state.detailMap) {
@@ -856,7 +832,7 @@
             }),
         }).addTo(map);
         state.detailMap = map;
-        setTimeout(() => map.invalidateSize(), 120);
+        setTimeout(() => map.invalidateSize(), 150);
     }
 
     function getSimilarListings(listing) {
@@ -875,53 +851,80 @@
             .slice(0, 4);
     }
 
-    function openModalByKey(key, updateUrl = true) {
-        if (!key) return;
-        const found = state.allListings.find(
-            (item) => String(item.key || item.id) === String(key) || String(item.id) === String(key)
-        );
-        if (!found || !el.modal || !el.modalBody) return;
+    function openDetailByKey(key, historyMode = 'push') {
+        const found = findListingByKey(key);
+        if (!found || !el.detailView || !el.browseView) return;
 
-        state.modalListing = found;
-        state.modalPhotoIndex = 0;
+        if (!state.activeListing) {
+            state.savedScrollY = window.scrollY;
+        }
+        state.activeListing = found;
+        state.activePhotoIndex = 0;
         state.calcDownPct = 20;
         state.calcRatePct = 4.79;
         state.calcAmortYears = 25;
 
-        renderModalContent();
-        el.modal.classList.remove('hidden');
-        el.modal.scrollTop = 0;
-        document.body.style.overflow = 'hidden';
-        if (updateUrl && found.id) updateUrlListingParam(found.id);
+        renderDetailView();
+        el.browseView.classList.add('hidden');
+        el.detailView.classList.remove('hidden');
+
+        if (historyMode !== 'none' && found.id) {
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('listing', String(found.id));
+                const full = url.pathname + url.search;
+                if (historyMode === 'push') window.history.pushState({ listingKey: found.key || found.id }, '', full);
+                else window.history.replaceState({ listingKey: found.key || found.id }, '', full);
+            } catch (_) {
+                // Ignore
+            }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'auto' });
         initDetailMap(found);
     }
 
-    function closeModal() {
-        if (!el.modal) return;
+    function closeDetailView(fromPopState = false) {
+        if (!el.detailView || !el.browseView) return;
         destroyDetailMap();
         closeLightbox();
-        el.modal.classList.add('hidden');
-        state.modalListing = null;
-        updateUrlListingParam(null);
-        if (!el.inquiryModal || el.inquiryModal.classList.contains('hidden')) {
-            document.body.style.overflow = '';
+        state.activeListing = null;
+        el.detailView.classList.add('hidden');
+        el.detailView.innerHTML = '';
+        el.browseView.classList.remove('hidden');
+
+        if (!fromPopState) {
+            try {
+                const url = new URL(window.location.href);
+                if (url.searchParams.has('listing')) {
+                    url.searchParams.delete('listing');
+                    window.history.pushState({}, '', url.pathname + url.search + url.hash);
+                }
+            } catch (_) {
+                // Ignore
+            }
         }
+
+        if (state.view === 'map' && state.map) {
+            setTimeout(() => state.map.invalidateSize(), 60);
+        }
+        window.scrollTo({ top: state.savedScrollY || 0, behavior: 'auto' });
     }
 
     function syncActivePhotoUI() {
-        if (!state.modalListing) return;
-        const photos = getListingPhotos(state.modalListing);
-        const url = photos[state.modalPhotoIndex] || PLACEHOLDER_IMG;
-        const counterText = `${state.modalPhotoIndex + 1} / ${photos.length}`;
+        if (!state.activeListing) return;
+        const photos = getListingPhotos(state.activeListing);
+        const url = photos[state.activePhotoIndex] || PLACEHOLDER_IMG;
+        const counterText = `${state.activePhotoIndex + 1} / ${photos.length}`;
 
-        const mainImg = document.getElementById('mls-modal-photo');
-        const counter = document.getElementById('mls-modal-photo-counter');
+        const mainImg = document.getElementById('mls-detail-photo');
+        const counter = document.getElementById('mls-detail-photo-counter');
         if (mainImg) mainImg.src = url;
         if (counter) counter.textContent = counterText;
 
-        document.querySelectorAll('[data-action="modal-thumb"]').forEach((btn) => {
+        document.querySelectorAll('[data-action="detail-thumb"]').forEach((btn) => {
             const idx = parseInt(btn.getAttribute('data-photo-index') || '-1', 10);
-            if (idx === state.modalPhotoIndex) {
+            if (idx === state.activePhotoIndex) {
                 btn.classList.add('ring-2', 'ring-brand-lime', 'opacity-100');
                 btn.classList.remove('opacity-60');
                 btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -937,20 +940,20 @@
         }
     }
 
-    function stepModalPhoto(delta) {
-        if (!state.modalListing) return;
-        const photos = getListingPhotos(state.modalListing);
+    function stepActivePhoto(delta) {
+        if (!state.activeListing) return;
+        const photos = getListingPhotos(state.activeListing);
         if (photos.length <= 1) return;
-        state.modalPhotoIndex = (state.modalPhotoIndex + delta + photos.length) % photos.length;
+        state.activePhotoIndex = (state.activePhotoIndex + delta + photos.length) % photos.length;
         syncActivePhotoUI();
     }
 
     function openLightbox() {
-        if (!state.modalListing || !el.lightbox) return;
-        const photos = getListingPhotos(state.modalListing);
+        if (!state.activeListing || !el.lightbox) return;
+        const photos = getListingPhotos(state.activeListing);
         state.lightboxOpen = true;
-        if (el.lightboxPhoto) el.lightboxPhoto.src = photos[state.modalPhotoIndex] || PLACEHOLDER_IMG;
-        if (el.lightboxCounter) el.lightboxCounter.textContent = `${state.modalPhotoIndex + 1} / ${photos.length}`;
+        if (el.lightboxPhoto) el.lightboxPhoto.src = photos[state.activePhotoIndex] || PLACEHOLDER_IMG;
+        if (el.lightboxCounter) el.lightboxCounter.textContent = `${state.activePhotoIndex + 1} / ${photos.length}`;
         const showNav = photos.length > 1;
         el.lightboxPrev?.classList.toggle('hidden', !showNav);
         el.lightboxNext?.classList.toggle('hidden', !showNav);
@@ -963,8 +966,8 @@
     }
 
     function updateMortgageReadout() {
-        if (!state.modalListing) return;
-        const price = Number(state.modalListing.price) || 0;
+        if (!state.activeListing) return;
+        const price = Number(state.activeListing.price) || 0;
         const downDollar = price * (state.calcDownPct / 100);
         const monthly = calcCanadianMonthlyPayment(price, state.calcDownPct, state.calcRatePct, state.calcAmortYears);
 
@@ -976,8 +979,7 @@
         if (monthlyEl) monthlyEl.textContent = formatCurrency(monthly);
 
         document.querySelectorAll('[data-calc-down]').forEach((btn) => {
-            const val = Number(btn.getAttribute('data-calc-down'));
-            const active = val === state.calcDownPct;
+            const active = Number(btn.getAttribute('data-calc-down')) === state.calcDownPct;
             btn.classList.toggle('bg-brand-lime', active);
             btn.classList.toggle('text-brand-navy', active);
             btn.classList.toggle('border-brand-lime', active);
@@ -986,8 +988,7 @@
             btn.classList.toggle('border-white/15', !active);
         });
         document.querySelectorAll('[data-calc-amort]').forEach((btn) => {
-            const val = Number(btn.getAttribute('data-calc-amort'));
-            const active = val === state.calcAmortYears;
+            const active = Number(btn.getAttribute('data-calc-amort')) === state.calcAmortYears;
             btn.classList.toggle('bg-brand-lime', active);
             btn.classList.toggle('text-brand-navy', active);
             btn.classList.toggle('border-brand-lime', active);
@@ -1011,7 +1012,7 @@
             )
             .join('');
         return `
-            <details ${openByDefault ? 'open' : ''} class="bg-white border border-stone-200 overflow-hidden">
+            <details ${openByDefault ? 'open' : ''} class="rounded-xl bg-white border border-stone-200 overflow-hidden">
                 <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer select-none hover:bg-stone-50 transition-colors">
                     <span class="font-serif text-xl font-light text-brand-navy">${escapeHtml(title)}</span>
                     <svg class="mls-chevron w-4 h-4 text-brand-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1021,15 +1022,16 @@
         `;
     }
 
-    function renderModalContent() {
-        const listing = state.modalListing;
-        if (!listing || !el.modalBody) return;
+    function renderDetailView() {
+        const listing = state.activeListing;
+        if (!listing || !el.detailView) return;
 
         const photos = getListingPhotos(listing);
-        const currentPhoto = photos[state.modalPhotoIndex] || PLACEHOLDER_IMG;
+        const currentPhoto = photos[state.activePhotoIndex] || PLACEHOLDER_IMG;
         const cleanAddr = formatCleanAddress(listing.address);
         const cleanSub = formatCleanSubdivision(listing.subdivision);
         const locationLine = [cleanSub, listing.city, listing.province, listing.postal_code].filter(Boolean).join(', ');
+        const fullAddr = [cleanAddr, listing.city, listing.province].filter(Boolean).join(', ');
         const realtorUrl = getRealtorCaUrl(listing);
         const inquiryHref = getInquiryHref(listing);
         const keyAttr = escapeHtml(listing.key || listing.id || '');
@@ -1037,49 +1039,55 @@
         const priceNum = Number(listing.price) || 0;
         const listedDateStr = formatDateShort(listing.listed_date || listing.modified);
         const updatedStr = formatTimestamp(listing.modified);
+        const initDownDollar = priceNum * (state.calcDownPct / 100);
+        const initMonthly = calcCanadianMonthlyPayment(priceNum, state.calcDownPct, state.calcRatePct, state.calcAmortYears);
 
         // Thumbnail strip
-        const thumbsHtml = photos.length > 1
-            ? `
-                <div class="bg-[#00142C] border-t border-white/10">
-                    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-3">
-                        <div class="mls-thumbs-strip flex items-center gap-2.5 overflow-x-auto pb-1">
-                            ${photos
-                                .map(
-                                    (url, idx) => `
-                                    <button
-                                        type="button"
-                                        data-action="modal-thumb"
-                                        data-photo-index="${idx}"
-                                        aria-label="View photo ${idx + 1}"
-                                        class="flex-shrink-0 w-24 h-16 bg-brand-navyDeep overflow-hidden cursor-pointer transition-all ${idx === state.modalPhotoIndex ? 'ring-2 ring-brand-lime opacity-100' : 'opacity-60 hover:opacity-90'}"
-                                    >
-                                        <img src="${escapeHtml(url)}" alt="Thumbnail ${idx + 1}" loading="lazy" class="w-full h-full object-cover" />
-                                    </button>
-                                `
-                                )
-                                .join('')}
+        const thumbsHtml =
+            photos.length > 1
+                ? `
+                    <div class="bg-[#00142C] border-t border-white/10">
+                        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-3">
+                            <div class="mls-thumbs-strip flex items-center gap-2.5 overflow-x-auto pb-1">
+                                ${photos
+                                    .map(
+                                        (url, idx) => `
+                                        <button
+                                            type="button"
+                                            data-action="detail-thumb"
+                                            data-photo-index="${idx}"
+                                            aria-label="View photo ${idx + 1}"
+                                            class="flex-shrink-0 w-24 h-16 rounded-lg bg-brand-navyDeep overflow-hidden cursor-pointer transition-all ${idx === state.activePhotoIndex ? 'ring-2 ring-brand-lime opacity-100' : 'opacity-60 hover:opacity-90'}"
+                                        >
+                                            <img src="${escapeHtml(url)}" alt="Thumbnail ${idx + 1}" loading="lazy" class="w-full h-full object-cover" />
+                                        </button>
+                                    `
+                                    )
+                                    .join('')}
+                            </div>
                         </div>
                     </div>
-                </div>
-            `
-            : '';
+                `
+                : '';
 
-        // 6-Column KPI Strip
+        // 6-Column KPI Strip with circular icon badges
         const kpis = [
-            { label: 'Bedrooms', value: listing.beds != null ? listing.beds : '—' },
-            { label: 'Bathrooms', value: listing.baths != null ? listing.baths : '—' },
-            { label: 'Living Area', value: listing.sqft ? `${Number(listing.sqft).toLocaleString('en-CA')} Sq Ft` : '—' },
-            { label: 'Property Type', value: listing.property_type || 'Residential' },
-            { label: 'Parking', value: listing.parking != null ? `${listing.parking} Space${listing.parking === 1 ? '' : 's'}` : (listing.garage != null ? `${listing.garage} Garage` : '—') },
-            { label: listing.lot_size ? 'Lot Size' : 'Year Built', value: listing.lot_size || listing.year_built || '—' },
+            { label: 'Bedrooms', value: listing.beds != null ? listing.beds : '—', icon: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>' },
+            { label: 'Bathrooms', value: listing.baths != null ? listing.baths : '—', icon: '<path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="2" x2="22" y1="12" y2="12"/>' },
+            { label: 'Living Area', value: listing.sqft ? `${Number(listing.sqft).toLocaleString('en-CA')} Sq Ft` : '—', icon: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>' },
+            { label: 'Property Type', value: listing.property_type || 'Residential', icon: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+            { label: 'Parking', value: listing.parking != null ? `${listing.parking} Space${listing.parking === 1 ? '' : 's'}` : listing.garage != null ? `${listing.garage} Garage` : '—', icon: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>' },
+            { label: listing.lot_size ? 'Lot Size' : 'Year Built', value: listing.lot_size || listing.year_built || '—', icon: '<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
         ];
         const kpiStripHtml = kpis
             .map(
                 (k) => `
-                <div class="px-4 py-4 text-center border-r border-stone-200 last:border-r-0">
-                    <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-400 mb-1">${escapeHtml(k.label)}</span>
-                    <span class="font-serif text-lg sm:text-xl font-light text-brand-navy leading-tight">${escapeHtml(k.value)}</span>
+                <div class="px-4 py-5 flex flex-col items-center text-center border-r border-stone-200 last:border-r-0">
+                    <span class="w-10 h-10 rounded-full bg-brand-lime/15 text-brand-navy flex items-center justify-center mb-2.5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${k.icon}</svg>
+                    </span>
+                    <span class="font-serif text-lg sm:text-xl font-normal text-brand-navy leading-tight">${escapeHtml(k.value)}</span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-400 mt-1">${escapeHtml(k.label)}</span>
                 </div>
             `
             )
@@ -1115,7 +1123,7 @@
                         ${featurePairs
                             .map(
                                 (feat) => `
-                                <div class="flex items-start gap-2.5 bg-white border border-stone-200 px-4 py-3 text-sm text-slate-700 font-light">
+                                <div class="rounded-xl flex items-start gap-2.5 bg-white border border-stone-200 px-4 py-3 text-sm text-slate-700 font-light">
                                     <svg class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                                     <span>${escapeHtml(feat)}</span>
                                 </div>
@@ -1132,7 +1140,7 @@
         const isLongRemarks = remarksText.length > 420;
         const remarksHtml = remarksText
             ? `
-                <section class="bg-white border border-stone-200 p-6 sm:p-8">
+                <section class="rounded-xl bg-white border border-stone-200 p-6 sm:p-8 shadow-sm">
                     <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Overview</span>
                     <h2 class="font-serif text-3xl font-light text-brand-navy mb-4">Property Description</h2>
                     <div class="relative">
@@ -1197,51 +1205,89 @@
             .filter(Boolean)
             .join('');
 
-        // Single-Property Location Map
-        const hasCoords = Number.isFinite(Number(listing.lat)) && Number.isFinite(Number(listing.lng)) && Number(listing.lat) > 40 && Number(listing.lat) < 85;
-        const mapQuery = hasCoords
-            ? `${listing.lat},${listing.lng}`
-            : encodeURIComponent(`${cleanAddr}, ${listing.city || ''}, ON`);
-        const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-        const streetViewUrl = hasCoords
-            ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${listing.lat},${listing.lng}`
-            : googleMapsUrl;
-
-        const locationSectionHtml = `
-            <section class="bg-stone-100 border border-stone-200 p-6 sm:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-                    <div>
-                        <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Neighbourhood</span>
-                        <h2 class="font-serif text-3xl font-light text-brand-navy">Location &amp; Map</h2>
-                        <p class="text-xs text-stone-500 font-light mt-1">${escapeHtml(locationLine)}</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <a href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">
-                            Google Maps &#8599;
-                        </a>
-                        ${hasCoords ? `<a href="${escapeHtml(streetViewUrl)}" target="_blank" rel="noopener noreferrer" class="border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Street View &#8599;</a>` : ''}
-                    </div>
+        // Auto-populated Property FAQs
+        const faqItems = [
+            {
+                q: `What is the asking price for ${cleanAddr}?`,
+                a: `${cleanAddr}${listing.city ? ` in ${listing.city}` : ''} is currently offered at ${formatCurrency(listing.price)}${listing.id ? ` (MLS® #${listing.id})` : ''}. Contact Ken Morgan for comparable sales and market context.`,
+            },
+            {
+                q: 'How many bedrooms, bathrooms, and square feet does this home have?',
+                a: `This ${listing.property_type || 'residential property'} features ${listing.beds != null ? `${listing.beds} bedroom${listing.beds === 1 ? '' : 's'}` : 'bedroom details upon request'}, ${listing.baths != null ? `${listing.baths} bathroom${listing.baths === 1 ? '' : 's'}` : 'bathroom details upon request'}${listing.sqft ? `, and approximately ${Number(listing.sqft).toLocaleString('en-CA')} sq ft of living area` : ''}.`,
+            },
+            {
+                q: 'What would the estimated monthly mortgage payment be?',
+                a: `With 20% down (${formatCurrency(initDownDollar)}) at ${state.calcRatePct.toFixed(2)}% over ${state.calcAmortYears} years, the estimated principal & interest payment is approximately ${formatCurrency(initMonthly)}/month (excluding property taxes, utilities, or condo fees). Adjust the slider in the Mortgage Calculator card on this page to explore scenarios.`,
+            },
+            {
+                q: 'How can I schedule a private showing?',
+                a: 'Use the "Ask About This Property" form in the sidebar, click "Book a Showing", or call/text Ken Morgan directly at 905-630-1225 to arrange a convenient private tour.',
+            },
+            {
+                q: 'Which brokerage lists this property?',
+                a: `This property is listed by ${office} and advertised via the CREA Data Distribution Facility (DDF®) by Ken Morgan, REALTOR® with Casora Realty Inc. Official listing details are linked directly to REALTOR.ca.`,
+            },
+        ];
+        const faqHtml = `
+            <section>
+                <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Quick Answers</span>
+                <h2 class="font-serif text-3xl font-light text-brand-navy mb-5">Frequently Asked Questions</h2>
+                <div class="rounded-xl bg-white border border-stone-200 divide-y divide-stone-100 overflow-hidden shadow-sm">
+                    ${faqItems
+                        .map(
+                            (faq) => `
+                            <details class="group">
+                                <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer select-none hover:bg-stone-50 transition-colors">
+                                    <span class="text-sm font-medium text-brand-navy">${escapeHtml(faq.q)}</span>
+                                    <span class="text-brand-lime text-xl font-light leading-none transition-transform group-open:rotate-45 shrink-0">+</span>
+                                </summary>
+                                <p class="px-6 pb-5 text-sm text-stone-600 font-light leading-relaxed">${escapeHtml(faq.a)}</p>
+                            </details>
+                        `
+                        )
+                        .join('')}
                 </div>
-                ${hasCoords ? '<div id="mls-detail-map" class="w-full h-[340px] border border-stone-200 bg-white"></div>' : '<p class="text-sm text-stone-500 font-light bg-white border border-stone-200 p-6">Exact map pin is not provided by the local board for this listing. Use Google Maps above to explore the surrounding neighbourhood.</p>'}
             </section>
         `;
 
-        // Mortgage Calculator initial readout
-        const initDownDollar = priceNum * (state.calcDownPct / 100);
-        const initMonthly = calcCanadianMonthlyPayment(priceNum, state.calcDownPct, state.calcRatePct, state.calcAmortYears);
+        // Single-Property Location Map
+        const hasCoords = Number.isFinite(Number(listing.lat)) && Number.isFinite(Number(listing.lng)) && Number(listing.lat) > 40 && Number(listing.lat) < 85;
+        const mapQuery = hasCoords ? `${listing.lat},${listing.lng}` : encodeURIComponent(`${cleanAddr}, ${listing.city || ''}, ON`);
+        const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+        const streetViewUrl = hasCoords ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${listing.lat},${listing.lng}` : googleMapsUrl;
+
+        const locationSectionHtml = `
+            <section class="bg-stone-100 border-t border-b border-stone-200 py-14 sm:py-16">
+                <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                        <div>
+                            <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Location</span>
+                            <h2 class="font-serif text-3xl font-light text-brand-navy">Neighbourhood &amp; Map</h2>
+                            <p class="text-xs text-stone-500 font-light mt-1">${escapeHtml(locationLine)}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="rounded-lg bg-brand-navy text-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em]">Area Map</span>
+                            ${hasCoords ? `<a href="${escapeHtml(streetViewUrl)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Street View &#8599;</a>` : ''}
+                            <a href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Open in Google Maps &#8599;</a>
+                        </div>
+                    </div>
+                    ${hasCoords ? '<div id="mls-detail-map" class="w-full h-[380px] rounded-xl overflow-hidden border border-stone-200 bg-white shadow-sm"></div>' : '<p class="rounded-xl text-sm text-stone-500 font-light bg-white border border-stone-200 p-6">Exact map pin is not provided by the local board for this listing. Use Google Maps above to explore the surrounding neighbourhood.</p>'}
+                </div>
+            </section>
+        `;
 
         // Similar Properties Strip
         const similar = getSimilarListings(listing);
         const similarHtml = similar.length
             ? `
-                <section class="bg-white border-t border-stone-200 py-14 sm:py-16">
+                <section class="bg-white py-14 sm:py-16">
                     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                             <div>
-                                <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Explore Nearby</span>
+                                <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Similar</span>
                                 <h2 class="font-serif text-3xl font-light text-brand-navy">Similar Properties${listing.city ? ` in ${escapeHtml(listing.city)}` : ''}</h2>
                             </div>
-                            <button type="button" data-action="close-modal" class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-navy hover:text-brand-lime transition-colors cursor-pointer self-start sm:self-auto">
+                            <button type="button" data-action="close-detail" class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-navy hover:text-brand-lime transition-colors cursor-pointer self-start sm:self-auto">
                                 &larr; Back to All Listings
                             </button>
                         </div>
@@ -1252,16 +1298,16 @@
                                     const simAddr = formatCleanAddress(sim.address);
                                     const simSpecs = [sim.beds != null ? `${sim.beds} Bd` : null, sim.baths != null ? `${sim.baths} Ba` : null, sim.sqft ? `${Number(sim.sqft).toLocaleString('en-CA')} Sq Ft` : null].filter(Boolean).join(' · ');
                                     return `
-                                        <button type="button" data-action="open-modal" data-listing-key="${simKey}" class="bg-stone-50 border border-stone-200 hover:border-brand-navy/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col cursor-pointer group">
+                                        <button type="button" data-action="open-detail" data-listing-key="${simKey}" class="rounded-xl bg-stone-50 border border-stone-200 hover:border-brand-navy/35 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col cursor-pointer group">
                                             <div class="relative w-full aspect-[3/2] bg-brand-navyDeep overflow-hidden">
                                                 <img src="${escapeHtml(getPrimaryPhoto(sim))}" alt="${escapeHtml(simAddr)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                                                <span class="absolute bottom-2 left-2 bg-brand-navy/95 text-white border-l-2 border-brand-lime px-2.5 py-1 text-xs font-semibold">${escapeHtml(formatCurrency(sim.price))}</span>
+                                                <span class="absolute bottom-2 left-2 rounded-r-md bg-brand-navy/95 text-white border-l-2 border-brand-lime px-2.5 py-1 text-xs font-semibold">${escapeHtml(formatCurrency(sim.price))}</span>
                                             </div>
                                             <div class="p-4 flex flex-col flex-1">
-                                                <p class="font-serif text-base text-brand-navy leading-snug line-clamp-1 mb-0.5">${escapeHtml(simAddr)}</p>
+                                                <p class="font-serif text-base text-brand-navy group-hover:text-brand-lime transition-colors leading-snug line-clamp-1 mb-0.5">${escapeHtml(simAddr)}</p>
                                                 <p class="text-[11px] text-stone-500 font-light mb-2">${escapeHtml(sim.city || '')}</p>
                                                 ${simSpecs ? `<p class="text-[11px] text-slate-600 font-medium mb-2">${escapeHtml(simSpecs)}</p>` : ''}
-                                                <p class="mt-auto text-[10px] text-stone-400 font-light truncate">Listed by ${escapeHtml(sim.office || 'MLS® Brokerage')}</p>
+                                                <p class="mt-auto text-[10px] text-stone-400/90 font-light truncate">${escapeHtml(sim.office || 'MLS® Brokerage')}</p>
                                             </div>
                                         </button>
                                     `;
@@ -1273,62 +1319,71 @@
             `
             : '';
 
-        el.modalBody.innerHTML = `
-            <!-- Sticky Top Navigation Bar -->
-            <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
-                <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <button type="button" data-action="close-modal" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-navy hover:text-brand-lime transition-colors cursor-pointer shrink-0">
-                            <span aria-hidden="true">&larr;</span><span>Back to Listings</span>
+        const prefillMsg = `I would like to request more information / book a showing for ${fullAddr}${listing.id ? ` (MLS® #${listing.id})` : ''}.`;
+        const subjectLine = `Property Inquiry — ${listing.id ? `MLS® #${listing.id} — ` : ''}${fullAddr} | KenMorgan.ca`;
+
+        el.detailView.innerHTML = `
+            <!-- Sub-Header Breadcrumb Bar (Sits directly beneath the real flagship site header) -->
+            <div class="bg-stone-100 border-b border-stone-200">
+                <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-3 min-w-0">
+                        <button type="button" data-action="close-detail" class="rounded-full inline-flex items-center gap-1.5 bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer shrink-0">
+                            <span aria-hidden="true">&larr;</span><span>Back to All Listings</span>
                         </button>
-                        <span class="hidden sm:inline-block h-5 w-px bg-stone-200" aria-hidden="true"></span>
-                        <span class="hidden sm:inline-block bg-brand-lime/20 text-brand-navy text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 shrink-0">For Sale</span>
-                        ${listing.id ? `<span class="hidden md:inline-block text-xs text-stone-500 font-medium truncate">MLS&reg; ${escapeHtml(listing.id)}</span>` : ''}
+                        <span class="rounded-full bg-brand-lime/25 text-brand-navy text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">For Sale</span>
+                        ${listing.id ? `<span class="text-xs text-stone-500 font-medium">MLS&reg; #${escapeHtml(listing.id)}</span>` : ''}
                     </div>
-                    <div class="flex items-center gap-2.5 shrink-0">
-                        <button type="button" data-action="share-listing" class="inline-flex items-center gap-1.5 border border-stone-300 hover:border-brand-navy text-brand-navy px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" data-action="share-listing" class="rounded-lg inline-flex items-center gap-1.5 bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
                             <span id="mls-share-label">Share</span>
                         </button>
-                        <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="inline-flex items-center justify-center bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors whitespace-nowrap">
+                        <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="rounded-lg inline-flex items-center justify-center bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors whitespace-nowrap">
                             Book a Showing
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Dark Navy Cinematic Gallery Stage -->
+            <!-- Dark Navy Cinematic Gallery Stage + Scrollable Thumbnails -->
             <div class="bg-brand-navyDeep relative">
                 <div class="max-w-[1360px] mx-auto relative flex items-center justify-center min-h-[300px] sm:min-h-[440px] lg:min-h-[520px] px-2 sm:px-6 py-4">
                     <button type="button" data-action="open-lightbox" class="block w-full flex items-center justify-center cursor-zoom-in focus:outline-none" aria-label="Open photo in fullscreen lightbox">
-                        <img id="mls-modal-photo" src="${escapeHtml(currentPhoto)}" alt="${escapeHtml(cleanAddr)}" class="max-w-full max-h-[520px] object-contain shadow-2xl" />
+                        <img id="mls-detail-photo" src="${escapeHtml(currentPhoto)}" alt="${escapeHtml(cleanAddr)}" class="max-w-full max-h-[520px] object-contain rounded-lg shadow-2xl" />
                     </button>
-                    ${photos.length > 1 ? `
-                        <button type="button" data-action="modal-prev" aria-label="Previous photo" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-brand-navyDeep/85 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 w-11 h-11 flex items-center justify-center text-lg transition-colors cursor-pointer">&larr;</button>
-                        <button type="button" data-action="modal-next" aria-label="Next photo" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 bg-brand-navyDeep/85 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 w-11 h-11 flex items-center justify-center text-lg transition-colors cursor-pointer">&rarr;</button>
-                    ` : ''}
-                    <button type="button" data-action="open-lightbox" class="absolute bottom-5 left-5 bg-black/65 hover:bg-brand-lime text-white hover:text-brand-navy text-[10px] font-semibold uppercase tracking-[0.18em] px-3 py-1.5 backdrop-blur-sm transition-colors cursor-pointer">
+                    ${
+                        photos.length > 1
+                            ? `
+                        <button type="button" data-action="detail-prev" aria-label="Previous photo" class="rounded-full absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 bg-brand-navyDeep/85 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 w-11 h-11 flex items-center justify-center text-lg transition-colors cursor-pointer">&larr;</button>
+                        <button type="button" data-action="detail-next" aria-label="Next photo" class="rounded-full absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 bg-brand-navyDeep/85 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 w-11 h-11 flex items-center justify-center text-lg transition-colors cursor-pointer">&rarr;</button>
+                    `
+                            : ''
+                    }
+                    <button type="button" data-action="open-lightbox" class="rounded-full absolute bottom-5 left-5 bg-black/65 hover:bg-brand-lime text-white hover:text-brand-navy text-[10px] font-semibold uppercase tracking-[0.18em] px-3.5 py-1.5 backdrop-blur-sm transition-colors cursor-pointer">
                         Expand Photo
                     </button>
-                    <span id="mls-modal-photo-counter" class="absolute bottom-5 right-5 bg-black/65 text-white text-[11px] font-medium px-3 py-1.5 backdrop-blur-sm">${state.modalPhotoIndex + 1} / ${photos.length}</span>
+                    <span id="mls-detail-photo-counter" class="rounded-full absolute bottom-5 right-5 bg-black/65 text-white text-[11px] font-medium px-3.5 py-1.5 backdrop-blur-sm">${state.activePhotoIndex + 1} / ${photos.length}</span>
                 </div>
                 ${thumbsHtml}
             </div>
 
-            <!-- White Editorial Title / Price Band -->
+            <!-- White Editorial Title / Price Band + Action Bar -->
             <div class="bg-white border-b border-stone-200">
-                <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                            <span class="bg-brand-lime/20 text-brand-navy text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1">For Sale</span>
-                            ${listing.id ? `<span class="text-xs font-medium text-stone-500 tracking-wide">MLS&reg; #${escapeHtml(listing.id)}</span>` : ''}
+                <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div>
+                            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-brand-navy leading-tight mb-2">${escapeHtml(cleanAddr)}</h1>
+                            <p class="text-stone-500 text-sm sm:text-base font-light">${escapeHtml(locationLine)}</p>
                         </div>
-                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-brand-navy leading-tight mb-2">${escapeHtml(cleanAddr)}</h1>
-                        <p class="text-stone-500 text-sm sm:text-base font-light">${escapeHtml(locationLine)}</p>
+                        <div class="md:text-right shrink-0">
+                            <p class="font-serif text-4xl sm:text-5xl font-light text-brand-navy leading-none">${escapeHtml(formatCurrency(listing.price))}</p>
+                            ${listedDateStr ? `<p class="text-xs text-stone-400 font-light mt-2">${listing.listed_date ? 'Listed' : 'Updated'} ${escapeHtml(listedDateStr)}</p>` : ''}
+                        </div>
                     </div>
-                    <div class="md:text-right shrink-0">
-                        <p class="font-serif text-4xl sm:text-5xl font-light text-brand-navy leading-none">${escapeHtml(formatCurrency(listing.price))}</p>
-                        ${listedDateStr ? `<p class="text-xs text-stone-400 font-light mt-2">${listing.listed_date ? 'Listed' : 'Updated'} ${escapeHtml(listedDateStr)}</p>` : ''}
+                    <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-stone-100">
+                        <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">Book Viewing</a>
+                        <a href="#mls-sidebar-inquiry-form" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">Request Info</a>
+                        <button type="button" data-action="share-listing" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">Share Link</button>
                     </div>
                 </div>
             </div>
@@ -1347,20 +1402,24 @@
                     <div class="space-y-10 min-w-0">
                         ${featuresHtml}
                         ${remarksHtml}
-                        ${accordionsHtml ? `
+                        ${
+                            accordionsHtml
+                                ? `
                             <section>
                                 <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Specifications</span>
                                 <h2 class="font-serif text-3xl font-light text-brand-navy mb-5">Property Details</h2>
                                 <div class="space-y-3">${accordionsHtml}</div>
                             </section>
-                        ` : ''}
-                        ${locationSectionHtml}
+                        `
+                                : ''
+                        }
+                        ${faqHtml}
                     </div>
 
                     <!-- Right Sticky Column -->
-                    <aside class="lg:sticky lg:top-24 space-y-6">
-                        <!-- 1. Ken Morgan Direct Concierge Card -->
-                        <div class="bg-brand-navyDeep text-white p-6 border-t-4 border-brand-lime shadow-xl relative overflow-hidden">
+                    <aside class="lg:sticky lg:top-28 space-y-6">
+                        <!-- 1. Ken Morgan Concierge Card -->
+                        <div class="rounded-xl bg-brand-navyDeep text-white p-6 border-t-4 border-brand-lime shadow-lg relative overflow-hidden">
                             <div class="ambient-glow w-[16rem] h-[16rem] top-[-6rem] right-[-6rem]"></div>
                             <div class="relative z-10">
                                 <div class="flex items-center gap-3.5 pb-5 mb-5 border-b border-white/15">
@@ -1370,7 +1429,7 @@
                                         <p class="text-[10px] uppercase tracking-[0.18em] text-brand-lime font-semibold mt-0.5">REALTOR&reg; &middot; Casora Realty Inc.</p>
                                     </div>
                                 </div>
-                                <div class="space-y-2.5 text-xs mb-6">
+                                <div class="space-y-2.5 text-xs mb-5">
                                     <a href="tel:9056301225" class="flex items-center gap-2.5 text-stone-200 hover:text-brand-lime transition-colors">
                                         <span class="text-brand-lime font-semibold uppercase tracking-wider text-[10px] w-14">Direct</span>
                                         <span class="text-sm font-light">905-630-1225</span>
@@ -1380,24 +1439,29 @@
                                         <span class="text-sm font-light">sales@kenmorgan.ca</span>
                                     </a>
                                 </div>
-                                <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="w-full inline-flex items-center justify-center bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] transition-colors text-center">
-                                    Request Info / Book a Showing
-                                </a>
+                                <div class="space-y-2.5">
+                                    <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="rounded-lg w-full inline-flex items-center justify-center bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] transition-colors">
+                                        Book a Showing
+                                    </a>
+                                    <a href="#mls-sidebar-inquiry-form" class="rounded-lg w-full inline-flex items-center justify-center border border-white/25 hover:border-brand-lime text-white hover:text-brand-lime px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                                        Request Information
+                                    </a>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- 2. Built-In Canadian Mortgage Calculator -->
-                        ${priceNum > 0 ? `
-                            <div class="bg-[#050505] text-white p-6 border border-white/10 shadow-xl">
+                        <!-- 2. Interactive Canadian Mortgage Calculator -->
+                        ${
+                            priceNum > 0
+                                ? `
+                            <div class="rounded-xl bg-[#050505] text-white p-6 border border-white/10 shadow-lg">
                                 <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.24em] mb-1">Estimate Payments</span>
                                 <h3 class="font-serif text-2xl font-light text-white mb-5">Mortgage Calculator</h3>
-
                                 <div class="space-y-4">
-                                    <div class="flex items-center justify-between text-xs border-b border-white/10 pb-3">
+                                    <div class="rounded-lg bg-white/5 border border-white/10 px-4 py-3 flex items-center justify-between text-xs">
                                         <span class="text-stone-400 uppercase tracking-[0.14em]">Purchase Price</span>
                                         <span class="font-serif text-lg text-white">${escapeHtml(formatCurrency(priceNum))}</span>
                                     </div>
-
                                     <div>
                                         <div class="flex items-center justify-between text-xs mb-2">
                                             <label for="mls-calc-rate" class="text-stone-400 uppercase tracking-[0.14em]">Interest Rate</label>
@@ -1405,36 +1469,57 @@
                                         </div>
                                         <input id="mls-calc-rate" type="range" min="3.00" max="7.50" step="0.05" value="${state.calcRatePct}" class="mls-rate-slider" />
                                     </div>
-
                                     <div>
                                         <div class="flex items-center justify-between text-xs mb-2">
                                             <span class="text-stone-400 uppercase tracking-[0.14em]">Down Payment</span>
                                             <span id="mls-calc-down-val" class="text-white font-medium">${escapeHtml(formatCurrency(initDownDollar))}</span>
                                         </div>
                                         <div class="grid grid-cols-5 gap-1.5">
-                                            ${[5, 10, 20, 25, 35].map((pct) => `<button type="button" data-calc-down="${pct}" class="py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${pct === state.calcDownPct ? 'bg-brand-lime text-brand-navy border-brand-lime' : 'bg-white/5 text-stone-300 border-white/15 hover:border-brand-lime'}">${pct}%</button>`).join('')}
+                                            ${[5, 10, 20, 25, 35].map((pct) => `<button type="button" data-calc-down="${pct}" class="rounded-md py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${pct === state.calcDownPct ? 'bg-brand-lime text-brand-navy border-brand-lime' : 'bg-white/5 text-stone-300 border-white/15 hover:border-brand-lime'}">${pct}%</button>`).join('')}
                                         </div>
                                     </div>
-
                                     <div>
                                         <span class="block text-xs text-stone-400 uppercase tracking-[0.14em] mb-2">Amortization</span>
-                                        <div class="grid grid-cols-4 gap-1.5">
-                                            ${[15, 20, 25, 30].map((yr) => `<button type="button" data-calc-amort="${yr}" class="py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${yr === state.calcAmortYears ? 'bg-brand-lime text-brand-navy border-brand-lime' : 'bg-white/5 text-stone-300 border-white/15 hover:border-brand-lime'}">${yr} yr</button>`).join('')}
+                                        <div class="grid grid-cols-5 gap-1.5">
+                                            ${[10, 15, 20, 25, 30].map((yr) => `<button type="button" data-calc-amort="${yr}" class="rounded-md py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${yr === state.calcAmortYears ? 'bg-brand-lime text-brand-navy border-brand-lime' : 'bg-white/5 text-stone-300 border-white/15 hover:border-brand-lime'}">${yr}y</button>`).join('')}
                                         </div>
                                     </div>
-
                                     <div class="pt-4 border-t border-white/15 text-center">
                                         <span class="block text-[10px] uppercase tracking-[0.22em] text-stone-400 mb-1">Est. Monthly Payment</span>
                                         <p id="mls-calc-monthly" class="font-serif text-4xl font-light text-brand-lime">${escapeHtml(formatCurrency(initMonthly))}</p>
-                                        <p class="text-[10px] text-stone-500 font-light mt-2 leading-relaxed">Canadian semi-annual compounding estimate. Excludes CMHC insurance, taxes &amp; utilities.</p>
-                                        <a href="../tools/home-financing-toolkit/" class="inline-block mt-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 hover:text-brand-lime underline">Full Financing &amp; Rent vs. Buy Toolkit &rarr;</a>
+                                        <p class="text-[10px] text-stone-500 font-light mt-2 leading-relaxed">Canadian semi-annual compounding estimate. Excludes CMHC, taxes &amp; utilities.</p>
+                                        <a href="../tools/home-financing-toolkit/" class="inline-block mt-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 hover:text-brand-lime underline">Full Rent vs. Buy Toolkit &rarr;</a>
                                     </div>
                                 </div>
                             </div>
-                        ` : ''}
+                        `
+                                : ''
+                        }
 
-                        <!-- 3. Official CREA Listing Source & Attribution Box -->
-                        <div class="bg-white border border-stone-200 p-5 shadow-sm">
+                        <!-- 3. Inline "Ask About This Property" Quick Form -->
+                        <div class="rounded-xl bg-stone-100 border border-stone-200 p-6 shadow-sm">
+                            <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.24em] mb-1">Quick Question</span>
+                            <h3 class="font-serif text-2xl font-light text-brand-navy mb-4">Ask About This Property</h3>
+                            <form id="mls-sidebar-inquiry-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
+                                <input type="hidden" name="access_key" value="${WEB3FORMS_KEY}">
+                                <input type="hidden" name="subject" value="${escapeHtml(subjectLine)}">
+                                <input type="hidden" name="from_name" value="KenMorgan.ca Property Detail Form">
+                                <input type="hidden" name="listing_mls" value="${escapeHtml(listing.id || '')}">
+                                <input type="hidden" name="listing_address" value="${escapeHtml(fullAddr)}">
+                                <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
+                                <input type="text" name="name" required placeholder="Full Name *" class="rounded-lg w-full bg-white border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                <input type="email" name="email" required placeholder="Email Address *" class="rounded-lg w-full bg-white border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                <input type="tel" name="phone" placeholder="Phone Number" class="rounded-lg w-full bg-white border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                <textarea name="message" rows="3" required class="rounded-lg w-full bg-white border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light resize-y">${escapeHtml(prefillMsg)}</textarea>
+                                <button type="submit" class="rounded-full w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-3 text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer">
+                                    Send Inquiry
+                                </button>
+                                <div id="mls-sidebar-inquiry-status" class="hidden rounded-lg text-xs font-light px-3.5 py-2.5 border" role="status" aria-live="polite"></div>
+                            </form>
+                        </div>
+
+                        <!-- 4. Official CREA Listing Source & Attribution Box -->
+                        <div class="rounded-xl bg-white border border-stone-200 p-5 shadow-sm">
                             <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-stone-100">
                                 <div>
                                     <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-1">Listing Source</span>
@@ -1447,7 +1532,6 @@
                                     rel="noopener noreferrer"
                                     class="flex-shrink-0 block w-[90px] h-[90px] min-w-[90px] aspect-square hover:opacity-90 transition-opacity"
                                     aria-label="View MLS® ${escapeHtml(listing.id || '')} on REALTOR.ca® — Powered by REALTOR.ca®"
-                                    title="View full listing on REALTOR.ca®"
                                 >
                                     <img src="${BADGE_URL}" alt="Powered by REALTOR.ca®" width="90" height="90" class="w-[90px] h-[90px] aspect-square object-contain" />
                                 </a>
@@ -1464,6 +1548,7 @@
                 </div>
             </div>
 
+            ${locationSectionHtml}
             ${similarHtml}
         `;
     }
@@ -1472,11 +1557,8 @@
     // In-Page Direct Concierge & Showing Request Modal
     // -----------------------------------------------------------------------
     function openInquiryByKey(key) {
-        if (!key || !el.inquiryModal || !el.inquiryForm) return;
-        const listing = state.allListings.find(
-            (item) => String(item.key || item.id) === String(key) || String(item.id) === String(key)
-        );
-        if (!listing) return;
+        const listing = findListingByKey(key);
+        if (!listing || !el.inquiryModal || !el.inquiryForm) return;
 
         const photoUrl = getPrimaryPhoto(listing);
         const cleanAddr = formatCleanAddress(listing.address);
@@ -1487,7 +1569,7 @@
         if (el.inquiryPropertyCard) {
             el.inquiryPropertyCard.innerHTML = `
                 <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-brand-lime mb-2">Selected Property</p>
-                <div class="w-full aspect-[4/3] bg-black/40 overflow-hidden mb-3">
+                <div class="w-full aspect-[4/3] rounded-lg bg-black/40 overflow-hidden mb-3">
                     <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(cleanAddr)}" class="w-full h-full object-contain" />
                 </div>
                 <p class="font-serif text-xl font-light text-white leading-tight">${escapeHtml(formatCurrency(listing.price))}</p>
@@ -1501,7 +1583,6 @@
         const subjectParts = ['Showing Request'];
         if (mlsId) subjectParts.push(`MLS® #${mlsId}`);
         if (fullAddr) subjectParts.push(fullAddr);
-
         if (el.inquirySubject) el.inquirySubject.value = `${subjectParts.join(' — ')} | KenMorgan.ca`;
         if (el.inquiryMls) el.inquiryMls.value = mlsId;
         if (el.inquiryAddress) el.inquiryAddress.value = fullAddr;
@@ -1510,7 +1591,7 @@
 
         if (el.inquiryStatus) {
             el.inquiryStatus.textContent = '';
-            el.inquiryStatus.className = 'hidden text-xs sm:text-sm font-light px-4 py-3 border';
+            el.inquiryStatus.className = 'hidden rounded-lg text-xs sm:text-sm font-light px-4 py-3 border';
         }
         el.inquiryForm.classList.remove('hidden');
         el.inquirySuccess?.classList.add('hidden');
@@ -1519,23 +1600,20 @@
         el.inquiryName?.focus();
     }
 
-    function closeInquiryModal(closeDetailToo = false) {
+    function closeInquiryModal() {
         el.inquiryModal?.classList.add('hidden');
-        if (closeDetailToo) closeModal();
-        if (!el.modal || el.modal.classList.contains('hidden')) {
-            document.body.style.overflow = '';
-        }
+        document.body.style.overflow = '';
     }
 
-    function showInquiryStatus(message, tone) {
-        if (!el.inquiryStatus) return;
-        el.inquiryStatus.textContent = message;
-        el.inquiryStatus.className = 'text-xs sm:text-sm font-light px-4 py-3 border';
-        if (tone === 'error') el.inquiryStatus.classList.add('bg-red-50', 'border-red-300', 'text-red-900');
-        else el.inquiryStatus.classList.add('bg-lime-50', 'border-brand-lime', 'text-brand-navy');
+    function showInquiryStatus(targetEl, message, tone) {
+        if (!targetEl) return;
+        targetEl.textContent = message;
+        targetEl.className = 'rounded-lg text-xs sm:text-sm font-light px-4 py-3 border';
+        if (tone === 'error') targetEl.classList.add('bg-red-50', 'border-red-300', 'text-red-900');
+        else targetEl.classList.add('bg-lime-50', 'border-brand-lime', 'text-brand-navy');
     }
 
-    async function handleInquirySubmit(event) {
+    async function handleModalInquirySubmit(event) {
         event.preventDefault();
         if (!el.inquiryForm) return;
         const submitBtn = el.inquiryForm.querySelector('button[type="submit"]');
@@ -1557,14 +1635,45 @@
                 el.inquirySuccess?.classList.remove('hidden');
                 el.inquiryContinue?.focus();
             } else {
-                showInquiryStatus(data.message || 'Unable to send right now. Please call 905-630-1225 or email sales@kenmorgan.ca.', 'error');
+                showInquiryStatus(el.inquiryStatus, data.message || 'Unable to send right now. Please call 905-630-1225.', 'error');
             }
         } catch (_) {
-            showInquiryStatus('Connection error. Please call 905-630-1225 or email sales@kenmorgan.ca.', 'error');
+            showInquiryStatus(el.inquiryStatus, 'Connection error. Please call 905-630-1225.', 'error');
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalHTML;
+            }
+        }
+    }
+
+    async function handleSidebarInquirySubmit(form) {
+        const statusEl = document.getElementById('mls-sidebar-inquiry-status');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+        }
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json' },
+            });
+            const data = await response.json();
+            if (response.ok && data.success) {
+                showInquiryStatus(statusEl, 'Thank you! Your message has been sent to Ken Morgan.', 'success');
+                form.reset();
+            } else {
+                showInquiryStatus(statusEl, data.message || 'Unable to send right now. Please call 905-630-1225.', 'error');
+            }
+        } catch (_) {
+            showInquiryStatus(statusEl, 'Connection error. Please call 905-630-1225.', 'error');
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
             }
         }
     }
@@ -1578,6 +1687,13 @@
             clearTimeout(searchTimer);
             searchTimer = setTimeout(() => applyFilters(true), 160);
         });
+        el.searchInput?.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                applyFilters(true);
+            }
+        });
+        el.applyBtn?.addEventListener('click', () => applyFilters(true));
 
         [el.citySelect, el.priceSelect, el.bedsSelect, el.typeSelect, el.sortSelect].forEach((control) => {
             control?.addEventListener('change', () => applyFilters(true));
@@ -1587,7 +1703,27 @@
         el.viewGridBtn?.addEventListener('click', () => setView('grid'));
         el.viewMapBtn?.addEventListener('click', () => setView('map'));
 
-        // Live mortgage calculator rate slider inside detail view
+        // Intercept top-nav "Listings" link when viewing a property detail to return smoothly
+        document.querySelectorAll('header a[href="../listings/"]').forEach((link) => {
+            link.addEventListener('click', (event) => {
+                if (state.activeListing) {
+                    event.preventDefault();
+                    closeDetailView(false);
+                }
+            });
+        });
+
+        // Browser Back / Forward navigation
+        window.addEventListener('popstate', () => {
+            const listingId = (new URLSearchParams(window.location.search).get('listing') || '').trim();
+            if (listingId) {
+                openDetailByKey(listingId, 'none');
+            } else if (state.activeListing) {
+                closeDetailView(true);
+            }
+        });
+
+        // Live mortgage calculator rate slider
         document.addEventListener('input', (event) => {
             if (event.target && event.target.id === 'mls-calc-rate') {
                 state.calcRatePct = Number(event.target.value) || 4.79;
@@ -1595,7 +1731,36 @@
             }
         });
 
-        // Delegated click handlers across grid, pagination, map popups, detail view, lightbox
+        // Inline sidebar form submission
+        document.addEventListener('submit', (event) => {
+            if (event.target && event.target.id === 'mls-sidebar-inquiry-form') {
+                event.preventDefault();
+                handleSidebarInquirySubmit(event.target);
+            }
+        });
+
+        // Keyboard activation for clickable listing cards
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                const card = event.target.closest?.('article[data-action="open-detail"]');
+                if (card) {
+                    event.preventDefault();
+                    openDetailByKey(card.getAttribute('data-listing-key'), 'push');
+                    return;
+                }
+            }
+            if (state.lightboxOpen) {
+                if (event.key === 'Escape') closeLightbox();
+                else if (event.key === 'ArrowLeft') stepActivePhoto(-1);
+                else if (event.key === 'ArrowRight') stepActivePhoto(1);
+                return;
+            }
+            if (el.inquiryModal && !el.inquiryModal.classList.contains('hidden')) {
+                if (event.key === 'Escape') closeInquiryModal();
+            }
+        });
+
+        // Delegated clicks across cards, map popups, detail view, pagination
         document.addEventListener('click', (event) => {
             const calcDownBtn = event.target.closest('[data-calc-down]');
             if (calcDownBtn) {
@@ -1614,12 +1779,12 @@
             if (!target) return;
             const action = target.getAttribute('data-action');
 
-            if (action === 'open-modal') {
+            if (action === 'open-detail') {
                 event.preventDefault();
-                openModalByKey(target.getAttribute('data-listing-key'), true);
-            } else if (action === 'close-modal') {
+                openDetailByKey(target.getAttribute('data-listing-key'), 'push');
+            } else if (action === 'close-detail') {
                 event.preventDefault();
-                closeModal();
+                closeDetailView(false);
             } else if (action === 'open-inquiry') {
                 event.preventDefault();
                 openInquiryByKey(target.getAttribute('data-listing-key'));
@@ -1634,14 +1799,14 @@
                     renderGrid();
                     document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
-            } else if (action === 'modal-prev') {
-                stepModalPhoto(-1);
-            } else if (action === 'modal-next') {
-                stepModalPhoto(1);
-            } else if (action === 'modal-thumb') {
+            } else if (action === 'detail-prev') {
+                stepActivePhoto(-1);
+            } else if (action === 'detail-next') {
+                stepActivePhoto(1);
+            } else if (action === 'detail-thumb') {
                 const idx = parseInt(target.getAttribute('data-photo-index') || '0', 10);
                 if (Number.isFinite(idx)) {
-                    state.modalPhotoIndex = idx;
+                    state.activePhotoIndex = idx;
                     syncActivePhotoUI();
                 }
             } else if (action === 'open-lightbox') {
@@ -1659,53 +1824,38 @@
                 }
             } else if (action === 'share-listing') {
                 const labelEl = document.getElementById('mls-share-label');
-                const shareUrl = window.location.href;
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(shareUrl).then(() => {
-                        if (labelEl) {
-                            labelEl.textContent = 'Link Copied!';
-                            setTimeout(() => { labelEl.textContent = 'Share'; }, 2000);
-                        }
-                    }).catch(() => {});
+                    navigator.clipboard
+                        .writeText(window.location.href)
+                        .then(() => {
+                            if (labelEl) {
+                                labelEl.textContent = 'Copied!';
+                                setTimeout(() => {
+                                    labelEl.textContent = 'Share';
+                                }, 2000);
+                            }
+                        })
+                        .catch(() => {});
                 }
             }
         });
 
         // Lightbox controls
         el.lightboxClose?.addEventListener('click', closeLightbox);
-        el.lightboxPrev?.addEventListener('click', () => stepModalPhoto(-1));
-        el.lightboxNext?.addEventListener('click', () => stepModalPhoto(1));
+        el.lightboxPrev?.addEventListener('click', () => stepActivePhoto(-1));
+        el.lightboxNext?.addEventListener('click', () => stepActivePhoto(1));
         el.lightbox?.addEventListener('click', (event) => {
             if (event.target === el.lightbox) closeLightbox();
         });
 
-        // Modal controls
-        el.modalClose?.addEventListener('click', closeModal);
-        el.inquiryClose?.addEventListener('click', () => closeInquiryModal(false));
-        el.inquiryCancel?.addEventListener('click', () => closeInquiryModal(false));
-        el.inquiryContinue?.addEventListener('click', () => closeInquiryModal(true));
+        // Inquiry Modal controls
+        el.inquiryClose?.addEventListener('click', closeInquiryModal);
+        el.inquiryCancel?.addEventListener('click', closeInquiryModal);
+        el.inquiryContinue?.addEventListener('click', closeInquiryModal);
         el.inquiryModal?.addEventListener('click', (event) => {
-            if (event.target === el.inquiryModal) closeInquiryModal(false);
+            if (event.target === el.inquiryModal) closeInquiryModal();
         });
-        el.inquiryForm?.addEventListener('submit', handleInquirySubmit);
-
-        // Layered Escape / Arrow keys
-        document.addEventListener('keydown', (event) => {
-            if (state.lightboxOpen) {
-                if (event.key === 'Escape') closeLightbox();
-                else if (event.key === 'ArrowLeft') stepModalPhoto(-1);
-                else if (event.key === 'ArrowRight') stepModalPhoto(1);
-                return;
-            }
-            if (el.inquiryModal && !el.inquiryModal.classList.contains('hidden')) {
-                if (event.key === 'Escape') closeInquiryModal(false);
-                return;
-            }
-            if (!el.modal || el.modal.classList.contains('hidden')) return;
-            if (event.key === 'Escape') closeModal();
-            else if (event.key === 'ArrowLeft') stepModalPhoto(-1);
-            else if (event.key === 'ArrowRight') stepModalPhoto(1);
-        });
+        el.inquiryForm?.addEventListener('submit', handleModalInquirySubmit);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
