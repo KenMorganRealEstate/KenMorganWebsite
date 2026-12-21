@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Strategy &amp; Luxury Marketing | Ken Morgan, REALTOR&reg;</title>
+    <meta name="description" content="Position your home to command top dollar with Ken Morgan, REALTOR® (Casora Realty Inc.). Custom property microsites, cinematic video tours, virtual staging, and data-driven pricing across Burlington, Oakville, Waterdown, Hamilton, and Ancaster.">
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Shared Brand Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/brand.css">
+
+    <!-- Lucide Icons & Shared Site Scripts -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+    <!-- STICKY FLAGSHIP NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+                <a href="../index.html" class="flex-shrink-0 flex items-center" aria-label="Ken Morgan Real Estate Home">
+                    <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-12 md:h-16 w-auto object-contain transition-transform duration-500 hover:scale-105" />
+                </a>
+
+                <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-7 xl:gap-9">
+                    <a href="../index.html" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Home</a>
+                    <a href="../listings/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Listings</a>
+                    <a href="index.html" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-navy border-b-2 border-brand-lime pb-1">Sellers</a>
+                    <a href="../buyers/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Buyers</a>
+                    <a href="../tools/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Client Tools</a>
+                    <a href="../testimonials/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Testimonials</a>
+                    <a href="../about/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">About</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy border border-brand-navy hover:border-brand-lime px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                        <span>Contact</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-brand-navy hover:border-brand-lime hover:bg-stone-50 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-mobile-menu class="hidden lg:hidden bg-white border-t border-stone-200 shadow-lg">
+            <nav aria-label="Mobile navigation" class="px-6 py-6 flex flex-col gap-4">
+                <a href="../index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Home</a>
+                <a href="../listings/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Listings</a>
+                <a href="index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-navy border-l-2 border-brand-lime pl-3 py-1">Sellers</a>
+                <a href="../buyers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Buyers</a>
+                <a href="../tools/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Client Tools</a>
+                <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Testimonials</a>
+                <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">About</a>
+                <a href="../contact/" class="mt-2 inline-flex items-center justify-center gap-2 bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- BLUEPRINT ARCHITECTURAL HERO -->
+        <section class="relative bg-brand-navy text-white overflow-hidden">
+            <img
+                src="../assets/images/shared/valuation-blueprint.png"
+                alt=""
+                aria-hidden="true"
+                class="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-lighten pointer-events-none"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-navyDeep/95 via-brand-navy/80 to-brand-navy/60 pointer-events-none"></div>
+            <div class="ambient-glow w-[40rem] h-[40rem] top-[-14rem] right-[-10rem]"></div>
+
+            <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-24 md:py-32">
+                <div class="max-w-3xl reveal-element is-visible">
+                    <span class="inline-flex items-center gap-2.5 text-brand-lime text-[11px] font-semibold uppercase tracking-[0.28em] border-b border-brand-lime/40 pb-2.5 mb-8">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        Elevated Seller Representation
+                    </span>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-light tracking-tight leading-[1.08] mb-7">
+                        Your Home Deserves<br>
+                        <i class="font-serif text-brand-lime">More Than a Listing.</i>
+                    </h1>
+
+                    <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
+                        First impressions happen online in seconds. Combine 25 years of Southern Ontario pricing and negotiation mastery with custom property microsites, cinematic film, and interactive virtual staging designed to attract motivated buyers.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#valuation-form" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                            <span>Request a Free Home Valuation</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="../past-sales/18-1750-creek-way/" class="inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/15 text-white border border-white/30 hover:border-brand-lime px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 backdrop-blur-sm">
+                            <span>View Live Sold Showcase</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-brand-lime"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-STAGE SELLING BLUEPRINT -->
+        <section class="bg-white py-24 md:py-28">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="max-w-3xl mx-auto text-center mb-16 reveal-element">
+                    <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">The Strategic Process</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light text-brand-navy leading-tight mb-5">
+                        A Proven Four-Stage Selling Blueprint.
+                    </h2>
+                    <p class="text-stone-500 font-light text-lg leading-relaxed">
+                        Every step is engineered to reduce stress, amplify perceived value, and protect your bottom line.
+                    </p>
+                    <div class="editorial-line w-24 mx-auto mt-7"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal-element">
+                    <article class="bg-stone-50 border border-stone-200 hover:border-brand-lime p-8 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-serif text-4xl font-light text-brand-lime">01</span>
+                            <i data-lucide="line-chart" class="w-5 h-5 text-brand-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Data-Driven Valuation &amp; Pricing</h3>
+                        <p class="text-stone-500 text-sm font-light leading-relaxed">
+                            Hyper-local comparable analysis across recent sales, active competition, and buyer velocity so your list price builds immediate momentum.
+                        </p>
+                    </article>
+
+                    <article class="bg-stone-50 border border-stone-200 hover:border-brand-lime p-8 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-serif text-4xl font-light text-brand-lime">02</span>
+                            <i data-lucide="film" class="w-5 h-5 text-brand-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Cinematic Video &amp; Virtual Staging</h3>
+                        <p class="text-stone-500 text-sm font-light leading-relaxed">
+                            Architectural photography, hero film production, and interactive Real / Staged / Empty visuals that help buyers fall in love with the space.
+                        </p>
+                    </article>
+
+                    <article class="bg-stone-50 border border-stone-200 hover:border-brand-lime p-8 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-serif text-4xl font-light text-brand-lime">03</span>
+                            <i data-lucide="globe" class="w-5 h-5 text-brand-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Custom Microsite &amp; Digital Launch</h3>
+                        <p class="text-stone-500 text-sm font-light leading-relaxed">
+                            Your property receives its own luxury web destination paired with MLS exposure, social media distribution, and targeted local outreach.
+                        </p>
+                    </article>
+
+                    <article class="bg-stone-50 border border-stone-200 hover:border-brand-lime p-8 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-serif text-4xl font-light text-brand-lime">04</span>
+                            <i data-lucide="shield-check" class="w-5 h-5 text-brand-navy"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Strategic Negotiation &amp; Closing</h3>
+                        <p class="text-stone-500 text-sm font-light leading-relaxed">
+                            Seasoned offer evaluation, firm protection of your terms, and streamlined digital workflows from accepted offer through smooth closing day.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE PRIMARY BEDROOM BEFORE/AFTER STAGING SHOWCASE -->
+        <section class="bg-stone-50 py-24 md:py-28 border-y border-stone-200">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch reveal-element">
+                    <div class="lg:col-span-4 bg-white border border-stone-200 p-8 md:p-10 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <span class="inline-block text-[10px] font-semibold uppercase tracking-[0.25em] text-brand-navy bg-brand-lime/25 border border-brand-lime/50 px-3 py-1.5 mb-6">
+                                Case Study &middot; Primary Suite
+                            </span>
+                            <h2 class="font-serif text-3xl md:text-4xl font-light text-brand-navy leading-snug mb-4">
+                                Help Buyers Picture Living Here.
+                            </h2>
+                            <p class="text-stone-500 font-light text-sm leading-relaxed mb-7">
+                                Empty rooms often feel smaller and harder to furnish online. Our interactive virtual staging lets prospects toggle effortlessly between empty architecture and elevated design&mdash;keeping your home memorable long after they scroll.
+                            </p>
+
+                            <div class="border-t border-stone-100 pt-6 mb-8 space-y-3 text-sm text-slate-700 font-light">
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-3">Featured Case Study</p>
+                                <p class="font-serif text-2xl text-brand-navy font-light">18-1750 Creek Way Drive</p>
+                                <p class="text-stone-500 text-xs uppercase tracking-[0.15em]">Burlington &middot; Sold Showcase</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-3">
+                            <a href="../past-sales/18-1750-creek-way/" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                                <span>Explore 18-1750 Creek Way</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#valuation-form" class="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-stone-50 text-brand-navy border border-stone-300 hover:border-brand-navy px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors">
+                                Plan My Listing Launch
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 flex flex-col">
+                        <div id="bedroom-compare" class="staging-compare aspect-[16/10] w-full border border-stone-200 shadow-xl" style="--split: 50%;">
+                            <img src="../assets/images/shared/showcase-bedroom-empty.jpg" alt="Primary bedroom empty view at 18-1750 Creek Way Drive" />
+                            <div class="staging-after">
+                                <img src="../assets/images/shared/showcase-bedroom-staged.jpg" alt="Primary bedroom virtually staged view at 18-1750 Creek Way Drive" />
+                            </div>
+                            <span class="staging-badge left-4 bg-brand-navy/85 text-brand-lime border border-brand-lime/40">Staged</span>
+                            <span class="staging-badge right-4 bg-white/90 text-brand-navy border border-stone-200">Empty</span>
+                            <div class="staging-divider">
+                                <div class="staging-handle" aria-hidden="true">
+                                    <i data-lucide="move-horizontal" class="w-5 h-5 text-brand-lime"></i>
+                                </div>
+                            </div>
+                            <input id="bedroom-range" type="range" min="0" max="100" value="50" aria-label="Compare virtually staged bedroom and empty bedroom" class="staging-range" />
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 mt-5">
+                            <p class="text-xs text-stone-500 tracking-wide">
+                                <span class="font-semibold text-brand-navy uppercase tracking-[0.15em]">Primary Suite Demo:</span>
+                                Drag slider to compare empty vs. staged
+                            </p>
+                            <div class="inline-flex border border-stone-300 bg-white">
+                                <button type="button" data-split-preset="100" class="px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-navy hover:bg-brand-navy hover:text-white transition-colors">View Staged</button>
+                                <button type="button" data-split-preset="50" class="px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-navy border-x border-stone-300 hover:bg-brand-navy hover:text-white transition-colors">Split 50/50</button>
+                                <button type="button" data-split-preset="0" class="px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-navy hover:bg-brand-navy hover:text-white transition-colors">View Empty</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRADITIONAL LISTING VS THE KEN MORGAN STANDARD -->
+        <section class="bg-white py-24 md:py-28">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="max-w-3xl mx-auto text-center mb-16 reveal-element">
+                    <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">The Difference</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light text-brand-navy leading-tight mb-5">
+                        Standard Listing vs. The Ken Morgan Standard.
+                    </h2>
+                    <div class="editorial-line w-24 mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 border border-stone-200 overflow-hidden shadow-sm reveal-element">
+                    <!-- Traditional -->
+                    <div class="bg-stone-50 p-8 md:p-12 border-b md:border-b-0 md:border-r border-stone-200">
+                        <span class="block text-[10px] font-semibold uppercase tracking-[0.24em] text-stone-400 mb-3">Conventional Approach</span>
+                        <h3 class="font-serif text-3xl font-light text-stone-600 mb-8">Typical MLS Upload</h3>
+                        <ul class="space-y-5 text-sm text-stone-500 font-light">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i>
+                                <span>Standard static photos competing beside hundreds of identical templates</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i>
+                                <span>No dedicated website or shareable luxury showcase experience</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i>
+                                <span>Empty or dated rooms left to the buyer's imagination</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i>
+                                <span>Passive "list and wait" exposure without custom video storytelling</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="minus" class="w-4 h-4 text-stone-400 shrink-0 mt-0.5"></i>
+                                <span>Pricing based on guesswork instead of structured comparable data</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Ken Morgan Standard -->
+                    <div class="bg-brand-navy text-white p-8 md:p-12 relative overflow-hidden">
+                        <div class="ambient-glow w-[24rem] h-[24rem] top-[-10rem] right-[-10rem]"></div>
+                        <div class="relative z-10">
+                            <span class="block text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-lime mb-3">Bespoke Representation</span>
+                            <h3 class="font-serif text-3xl font-light text-white mb-8">The Ken Morgan Standard</h3>
+                            <ul class="space-y-5 text-sm text-stone-200 font-light">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-lime shrink-0 mt-0.5"></i>
+                                    <span>Custom single-property showcase website built to impress serious buyers</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-lime shrink-0 mt-0.5"></i>
+                                    <span>Cinematic hero film &amp; parallax tour ready for social and mobile viewing</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-lime shrink-0 mt-0.5"></i>
+                                    <span>Interactive 3-view gallery toggling Real, Staged &amp; Empty perspectives</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-lime shrink-0 mt-0.5"></i>
+                                    <span>Targeted multi-channel launch backed by downloadable property guides</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-lime shrink-0 mt-0.5"></i>
+                                    <span>25 years of negotiation insight paired with transparent digital reporting</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FREE HOME VALUATION & MARKETING PLAN FORM -->
+        <section id="valuation-form" class="relative bg-brand-navy text-white py-24 md:py-28 overflow-hidden">
+            <div class="ambient-glow w-[44rem] h-[44rem] top-[-18rem] left-[-12rem]"></div>
+            <div class="ambient-glow ambient-glow-white w-[30rem] h-[30rem] bottom-[-12rem] right-[-8rem]"></div>
+
+            <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start reveal-element">
+                    <div class="lg:col-span-5">
+                        <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">Complimentary Assessment</span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-light text-white leading-tight mb-6">
+                            Request Your Free Home Valuation.
+                        </h2>
+                        <p class="text-stone-300 font-light text-lg leading-relaxed mb-8">
+                            Thinking of selling now or planning ahead for next season? Tell me a little about your home and I will prepare a tailored market valuation and custom marketing plan&mdash;with zero obligation.
+                        </p>
+
+                        <div class="space-y-4 border-t border-white/15 pt-8 text-sm text-stone-200 font-light">
+                            <p class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-lime shrink-0"></i> Comparable neighbourhood sales &amp; pricing range</p>
+                            <p class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-lime shrink-0"></i> Recommendations for prep, staging &amp; timing</p>
+                            <p class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-lime shrink-0"></i> Preview of your custom digital showcase plan</p>
+                        </div>
+
+                        <div class="mt-9 pt-8 border-t border-white/15 text-sm">
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-stone-400 mb-2">Prefer to talk directly?</p>
+                            <a href="tel:9056301225" class="font-serif text-2xl text-white hover:text-brand-lime transition-colors">905-630-1225</a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white text-slate-800 p-8 md:p-12 shadow-2xl border-t-4 border-brand-lime">
+                        <h3 class="font-serif text-3xl font-light text-brand-navy mb-2">Tell Me About Your Property</h3>
+                        <p class="text-stone-500 text-sm font-light mb-8">Your details stay strictly confidential and go straight to Ken.</p>
+
+                        <form id="seller-valuation-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+                            <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your live Web3Forms key -->
+                            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                            <input type="hidden" name="subject" value="Home Valuation Request — KenMorgan.ca">
+                            <input type="hidden" name="from_name" value="KenMorgan.ca Seller Valuation">
+                            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
+
+                            <div>
+                                <label for="val-address" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Property Address *</label>
+                                <input id="val-address" name="property_address" type="text" required placeholder="e.g., 123 Main Street" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-4 py-3 text-sm font-light bg-stone-50" />
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="val-city" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">City / Neighbourhood</label>
+                                    <select id="val-city" name="market" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-4 py-3 text-sm font-light bg-stone-50">
+                                        <option value="Burlington">Burlington</option>
+                                        <option value="Oakville">Oakville</option>
+                                        <option value="Waterdown">Waterdown</option>
+                                        <option value="Hamilton">Hamilton</option>
+                                        <option value="Ancaster">Ancaster</option>
+                                        <option value="Other Nearby Area">Other Nearby Area</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="val-timeline" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Selling Timeline</label>
+                                    <select id="val-timeline" name="timeline" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-4 py-3 text-sm font-light bg-stone-50">
+                                        <option value="Within 1–3 Months">Within 1&ndash;3 Months</option>
+                                        <option value="3–6 Months">3&ndash;6 Months</option>
+                                        <option value="6–12 Months">6&ndash;12 Months</option>
+                                        <option value="Just Curious About Value">Just Curious About Value</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                                <div>
+                                    <label for="val-name" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Full Name *</label>
+                                    <input id="val-name" name="name" type="text" required placeholder="Your name" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-4 py-3 text-sm font-light bg-stone-50" />
+                                </div>
+                                <div>
+                                    <label for="val-email" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Email *</label>
+                                    <input id="val-email" name="email" type="email" required placeholder="you@example.com" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-4 py-3 text-sm font-light bg-stone-50" />
+                                </div>
+                                <div>
+                                    <label for="val-phone" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Phone</label>
+                                    <input id="val-phone" name="phone" type="tel" placeholder="(905) 555-0123" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-4 py-3 text-sm font-light bg-stone-50" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="val-notes" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Notable Upgrades or Questions</label>
+                                <textarea id="val-notes" name="message" rows="3" placeholder="Recent renovations, lot highlights, or anything you'd like me to know..." class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-4 py-3 text-sm font-light bg-stone-50 resize-y"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                                <button type="submit" class="inline-flex items-center justify-center gap-3 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-10 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer">
+                                    <span>Request Valuation</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                                <p class="text-[11px] text-stone-400 font-light">Protected by Web3Forms &middot; No obligation</p>
+                            </div>
+
+                            <div id="valuation-status" class="hidden text-sm font-light px-4 py-3 border" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL OBSIDIAN FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-20 overflow-hidden border-t-4 border-brand-lime">
+        <div class="ambient-glow w-[48rem] h-[48rem] top-[-24rem] left-1/2 -translate-x-1/2"></div>
+        <video src="../assets/video/ambient-bg.mp4" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" autoplay loop muted playsinline aria-hidden="true"></video>
+
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center border-b border-white/10 pb-14 mb-10">
+                <div class="flex justify-center md:justify-start">
+                    <a href="../index.html">
+                        <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-16 w-auto opacity-80 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0" />
+                    </a>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-2 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-5">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+                    <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:ken@kenmorgan.ca" class="hover:text-white transition-colors">ken@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.linkedin.com/in/kenmorganrealty/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="https://www.instagram.com/kenmorganrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-10 w-auto opacity-65 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0 mb-3" />
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc.<br>Independently Owned &amp; Operated</p>
+                </div>
+            </div>
+            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+                <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
+                <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scrollToTopBtn" type="button" aria-label="Scroll back to top" class="fixed bottom-24 md:bottom-10 right-6 md:right-10 bg-white/90 backdrop-blur-md border border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy p-4 rounded-none shadow-2xl z-40 opacity-0 pointer-events-none transition-all duration-500 hover:-translate-y-1 focus:outline-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- MOBILE STICKY CTA BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 flex gap-3 z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+        <a href="tel:9056301225" class="flex-1 flex justify-center items-center gap-2 bg-transparent text-brand-navy border border-brand-navy py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i><span>Call</span>
+        </a>
+        <a href="#valuation-form" class="flex-1 flex justify-center items-center gap-2 bg-brand-navy text-white py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="home" class="w-3.5 h-3.5"></i><span>Valuation</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Primary Suite Before/After Comparison Slider
+            const compareContainer = document.getElementById('bedroom-compare');
+            const rangeInput = document.getElementById('bedroom-range');
+            const presetButtons = document.querySelectorAll('[data-split-preset]');
+
+            const setSplit = (value) => {
+                const clamped = Math.max(0, Math.min(100, Number(value)));
+                if (compareContainer) compareContainer.style.setProperty('--split', `${clamped}%`);
+                if (rangeInput) rangeInput.value = String(clamped);
+            };
+
+            if (rangeInput) {
+                rangeInput.addEventListener('input', (event) => setSplit(event.target.value));
+            }
+            presetButtons.forEach((btn) => {
+                btn.addEventListener('click', () => setSplit(btn.getAttribute('data-split-preset')));
+            });
+
+            // Web3Forms Valuation Form Handler
+            const form = document.getElementById('seller-valuation-form');
+            const statusBox = document.getElementById('valuation-status');
+
+            const showStatus = (message, tone) => {
+                if (!statusBox) return;
+                statusBox.textContent = message;
+                statusBox.className = 'text-sm font-light px-4 py-3 border';
+                if (tone === 'success') statusBox.classList.add('bg-lime-50', 'border-brand-lime', 'text-brand-navy');
+                else if (tone === 'info') statusBox.classList.add('bg-stone-50', 'border-stone-300', 'text-brand-navy');
+                else statusBox.classList.add('bg-red-50', 'border-red-300', 'text-red-900');
+            };
+
+            if (form) {
+                form.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    const keyInput = form.querySelector('input[name="access_key"]');
+                    const keyValue = keyInput ? keyInput.value.trim() : '';
+
+                    if (!keyValue || keyValue === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+                        showStatus('Preview mode: this valuation form is ready for your live Web3Forms Access Key. Once connected, requests will email directly to ken@kenmorgan.ca.', 'info');
+                        return;
+                    }
+
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalHTML = submitBtn ? submitBtn.innerHTML : '';
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Sending...';
+                    }
+
+                    try {
+                        const response = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            body: new FormData(form),
+                            headers: { Accept: 'application/json' },
+                        });
+                        const data = await response.json();
+                        if (response.ok && data.success) {
+                            showStatus('Thank you! Your home valuation request has been sent and Ken will follow up personally.', 'success');
+                            form.reset();
+                        } else {
+                            showStatus(data.message || 'Unable to send right now. Please call 905-630-1225 or email ken@kenmorgan.ca.', 'error');
+                        }
+                    } catch (err) {
+                        showStatus('Connection error. Please call 905-630-1225 or email ken@kenmorgan.ca.', 'error');
+                    } finally {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalHTML;
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

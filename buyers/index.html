@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Representation &amp; Local Markets | Ken Morgan, REALTOR&reg;</title>
+    <meta name="description" content="Buy with clarity across Burlington, Oakville, Waterdown, Hamilton, and Ancaster. Explore our interactive 5-market guide and 4-step buyer roadmap with Ken Morgan, REALTOR® (Casora Realty Inc.).">
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Shared Brand Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/brand.css">
+
+    <!-- Lucide Icons & Shared Site Scripts -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+    <!-- STICKY FLAGSHIP NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+                <a href="../index.html" class="flex-shrink-0 flex items-center" aria-label="Ken Morgan Real Estate Home">
+                    <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-12 md:h-16 w-auto object-contain transition-transform duration-500 hover:scale-105" />
+                </a>
+
+                <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-7 xl:gap-9">
+                    <a href="../index.html" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Home</a>
+                    <a href="../listings/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Listings</a>
+                    <a href="../sellers/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Sellers</a>
+                    <a href="index.html" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-navy border-b-2 border-brand-lime pb-1">Buyers</a>
+                    <a href="../tools/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Client Tools</a>
+                    <a href="../testimonials/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">Testimonials</a>
+                    <a href="../about/" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60">About</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy border border-brand-navy hover:border-brand-lime px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                        <span>Contact</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-brand-navy hover:border-brand-lime hover:bg-stone-50 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-mobile-menu class="hidden lg:hidden bg-white border-t border-stone-200 shadow-lg">
+            <nav aria-label="Mobile navigation" class="px-6 py-6 flex flex-col gap-4">
+                <a href="../index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Home</a>
+                <a href="../listings/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Listings</a>
+                <a href="../sellers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Sellers</a>
+                <a href="index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-navy border-l-2 border-brand-lime pl-3 py-1">Buyers</a>
+                <a href="../tools/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Client Tools</a>
+                <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">Testimonials</a>
+                <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1">About</a>
+                <a href="../contact/" class="mt-2 inline-flex items-center justify-center gap-2 bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- MARKET INTELLIGENCE NETWORK HERO -->
+        <section class="relative bg-brand-navy text-white overflow-hidden">
+            <img
+                src="../assets/images/shared/market-intelligence-network.png"
+                alt=""
+                aria-hidden="true"
+                class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-lighten pointer-events-none"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-navyDeep/95 via-brand-navy/85 to-brand-navy/65 pointer-events-none"></div>
+            <div class="ambient-glow w-[40rem] h-[40rem] bottom-[-14rem] left-[-10rem]"></div>
+
+            <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-24 md:py-32">
+                <div class="max-w-3xl reveal-element is-visible">
+                    <span class="inline-flex items-center gap-2.5 text-brand-lime text-[11px] font-semibold uppercase tracking-[0.28em] border-b border-brand-lime/40 pb-2.5 mb-8">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                        Modern Buyer Representation
+                    </span>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-light tracking-tight leading-[1.08] mb-7">
+                        Buy With Clarity.<br>
+                        <i class="font-serif text-brand-lime">Negotiate With Confidence.</i>
+                    </h1>
+
+                    <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
+                        Whether you're purchasing your first home, upgrading for a growing family, or investing across Halton and Hamilton, pair 25 years of hyper-local insight with objective data to secure the right property at the right value.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="../contact/" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                            <span>Schedule a Buyer Strategy Call</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#markets" class="inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/15 text-white border border-white/30 hover:border-brand-lime px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 backdrop-blur-sm">
+                            <span>Explore Local Markets</span>
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-lime"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE 5-MARKET NEIGHBOURHOOD EXPLORER -->
+        <section id="markets" class="bg-white py-24 md:py-28">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="max-w-3xl mx-auto text-center mb-14 reveal-element">
+                    <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">Where We Work</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light text-brand-navy leading-tight mb-5">
+                        Five Distinct Communities. Local Insight in Every One.
+                    </h2>
+                    <p class="text-stone-500 font-light text-lg leading-relaxed">
+                        Select a market below to explore its character, commuter links, and typical housing options.
+                    </p>
+                    <div class="editorial-line w-24 mx-auto mt-7"></div>
+                </div>
+
+                <!-- Market Tabs -->
+                <div role="tablist" aria-label="Local real estate markets" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal-element">
+                    <button type="button" role="tab" aria-selected="true" data-market-tab="burlington" class="market-tab px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] border border-brand-navy bg-brand-navy text-white transition-all duration-300 cursor-pointer">Burlington</button>
+                    <button type="button" role="tab" aria-selected="false" data-market-tab="oakville" class="market-tab px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-all duration-300 cursor-pointer">Oakville</button>
+                    <button type="button" role="tab" aria-selected="false" data-market-tab="waterdown" class="market-tab px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-all duration-300 cursor-pointer">Waterdown</button>
+                    <button type="button" role="tab" aria-selected="false" data-market-tab="hamilton" class="market-tab px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-all duration-300 cursor-pointer">Hamilton</button>
+                    <button type="button" role="tab" aria-selected="false" data-market-tab="ancaster" class="market-tab px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-all duration-300 cursor-pointer">Ancaster</button>
+                </div>
+
+                <!-- Featured Market Detail Panel -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 border border-stone-200 bg-stone-50 shadow-sm overflow-hidden reveal-element">
+                    <div class="lg:col-span-7 p-8 md:p-14 flex flex-col justify-between bg-white">
+                        <div>
+                            <span id="market-eyebrow" class="inline-block text-[10px] font-semibold uppercase tracking-[0.26em] text-brand-navy bg-brand-lime/25 border border-brand-lime/50 px-3 py-1.5 mb-6">Halton Region &middot; Lakefront Living</span>
+                            <h3 id="market-title" class="font-serif text-4xl md:text-5xl font-light text-brand-navy mb-5">Burlington</h3>
+                            <p id="market-description" class="text-stone-600 font-light text-lg leading-relaxed mb-8">
+                                Consistently ranked among Canada's best places to live, Burlington blends a vibrant waterfront downtown, Niagara Escarpment trails, top-rated schools, and effortless access between Toronto and Hamilton.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-6 border-t border-stone-100">
+                            <a id="market-cta" href="../contact/" class="inline-flex items-center justify-center gap-3 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                                <span>Ask Ken About Burlington</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="../listings/" class="inline-flex items-center gap-2 text-brand-navy hover:text-brand-lime text-xs font-semibold uppercase tracking-[0.18em] px-3 py-2 transition-colors">
+                                View Featured Listings
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-brand-navy text-white p-8 md:p-12 relative overflow-hidden flex flex-col justify-between">
+                        <div class="ambient-glow w-[24rem] h-[24rem] bottom-[-10rem] right-[-10rem]"></div>
+                        <div class="relative z-10 space-y-7">
+                            <div class="border-b border-white/15 pb-5">
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-lime mb-2">Lifestyle Highlights</p>
+                                <p id="market-lifestyle" class="text-stone-200 font-light text-sm leading-relaxed">Spencer Smith Park, Bruce Trail access, boutique dining on Brant Street, and family-friendly cul-de-sacs.</p>
+                            </div>
+                            <div class="border-b border-white/15 pb-5">
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-lime mb-2">Commuter Connectivity</p>
+                                <p id="market-commute" class="text-stone-200 font-light text-sm leading-relaxed">Direct QEW, 403 &amp; 407 access plus three Lakeshore West GO Transit stations (Burlington, Appleby, Aldershot).</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-lime mb-2">Typical Property Styles</p>
+                                <p id="market-styles" class="text-stone-200 font-light text-sm leading-relaxed">Lakefront estates, mature detached homes in Roseland &amp; Shoreacres, executive townhomes, and modern waterfront condos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-STEP BUYER ROADMAP -->
+        <section class="bg-stone-50 py-24 md:py-28 border-y border-stone-200">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="max-w-3xl mx-auto text-center mb-16 reveal-element">
+                    <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">Your Journey</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light text-brand-navy leading-tight mb-5">
+                        Four Clear Steps to the Keys.
+                    </h2>
+                    <div class="editorial-line w-24 mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-element">
+                    <div class="bg-white border border-stone-200 p-8 md:p-10 flex gap-6">
+                        <span class="font-serif text-4xl font-light text-brand-lime shrink-0">01</span>
+                        <div>
+                            <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Define Vision &amp; Financing Power</h3>
+                            <p class="text-stone-500 text-sm font-light leading-relaxed">
+                                We start by listening to your timeline, must-haves, and budget&mdash;then connect you with trusted mortgage partners so you shop with confident pre-approval power.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 p-8 md:p-10 flex gap-6">
+                        <span class="font-serif text-4xl font-light text-brand-lime shrink-0">02</span>
+                        <div>
+                            <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Targeted Market Intelligence</h3>
+                            <p class="text-stone-500 text-sm font-light leading-relaxed">
+                                Skip endless scrolling. Receive curated alerts, price-adjustment tracking, and street-level neighbourhood context across the exact pockets that fit your lifestyle.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 p-8 md:p-10 flex gap-6">
+                        <span class="font-serif text-4xl font-light text-brand-lime shrink-0">03</span>
+                        <div>
+                            <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Objective Comparables &amp; Offer Craft</h3>
+                            <p class="text-stone-500 text-sm font-light leading-relaxed">
+                                Before submitting any offer, we review hard comparable sales, inspection considerations, and negotiation leverage so you never overpay in the moment.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 p-8 md:p-10 flex gap-6">
+                        <span class="font-serif text-4xl font-light text-brand-lime shrink-0">04</span>
+                        <div>
+                            <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Transparent Digital Closing</h3>
+                            <p class="text-stone-500 text-sm font-light leading-relaxed">
+                                Organized digital documents, clear milestone checklists, and direct guidance alongside your lawyer and lender right through final walkthrough and move-in day.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOLS & LISTINGS BRIDGE BAND -->
+        <section class="relative bg-brand-navy text-white py-24 md:py-28 overflow-hidden">
+            <div class="ambient-glow w-[38rem] h-[38rem] top-[-12rem] right-[-10rem]"></div>
+            <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal-element">
+                    <div class="bg-white/5 border border-white/15 hover:border-brand-lime p-8 md:p-12 transition-colors duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 border border-brand-lime/40 flex items-center justify-center text-brand-lime mb-7">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                            </div>
+                            <span class="block text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-lime mb-2">Interactive Planning</span>
+                            <h3 class="font-serif text-3xl font-light text-white mb-4">Run the Numbers First</h3>
+                            <p class="text-stone-300 font-light leading-relaxed mb-8">
+                                Explore our upcoming suite of client calculators covering mortgage affordability, equity scenarios, and local market intelligence.
+                            </p>
+                        </div>
+                        <a href="../tools/" class="inline-flex items-center gap-3 text-brand-lime hover:text-white text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                            <span>Visit Client Tools</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/15 hover:border-brand-lime p-8 md:p-12 transition-colors duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 border border-brand-lime/40 flex items-center justify-center text-brand-lime mb-7">
+                                <i data-lucide="key-round" class="w-5 h-5"></i>
+                            </div>
+                            <span class="block text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-lime mb-2">Start Searching</span>
+                            <h3 class="font-serif text-3xl font-light text-white mb-4">Custom Property Alerts</h3>
+                            <p class="text-stone-300 font-light leading-relaxed mb-8">
+                                Looking for specific streets, price drops, or upcoming opportunities? Tell Ken your criteria for a tailored property briefing.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-6">
+                            <a href="../listings/" class="inline-flex items-center gap-3 text-brand-lime hover:text-white text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                                <span>Featured Listings</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="../contact/" class="inline-flex items-center gap-2 text-stone-300 hover:text-white text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                                Request Alerts
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL OBSIDIAN FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-20 overflow-hidden border-t-4 border-brand-lime">
+        <div class="ambient-glow w-[48rem] h-[48rem] top-[-24rem] left-1/2 -translate-x-1/2"></div>
+        <video src="../assets/video/ambient-bg.mp4" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" autoplay loop muted playsinline aria-hidden="true"></video>
+
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center border-b border-white/10 pb-14 mb-10">
+                <div class="flex justify-center md:justify-start">
+                    <a href="../index.html">
+                        <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-16 w-auto opacity-80 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0" />
+                    </a>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-2 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-5">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+                    <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:ken@kenmorgan.ca" class="hover:text-white transition-colors">ken@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.linkedin.com/in/kenmorganrealty/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="https://www.instagram.com/kenmorganrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-10 w-auto opacity-65 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0 mb-3" />
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc.<br>Independently Owned &amp; Operated</p>
+                </div>
+            </div>
+            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+                <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
+                <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scrollToTopBtn" type="button" aria-label="Scroll back to top" class="fixed bottom-24 md:bottom-10 right-6 md:right-10 bg-white/90 backdrop-blur-md border border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy p-4 rounded-none shadow-2xl z-40 opacity-0 pointer-events-none transition-all duration-500 hover:-translate-y-1 focus:outline-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- MOBILE STICKY CTA BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 flex gap-3 z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+        <a href="tel:9056301225" class="flex-1 flex justify-center items-center gap-2 bg-transparent text-brand-navy border border-brand-navy py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i><span>Call</span>
+        </a>
+        <a href="../contact/" class="flex-1 flex justify-center items-center gap-2 bg-brand-navy text-white py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Inquire</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const markets = {
+                burlington: {
+                    eyebrow: 'Halton Region · Lakefront Living',
+                    title: 'Burlington',
+                    description: "Consistently ranked among Canada's best places to live, Burlington blends a vibrant waterfront downtown, Niagara Escarpment trails, top-rated schools, and effortless access between Toronto and Hamilton.",
+                    lifestyle: 'Spencer Smith Park, Bruce Trail access, boutique dining on Brant Street, and family-friendly cul-de-sacs.',
+                    commute: 'Direct QEW, 403 & 407 access plus three Lakeshore West GO Transit stations (Burlington, Appleby, Aldershot).',
+                    styles: 'Lakefront estates, mature detached homes in Roseland & Shoreacres, executive townhomes, and modern waterfront condos.'
+                },
+                oakville: {
+                    eyebrow: 'Halton Region · Premier Harbour Community',
+                    title: 'Oakville',
+                    description: 'Known for tree-lined heritage streets, acclaimed private and public schools, picturesque harbours, and architectural distinction, Oakville offers enduring appeal for families and executives alike.',
+                    lifestyle: 'Bronte & Oakville Harbours, boutique shopping in Downtown Oakville & Kerr Village, golf clubs, and lakeside paths.',
+                    commute: 'Direct QEW, 403 & 407 connectivity with Oakville and Bronte Lakeshore West GO stations.',
+                    styles: 'Custom luxury builds, historic character homes, spacious executive suburban homes, and refined mid-rise residences.'
+                },
+                waterdown: {
+                    eyebrow: 'Escarpment Village · Growing Community',
+                    title: 'Waterdown',
+                    description: 'Perched atop the Niagara Escarpment just minutes north of Burlington, Waterdown pairs small-town village charm with expanding modern amenities, conservation lands, and strong family value.',
+                    lifestyle: 'Historic Main Street cafés, Smokey Hollow Waterfall, extensive trail networks, and community recreation centres.',
+                    commute: 'Quick access to Highways 5, 6, 403 & QEW, with Aldershot GO station only minutes down the escarpment.',
+                    styles: 'Charming village heritage properties, modern detached family subdivisions, contemporary townhomes, and rural edge lots.'
+                },
+                hamilton: {
+                    eyebrow: 'Dynamic Urban · Value & Character',
+                    title: 'Hamilton',
+                    description: 'With thriving arts, healthcare, university, and culinary corridors alongside dozens of waterfalls, Hamilton offers remarkable neighbourhood diversity, architectural character, and compelling long-term value.',
+                    lifestyle: 'Locke Street & James Street North, Royal Botanical Gardens, Bayfront Park, and Niagara Escarpment waterfalls.',
+                    commute: '403, QEW, Linc & Red Hill access plus West Harbour, Hamilton Centre & Confederation GO rail service.',
+                    styles: 'Century brick detached homes, trendy loft conversions, mountain family bungalows, and investment duplex potential.'
+                },
+                ancaster: {
+                    eyebrow: 'Historic Elegance · Estate Living',
+                    title: 'Ancaster',
+                    description: 'Set among rolling hills and protected conservation forests, Ancaster combines historic village elegance with spacious estate lots, prestigious neighbourhoods, and serene privacy minutes from urban conveniences.',
+                    lifestyle: 'Hamilton Golf & Country Club, Tiffany Falls, charming Ancaster Village dining, and expansive greenbelt trails.',
+                    commute: 'Immediate Highway 403 and Lincoln Alexander Parkway access linking swiftly toward Hamilton, Burlington, and the GTA.',
+                    styles: 'Custom estate residences, executive two-storey homes, quiet court properties, and upscale enclave townhomes.'
+                }
+            };
+
+            const tabs = document.querySelectorAll('[data-market-tab]');
+            const elEyebrow = document.getElementById('market-eyebrow');
+            const elTitle = document.getElementById('market-title');
+            const elDesc = document.getElementById('market-description');
+            const elLifestyle = document.getElementById('market-lifestyle');
+            const elCommute = document.getElementById('market-commute');
+            const elStyles = document.getElementById('market-styles');
+            const elCtaText = document.querySelector('#market-cta span');
+
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const key = tab.getAttribute('data-market-tab');
+                    const data = markets[key];
+                    if (!data) return;
+
+                    tabs.forEach((t) => {
+                        const active = t === tab;
+                        t.setAttribute('aria-selected', String(active));
+                        t.className = active
+                            ? 'market-tab px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] border border-brand-navy bg-brand-navy text-white transition-all duration-300 cursor-pointer'
+                            : 'market-tab px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-all duration-300 cursor-pointer';
+                    });
+
+                    if (elEyebrow) elEyebrow.textContent = data.eyebrow;
+                    if (elTitle) elTitle.textContent = data.title;
+                    if (elDesc) elDesc.textContent = data.description;
+                    if (elLifestyle) elLifestyle.textContent = data.lifestyle;
+                    if (elCommute) elCommute.textContent = data.commute;
+                    if (elStyles) elStyles.textContent = data.styles;
+                    if (elCtaText) elCtaText.textContent = `Ask Ken About ${data.title}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
