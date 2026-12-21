@@ -120,8 +120,8 @@ Always reference local files using **relative paths** (never external GitHub raw
 - `assets/images/logos/casora-icon-blue.png` — CASORA icon logo (blue)
 
 ### Shared Photography & Video (`assets/images/shared/` & `assets/video/`)
-- `assets/images/shared/ken-morgan-headshot.png` — High-res executive portrait (838×1148, navy blazer)
-- `assets/images/shared/ken-morgan-suit-headshot.png` — Alternate formal suit portrait (439×513)
+- `assets/images/shared/ken-morgan-suit-headshot.png` — Primary Homepage portrait (three-piece suit cutout PNG, 439×513; best placed on a light warm stone studio backdrop)
+- `assets/images/shared/ken-morgan-headshot.png` — Secondary / About page portrait (high-res executive navy blazer portrait, 838×1148)
 - `assets/images/shared/showcase-living-staged.jpg` — 18-1750 Creek Way staged living room
 - `assets/images/shared/showcase-living-empty.jpg` — 18-1750 Creek Way empty living room
 - `assets/images/shared/showcase-kitchen-staged.jpg` — 18-1750 Creek Way staged kitchen/dining
