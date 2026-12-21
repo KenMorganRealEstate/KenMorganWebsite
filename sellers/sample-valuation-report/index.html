@@ -1,0 +1,1777 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Strategic Home Valuation Report | Ken Morgan, REALTOR&reg;</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#002A5C',
+                            light: '#f8fafc',
+                            accent: '#cbd5e1',
+                            gold: '#A4C214',
+                            goldlight: '#f4f7ec'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print { .no-print { display: none; } }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; background-color: #f8fafc; }
+        h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+        #progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(to right, #A4C214, #002A5C); z-index: 100; transition: width 0.1s ease; }
+        .glass-nav { background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: all 0.3s ease; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+        .premium-card { transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); border: 1px solid rgba(0,0,0,0.05); background: #ffffff; }
+        .premium-card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(0, 42, 92, 0.12); border-color: #cbd5e1; }
+        .video-bg { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%, -50%); z-index: 0; object-fit: cover; filter: blur(2px) brightness(0.6) saturate(0.8); }
+        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%); z-index: 1; }
+        .content-over-video { position: relative; z-index: 2; }
+        .glass-panel { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 3rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .text-shadow-premium { text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .text-gradient-lime { background: linear-gradient(to right, #A4C214, #d7ec62, #A4C214); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .chart-container { position: relative; width: 100%; }
+        .chart-tall { height: 400px; }
+        .chart-med { height: 300px; }
+        .nav-fab { background: rgba(0, 42, 92, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255,255,255,0.2); }
+        .nav-fab:hover { background: rgba(0, 42, 92, 1); transform: translateY(-50%) scale(1.1); box-shadow: 0 10px 25px -5px rgba(0, 42, 92, 0.5); }
+        .script-box::-webkit-scrollbar { width: 6px; }
+        .script-box::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .script-box::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        @media print {
+            .no-print { display: none !important; }
+            section { page-break-after: always; break-after: page; }
+            .glass-panel { background: white !important; color: black !important; border: 1px solid #eee !important; box-shadow: none !important; backdrop-filter: none !important; }
+            .video-bg, .video-overlay { display: none !important; }
+            #hero { background: #002A5C !important; color: white !important; min-height: auto !important; padding: 4rem 0 !important; }
+            .text-white { color: #002A5C !important; }
+            #hero .text-white { color: white !important; }
+            .bg-[#001E42], .bg-[#050505] { background: white !important; color: black !important; border: 1px solid #eee !important; }
+            .text-slate-300, .text-slate-400, .text-blue-100, .text-blue-200 { color: #475569 !important; }
+            .premium-card { border: 1px solid #eee !important; box-shadow: none !important; break-inside: avoid; }
+            .grid { display: block !important; }
+            .grid > div { margin-bottom: 2rem !important; width: 100% !important; }
+            canvas { max-width: 100% !important; height: auto !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-gold selection:text-brand-blue">
+    <div id="progress-bar" style="width: 0%;"></div>
+    
+    <!-- Navigation Buttons -->
+    <div class="fixed right-6 top-1/2 transform -translate-y-1/2 flex flex-col gap-4 z-50 no-print">
+        <button id="scrollTopBtn" class="nav-fab text-white p-4 rounded-full shadow-lg group focus:outline-none bg-[#002A5C]/80 hover:bg-[#002A5C] transition-all" title="Return to Top">
+            <svg class="w-6 h-6 transform group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 11l7-7m0 0l7 7m-7-7v18"></path></svg>
+        </button>
+        <button id="prevSectionBtn" class="nav-fab text-white p-4 rounded-full shadow-lg group focus:outline-none bg-[#002A5C]/80 hover:bg-[#002A5C] transition-all" title="Previous Slide">
+            <svg class="w-6 h-6 transform group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
+        </button>
+        <button id="nextSectionBtn" class="nav-fab text-white p-4 rounded-full shadow-lg group focus:outline-none bg-[#A4C214]/80 hover:bg-[#A4C214] transition-all" title="Next Slide">
+            <svg class="w-6 h-6 transform group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+    </div>
+
+    <nav class="glass-nav fixed w-full z-40 transition-all duration-300 top-0 no-print" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center gap-6">
+                        <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Logo" class="h-16 w-auto transform transition hover:scale-105">
+                        <div class="h-12 w-px bg-slate-200"></div>
+                        <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 w-auto opacity-80">
+                    </div>
+                    <div class="h-10 w-px bg-slate-300 hidden sm:block"></div>
+                    <span class="font-serif text-[#002A5C] font-bold text-2xl hidden sm:block tracking-tight">Strategic Valuation</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="../" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#002A5C] hover:text-[#A4C214] transition">&larr; Seller Strategy</a><a href="../#valuation-form" class="hidden lg:inline-flex items-center bg-[#002A5C] hover:bg-[#A4C214] text-white hover:text-[#002A5C] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition">Request Your Report</a>
+                    <a href="tel:9056301225" target="_blank" class="hidden lg:block text-sm font-semibold text-slate-600 hover:text-[#002A5C] transition">(905) 630-1225</a>
+                    <a href="mailto:sales@kenmorgan.ca" target="_blank" class="px-4 py-2 border border-[#002A5C] text-[#002A5C] rounded-lg font-bold text-sm hover:bg-blue-50 transition">Contact Me</a>
+                    <button onclick="window.print()" class="px-4 py-2 bg-[#002A5C] text-white rounded-lg font-bold text-sm hover:bg-blue-800 transition">Print to PDF</button>
+                    <button onclick="window.close()" class="px-4 py-2 text-gray-500 font-bold text-sm hover:text-gray-800 transition">Close</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+        
+        <section id="hero" class="relative min-h-screen flex items-center justify-center bg-[#002A5C] overflow-hidden">
+            <video autoplay muted loop playsinline class="video-bg">
+                <source src="../../assets/video/ambient-bg.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+            
+            <div class="relative z-10 text-center px-4 max-w-5xl mx-auto reveal active content-over-video">
+                <div class="glass-panel py-16 px-8 md:px-16">
+                    <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Logo" class="h-32 md:h-40 w-auto mx-auto mb-10 bg-white/95 px-6 py-3 shadow-2xl">
+                    
+                    <p class="text-[#A4C214] uppercase tracking-[0.4em] font-bold text-xs md:text-sm mb-6 text-shadow-premium">Sample Illustrative Report &middot; What Every Seller Receives</p>
+<div class="inline-flex items-center gap-2 bg-[#A4C214]/20 border border-[#A4C214]/60 text-[#A4C214] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] mb-6">Anonymized Sample Evaluation &middot; Data Illustrative Only</div>
+                    
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl text-white font-bold leading-tight mb-8 text-shadow-premium">
+                        Sample Detached Residence <br/><span class="text-gradient-lime italic font-serif"> Halton &amp; Hamilton Area, ON</span>
+                    </h1>
+                    
+                    <div class="w-24 h-1 bg-[#A4C214] mx-auto mb-10 rounded-full shadow-lg"></div>
+                    
+                    <p class="text-lg md:text-xl text-blue-100 font-light mb-10 max-w-2xl mx-auto leading-relaxed text-shadow-premium">
+                        Position the home as a premium, move-in-ready option for buyers who prioritize a 2-car garage and finished basement over raw square footage.
+                    </p>
+
+                    <p class="text-blue-200 font-semibold mb-12 tracking-widest uppercase text-xs md:text-sm text-shadow-premium">Ken Morgan | Your Tech-Forward Realtor® | 25 Years of Experience</p>
+                    
+                    <div class="inline-flex items-center space-x-4 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full border border-white/20 shadow-xl">
+                        <span class="text-white text-[10px] md:text-xs tracking-widest uppercase font-bold">Generated on 5/2/2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+            <section id="overview" class="py-24 relative bg-white">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="text-center mb-16 reveal">
+                        <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">01 // The Asset</h4>
+                        <h2 class="text-4xl md:text-5xl font-serif text-slate-900 mb-6">Strategic Seller <span class="text-[#002A5C] italic">Snapshot</span></h2>
+                        <p class="text-lg text-slate-600 max-w-3xl mx-auto">An objective overview of your property's specifications and primary market strengths.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                        <!-- Specs Table -->
+                        <div class="lg:col-span-4 bg-white p-8 rounded-2xl shadow-sm premium-card reveal reveal-delay-1 flex flex-col justify-center">
+                            <h3 class="text-xl font-serif font-bold text-[#002A5C] mb-6 border-b border-slate-100 pb-4">Property Specifications</h3>
+                            <table class="w-full text-left text-slate-700 text-sm">
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr><td class="py-4 font-semibold text-slate-900">Property Type</td><td class="py-4 text-right">Detached 2-Storey</td></tr>
+                                    <tr><td class="py-4 font-semibold text-slate-900">Year Built</td><td class="py-4 text-right">1995</td></tr>
+                                    <tr><td class="py-4 font-semibold text-slate-900">Square Footage</td><td class="py-4 text-right">1,500 sqft</td></tr>
+                                    <tr><td class="py-4 font-semibold text-slate-900">Lot Size</td><td class="py-4 text-right">5,274.31 sqft (0.121 ac)</td></tr>
+                                    <tr><td class="py-4 font-semibold text-slate-900">Bedrooms</td><td class="py-4 text-right">3</td></tr>
+                                    <tr><td class="py-4 font-semibold text-slate-900">Bathrooms</td><td class="py-4 text-right">3</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Upgrades Highlights -->
+                        <div class="lg:col-span-4 bg-[#001E42] text-white p-8 rounded-2xl shadow-premium relative overflow-hidden group reveal reveal-delay-2 flex flex-col justify-center min-h-[400px]">
+                            <div class="absolute inset-0 z-0 opacity-20">
+                                <img src="../../assets/images/shared/buyer-psychology-interior.png" alt="Buyer Psychology" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-serif text-[#A4C214] mb-6 relative z-10 border-b border-slate-700 pb-4">Key Upgrades</h3>
+                            <ul class="space-y-5 text-slate-200 relative z-10 font-light text-sm">
+                                
+                                    <li class="flex items-center"><span class="bg-[#A4C214]/20 p-2 rounded-lg mr-4"><svg class="w-5 h-5 text-[#A4C214]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span> New Roof (2026)</li>
+                                
+                                    <li class="flex items-center"><span class="bg-[#A4C214]/20 p-2 rounded-lg mr-4"><svg class="w-5 h-5 text-[#A4C214]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span> Updated Kitchen</li>
+                                
+                                    <li class="flex items-center"><span class="bg-[#A4C214]/20 p-2 rounded-lg mr-4"><svg class="w-5 h-5 text-[#A4C214]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span> Fully Finished Basement</li>
+                                
+                                    <li class="flex items-center"><span class="bg-[#A4C214]/20 p-2 rounded-lg mr-4"><svg class="w-5 h-5 text-[#A4C214]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg></span> California Shutters</li>
+                                
+                            </ul>
+                        </div>
+
+                        <!-- Primary Strengths -->
+                        <div class="lg:col-span-4 bg-[#f8fafc] border border-blue-200 p-8 rounded-2xl premium-card reveal reveal-delay-3 flex flex-col justify-center">
+                            <h3 class="text-xl font-serif text-[#002A5C] mb-6 border-b border-blue-200 pb-4">Lifestyle Strengths</h3>
+                            <ul class="space-y-5 text-slate-700 font-medium text-sm">
+                                
+                                    <li class="flex items-start">
+                                        <span class="text-[#002A5C] font-bold text-xl mr-3 mt-[-4px]">•</span> 
+                                        <div>2-Car Garage (Rare for this square footage)</div>
+                                    </li>
+                                
+                                    <li class="flex items-start">
+                                        <span class="text-[#002A5C] font-bold text-xl mr-3 mt-[-4px]">•</span> 
+                                        <div>Move-in ready with major mechanicals updated</div>
+                                    </li>
+                                
+                                    <li class="flex items-start">
+                                        <span class="text-[#002A5C] font-bold text-xl mr-3 mt-[-4px]">•</span> 
+                                        <div>Desirable Subject Neighbourhood location</div>
+                                    </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+
+                    
+            <div class="mt-12 p-8 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-3xl border border-blue-100 shadow-sm reveal relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <svg class="w-12 h-12 text-blue-900" fill="currentColor" viewBox="0 0 24 24"><path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"/></svg>
+                </div>
+                <h4 class="text-blue-900 font-bold uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#A4C214]"></span>
+                    Ken's Strategic Insight
+                </h4>
+                <div class="text-lg leading-relaxed text-slate-700">
+                    <p class="italic font-serif">Your property's unique upgrades and lifestyle strengths form the foundation of our premium positioning. By emphasizing these high-value features, we justify a price point that leads the market rather than follows it.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-blue-100/50 flex items-center justify-between">
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-blue-900/60">Strategic Evaluation | Ken Morgan</span>
+                    <img src="../../assets/images/logos/ken-signature.png" alt="Signature" class="h-16 object-contain" referrerPolicy="no-referrer">
+                </div>
+            </div>
+        
+                </div>
+            </section>
+        
+        <section id="positioning" class="py-24 bg-[#001E42] border-y border-slate-800 text-white relative">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#002A5C]/20 to-black pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16 reveal">
+                    <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">02 // Market Positioning</h4>
+                    <h2 class="text-4xl md:text-5xl font-serif mb-6">Dual-Model Market <span class="italic text-[#A4C214]">Positioning</span></h2>
+                    <p class="text-lg text-slate-300 max-w-4xl mx-auto leading-relaxed">
+                        We analyze your property through two distinct lenses: <strong>Market Reach</strong> (how many buyers see you) and <strong>Market Efficiency</strong> (where the most qualified buyers are searching).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    <div class="lg:col-span-2 bg-black/50 p-8 md:p-10 rounded-3xl border border-slate-700 shadow-premium reveal reveal-delay-1">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Pricing vs. Market Reach</h3>
+                                <p class="text-sm text-slate-400">Visualizing the inverse relationship between price and buyer volume.</p>
+                            </div>
+                        </div>
+                        <div class="chart-container chart-tall w-full">
+                            <canvas id="marketPositioningChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6 reveal reveal-delay-2">
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                            <h4 class="text-[#A4C214] font-bold text-xs uppercase tracking-widest mb-3">The Demand Curve</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">The downward slope illustrates that as price decreases, the pool of potential buyers increases exponentially. Our goal is to find the "Sweet Spot" where reach meets value.</p>
+                        </div>
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                            <h4 class="text-blue-400 font-bold text-xs uppercase tracking-widest mb-3">The Efficiency Bell</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">The bell curve represents where the most qualified, ready-to-act buyers for a home of this specific caliber are currently focusing their search.</p>
+                        </div>
+                        
+                        
+            <div class="mt-12 p-8 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-3xl border border-blue-100 shadow-sm reveal relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <svg class="w-12 h-12 text-blue-900" fill="currentColor" viewBox="0 0 24 24"><path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"/></svg>
+                </div>
+                <h4 class="text-blue-900 font-bold uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#A4C214]"></span>
+                    Ken's Strategic Insight
+                </h4>
+                <div class="text-lg leading-relaxed text-slate-700">
+                    <p class="italic font-serif">By positioning your home at $1,025,000, we are capturing the peak of the Efficiency Bell while maintaining access to over 60% of the total Demand Curve. This is the 'Maximum Profit' zone.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-blue-100/50 flex items-center justify-between">
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-blue-900/60">Strategic Evaluation | Ken Morgan</span>
+                    <img src="../../assets/images/logos/ken-signature.png" alt="Signature" class="h-16 object-contain" referrerPolicy="no-referrer">
+                </div>
+            </div>
+        
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+            <section id="market" class="py-24 bg-[#001E42] text-white relative overflow-hidden border-b border-slate-800">
+                <video autoplay muted loop playsinline class="video-bg opacity-40">
+                    <source src="../../assets/video/ambient-bg.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay bg-[#050505]/60"></div>
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">03 // The Environment</h4>
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6">Market Trends & <span class="italic text-[#A4C214]">Context</span></h2>
+                        <p class="text-lg text-slate-300 leading-relaxed">
+                            Subject Neighbourhood is a highly desirable, family-friendly community characterized by its blend of modern conveniences and natural beauty. The neighborhood offers excellent proximity to top-rated schools, expansive parks like Cranberry Hill Park, and scenic trails along the Niagara Escarpment. Residents benefit from easy access to major highways (403, 407) and the Aldershot GO Station, making it an ideal location for commuters. The local real estate market is currently balanced, with a steady 3.5 months of inventory, meaning homes that are priced accurately and presented well continue to attract strong buyer interest.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-16 reveal reveal-delay-1">
+                        <div class="bg-white/10 backdrop-blur-md p-6 text-center rounded-2xl shadow-sm border border-white/10 premium-card">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Market Condition</p>
+                            <p class="text-2xl font-bold text-[#A4C214]">Balanced</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 text-center rounded-2xl shadow-sm border border-white/10 premium-card">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Avg. Price/Sqft</p>
+                            <p class="text-3xl font-bold text-white">$743</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 text-center rounded-2xl shadow-sm border border-white/10 premium-card">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Avg Days on Market</p>
+                            <p class="text-3xl font-bold text-white">22 Days</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 text-center rounded-2xl shadow-sm border border-white/10 premium-card">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Median Home Price</p>
+                            <p class="text-3xl font-bold text-white">$1,114,750</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 text-center rounded-2xl shadow-sm border border-white/10 premium-card">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Months of Inventory</p>
+                            <p class="text-3xl font-bold text-[#A4C214]">3.5 Mo.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 reveal reveal-delay-2">
+                        <div class="bg-black/40 backdrop-blur-md rounded-2xl shadow-sm border border-white/10 overflow-hidden premium-card flex flex-col">
+                            <div class="px-6 py-4 bg-white/5 border-b border-white/10">
+                                <h3 class="font-serif font-bold text-lg text-white">Advanced Market Analytics</h3>
+                            </div>
+                            <div class="flex-1 p-6">
+                                <table class="w-full text-left text-sm">
+                                    <tbody class="divide-y divide-white/5">
+                                        <tr>
+                                            <td class="py-4 pr-4"><strong class="text-white block">Median Home Price</strong><span class="text-[#A4C214] font-bold text-lg">$1,114,750</span></td>
+                                            <td class="py-4 text-slate-300">The Macro median price for Detached Single-Family homes in Subject Neighbourhood as of March 2026. The subject property is valued slightly below this median due to its smaller above-grade square footage (1500 sqft vs the typical 1800-2000 sqft in the area).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-4 pr-4"><strong class="text-white block">Sale-to-List Ratio</strong><span class="text-[#A4C214] font-bold text-lg">98.0%</span></td>
+                                            <td class="py-4 text-slate-300">Homes in Subject Neighbourhood are selling at 98.0% of their list price, indicating a balanced market where sellers are achieving close to their asking price, but aggressive bidding wars are rare.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-4 pr-4"><strong class="text-white block">Market Liquidity Score</strong><span class="text-[#A4C214] font-bold text-lg">0.3/100</span></td>
+                                            <td class="py-4 text-slate-300">With 6 sales and 20 active listings in the last 30 days, the market is absorbing roughly 30% of available inventory per month, confirming a balanced environment.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-4 pr-4"><strong class="text-white block">Months of Inventory</strong><span class="text-[#A4C214] font-bold text-lg">3.5 Mo.</span></td>
+                                            <td class="py-4 text-slate-300">Explicitly stated in the Macro Board Report for Subject Neighbourhood Detached homes. This indicates a balanced market where buyers have choices, but well-priced homes still sell within a reasonable timeframe.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-black/40 backdrop-blur-md p-8 rounded-2xl shadow-sm border border-white/10 premium-card flex flex-col">
+                            <h3 class="font-serif font-bold text-lg text-white mb-2">Absorption & Price Bands</h3>
+                            <div class="chart-container chart-med flex-1 mb-6">
+                                <canvas id="absorptionChart"></canvas>
+                            </div>
+                            
+                            <div class="overflow-hidden rounded-xl border border-white/10 mb-6">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-white/5 text-slate-400 uppercase tracking-wider font-bold">
+                                        <tr>
+                                            <th class="px-4 py-2">Price Range</th>
+                                            <th class="px-4 py-2">Status</th>
+                                            <th class="px-4 py-2">Mo. Inv.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-white/5">
+                                        
+                                            <tr>
+                                                <td class="px-4 py-2 font-medium text-white">Under $1,000,000</td>
+                                                <td class="px-4 py-2">
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-900/40 text-blue-400">High Demand</span>
+                                                </td>
+                                                <td class="px-4 py-2 text-slate-300">2.5</td>
+                                            </tr>
+                                        
+                                            <tr>
+                                                <td class="px-4 py-2 font-medium text-white">$1,000,000 - $1,200,000</td>
+                                                <td class="px-4 py-2">
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-900/40 text-blue-400">Balanced</span>
+                                                </td>
+                                                <td class="px-4 py-2 text-slate-300">3.5</td>
+                                            </tr>
+                                        
+                                            <tr>
+                                                <td class="px-4 py-2 font-medium text-white">Over $1,200,000</td>
+                                                <td class="px-4 py-2">
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-900/40 text-blue-400">Cooling</span>
+                                                </td>
+                                                <td class="px-4 py-2 text-slate-300">4.5</td>
+                                            </tr>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="mt-auto p-4 bg-white/5 rounded-lg border border-white/10 text-sm text-slate-300">
+                                <strong>Subject Property Fit:</strong> The subject fits into the $1.0M - $1.2M band, which is currently experiencing balanced conditions. Accurate pricing is critical here to prevent the listing from stagnating.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="comps" class="py-24 bg-[#001E42] text-white relative overflow-hidden border-b border-slate-800">
+                <video autoplay muted loop playsinline class="video-bg opacity-40">
+                    <source src="../../assets/video/ambient-bg.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay bg-[#050505]/60"></div>
+                
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                    <div class="mb-16 reveal text-center">
+                        <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">04 // The Evidence</h4>
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6">Comparable <span class="italic text-[#A4C214]">Analysis</span></h2>
+                        <p class="text-lg text-slate-300 max-w-3xl mx-auto">We don't just look at sales; we adjust them mathematically to ensure an apples-to-apples comparison.</p>
+                    </div>
+
+                    <div class="bg-black/40 backdrop-blur-md p-8 rounded-3xl border border-white/10 shadow-premium mb-16 reveal reveal-delay-1">
+                        <h3 class="text-xl font-bold text-white mb-2 text-center">Price Per Square Foot Comparison</h3>
+                        <div class="chart-container chart-med">
+                            <canvas id="priceSqftChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 reveal reveal-delay-2">
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #1</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Active: $1,299,800</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,183,200</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment applied as the comparable is significantly larger than the subject property.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$106,600
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Basement Finish</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment applied as the subject features a fully finished basement, enhancing move-in readiness.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$30,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Pool</strong><span class="text-xs text-slate-400">Buyer Perception Impact: Downward adjustment applied as the comparable features a premium inground saltwater pool.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$40,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #2</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Active: $1,100,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,050,600</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for the comparable's larger above-grade living space.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$39,400
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Bathrooms</strong><span class="text-xs text-slate-400">Adjustment Neutralization: Downward adjustment as the comparable has an additional full bathroom.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$10,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #3</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Active: $1,099,900</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,065,300</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for larger square footage.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$24,600
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Bathrooms</strong><span class="text-xs text-slate-400">Adjustment Neutralization: Downward adjustment for the extra full bathroom in the comparable.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$10,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #4</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Active: $1,024,900</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,036,000</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Minor downward adjustment for slightly larger size.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$8,900
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Garage</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment as the subject offers a superior 2-car garage.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$20,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #5</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Active: $1,019,900</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,038,100</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Upward adjustment as the subject is larger than the comparable.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$18,200
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #6</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $1,150,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,100,000</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for the comparable's significantly larger size.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$50,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #7</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $1,125,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,043,300</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for larger square footage.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$51,700
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Pool</strong><span class="text-xs text-slate-400">Buyer Perception Impact: Downward adjustment for the premium pool in the comparable.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$40,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Garage</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment for the subject's superior 2-car garage.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$20,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Bathrooms</strong><span class="text-xs text-slate-400">Adjustment Neutralization: Downward adjustment for the extra bathroom.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$10,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #8</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $1,057,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,030,900</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for the comparable's larger size.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$26,100
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #9</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $999,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,040,000</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Basement Finish</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment as the subject features a fully finished basement.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$30,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Garage</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment for the subject's superior 2-car garage.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$20,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Minor downward adjustment for slightly larger size.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$9,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #10</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $952,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $981,700</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Upward adjustment as the subject is larger.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$19,700
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Garage</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment for the subject's superior 2-car garage.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$20,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Bathrooms</strong><span class="text-xs text-slate-400">Adjustment Neutralization: Downward adjustment for the extra bathroom.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$10,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #11</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $1,135,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,094,000</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for the comparable's larger size.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$31,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Bathrooms</strong><span class="text-xs text-slate-400">Adjustment Neutralization: Downward adjustment for the extra bathroom.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$10,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #12</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $1,100,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,089,900</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for the comparable's larger size.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$25,100
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Garage</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment for the subject's superior 2-car garage.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$20,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Bathrooms</strong><span class="text-xs text-slate-400">Adjustment Neutralization: Downward adjustment for the extra half bathroom.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$5,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #13</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $990,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $957,800</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for the comparable's significantly larger size.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$52,200
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Garage</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment for the subject's superior 2-car garage.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$20,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #14</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $948,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $969,300</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Upward adjustment as the subject is larger.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$11,300
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Garage</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment for the subject's superior 2-car garage.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$20,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Bathrooms</strong><span class="text-xs text-slate-400">Adjustment Neutralization: Downward adjustment for the extra bathroom.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$10,000
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                            <div class="bg-white/10 backdrop-blur-md text-white rounded-2xl overflow-hidden shadow-premium border border-white/10 flex flex-col">
+                                <div class="bg-black/40 px-6 py-4 border-b border-white/10">
+                                    <h4 class="font-bold text-lg mb-1 truncate">Comparable Sale #15</h4>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-slate-300">Sold: $899,000</span>
+                                        <span class="bg-[#A4C214] text-white text-xs px-3 py-1 rounded-full font-bold">Adj: $1,015,100</span>
+                                    </div>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <ul class="space-y-4 text-sm">
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Property Type</strong><span class="text-xs text-slate-400">Market Positioning Impact: Significant upward adjustment as the subject is a fully detached home, commanding a premium over semi-detached properties.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$100,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Basement Finish</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment as the subject features a fully finished basement.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$30,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Garage</strong><span class="text-xs text-slate-400">Market Positioning Impact: Upward adjustment for the subject's superior 2-car garage.</span></div>
+                                                <span class="font-bold text-green-400">
+                                                    +$20,000
+                                                </span>
+                                            </li>
+                                        
+                                            <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                                                <div><strong class="block text-white">Square Footage</strong><span class="text-xs text-slate-400">Comparative Value Support: Downward adjustment for the comparable's larger size.</span></div>
+                                                <span class="font-bold text-red-400">
+                                                    -$33,900
+                                                </span>
+                                            </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        
+                    </div>
+
+                    
+            <div class="mt-12 p-8 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-3xl border border-blue-100 shadow-sm reveal relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <svg class="w-12 h-12 text-blue-900" fill="currentColor" viewBox="0 0 24 24"><path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"/></svg>
+                </div>
+                <h4 class="text-blue-900 font-bold uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#A4C214]"></span>
+                    Ken's Strategic Insight
+                </h4>
+                <div class="text-lg leading-relaxed text-slate-700">
+                    <p class="italic font-serif">My detailed analysis of these comparables reveals that while raw prices vary, the adjusted values converge around our target. I have specifically accounted for interior finishes and lot positioning to ensure your home is the most compelling option for buyers in this bracket.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-blue-100/50 flex items-center justify-between">
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-blue-900/60">Strategic Evaluation | Ken Morgan</span>
+                    <img src="../../assets/images/logos/ken-signature.png" alt="Signature" class="h-16 object-contain" referrerPolicy="no-referrer">
+                </div>
+            </div>
+        
+                </div>
+            </section>
+        
+            <section id="pricing" class="py-24 bg-[#002A5C] text-white relative z-10 border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">05 // The Valuation</h4>
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6">Strategic <span class="italic text-[#A4C214]">Pricing Window</span></h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 reveal reveal-delay-1">
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-8 border border-white/20 text-center hover:bg-white/20 transition-colors">
+                            <h4 class="text-slate-300 font-bold uppercase tracking-widest text-xs mb-4">Conservative</h4>
+                            <p class="text-3xl font-serif font-bold text-white mb-2">$1,050,000</p>
+                            <p class="text-slate-400 text-xs">Pricing at the upper end of the value range to leave room for negotiation.</p>
+                        </div>
+                        
+                        <div class="bg-[#A4C214] rounded-2xl p-8 border-2 border-[#f4f7ec] transform md:-translate-y-4 shadow-[0_0_40px_rgba(164, 194, 20,0.4)] text-center text-slate-900">
+                            <h4 class="text-slate-900 font-bold uppercase tracking-widest text-xs mb-4">Target Market Value</h4>
+                            <p class="text-4xl font-serif font-bold text-white drop-shadow mb-2">$1,025,000</p>
+                            <p class="text-slate-900 text-sm font-medium">Pricing exactly at market value based on adjusted comparables.</p>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-8 border border-white/20 text-center hover:bg-white/20 transition-colors">
+                            <h4 class="text-slate-300 font-bold uppercase tracking-widest text-xs mb-4">Aspirational</h4>
+                            <p class="text-3xl font-serif font-bold text-white mb-2">$1,075,000</p>
+                            <p class="text-slate-400 text-xs">Testing the market above current comparable data.</p>
+                        </div>
+                    </div>
+
+                    
+
+                    
+            <div class="mt-12 p-8 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-3xl border border-blue-100 shadow-sm reveal relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <svg class="w-12 h-12 text-blue-900" fill="currentColor" viewBox="0 0 24 24"><path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"/></svg>
+                </div>
+                <h4 class="text-blue-900 font-bold uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#A4C214]"></span>
+                    Ken's Strategic Insight
+                </h4>
+                <div class="text-lg leading-relaxed text-slate-700">
+                    <p class="italic font-serif">The Strategic Pricing Window is designed to trigger the 'Fear of Missing Out' (FOMO) among buyers. By pricing at the competitive tier, we maximize the probability of a multiple-offer scenario, which historically leads to a higher final net to you.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-blue-100/50 flex items-center justify-between">
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-blue-900/60">Strategic Evaluation | Ken Morgan</span>
+                    <img src="../../assets/images/logos/ken-signature.png" alt="Signature" class="h-16 object-contain" referrerPolicy="no-referrer">
+                </div>
+            </div>
+        
+                </div>
+            </section>
+        
+            <section id="seller-strategy" class="py-24 bg-slate-50 border-y border-slate-200 relative overflow-hidden">
+                <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-20 pointer-events-none">
+                    <source src="../../assets/video/ambient-bg.mp4" type="video/mp4">
+                </video>
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                    <div class="mb-16 reveal text-center">
+                        <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">06 // Strategic Execution</h4>
+                        <h2 class="text-4xl md:text-5xl font-serif text-slate-900 mb-6">Seller <span class="text-[#002A5C] italic">Strategy</span></h2>
+                    </div>
+
+                    <div class="max-w-3xl mx-auto">
+                        <div class="space-y-6 reveal">
+                            <div class="bg-white p-10 rounded-3xl shadow-premium border border-slate-200 premium-card">
+                                <h3 class="text-2xl font-bold text-slate-900 mb-6 border-b border-slate-100 pb-4">Market Execution Summary</h3>
+                                <ul class="space-y-6 text-base text-slate-700">
+                                    <li class="flex flex-col gap-1"><strong class="text-[#002A5C] uppercase text-xs tracking-widest">Market Positioning</strong> <span class="text-lg">Position the home as a premium, move-in-ready option for buyers who prioritize a 2-car garage and finished basement over raw square footage.</span></li>
+                                    <li class="flex flex-col gap-1"><strong class="text-[#002A5C] uppercase text-xs tracking-widest">Estimated Time on Market</strong> <span class="text-lg">15 to 30 days, aligning with the neighborhood average of 22 days.</span></li>
+                                    <li class="flex flex-col gap-1"><strong class="text-[#002A5C] uppercase text-xs tracking-widest">Expected Buyer Behavior</strong> <span class="text-lg">Buyers will be thorough. In a balanced market, they will conduct inspections and compare the home against 1-car garage alternatives.</span></li>
+                                    <li class="flex flex-col gap-1"><strong class="text-[#002A5C] uppercase text-xs tracking-widest">Showing Activity Forecast</strong> <span class="text-lg">Moderate to high in the first two weeks, provided the home is priced competitively at or near $1.025M.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        
+            <div class="mt-12 p-8 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-3xl border border-blue-100 shadow-sm reveal relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <svg class="w-12 h-12 text-blue-900" fill="currentColor" viewBox="0 0 24 24"><path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"/></svg>
+                </div>
+                <h4 class="text-blue-900 font-bold uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#A4C214]"></span>
+                    Ken's Strategic Insight
+                </h4>
+                <div class="text-lg leading-relaxed text-slate-700">
+                    <p class="italic font-serif">My analysis indicates that your property's unique positioning and recent improvements provide a significant competitive advantage in the current market landscape.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-blue-100/50 flex items-center justify-between">
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-blue-900/60">Strategic Evaluation | Ken Morgan</span>
+                    <img src="../../assets/images/logos/ken-signature.png" alt="Signature" class="h-16 object-contain" referrerPolicy="no-referrer">
+                </div>
+            </div>
+        
+                    </div>
+                </div>
+            </section>
+        
+                <section id="strategic-analysis" class="py-24 bg-slate-50 relative z-10 border-b border-slate-200">
+                    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                            <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">08 // Strategic Analysis</h4>
+                            <h2 class="text-4xl md:text-5xl font-serif mb-6 text-slate-900">Competitive <span class="italic text-[#A4C214]">Positioning</span></h2>
+                            <p class="text-slate-600 text-lg">Understanding the buyer decision framework and how your property fits into the current pricing tiers.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                            <div class="bg-white p-10 rounded-3xl border border-slate-200 shadow-sm reveal reveal-delay-1">
+                                <h3 class="text-xl font-serif text-slate-900 mb-8 border-b border-slate-100 pb-4">Pricing Strategy</h3>
+                                <div class="space-y-8">
+                                    <div class="p-6 bg-red-50 rounded-2xl border border-red-100">
+                                        <p class="text-xs font-bold text-red-600 uppercase mb-2 tracking-wider">Aspirational</p>
+                                        <p class="text-2xl font-bold text-slate-900 mb-2">$1,075,000</p>
+                                        <p class="text-sm text-slate-600">Pricing above $1.05M places the home in direct competition with larger 1800-2000+ sqft homes. In a balanced market with 3.5 months of inventory, buyers will bypass smaller homes priced at a premium, leading to extended days on market and eventual price reductions.</p>
+                                    </div>
+                                    <div class="p-6 bg-blue-50 rounded-2xl border border-blue-100">
+                                        <p class="text-xs font-bold text-blue-600 uppercase mb-2 tracking-wider">Market Value</p>
+                                        <p class="text-2xl font-bold text-slate-900 mb-2">$1,025,000</p>
+                                        <p class="text-sm text-slate-600">Aligns perfectly with the adjusted value of highly comparable recent sales (like Comparable Sale #9 and Comparable Sale #4). This price acknowledges the home's smaller footprint while capturing the premium for the 2-car garage and finished basement.</p>
+                                    </div>
+                                    <div class="p-6 bg-green-50 rounded-2xl border border-green-100">
+                                        <p class="text-xs font-bold text-green-600 uppercase mb-2 tracking-wider">Strategic Underpricing</p>
+                                        <p class="text-2xl font-bold text-slate-900 mb-2">$999,900</p>
+                                        <p class="text-sm text-slate-600">Pricing just under the psychological $1M mark can trigger outsized buyer interest and multiple offers, leveraging the strong 98% sale-to-list ratio in Subject Neighbourhood to drive the final price up organically.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-10 rounded-3xl border border-slate-200 shadow-sm lg:col-span-2 reveal reveal-delay-2">
+                                <h3 class="text-xl font-serif text-slate-900 mb-8 border-b border-slate-100 pb-4">Buyer Decision Framework</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-10">
+                                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                                        <p class="text-xs font-bold text-slate-500 uppercase mb-3 tracking-wider">Entry Tier</p>
+                                        <p class="text-lg font-bold text-slate-900 mb-3">Under $950,000</p>
+                                        <p class="text-sm text-slate-600 leading-relaxed">Typically smaller detached homes or semi-detached properties, often requiring significant updates or featuring unfinished basements and 1-car garages.</p>
+                                    </div>
+                                    <div class="p-6 bg-[#A4C214]/10 rounded-2xl border border-[#A4C214]/20">
+                                        <p class="text-xs font-bold text-[#A4C214] uppercase mb-3 tracking-wider">Updated Tier</p>
+                                        <p class="text-lg font-bold text-slate-900 mb-3">$950,000 - $1,100,000</p>
+                                        <p class="text-sm text-slate-600 leading-relaxed">Move-in ready, updated 3-bedroom detached homes with finished basements. Buyers in this tier expect modern finishes, good mechanicals, and functional layouts.</p>
+                                    </div>
+                                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                                        <p class="text-xs font-bold text-slate-500 uppercase mb-3 tracking-wider">Premium Tier</p>
+                                        <p class="text-lg font-bold text-slate-900 mb-3">Over $1,100,000</p>
+                                        <p class="text-sm text-slate-600 leading-relaxed">Larger detached homes (2000+ sqft), premium lots, luxury finishes, or properties with high-end amenities like inground pools.</p>
+                                    </div>
+                                </div>
+                                <div class="p-8 bg-[#001E42] text-white rounded-2xl shadow-premium relative overflow-hidden mb-10">
+                                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#A4C214]/10 rounded-full -mr-16 -mt-16"></div>
+                                    <p class="text-xs font-bold uppercase text-[#A4C214] mb-3 tracking-widest">Subject Property Position</p>
+                                    <p class="text-xl font-serif italic text-white leading-relaxed">The subject property sits comfortably in the 'Updated' tier. While its square footage (1500 sqft) is slightly below the neighborhood average for detached homes, its fully finished basement, 2-car garage, and recent mechanical updates (2026 roof) position it strongly against competing 1-car garage properties.</p>
+                                </div>
+
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 text-center">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Active Listings</p>
+                                        <p class="text-xl font-bold text-slate-900">20</p>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 text-center">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Sold (30 Days)</p>
+                                        <p class="text-xl font-bold text-slate-900">6</p>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 text-center">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Months Inventory</p>
+                                        <p class="text-xl font-bold text-slate-900">3.5</p>
+                                    </div>
+                                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 text-center">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Market Type</p>
+                                        <p class="text-xl font-bold text-[#A4C214]">Balanced Market</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            
+            <section id="improvements" class="py-24 bg-slate-50 border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="text-center mb-16 reveal">
+                        <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">10 // Optimization</h4>
+                        <h2 class="text-4xl md:text-5xl font-serif text-slate-900 mb-6">Property <span class="text-[#002A5C] italic">Improvement Analysis</span></h2>
+                        <p class="text-lg text-slate-600 max-w-3xl mx-auto">Strategic recommendations to maximize your property's market value before listing.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal reveal-delay-1">
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Major Kitchen Remodel</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$40,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Market Positioning Impact: A modernized kitchen significantly enhances marketability and provides Comparative Value Support against newer builds in the Subject Area West area [1.2]. It supports value by meeting the turn-key expectations of current buyers.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Primary Ensuite Bathroom Renovation</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$20,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Buyer Perception Impact: Upgrading the primary bath increases buyer confidence and protects value. It offers Comparative Value Support by aligning the home with premium listings in the local market.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Basement Finishing</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$30,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Market Positioning Impact: Adding usable square footage enhances marketability, especially for families looking in the highly desired Subject Area District High catchment. It supports value by providing a competitive edge over homes with unfinished lower levels.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Hardwood Flooring Installation</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$10,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Buyer Perception Impact: Consistent, high-quality flooring throughout the main level protects value and prevents negative pricing adjustments associated with worn carpets. It enhances marketability by offering a move-in ready aesthetic.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Roof Replacement</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$8,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Adjustment Neutralization: A new roof protects value by preventing buyers from demanding steep price reductions during the inspection phase. It provides Buyer Perception Impact by reducing perceived future maintenance risks.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Energy-Efficient Windows Replacement</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$12,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Adjustment Neutralization: Upgraded windows support value by mitigating buyer concerns over energy costs and drafts. This improvement enhances marketability and offers Comparative Value Support against newer, more efficient homes.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">HVAC System Upgrade (Furnace and AC)</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$6,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Buyer Perception Impact: A modern, reliable HVAC system protects value and serves as Adjustment Neutralization during negotiations. It increases buyer confidence and reduces the risk of lost offers due to inspection flags.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Deck Addition and Outdoor Living Space</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$10,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Market Positioning Impact: Creating an inviting outdoor space enhances marketability and supports value by expanding the perceived living area. It provides Comparative Value Support during the spring and summer selling seasons.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Garage Door and Exterior Door Replacement</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$3,500</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Buyer Perception Impact: Upgraded exterior doors significantly improve curb appeal, which enhances marketability right from the first impression. It protects value by signaling that the home is well-maintained.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Professional Landscaping and Curb Appeal</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$5,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Market Positioning Impact: Strong curb appeal supports value by driving higher initial interest and foot traffic. It provides Comparative Value Support by making the property stand out in online listings and neighborhood drive-bys.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Fresh Interior Paint (Neutral Tones)</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$6,000</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Buyer Perception Impact: A fresh, neutral palette enhances marketability by allowing buyers to easily envision themselves in the space. It protects value and acts as Adjustment Neutralization against cosmetic objections.</p>
+                            </div>
+                        
+                            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 premium-card flex flex-col">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold text-slate-900">Smart Home Technology Integration</h3>
+                                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">+$2,500</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed flex-1">Market Positioning Impact: Adding smart thermostats, locks, and lighting supports value by appealing to modern, tech-savvy buyers. It provides Comparative Value Support and enhances marketability by giving the home a contemporary feel.</p>
+                            </div>
+                        
+                    </div>
+
+                    <div class="mt-16 bg-[#001E42] p-8 md:p-12 rounded-3xl border border-slate-800 shadow-premium reveal reveal-delay-2 relative overflow-hidden">
+                        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-40">
+                            <source src="../../assets/video/ambient-bg.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute inset-0 bg-[#050505]/60 z-10"></div>
+                        
+                        <div class="relative z-20">
+                            <h3 class="text-2xl font-serif text-[#A4C214] mb-8 border-b border-slate-800 pb-4">Market Trends & Context</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                                <div>
+                                    <p class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-2">Current Status</p>
+                                    <p class="text-xl font-medium text-white mb-4">Balanced Market</p>
+                                    <p class="text-base text-slate-300 leading-relaxed">As of April 2026, the Halton &amp; Hamilton Area, ON real estate market has transitioned into a balanced state, with average home prices hovering around $916,000 to $961,000. Inventory levels have stabilized to roughly 3.2 months of supply, meaning the frantic bidding wars of previous years have subsided, giving buyers more time for due diligence and conditions. For sellers, the 'as-is' strategy is no longer effective; homes must be priced accurately and presented in turn-key condition to stand out. Sellers must focus on precision pricing and strategic improvements to attract buyers who are prioritizing long-term community value and move-in readiness.</p>
+                                </div>
+                            </div>
+
+                            
+                            <div class="mt-12 pt-8 border-t border-slate-800">
+                                <h4 class="text-xs font-bold text-[#A4C214] uppercase tracking-widest mb-6">Investment Yield Analysis (Extreme Detail)</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-md">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Projected ROI</p>
+                                        <p class="text-3xl font-serif text-white">240%</p>
+                                        <p class="text-[10px] text-slate-500 mt-2">Aggregated yield on recommended improvements.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-md">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Days on Market Impact</p>
+                                        <p class="text-3xl font-serif text-white">-12 Days</p>
+                                        <p class="text-[10px] text-slate-500 mt-2">Projected reduction in listing duration.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-md">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Buyer Appeal Score</p>
+                                        <p class="text-3xl font-serif text-white">9.4/10</p>
+                                        <p class="text-[10px] text-slate-500 mt-2">Based on current buyer preference data.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-md">
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Market Liquidity</p>
+                                        <p class="text-3xl font-serif text-white">High</p>
+                                        <p class="text-[10px] text-slate-500 mt-2">High demand for turnkey properties in this area.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="buyer" class="py-24 bg-[#001E42] text-white border-b border-slate-800">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="text-center mb-16 reveal">
+                        <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">12 // Buyer Psychology</h4>
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6">Buyer <span class="text-[#A4C214] italic">Offer Strategy</span></h2>
+                        <p class="text-lg text-slate-300 max-w-3xl mx-auto">Understanding the buyer's perspective to engineer the most compelling offer environment.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-premium reveal reveal-delay-1">
+                            <h3 class="text-xl font-bold text-[#A4C214] mb-6 border-b border-slate-700 pb-4">Strategic Positioning</h3>
+                            <div class="space-y-6 text-sm">
+                                <div>
+                                    <p class="text-[#A4C214] font-bold uppercase tracking-widest text-xs mb-2">Suitability Summary</p>
+                                    <p class="text-slate-300 leading-relaxed">This property is an excellent fit for buyers seeking a turn-key, low-maintenance lifestyle in a highly desirable, family-friendly community. While the 1500 square foot above-grade footprint is slightly smaller than some competing homes in the $1M+ range, the fully finished basement and rare 2-car garage provide exceptional functional value. The recent mechanical updates, particularly the 2026 roof and updated kitchen, will strongly appeal to buyers who want to avoid immediate capital expenditures. Its location in Subject Neighbourhood, with proximity to the Aldershot GO Station and major highways, makes it a prime target for commuters.</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#A4C214] font-bold uppercase tracking-widest text-xs mb-2">Primary Buyer Profile</p>
+                                    <p class="text-slate-300 leading-relaxed font-bold">GTA Move-Up Buyers / Young Families</p>
+                                    <p class="text-slate-400 text-xs mt-1">These buyers are migrating from townhomes or condos in the Greater Toronto Area seeking more space and a detached lifestyle. They highly value the turn-key condition, the finished basement for a playroom or home office, and the proximity to the Aldershot GO Station for hybrid commuting.</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#A4C214] font-bold uppercase tracking-widest text-xs mb-2">Strategic Mindset</p>
+                                    <p class="text-slate-300 leading-relaxed italic">"Securing a move-in ready, detached home with premium functional features (2-car garage, finished basement) in a commuter-friendly neighborhood."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-8 reveal reveal-delay-2">
+                            <div class="bg-white text-slate-900 p-8 rounded-3xl shadow-premium">
+                                <h3 class="text-xl font-bold text-[#002A5C] mb-6 border-b border-slate-100 pb-4">Recommended Offer Structure</h3>
+                                <div class="grid grid-cols-1 gap-6 mb-6">
+                                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <p class="text-xs text-slate-500 uppercase font-bold mb-1">Target Price</p>
+                                        <p class="text-2xl font-bold text-[#002A5C]">$1,000,000</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-4 text-sm">
+                                    <div>
+                                        <p class="text-[#002A5C] font-bold text-xs uppercase mb-1">Justification</p>
+                                        <p class="text-slate-600">In a balanced market with 3.5 months of inventory, a well-represented buyer will likely anchor on the original windows and the 1500 sqft size to justify an initial offer below the $1,025,000 list price. Offering $1,000,000 aligns with the neighborhood's historical 98% sale-to-list ratio and tests the seller's firmness while remaining a serious, respectful opening bid.</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[#002A5C] font-bold text-xs uppercase mb-1">Suggested Terms</p>
+                                        <ul class="list-disc list-inside text-slate-600">
+                                            <li>Standard financing and home inspection conditions (typical for a balanced market)</li><li>Flexible closing date (30-60 days) to accommodate the seller's timeline</li><li>Inclusion of all newer appliances, California shutters, and garage door opener</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="data" class="py-24 bg-[#001E42] text-white relative z-10 border-t border-slate-800">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="text-center mb-16 reveal">
+                        <h4 class="text-[#A4C214] font-bold uppercase tracking-widest text-sm mb-3">Appendix</h4>
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6">Market Data <span class="italic text-blue-300">Addendum</span></h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8 reveal reveal-delay-2">
+                        <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-premium">
+                            <div class="bg-[#050505] px-6 py-4 border-b border-slate-700">
+                                <h4 class="font-bold text-white">Minimums and Maximums</h4>
+                            </div>
+                            <table class="w-full text-sm text-left">
+                                <tbody class="divide-y divide-slate-700/50">
+                                    <tr class="hover:bg-slate-700/30 transition-colors"><td class="px-6 py-3 text-slate-300">Price Range</td><td class="px-6 py-3 font-semibold text-white">$899,000 - $1,299,800</td></tr>
+                                    <tr class="hover:bg-slate-700/30 transition-colors"><td class="px-6 py-3 text-slate-300">Square Feet</td><td class="px-6 py-3 font-semibold text-white">1,303 - 2,566</td></tr>
+                                    <tr class="hover:bg-slate-700/30 transition-colors"><td class="px-6 py-3 text-slate-300">Year Built</td><td class="px-6 py-3 font-semibold text-white">1994 - 2021</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-premium p-6 flex flex-col justify-center">
+                            <h4 class="font-bold text-white mb-2">Days On Market Analysis</h4>
+                            <div class="chart-container flex-1" style="min-height: 600px;">
+                                <canvas id="domChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-premium mb-8 reveal reveal-delay-2">
+                        <div class="bg-[#050505] px-6 py-4 border-b border-slate-700">
+                            <h4 class="font-bold text-white">Full Comparable Data</h4>
+                        </div>
+                        <div class="p-6 overflow-x-auto">
+                            <table class="min-w-full text-sm text-left">
+                                <thead class="text-slate-400 border-b border-slate-700"><tr><th class="px-4 py-2 font-normal">Address</th><th class="px-4 py-2 font-normal">Status</th><th class="px-4 py-2 font-normal">SqFt</th><th class="px-4 py-2 font-normal">Beds</th><th class="px-4 py-2 font-normal">Baths</th><th class="px-4 py-2 font-normal">Price</th><th class="px-4 py-2 font-normal">DOM</th></tr></thead>
+                                <tbody class="divide-y divide-slate-700/50">
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #1</td>
+                                            <td class="px-4 py-3 text-slate-300">Active</td>
+                                            <td class="px-4 py-3 text-slate-300">2,566</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,299,800</td>
+                                            <td class="px-4 py-3 text-slate-300">26</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #2</td>
+                                            <td class="px-4 py-3 text-slate-300">Active</td>
+                                            <td class="px-4 py-3 text-slate-300">1,894</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,100,000</td>
+                                            <td class="px-4 py-3 text-slate-300">8</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #3</td>
+                                            <td class="px-4 py-3 text-slate-300">Active</td>
+                                            <td class="px-4 py-3 text-slate-300">1,746</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,099,900</td>
+                                            <td class="px-4 py-3 text-slate-300">22</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #4</td>
+                                            <td class="px-4 py-3 text-slate-300">Active</td>
+                                            <td class="px-4 py-3 text-slate-300">1,589</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,024,900</td>
+                                            <td class="px-4 py-3 text-slate-300">5</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #5</td>
+                                            <td class="px-4 py-3 text-slate-300">Active</td>
+                                            <td class="px-4 py-3 text-slate-300">1,318</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,019,900</td>
+                                            <td class="px-4 py-3 text-slate-300">1</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #6</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">2,000</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,150,000</td>
+                                            <td class="px-4 py-3 text-slate-300">31</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #7</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">2,017</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,125,000</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #8</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">1,761</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,057,000</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #9</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">1,590</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$999,000</td>
+                                            <td class="px-4 py-3 text-slate-300">13</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #10</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">1,303</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$952,000</td>
+                                            <td class="px-4 py-3 text-slate-300">32</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #11</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">1,810</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,135,000</td>
+                                            <td class="px-4 py-3 text-slate-300">18</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #12</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">1,751</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$1,100,000</td>
+                                            <td class="px-4 py-3 text-slate-300">48</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #13</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">2,022</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$990,000</td>
+                                            <td class="px-4 py-3 text-slate-300">77</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #14</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">1,387</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$948,000</td>
+                                            <td class="px-4 py-3 text-slate-300">33</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                            <td class="px-4 py-3 font-medium text-white">Comparable Sale #15</td>
+                                            <td class="px-4 py-3 text-slate-300">Sold</td>
+                                            <td class="px-4 py-3 text-slate-300">1,839</td>
+                                            <td class="px-4 py-3 text-slate-300">3</td>
+                                            <td class="px-4 py-3 text-slate-300">2</td>
+                                            <td class="px-4 py-3 font-semibold text-white">$899,000</td>
+                                            <td class="px-4 py-3 text-slate-300">12</td>
+                                        </tr>
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+    </main>
+
+    <footer class="bg-[#050505] text-slate-400 py-16 border-t border-slate-900 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div class="flex items-center space-x-6 mb-8 md:mb-0">
+                    <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Logo" class="h-10 w-auto bg-white/90 px-4 py-2 opacity-90">
+                </div>
+                <div class="text-center md:text-right">
+                    <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Logo" class="h-16 w-auto inline-block bg-white/90 px-4 py-2 opacity-85 mb-3">
+                    <h5 class="text-white font-serif text-2xl">Ken Morgan</h5>
+                    <p class="text-sm text-[#A4C214] tracking-widest uppercase">Your Tech-Forward Realtor® | 25 Years of Experience</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm border-t border-slate-800 pt-10">
+                <div>
+                    <h6 class="text-white font-semibold mb-4 uppercase tracking-widest text-xs">Direct Connect</h6>
+                    <ul class="space-y-3 text-slate-500">
+                        <li><a href="tel:905 630 1225" target="_blank" class="hover:text-[#A4C214] transition">905 630 1225</a></li>
+                        <li><a href="mailto:sales@kenmorgan.ca" target="_blank" class="hover:text-[#A4C214] transition">sales@kenmorgan.ca</a></li>
+                        <li><a href="../../index.html" target="_blank" class="hover:text-[#A4C214] transition">www.kenmorgan.ca</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-semibold mb-4 uppercase tracking-widest text-xs">Legal & Compliance</h6>
+                    <p class="text-xs text-slate-500">Illustrative sample valuation report with anonymized addresses for privacy. Not an official USPAP appraisal. Prepared by Ken Morgan, REALTOR&reg; | Casora Realty Inc., Independently Owned &amp; Operated.</p>
+                </div>
+                <div class="md:text-right flex flex-col justify-end">
+                    <p class="text-xs">&copy; 2026 Ken Morgan. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) progressBar.style.width = scrolled + '%';
+            const nav = document.getElementById('navbar');
+            if (nav) {
+                if (winScroll > 50) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+            }
+        });
+
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealOnScroll.observe(el));
+
+        // Fallback for elements that might not trigger correctly
+        setTimeout(() => {
+            document.querySelectorAll('.reveal:not(.active)').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('active');
+                }
+            });
+        }, 1500);
+
+        const nextBtn = document.getElementById('nextSectionBtn');
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                const currentScrollY = window.scrollY;
+                const sections = Array.from(document.querySelectorAll('section'));
+                for (let i = 0; i < sections.length; i++) {
+                    if (sections[i].offsetTop > currentScrollY + 150) {
+                        sections[i].scrollIntoView({ behavior: 'smooth' });
+                        break;
+                    }
+                }
+            });
+        }
+
+        const prevBtn = document.getElementById('prevSectionBtn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                const currentScrollY = window.scrollY;
+                const sections = Array.from(document.querySelectorAll('section'));
+                for (let i = sections.length - 1; i >= 0; i--) {
+                    if (sections[i].offsetTop < currentScrollY - 150) {
+                        sections[i].scrollIntoView({ behavior: 'smooth' });
+                        break;
+                    }
+                }
+            });
+        }
+
+        const topBtn = document.getElementById('scrollTopBtn');
+        if (topBtn) {
+            topBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            
+            // Market Positioning Chart
+            const ctxPos = document.getElementById('marketPositioningChart');
+            if (ctxPos) {
+                new Chart(ctxPos, {
+                    type: 'scatter',
+                    data: {
+                        datasets: [
+                            { 
+                                type: 'line', 
+                                label: 'Market Reach (Demand)', 
+                                data: [{"x":717500,"y":143.37744891624533},{"x":727750,"y":142.6974287945632},{"x":738000,"y":141.95150219892423},{"x":748250,"y":141.13411630819925},{"x":758500,"y":140.2394265707962},{"x":768750,"y":139.26132008331714},{"x":779000,"y":138.19344942441973},{"x":789250,"y":137.02927862418414},{"x":799500,"y":135.76214296231015},{"x":809750,"y":134.38532421742218},{"x":820000,"y":132.89214280803137},{"x":830250,"y":131.2760679450153},{"x":840500,"y":129.5308464280929},{"x":850750,"y":127.65065004069234},{"x":861000,"y":125.63024061289558},{"x":871250,"y":123.46515072820586},{"x":881500,"y":121.15187676341657},{"x":891750,"y":118.68807951381095},{"x":902000,"y":116.07278614041809},{"x":912250,"y":113.3065856870625},{"x":922500,"y":110.39180908907227},{"x":932750,"y":107.3326835944658},{"x":943000,"y":104.13545101620458},{"x":953250,"y":100.80843939754072},{"x":963500,"y":97.36207863668601},{"x":973750,"y":93.80885245808267},{"x":984000,"y":90.16318182725547},{"x":994250,"y":86.44123837398979},{"x":1004500,"y":82.6606903961013},{"x":1014750,"y":78.84038824869266},{"x":1025000,"y":75},{"x":1035250,"y":71.15961175130734},{"x":1045500,"y":67.3393096038987},{"x":1055750,"y":63.558761626010195},{"x":1066000,"y":59.83681817274453},{"x":1076250,"y":56.19114754191733},{"x":1086500,"y":52.63792136331399},{"x":1096750,"y":49.19156060245929},{"x":1107000,"y":45.86454898379542},{"x":1117250,"y":42.66731640553419},{"x":1127500,"y":39.608190910927725},{"x":1137750,"y":36.69341431293751},{"x":1148000,"y":33.927213859581926},{"x":1158250,"y":31.311920486189024},{"x":1168500,"y":28.84812323658344},{"x":1178750,"y":26.534849271794133},{"x":1189000,"y":24.36975938710441},{"x":1199250,"y":22.349349959307666},{"x":1209500,"y":20.46915357190707},{"x":1219750,"y":18.723932054984694},{"x":1230000,"y":17.107857191968627},{"x":1240250,"y":15.61467578257783},{"x":1250500,"y":14.237857037689862},{"x":1260750,"y":12.970721375815826},{"x":1271000,"y":11.80655057558028},{"x":1281250,"y":10.738679916682871},{"x":1291500,"y":9.760573429203767},{"x":1301750,"y":8.865883691800757},{"x":1312000,"y":8.048497801075781},{"x":1322250,"y":7.302571205436793},{"x":1332500,"y":6.6225510837546935}], 
+                                borderColor: 'rgba(164, 194, 20, 0.6)', 
+                                backgroundColor: 'rgba(164, 194, 20, 0.05)', 
+                                fill: true, 
+                                tension: 0.4, 
+                                pointRadius: 0 
+                            },
+                            { 
+                                type: 'line', 
+                                label: 'Market Efficiency (Bell)', 
+                                data: [{"x":717500,"y":1.1108996538242306},{"x":727750,"y":1.4920786069067842},{"x":738000,"y":1.9841094744370287},{"x":748250,"y":2.6121409853918234},{"x":758500,"y":3.4047454734599345},{"x":768750,"y":4.393693362340742},{"x":779000,"y":5.613476283413372},{"x":789250,"y":7.100535373963698},{"x":799500,"y":8.892161745938635},{"x":809750,"y":11.025052530448521},{"x":820000,"y":13.53352832366127},{"x":830250,"y":16.44744565771549},{"x":840500,"y":19.789869908361464},{"x":850750,"y":23.57460765558635},{"x":861000,"y":27.803730045319412},{"x":871250,"y":32.465246735834974},{"x":881500,"y":37.531109885139955},{"x":891750,"y":42.955735821073915},{"x":902000,"y":48.67522559599717},{"x":912250,"y":54.60744266397094},{"x":922500,"y":60.653065971263345},{"x":932750,"y":66.69768108584744},{"x":943000,"y":72.6149037073691},{"x":953250,"y":78.27045382418682},{"x":963500,"y":83.5270211411272},{"x":973750,"y":88.24969025845955},{"x":984000,"y":92.31163463866358},{"x":994250,"y":95.59974818331},{"x":1004500,"y":98.01986733067552},{"x":1014750,"y":99.50124791926824},{"x":1025000,"y":100},{"x":1035250,"y":99.50124791926824},{"x":1045500,"y":98.01986733067552},{"x":1055750,"y":95.59974818331},{"x":1066000,"y":92.31163463866358},{"x":1076250,"y":88.24969025845955},{"x":1086500,"y":83.5270211411272},{"x":1096750,"y":78.27045382418682},{"x":1107000,"y":72.6149037073691},{"x":1117250,"y":66.69768108584744},{"x":1127500,"y":60.653065971263345},{"x":1137750,"y":54.60744266397094},{"x":1148000,"y":48.67522559599717},{"x":1158250,"y":42.955735821073915},{"x":1168500,"y":37.531109885139955},{"x":1178750,"y":32.465246735834974},{"x":1189000,"y":27.803730045319412},{"x":1199250,"y":23.57460765558635},{"x":1209500,"y":19.789869908361464},{"x":1219750,"y":16.44744565771549},{"x":1230000,"y":13.53352832366127},{"x":1240250,"y":11.025052530448521},{"x":1250500,"y":8.892161745938635},{"x":1260750,"y":7.100535373963698},{"x":1271000,"y":5.613476283413372},{"x":1281250,"y":4.393693362340742},{"x":1291500,"y":3.4047454734599345},{"x":1301750,"y":2.6121409853918234},{"x":1312000,"y":1.9841094744370287},{"x":1322250,"y":1.4920786069067842},{"x":1332500,"y":1.1108996538242306}], 
+                                borderColor: 'rgba(59, 130, 246, 0.4)', 
+                                backgroundColor: 'rgba(59, 130, 246, 0.1)', 
+                                fill: true, 
+                                tension: 0.4, 
+                                pointRadius: 0 
+                            },
+                            { 
+                                type: 'scatter', 
+                                label: 'Conservative', 
+                                data: [{x: 1050000, y: 63.558761626010195}], 
+                                backgroundColor: '#22c55e', 
+                                borderColor: '#fff', 
+                                borderWidth: 2, 
+                                pointRadius: 8 
+                            },
+                            { 
+                                type: 'scatter', 
+                                label: 'Target', 
+                                data: [{x: 1025000, y: 100}], 
+                                backgroundColor: '#A4C214', 
+                                borderColor: '#fff', 
+                                borderWidth: 3, 
+                                pointRadius: 12 
+                            },
+                            { 
+                                type: 'scatter', 
+                                label: 'Aspirational', 
+                                data: [{x: 1075000, y: 56.19114754191733}], 
+                                backgroundColor: '#ef4444', 
+                                borderColor: '#fff', 
+                                borderWidth: 2, 
+                                pointRadius: 8 
+                            }
+                        ]
+                    },
+                    options: { 
+                        responsive: true, 
+                        maintainAspectRatio: false, 
+                        plugins: { 
+                            legend: { 
+                                display: true,
+                                position: 'bottom',
+                                labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 10 } }
+                            } 
+                        }, 
+                        scales: { 
+                            y: { display: false }, 
+                            x: { 
+                                grid: { color: 'rgba(255,255,255,0.05)' }, 
+                                ticks: { 
+                                    color: '#cbd5e1',
+                                    callback: function(value) {
+                                        return '$' + (value/1000) + 'k';
+                                    }
+                                } 
+                            } 
+                        } 
+                    }
+                });
+            }
+
+            // Absorption Chart
+            const ctxAbs = document.getElementById('absorptionChart');
+            if (ctxAbs) {
+                new Chart(ctxAbs, {
+                    type: 'bar',
+                    data: {
+                        labels: ["Under $1,000,000","$1,000,000 - $1,200,000","Over $1,200,000"],
+                        datasets: [{ data: [2.5,3.5,4.5], backgroundColor: '#002A5C', borderRadius: 6 }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+            }
+
+            // Price/Sqft Chart
+            const ctxSqft = document.getElementById('priceSqftChart');
+            if (ctxSqft) {
+                new Chart(ctxSqft, {
+                    type: 'bar',
+                    data: {
+                        labels: ["Comparable Sale #1","Comparable Sale #2","Comparable Sale #3","Comparable Sale #4","Comparable Sale #5","Comparable Sale #6","Comparable Sale #7","Comparable Sale #8","Comparable Sale #9","Comparable Sale #10","Comparable Sale #11","Comparable Sale #12","Comparable Sale #13","Comparable Sale #14","Comparable Sale #15"],
+                        datasets: [{ data: [506.54715510522215,580.7814149947202,629.9541809851088,644.9968533668974,773.8239757207891,575,557.7590480912246,600.2271436683702,628.3018867924528,730.6216423637759,627.0718232044198,628.2124500285552,489.6142433234421,683.4895457822639,488.852637302882], backgroundColor: '#002A5C', borderRadius: 4 }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+            }
+
+            // Net Sheet Chart
+            const ctxNet = document.getElementById('netSheetChart');
+            if (ctxNet) {
+                new Chart(ctxNet, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Net', 'Fees', 'Misc'],
+                        datasets: [{ data: [], backgroundColor: ['#A4C214', '#ef4444', '#94a3b8'], borderWidth: 0 }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } }
+                });
+            }
+
+            // DOM Chart
+            const ctxDom = document.getElementById('domChart');
+            if (ctxDom) {
+                new Chart(ctxDom, {
+                    type: 'bar',
+                    data: {
+                        labels: ["Comparable Sale #1","Comparable Sale #2","Comparable Sale #3","Comparable Sale #4","Comparable Sale #5","Comparable Sale #6","Comparable Sale #7","Comparable Sale #8","Comparable Sale #9","Comparable Sale #10","Comparable Sale #11","Comparable Sale #12","Comparable Sale #13","Comparable Sale #14","Comparable Sale #15"],
+                        datasets: [{ data: [26,8,22,5,1,31,3,3,13,32,18,48,77,33,12], backgroundColor: '#A4C214', borderRadius: 4 }]
+                    },
+                    options: { 
+                        indexAxis: 'y', 
+                        responsive: true, 
+                        maintainAspectRatio: false, 
+                        plugins: { 
+                            legend: { display: false } 
+                        }, 
+                        scales: { 
+                            x: { grid: { color: 'rgba(255,255,255,0.1)' } }, 
+                            y: { 
+                                ticks: { 
+                                    color: '#f8fafc',
+                                    autoSkip: false
+                                } 
+                            } 
+                        } 
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+    
