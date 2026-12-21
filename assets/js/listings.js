@@ -57,6 +57,19 @@
         el.modal = document.getElementById('mls-modal');
         el.modalClose = document.getElementById('mls-modal-close');
         el.modalBody = document.getElementById('mls-modal-body');
+        el.inquiryModal = document.getElementById('mls-inquiry-modal');
+        el.inquiryClose = document.getElementById('mls-inquiry-close');
+        el.inquiryCancel = document.getElementById('mls-inquiry-cancel');
+        el.inquiryContinue = document.getElementById('mls-inquiry-continue');
+        el.inquiryPropertyCard = document.getElementById('mls-inquiry-property-card');
+        el.inquiryForm = document.getElementById('mls-inquiry-form');
+        el.inquirySubject = document.getElementById('mls-inquiry-subject');
+        el.inquiryMls = document.getElementById('mls-inquiry-mls');
+        el.inquiryAddress = document.getElementById('mls-inquiry-address');
+        el.inquiryName = document.getElementById('mls-inq-name');
+        el.inquiryMessage = document.getElementById('mls-inq-message');
+        el.inquiryStatus = document.getElementById('mls-inquiry-status');
+        el.inquirySuccess = document.getElementById('mls-inquiry-success');
     }
 
     // -----------------------------------------------------------------------
@@ -557,6 +570,8 @@
                         </button>
                         <a
                             href="${escapeHtml(inquiryHref)}"
+                            data-action="open-inquiry"
+                            data-listing-key="${keyAttr}"
                             class="flex-1 inline-flex items-center justify-center bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors text-center"
                         >
                             Book Showing
@@ -698,7 +713,7 @@
                     <button type="button" data-action="open-modal" data-listing-key="${keyAttr}" class="flex-1 bg-white border border-brand-navy text-brand-navy px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider cursor-pointer hover:bg-stone-50">
                         Details
                     </button>
-                    <a href="${escapeHtml(inquiryHref)}" class="flex-1 bg-brand-navy text-white text-center px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider hover:bg-brand-lime hover:text-brand-navy">
+                    <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="flex-1 bg-brand-navy text-white text-center px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider hover:bg-brand-lime hover:text-brand-navy">
                         Showing
                     </a>
                 </div>
@@ -783,8 +798,130 @@
     function closeModal() {
         if (!el.modal) return;
         el.modal.classList.add('hidden');
-        document.body.style.overflow = '';
         state.modalListing = null;
+        if (!el.inquiryModal || el.inquiryModal.classList.contains('hidden')) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // In-Page Direct Concierge & Showing Request Modal
+    // -----------------------------------------------------------------------
+    function openInquiryByKey(key) {
+        if (!key || !el.inquiryModal || !el.inquiryForm) return;
+        const listing = state.allListings.find(
+            (item) => String(item.key || item.id) === String(key) || String(item.id) === String(key)
+        );
+        if (!listing) return;
+
+        const photoUrl = getPrimaryPhoto(listing);
+        const addrLine = listing.address || 'Address Available Upon Request';
+        const fullAddr = [listing.address, listing.city, listing.province].filter(Boolean).join(', ');
+        const mlsId = listing.id ? String(listing.id) : '';
+        const office = listing.office || 'MLS® Participating Brokerage';
+
+        if (el.inquiryPropertyCard) {
+            el.inquiryPropertyCard.innerHTML = `
+                <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-brand-lime mb-2">Selected Property</p>
+                <div class="w-full aspect-[4/3] bg-black/40 overflow-hidden mb-3">
+                    <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(addrLine)}" class="w-full h-full object-contain" />
+                </div>
+                <p class="font-serif text-xl font-light text-white leading-tight">${escapeHtml(formatCurrency(listing.price))}</p>
+                <p class="text-xs font-medium text-stone-100 mt-1 leading-snug">${escapeHtml(addrLine)}</p>
+                ${listing.city ? `<p class="text-[11px] text-stone-300 font-light">${escapeHtml(listing.city)}${listing.province ? `, ${escapeHtml(listing.province)}` : ''}</p>` : ''}
+                ${mlsId ? `<p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-lime mt-2">MLS&reg; # ${escapeHtml(mlsId)}</p>` : ''}
+                <p class="text-[10px] text-stone-400 font-light mt-1.5 leading-tight">Listed by: ${escapeHtml(office)}</p>
+            `;
+        }
+
+        const subjectParts = ['Showing Request'];
+        if (mlsId) subjectParts.push(`MLS® #${mlsId}`);
+        if (fullAddr) subjectParts.push(fullAddr);
+
+        if (el.inquirySubject) el.inquirySubject.value = `${subjectParts.join(' — ')} | KenMorgan.ca`;
+        if (el.inquiryMls) el.inquiryMls.value = mlsId;
+        if (el.inquiryAddress) el.inquiryAddress.value = fullAddr;
+
+        const desc = fullAddr && mlsId ? `${fullAddr} (MLS® #${mlsId})` : fullAddr || `MLS® #${mlsId}`;
+        if (el.inquiryMessage) {
+            el.inquiryMessage.value = `I would like to request more information / book a showing for ${desc}.`;
+        }
+
+        if (el.inquiryStatus) {
+            el.inquiryStatus.textContent = '';
+            el.inquiryStatus.className = 'hidden text-xs sm:text-sm font-light px-4 py-3 border';
+        }
+        el.inquiryForm.classList.remove('hidden');
+        el.inquirySuccess?.classList.add('hidden');
+
+        el.inquiryModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        el.inquiryName?.focus();
+    }
+
+    function closeInquiryModal(closeDetailToo = false) {
+        if (el.inquiryModal) {
+            el.inquiryModal.classList.add('hidden');
+        }
+        if (closeDetailToo) {
+            closeModal();
+        }
+        if (!el.modal || el.modal.classList.contains('hidden')) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    function showInquiryStatus(message, tone) {
+        if (!el.inquiryStatus) return;
+        el.inquiryStatus.textContent = message;
+        el.inquiryStatus.className = 'text-xs sm:text-sm font-light px-4 py-3 border';
+        if (tone === 'error') {
+            el.inquiryStatus.classList.add('bg-red-50', 'border-red-300', 'text-red-900');
+        } else {
+            el.inquiryStatus.classList.add('bg-lime-50', 'border-brand-lime', 'text-brand-navy');
+        }
+    }
+
+    async function handleInquirySubmit(event) {
+        event.preventDefault();
+        if (!el.inquiryForm) return;
+
+        const submitBtn = el.inquiryForm.querySelector('button[type="submit"]');
+        const originalHTML = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+        }
+
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: new FormData(el.inquiryForm),
+                headers: { Accept: 'application/json' },
+            });
+            const data = await response.json();
+            if (response.ok && data.success) {
+                el.inquiryForm.reset();
+                el.inquiryForm.classList.add('hidden');
+                el.inquirySuccess?.classList.remove('hidden');
+                el.inquiryContinue?.focus();
+            } else {
+                showInquiryStatus(
+                    data.message || 'Unable to send right now. Please call 905-630-1225 or email sales@kenmorgan.ca.',
+                    'error'
+                );
+            }
+        } catch (err) {
+            showInquiryStatus(
+                'Connection error. Please call 905-630-1225 or email sales@kenmorgan.ca.',
+                'error'
+            );
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHTML;
+            }
+        }
     }
 
     function stepModalPhoto(delta) {
@@ -885,7 +1022,7 @@
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="${escapeHtml(inquiryHref)}" class="flex-1 inline-flex items-center justify-center bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors text-center">
+                        <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${escapeHtml(listing.key || listing.id || '')}" class="flex-1 inline-flex items-center justify-center bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors text-center">
                             Request Info / Book Showing
                         </a>
                         <a href="${escapeHtml(realtorUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors text-center">
@@ -924,6 +1061,9 @@
             if (action === 'open-modal') {
                 event.preventDefault();
                 openModalByKey(target.getAttribute('data-listing-key'));
+            } else if (action === 'open-inquiry') {
+                event.preventDefault();
+                openInquiryByKey(target.getAttribute('data-listing-key'));
             } else if (action === 'reset-filters') {
                 event.preventDefault();
                 resetFilters();
@@ -947,7 +1087,19 @@
             if (event.target === el.modal) closeModal();
         });
 
+        el.inquiryClose?.addEventListener('click', () => closeInquiryModal(false));
+        el.inquiryCancel?.addEventListener('click', () => closeInquiryModal(false));
+        el.inquiryContinue?.addEventListener('click', () => closeInquiryModal(true));
+        el.inquiryModal?.addEventListener('click', (event) => {
+            if (event.target === el.inquiryModal) closeInquiryModal(false);
+        });
+        el.inquiryForm?.addEventListener('submit', handleInquirySubmit);
+
         document.addEventListener('keydown', (event) => {
+            if (el.inquiryModal && !el.inquiryModal.classList.contains('hidden')) {
+                if (event.key === 'Escape') closeInquiryModal(false);
+                return;
+            }
             if (!el.modal || el.modal.classList.contains('hidden')) return;
             if (event.key === 'Escape') closeModal();
             else if (event.key === 'ArrowLeft') stepModalPhoto(-1);

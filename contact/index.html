@@ -376,7 +376,15 @@
                     const label = addressParam && mlsParam
                         ? `${addressParam} (MLS® #${mlsParam})`
                         : addressParam || `MLS® #${mlsParam}`;
-                    banner.textContent = `Inquiring about: ${label}`;
+                    banner.textContent = '';
+                    const textWrap = document.createElement('span');
+                    textWrap.textContent = `Inquiring about: ${label}`;
+                    const backLink = document.createElement('a');
+                    backLink.href = '../listings/';
+                    backLink.className = 'block mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-navy underline hover:text-brand-lime';
+                    backLink.textContent = '← Back to Live MLS® Listings';
+                    banner.appendChild(textWrap);
+                    banner.appendChild(backLink);
                     banner.classList.remove('hidden');
                 }
             }
