@@ -62,8 +62,8 @@ PAGE_DELAY_SECONDS = 0.15
 REQUEST_TIMEOUT_SECONDS = 45
 MAX_RETRIES = 4
 RETRY_STATUS_CODES = {429, 500, 502, 503, 504}
-MAX_PHOTOS_PER_LISTING = 6
-MAX_REMARKS_LENGTH = 550
+MAX_PHOTOS_PER_LISTING = 20
+MAX_REMARKS_LENGTH = 2500
 
 
 # ---------------------------------------------------------------------------
@@ -534,6 +534,115 @@ def _trim_remarks(value: Any) -> str:
     return f"{cut}..."
 
 
+_KEEP_UPPER = {"N", "S", "E", "W", "NE", "NW", "SE", "SW", "ON", "II", "III", "IV", "PO", "RR", "HWY", "QEW"}
+_KEEP_LOWER = {"of", "the", "and", "at", "by", "in", "on", "to"}
+
+
+def _smart_title_token(token: str, is_first: bool) -> str:
+    if not token:
+        return token
+    stripped = token.strip(".,;:()")
+    upper = stripped.upper()
+    if upper in _KEEP_UPPER:
+        return token.replace(stripped, upper)
+    # Keep alphanumeric unit/ordinal tokens neat (e.g. 1st, 2nd, #30)
+    if re.match(r"^\d+(st|nd|rd|th)$", stripped, flags=re.I):
+        return token.replace(stripped, stripped.lower())
+    if re.match(r"^[#]?\d+[A-Za-z]?$", stripped):
+        return token.upper()
+    # Only convert ALL-CAPS words (or mixed casing like Unit#) carefully
+    if stripped.isupper() and len(stripped) > 1:
+        lower = stripped.lower()
+        if not is_first and lower in _KEEP_LOWER:
+            return token.replace(stripped, lower)
+        # Handle Mc/Mac lightly and hyphenated/slashed words
+        titled = re.sub(r"[A-Za-z]+", lambda m: m.group(0).capitalize(), lower)
+        return token.replace(stripped, titled)
+    return token
+
+
+def _clean_address(raw_addr: str) -> str:
+    text = re.sub(r"\s+", " ", str(raw_addr or "")).strip()
+    if not text:
+        return ""
+    # Normalize "Unit# 30" / "Unit #30" / "Apt# 5"
+    text = re.sub(r"\s+\b(unit|apt|suite)\s*#\s*", lambda m: f", {m.group(1).capitalize()} #", text, flags=re.I)
+    # Smart title-case words that are ALL CAPS
+    parts = re.split(r"(\s+|/|-)", text)
+    out: list[str] = []
+    word_idx = 0
+    for part in parts:
+        if not part or re.match(r"^(\s+|/|-)$", part):
+            out.append(part)
+            continue
+        out.append(_smart_title_token(part, word_idx == 0))
+        word_idx += 1
+    cleaned = "".join(out)
+    cleaned = re.sub(r",\s*,", ", ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _clean_subdivision(raw_sub: str) -> str:
+    text = re.sub(r"\s+", " ", str(raw_sub or "")).strip()
+    if not text:
+        return ""
+    # Strip leading MLS board numeric codes like "153 - SOUTHAM/DONNINGTON" or "500 -"
+    text = re.sub(r"^\d{1,4}\s*[-–:]\s*", "", text).strip()
+    if not text:
+        return ""
+    # Add clean spacing around slashes
+    text = re.sub(r"\s*/\s*", " / ", text)
+    parts = re.split(r"(\s+)", text)
+    out: list[str] = []
+    word_idx = 0
+    for part in parts:
+        if not part or part.isspace() or part == "/":
+            out.append(part)
+            continue
+        out.append(_smart_title_token(part, word_idx == 0))
+        word_idx += 1
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def _join_list(value: Any) -> str | None:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, list):
+        items: list[str] = []
+        seen: set[str] = set()
+        for v in value:
+            s = re.sub(r"\s+", " ", str(v or "")).strip()
+            if s and s.lower() not in seen:
+                seen.add(s.lower())
+                items.append(s)
+        return ", ".join(items) if items else None
+    text = re.sub(r"\s+", " ", str(value)).strip()
+    return text or None
+
+
+def _extract_lot_size(raw: dict[str, Any]) -> str | None:
+    dims = str(raw.get("LotSizeDimensions") or "").strip()
+    if dims:
+        return dims
+    area = raw.get("LotSizeArea")
+    if area is not None and str(area).strip():
+        units = str(raw.get("LotSizeUnits") or "").strip()
+        num = _to_number(area)
+        if num is not None and num > 0:
+            formatted = f"{num:,.2f}".rstrip("0").rstrip(".")
+            return f"{formatted} {units}".strip()
+    return None
+
+
+def _extract_fireplace(raw: dict[str, Any]) -> str | None:
+    count = _to_int(raw.get("FireplacesTotal"))
+    if count is not None and count > 0:
+        return f"Yes ({count})"
+    if raw.get("FireplaceYN") is True:
+        return "Yes"
+    return None
+
+
 def normalize_listing(
     raw: dict[str, Any],
     fallback_city: str,
@@ -543,7 +652,7 @@ def normalize_listing(
     listing_key = str(raw.get("ListingKey") or raw.get("ListingId") or "").strip()
 
     city = str(raw.get("City") or fallback_city).strip()
-    subdivision = str(raw.get("SubdivisionName") or raw.get("CityRegion") or "").strip()
+    subdivision = _clean_subdivision(str(raw.get("SubdivisionName") or raw.get("CityRegion") or ""))
     postal_code = str(raw.get("PostalCode") or "").strip()
 
     beds = _to_int(raw.get("BedroomsTotal"))
@@ -574,11 +683,11 @@ def normalize_listing(
 
     modified = str(raw.get("ModificationTimestamp") or raw.get("OriginalEntryTimestamp") or "").strip()
 
-    return {
+    item: dict[str, Any] = {
         "id": listing_id,
         "key": listing_key,
         "price": _format_price(raw.get("ListPrice")),
-        "address": _build_address(raw),
+        "address": _clean_address(_build_address(raw)),
         "city": city,
         "subdivision": subdivision,
         "province": "ON",
@@ -596,6 +705,44 @@ def normalize_listing(
         "modified": modified,
         "remarks": _trim_remarks(raw.get("PublicRemarks")),
     }
+
+    # Optional rich RESO detail fields (included only when populated to keep JSON lean)
+    optional_fields: dict[str, Any] = {
+        "rooms": _to_int(raw.get("RoomsTotal")),
+        "stories": _to_number(raw.get("Stories") if raw.get("Stories") is not None else raw.get("StoriesTotal")),
+        "style": _join_list(raw.get("ArchitecturalStyle")),
+        "year_built": _to_int(raw.get("YearBuilt")),
+        "parking": _to_int(raw.get("ParkingTotal")),
+        "garage": _to_int(raw.get("GarageSpaces")),
+        "parking_features": _join_list(raw.get("ParkingFeatures")),
+        "lot_size": _extract_lot_size(raw),
+        "heating": _join_list(raw.get("Heating")),
+        "cooling": _join_list(raw.get("Cooling")),
+        "basement": _join_list(raw.get("Basement")),
+        "exterior": _join_list(raw.get("ExteriorFeatures") or raw.get("ConstructionMaterials")),
+        "roof": _join_list(raw.get("Roof")),
+        "water": _join_list(raw.get("WaterSource")),
+        "sewer": _join_list(raw.get("Sewer")),
+        "appliances": _join_list(raw.get("Appliances")),
+        "interior": _join_list(raw.get("InteriorFeatures")),
+        "fireplace": _extract_fireplace(raw),
+        "waterfront": "Yes" if raw.get("WaterfrontYN") is True else None,
+        "pool": _join_list(raw.get("PoolFeatures")),
+        "tax_annual": _format_price(raw.get("TaxAnnualAmount")) if (_to_number(raw.get("TaxAnnualAmount")) or 0) > 0 else None,
+        "tax_year": _to_int(raw.get("TaxYear")),
+        "condo_fee": _format_price(raw.get("AssociationFee")) if (_to_number(raw.get("AssociationFee")) or 0) > 0 else None,
+        "condo_fee_freq": _join_list(raw.get("AssociationFeeFrequency")),
+        "condo_includes": _join_list(raw.get("AssociationFeeIncludes")),
+        "listed_date": str(raw.get("OriginalEntryTimestamp") or raw.get("ListingContractDate") or "").strip() or None,
+        "directions": _join_list(raw.get("Directions")),
+    }
+    for key, val in optional_fields.items():
+        if val is not None and val != "":
+            if key == "stories" and isinstance(val, float) and abs(val - round(val)) < 0.01:
+                val = int(round(val))
+            item[key] = val
+
+    return item
 
 
 # ---------------------------------------------------------------------------
