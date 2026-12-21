@@ -65,15 +65,19 @@ Keep the **brand DNA consistent**, while making **every page feel purpose-built*
 
 ## 5. Site Map & Navigation Rules
 
-### Visible in Main Navigation
+### Visible in Main Navigation (Unified Flagship Header on Every Page)
+Every page shares the same sticky white flagship header (`h-20 md:h-24`) featuring the larger **Ken Morgan logo** on the left, 9 clean same-tab navigation links in the center, and the **Casora Realty Inc. logo** + **Contact** button on the right:
+
 1. **Home** — `index.html` (`kenmorgan.ca/`)
 2. **Listings** — `listings/index.html` (`kenmorgan.ca/listings/`)
-3. **Sellers** — `sellers/index.html` (`kenmorgan.ca/sellers/`)
+3. **Sellers** — `sellers/index.html` (`kenmorgan.ca/sellers/`) + `sellers/sample-valuation-report/`
 4. **Buyers** — `buyers/index.html` (`kenmorgan.ca/buyers/`)
-5. **Client Tools** — `tools/index.html` (`kenmorgan.ca/tools/`)
-6. **Testimonials** — `testimonials/index.html` (`kenmorgan.ca/testimonials/`)
-7. **About** — `about/index.html` (`kenmorgan.ca/about/`)
-8. **Contact** — `contact/index.html` (`kenmorgan.ca/contact/`)
+5. **Communities** — `communities/index.html` (`kenmorgan.ca/communities/`) — 16 Southern Ontario area pop-ups
+6. **Tools** — `tools/index.html` (`kenmorgan.ca/tools/`) + `home-financing-toolkit/` + `investment-simulator/`
+7. **Guides** — `guides/index.html` (`kenmorgan.ca/guides/`) — 6 real estate playbooks
+8. **Testimonials** — `testimonials/index.html` (`kenmorgan.ca/testimonials/`)
+9. **About** — `about/index.html` (`kenmorgan.ca/about/`)
+10. **Contact** — `contact/index.html` (`kenmorgan.ca/contact/`)
 
 ### Live in Background (Hidden From Main Menu Until Ready)
 - **Past Sales** — `past-sales/index.html` (`kenmorgan.ca/past-sales/`)

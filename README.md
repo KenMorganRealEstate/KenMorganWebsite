@@ -21,13 +21,18 @@ KenMorganWebsite/
 │   └── images/
 │       ├── logos/                 # Local copies of Ken Morgan & CASORA logos
 │       └── shared/                # Shared photos (headshots, Burlington imagery, banners)
-├── listings/                      # Main Nav: Active & featured listings
-├── sellers/                       # Main Nav: Luxury marketing & seller strategy
-├── buyers/                        # Main Nav: Buyer guidance (Burlington & surrounding area)
-├── tools/                         # Main Nav: Interactive client calculators & simulators
-├── testimonials/                  # Main Nav: Client reviews & stories
-├── about/                         # Main Nav: About Ken Morgan & CASORA Brokerage
-├── contact/                       # Main Nav: Web3Forms contact & viewing request page
+├── listings/                      # Main Nav: Active & featured listings + alert form
+├── sellers/                       # Main Nav: Seller strategy + prep checklist
+│   └── sample-valuation-report/   # Anonymized 10-slide sample valuation presentation
+├── buyers/                        # Main Nav: Buyer roadmap, closing costs & school boards
+├── communities/                   # Main Nav: 16 Southern Ontario community pop-ups
+├── tools/                         # Main Nav: Quick mortgage/LTT estimator + hub
+│   ├── home-financing-toolkit/    # 4-tab toolkit + printable branded PDF report
+│   └── investment-simulator/      # Multi-year Rent vs. Buy & wealth sandbox
+├── guides/                        # Main Nav: 6 deep-dive real estate guides
+├── testimonials/                  # Main Nav: Client reviews & submission form
+├── about/                         # Main Nav: About Ken Morgan & Casora Realty Inc.
+├── contact/                       # Main Nav: Web3Forms contact & office map
 └── past-sales/                    # Background / Hidden from main menu until 3–4 showcases exist
     └── 18-1750-creek-way/
         └── images/                # First showcase property microsite assets

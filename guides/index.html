@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Guides &amp; Playbooks | Ken Morgan, REALTOR&reg;</title>
+    <meta name="description" content="Practical buyer, seller, financing, and Golden Horseshoe lifestyle guides written to help Burlington, Oakville, Waterdown, Hamilton, and Ancaster homeowners make smarter real estate decisions.">
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Shared Brand Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/brand.css">
+
+    <!-- Lucide Icons & Shared Site Scripts -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+    <!-- UNIFIED FLAGSHIP HEADER -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+                <a href="../index.html" class="flex-shrink-0 flex items-center" aria-label="Ken Morgan Real Estate Home">
+                    <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-14 md:h-[72px] w-auto object-contain transition-transform duration-500 hover:scale-105" />
+                </a>
+
+                <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-5 2xl:gap-7">
+                    <a href="../index.html" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Home</a>
+                    <a href="../listings/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Listings</a>
+                    <a href="../sellers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Sellers</a>
+                    <a href="../buyers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Buyers</a>
+                    <a href="../communities/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Communities</a>
+                    <a href="../tools/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Tools</a>
+                    <a href="index.html" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy border-b-2 border-brand-lime pb-1 whitespace-nowrap">Guides</a>
+                    <a href="../testimonials/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Testimonials</a>
+                    <a href="../about/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">About</a>
+                </nav>
+
+                <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-90 object-contain" />
+                    <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
+                    <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy border border-brand-navy hover:border-brand-lime px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 whitespace-nowrap">
+                        <span>Contact</span>
+                    </a>
+                    <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="xl:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-brand-navy hover:border-brand-lime hover:bg-stone-50 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-mobile-menu class="hidden xl:hidden bg-white border-t border-stone-200 shadow-lg">
+            <nav aria-label="Mobile navigation" class="px-6 py-6 flex flex-col gap-3">
+                <a href="../index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Home</a>
+                <a href="../listings/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Listings</a>
+                <a href="../sellers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Sellers</a>
+                <a href="../buyers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Buyers</a>
+                <a href="../communities/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Communities</a>
+                <a href="../tools/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Tools</a>
+                <a href="index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-navy border-l-2 border-brand-lime pl-3 py-1.5">Guides</a>
+                <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Testimonials</a>
+                <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">About</a>
+                <a href="../contact/" class="mt-2 inline-flex items-center justify-center bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- LIGHT EDITORIAL HERO -->
+        <section class="bg-stone-50 border-b border-stone-200 py-20 md:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center reveal-element is-visible">
+                <span class="inline-block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] border-b border-brand-lime/50 pb-2 mb-7">
+                    Client Resource Hub
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-brand-navy leading-[1.1] mb-6">
+                    Real Estate Guides &amp;<br>
+                    <i class="font-serif text-brand-lime">Local Playbooks.</i>
+                </h1>
+                <p class="text-stone-600 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+                    Straightforward, practical insights drawn from 25 years across Burlington, Oakville, Waterdown, Hamilton, and Ancaster.
+                </p>
+                <div class="editorial-line w-24 mx-auto mt-9"></div>
+            </div>
+        </section>
+
+        <!-- CATEGORY FILTER PILLS -->
+        <section class="bg-white border-b border-stone-200">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-wrap justify-center gap-2.5">
+                <button type="button" data-guide-cat="All Guides" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-brand-navy bg-brand-navy text-white transition-colors cursor-pointer">All Guides</button>
+                <button type="button" data-guide-cat="Selling" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Selling</button>
+                <button type="button" data-guide-cat="Buying" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Buying</button>
+                <button type="button" data-guide-cat="Financing" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Financing</button>
+                <button type="button" data-guide-cat="Local Living" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Local Living</button>
+            </div>
+        </section>
+
+        <!-- 6-GUIDE EDITORIAL GRID -->
+        <section class="bg-stone-50 py-16 md:py-24">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FULL GUIDE READING MODAL -->
+    <div id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#00142e]/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+        <article class="relative w-full max-w-3xl bg-white shadow-2xl border-t-4 border-brand-lime my-auto overflow-hidden">
+            <div class="flex items-center justify-between px-6 sm:px-10 py-5 border-b border-stone-200 bg-stone-50">
+                <div class="flex items-center gap-3">
+                    <span id="guide-modal-cat" class="text-[10px] font-semibold uppercase tracking-[0.22em] bg-brand-navy text-brand-lime px-3 py-1"></span>
+                    <span id="guide-modal-time" class="text-[11px] text-stone-500 font-medium"></span>
+                </div>
+                <button type="button" id="guide-modal-close" aria-label="Close guide" class="text-stone-500 hover:text-brand-navy transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="px-6 sm:px-10 py-8 sm:py-10 max-h-[72vh] overflow-y-auto space-y-6">
+                <h2 id="guide-modal-title" class="font-serif text-3xl sm:text-4xl font-light text-brand-navy leading-tight"></h2>
+                <p id="guide-modal-intro" class="text-lg text-stone-600 font-light leading-relaxed border-l-2 border-brand-lime pl-5"></p>
+                <div id="guide-modal-body" class="space-y-6 text-slate-700 font-light leading-relaxed text-[15px]"></div>
+                <div class="pt-6 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p class="text-xs uppercase tracking-[0.18em] text-stone-400 font-semibold">Written by Ken Morgan, REALTOR&reg;</p>
+                    <a id="guide-modal-cta" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                        <span>Ask Ken a Question</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- GLOBAL OBSIDIAN FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-20 overflow-hidden border-t-4 border-brand-lime">
+        <div class="ambient-glow w-[48rem] h-[48rem] top-[-24rem] left-1/2 -translate-x-1/2"></div>
+        <video src="../assets/video/ambient-bg.mp4" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" autoplay loop muted playsinline aria-hidden="true"></video>
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center border-b border-white/10 pb-14 mb-10">
+                <div class="flex justify-center md:justify-start">
+                    <a href="../index.html"><img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-16 w-auto opacity-80 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0" /></a>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-2 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-5">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+                    <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:sales@kenmorgan.ca" class="hover:text-white transition-colors">sales@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.linkedin.com/in/kenmorganrealty/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="https://www.instagram.com/kenmorganrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-10 w-auto opacity-65 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0 mb-3" />
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc.<br>Independently Owned &amp; Operated</p>
+                </div>
+            </div>
+            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+                <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
+                <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scrollToTopBtn" type="button" aria-label="Scroll back to top" class="fixed bottom-24 md:bottom-10 right-6 md:right-10 bg-white/90 backdrop-blur-md border border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy p-4 rounded-none shadow-2xl z-40 opacity-0 pointer-events-none transition-all duration-500 hover:-translate-y-1 focus:outline-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- MOBILE STICKY CTA BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 flex gap-3 z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+        <a href="tel:9056301225" class="flex-1 flex justify-center items-center gap-2 bg-transparent text-brand-navy border border-brand-navy py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i><span>Call</span>
+        </a>
+        <a href="../contact/" class="flex-1 flex justify-center items-center gap-2 bg-brand-navy text-white py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Inquire</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const guides = [
+                {
+                    category: "Selling",
+                    readTime: "4 min read",
+                    title: "Preparing Your Home for Maximum Sale Value",
+                    summary: "Focus your prep budget where buyers actually look first—high-impact lighting, fresh paint, curb appeal, and effortless decluttering.",
+                    intro: "You rarely need a full renovation before listing. Strategic preparation removes buyer objections, elevates online photography, and strengthens your negotiating position from day one.",
+                    ctaText: "Open Interactive Prep Checklist",
+                    ctaHref: "../sellers/#prep-checklist",
+                    sections: [
+                        { heading: "1. Win the First 10 Seconds Outside", body: "Edge walkways, refresh garden beds, clear seasonal debris, wash exterior windows, and make the front door hardware spotless. Buyers start forming a price anchor before they even step inside." },
+                        { heading: "2. Brighten & Simplify Every Room", body: "Matching warm-neutral bulbs across fixtures, pulling heavy drapery back, and removing 30% of oversized furniture immediately expands visual square footage in photos and in person." },
+                        { heading: "3. Knock Out Small Maintenance Tells", body: "Leaky taps, sticky closet doors, scuffed baseboards, and tired bathroom caulking whisper 'deferred maintenance.' Spending a single weekend fixing tiny items pays back many times over at offer time." }
+                    ]
+                },
+                {
+                    category: "Selling",
+                    readTime: "3 min read",
+                    title: "Virtual Staging vs. Physical Staging: Turning Online Clicks Into Showings",
+                    summary: "How pairing real architectural photography with interactive Real / Staged / Empty views helps buyers truly understand room scale.",
+                    intro: "Over 90% of buyers judge a home on their phone before booking a tour. Showing empty rooms leaves scale and warmth to guesswork—while interactive staging keeps them engaged longer.",
+                    ctaText: "See 18-1750 Creek Way Showcase",
+                    ctaHref: "../past-sales/18-1750-creek-way/",
+                    sections: [
+                        { heading: "When Physical Staging Shines", body: "Vacant luxury homes or open-concept great rooms hosting heavy in-person foot traffic benefit hugely from tactile furniture and warm styling during showings." },
+                        { heading: "Where Interactive Virtual Staging Wins", body: "Offering a Real / Staged / Empty toggle gives buyers complete transparency alongside design inspiration—ideal for occupied homes, furnished rentals, or rooms undergoing paint refreshes." },
+                        { heading: "The Best Hybrid Strategy", body: "Declutter and style the key real-life spaces cleanly, then deploy high-end virtual staging and cinematic video online to capture maximum scroll-stopping attention." }
+                    ]
+                },
+                {
+                    category: "Financing",
+                    readTime: "5 min read",
+                    title: "Ontario Closing Costs & First-Time Buyer Rebates Explained",
+                    summary: "Budget accurately beyond your down payment—including provincial Land Transfer Tax, legal fees, title insurance, and up to $4,000 in Ontario rebates.",
+                    intro: "Surprises on closing week are completely avoidable. As a practical rule of thumb, set aside roughly 1.5% to 2% of your purchase price above your down payment for closing expenses.",
+                    ctaText: "Run Your Numbers in the Toolkit",
+                    ctaHref: "../tools/home-financing-toolkit/",
+                    sections: [
+                        { heading: "Pre-Purchase Costs", body: "Deposit funds (applied toward your purchase price), optional home inspection fees, and any specialty status certificate or appraisal reviews requested by your lender." },
+                        { heading: "Ontario Land Transfer Tax (No Municipal Tax in Halton/Hamilton)", body: "Ontario uses progressive brackets ranging from 0.5% up to 2.5% above $2M. Qualifying first-time buyers receive up to a $4,000 provincial rebate. (Only the City of Toronto charges an additional municipal LTT.)" },
+                        { heading: "Closing-Day Essentials", body: "Real estate lawyer fees and disbursements, title insurance, property tax/utility adjustments, and PST on high-ratio mortgage insurance (if putting less than 20% down)." }
+                    ]
+                },
+                {
+                    category: "Buying",
+                    readTime: "4 min read",
+                    title: "Buying & Selling Together: How to Time Your Move Without Stress",
+                    summary: "Should you buy first or sell first? Weigh bridge financing, closing gaps, and market speed before making your first move.",
+                    intro: "Coordinating two real estate transactions is all about aligning risk tolerance, local market speed, and cash flow—so you never feel rushed into a compromise home or price.",
+                    ctaText: "Compare Scenarios in Simulator",
+                    ctaHref: "../tools/investment-simulator/",
+                    sections: [
+                        { heading: "Selling First for Maximum Certainty", body: "In balanced markets, securing a firm sale first lets you shop with exact equity numbers and zero guesswork on monthly carrying costs. A longer closing gives ample time to find your next place." },
+                        { heading: "Buying First When Inventory Is Tight", body: "If you're targeting rare school pockets or specific streets, locking in the right home first can make sense—provided you pre-plan bridge financing and realistic pricing for your current property." },
+                        { heading: "Aligning Closing Dates", body: "Leaving a few overlapping days—or confirming short-term bridge eligibility with your lender—often eliminates the chaos of same-day moving trucks." }
+                    ]
+                },
+                {
+                    category: "Local Living",
+                    readTime: "4 min read",
+                    title: "Golden Horseshoe Commuter Guide: GO Transit, QEW/403 & Lifestyle",
+                    summary: "Balance commute times with lifestyle priorities across Burlington, Oakville, Waterdown, Hamilton, Ancaster, and Milton.",
+                    intro: "Choosing between Halton, Hamilton, and Niagara often comes down to how your weekday commute meets your weekend lifestyle—and each pocket offers a distinct blend.",
+                    ctaText: "Explore All 16 Communities",
+                    ctaHref: "../communities/",
+                    sections: [
+                        { heading: "Lakeshore West GO Corridor", body: "Oakville, Bronte, Appleby, Burlington, Aldershot, and West Harbour GO stations make rail commuting toward downtown Toronto practical while enjoying lakefront neighbourhoods." },
+                        { heading: "Escarpment & Highway 403/5/6 Access", body: "Waterdown, Dundas, Ancaster, and Flamborough give families conservation trails and charming village cores within easy driving distance of Aldershot GO, QEW, and Highway 403." },
+                        { heading: "Balancing Space vs. Proximity", body: "Moving 15–20 minutes further west or south often unlocks larger yards, character brick homes, or finished basements—making a tailored market comparison well worth the conversation." }
+                    ]
+                },
+                {
+                    category: "Selling",
+                    readTime: "3 min read",
+                    title: "The First 14 Days on Market: Why Strategic Pricing Wins",
+                    summary: "Buyer activity peaks immediately after launch. Understand the pricing sweet spot that protects your equity instead of chasing the market downward.",
+                    intro: "Every listing enjoys its highest wave of eager, pre-approved buyers during the opening two weeks. Pricing accurately at launch turns that attention into stronger terms and cleaner offers.",
+                    ctaText: "Preview Sample Valuation Report",
+                    ctaHref: "../sellers/sample-valuation-report/",
+                    sections: [
+                        { heading: "The Danger of 'Testing the Market High'", body: "Overpricing often drives away the exact qualified buyers watching closely in week one—forcing later price reductions that invite lower bargain-hunting offers." },
+                        { heading: "Psychological Price Brackets", body: "Most buyers search online inside clean thresholds ($750K, $1M, $1.25M, $1.5M). Smart positioning keeps your home visible to the broadest pool of serious contenders." },
+                        { heading: "Data Over Guesswork", body: "Before hitting MLS, every Ken Morgan seller receives a custom Strategic Valuation Report weighing recent comparable sales, absorption rates, and neighbourhood demand curves." }
+                    ]
+                }
+            ];
+
+            const grid = document.getElementById('guides-grid');
+            const pills = document.querySelectorAll('.guide-pill');
+            const modal = document.getElementById('guide-modal');
+            const mCat = document.getElementById('guide-modal-cat');
+            const mTime = document.getElementById('guide-modal-time');
+            const mTitle = document.getElementById('guide-modal-title');
+            const mIntro = document.getElementById('guide-modal-intro');
+            const mBody = document.getElementById('guide-modal-body');
+            const mCta = document.getElementById('guide-modal-cta');
+            const mClose = document.getElementById('guide-modal-close');
+
+            let activeCat = 'All Guides';
+
+            function render() {
+                const list = activeCat === 'All Guides' ? guides : guides.filter((g) => g.category === activeCat);
+                grid.innerHTML = '';
+                list.forEach((g) => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'group text-left bg-white border border-stone-200 hover:border-brand-lime p-8 md:p-9 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-lime';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 w-full mb-5">
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] bg-brand-navy text-brand-lime px-3 py-1">${g.category}</span>
+                            <span class="text-[11px] text-stone-400 font-medium">${g.readTime}</span>
+                        </div>
+                        <h2 class="font-serif text-2xl font-light text-brand-navy group-hover:text-brand-lime transition-colors leading-snug mb-4">${g.title}</h2>
+                        <p class="text-sm text-stone-500 font-light leading-relaxed mb-8">${g.summary}</p>
+                        <span class="mt-auto inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-navy group-hover:text-brand-lime transition-colors">
+                            <span>Read Full Guide</span>
+                            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                        </span>
+                    `;
+                    card.addEventListener('click', () => openGuide(g));
+                    grid.appendChild(card);
+                });
+            }
+
+            function openGuide(g) {
+                mCat.textContent = g.category;
+                mTime.textContent = g.readTime;
+                mTitle.textContent = g.title;
+                mIntro.textContent = g.intro;
+                mBody.innerHTML = g.sections.map((s) => `
+                    <div>
+                        <h3 class="font-serif text-xl font-medium text-brand-navy mb-2">${s.heading}</h3>
+                        <p class="text-stone-600">${s.body}</p>
+                    </div>
+                `).join('');
+                mCta.href = g.ctaHref;
+                mCta.querySelector('span').textContent = g.ctaText;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeGuide() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            pills.forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    activeCat = pill.getAttribute('data-guide-cat');
+                    pills.forEach((p) => {
+                        const active = p === pill;
+                        p.className = active
+                            ? 'guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-brand-navy bg-brand-navy text-white transition-colors cursor-pointer'
+                            : 'guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer';
+                    });
+                    render();
+                });
+            });
+
+            mClose.addEventListener('click', closeGuide);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeGuide(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeGuide(); });
+
+            render();
+        });
+    </script>
+</body>
+</html>

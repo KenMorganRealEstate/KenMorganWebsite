@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southern Ontario Communities Guide (16 Areas) | Ken Morgan, REALTOR&reg;</title>
+    <meta name="description" content="Explore 16 Southern Ontario communities across Halton, Hamilton, Niagara, Peel, Wellington, and the GTA with interactive area summaries covering attractions, parks, lifestyle, transit, and housing.">
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Shared Brand Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/brand.css">
+
+    <!-- Lucide Icons & Shared Site Scripts -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+    <!-- UNIFIED FLAGSHIP HEADER -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+                <a href="../index.html" class="flex-shrink-0 flex items-center" aria-label="Ken Morgan Real Estate Home">
+                    <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-14 md:h-[72px] w-auto object-contain transition-transform duration-500 hover:scale-105" />
+                </a>
+
+                <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-5 2xl:gap-7">
+                    <a href="../index.html" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Home</a>
+                    <a href="../listings/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Listings</a>
+                    <a href="../sellers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Sellers</a>
+                    <a href="../buyers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Buyers</a>
+                    <a href="index.html" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy border-b-2 border-brand-lime pb-1 whitespace-nowrap">Communities</a>
+                    <a href="../tools/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Tools</a>
+                    <a href="../guides/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Guides</a>
+                    <a href="../testimonials/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">Testimonials</a>
+                    <a href="../about/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy transition-colors pb-1 border-b-2 border-transparent hover:border-brand-lime/60 whitespace-nowrap">About</a>
+                </nav>
+
+                <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-90 object-contain" />
+                    <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
+                    <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy border border-brand-navy hover:border-brand-lime px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 whitespace-nowrap">
+                        <span>Contact</span>
+                    </a>
+                    <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="xl:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-brand-navy hover:border-brand-lime hover:bg-stone-50 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-mobile-menu class="hidden xl:hidden bg-white border-t border-stone-200 shadow-lg">
+            <nav aria-label="Mobile navigation" class="px-6 py-6 flex flex-col gap-3">
+                <a href="../index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Home</a>
+                <a href="../listings/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Listings</a>
+                <a href="../sellers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Sellers</a>
+                <a href="../buyers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Buyers</a>
+                <a href="index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-navy border-l-2 border-brand-lime pl-3 py-1.5">Communities</a>
+                <a href="../tools/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Tools</a>
+                <a href="../guides/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Guides</a>
+                <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">Testimonials</a>
+                <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-brand-navy pl-3 py-1.5">About</a>
+                <a href="../contact/" class="mt-2 inline-flex items-center justify-center bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="relative bg-brand-navy text-white overflow-hidden">
+            <img src="../assets/images/shared/market-intelligence-network.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-lighten pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-navyDeep/95 via-brand-navy/85 to-brand-navyDeep/95 pointer-events-none"></div>
+            <div class="ambient-glow w-[40rem] h-[40rem] top-[-14rem] right-[-10rem]"></div>
+
+            <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-20 md:py-28">
+                <div class="max-w-3xl reveal-element is-visible">
+                    <span class="inline-flex items-center gap-2.5 text-brand-lime text-[11px] font-semibold uppercase tracking-[0.28em] border-b border-brand-lime/40 pb-2.5 mb-7">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        Golden Horseshoe &amp; GTHA Explorer
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.08] mb-6">
+                        Southern Ontario Communities.<br>
+                        <i class="font-serif text-brand-lime">Local Insight in Every Pocket.</i>
+                    </h1>
+                    <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mb-10">
+                        Click any community card below to open an interactive neighbourhood briefing covering attractions, parks, commuter routes, lifestyle, and housing mix.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 pt-7 border-t border-white/15 max-w-xl">
+                        <div>
+                            <p class="font-serif text-3xl font-light text-white">16</p>
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-brand-lime font-semibold mt-1">Communities</p>
+                        </div>
+                        <div class="border-l border-white/15 pl-6">
+                            <p class="font-serif text-3xl font-light text-white">6</p>
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-brand-lime font-semibold mt-1">Regions</p>
+                        </div>
+                        <div class="border-l border-white/15 pl-6">
+                            <p class="font-serif text-3xl font-light text-white">GTHA</p>
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-brand-lime font-semibold mt-1">&amp; Niagara</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEARCH & REGION FILTER TOOLBAR -->
+        <section class="bg-white border-b border-stone-200 sticky top-20 md:top-24 z-30 shadow-sm">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="relative w-full md:max-w-md">
+                        <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input
+                            id="community-search"
+                            type="search"
+                            placeholder="Search communities, landmarks, or lifestyle..."
+                            aria-label="Search communities"
+                            class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none pl-11 pr-4 py-2.5 text-sm font-light bg-stone-50"
+                        />
+                    </div>
+                    <p id="community-count" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">
+                        Showing 16 of 16 communities
+                    </p>
+                </div>
+
+                <div id="region-filters" class="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter communities by region">
+                    <button type="button" data-region="All Regions" class="region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-brand-navy bg-brand-navy text-white transition-colors cursor-pointer">All Regions</button>
+                    <button type="button" data-region="Halton Region" class="region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Halton Region</button>
+                    <button type="button" data-region="Hamilton Area" class="region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Hamilton Area</button>
+                    <button type="button" data-region="Niagara Region" class="region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Niagara Region</button>
+                    <button type="button" data-region="Peel Region" class="region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Peel Region</button>
+                    <button type="button" data-region="Greater Toronto Area" class="region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Greater Toronto Area</button>
+                    <button type="button" data-region="Wellington County" class="region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Wellington County</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16-COMMUNITY INTERACTIVE GRID -->
+        <section class="bg-stone-50 py-16 md:py-24">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div id="communities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Populated dynamically by JS -->
+                </div>
+                <div id="communities-empty" class="hidden text-center py-20 bg-white border border-stone-200">
+                    <i data-lucide="map-pin-off" class="w-8 h-8 text-stone-300 mx-auto mb-4"></i>
+                    <p class="font-serif text-2xl text-brand-navy mb-2">No matching communities found</p>
+                    <p class="text-sm text-stone-500 font-light">Try clearing your search or selecting "All Regions".</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM CONCIERGE CTA -->
+        <section class="relative bg-brand-navy text-white py-20 overflow-hidden text-center">
+            <div class="ambient-glow w-[36rem] h-[36rem] top-[-12rem] left-1/2 -translate-x-1/2"></div>
+            <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6">
+                <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">Tailored Area Advice</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-light text-white mb-6 leading-tight">
+                    Not Sure Which Neighbourhood Fits Best?
+                </h2>
+                <p class="text-stone-300 font-light text-lg mb-8">
+                    Compare commute times, schools, housing styles, and recent market momentum in a quick private chat with Ken.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="../contact/" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-9 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                        <span>Ask Ken About Any Area</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="../listings/#buyer-alerts" class="inline-flex items-center justify-center gap-3 bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-brand-lime px-9 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                        <span>Set Up Area Alerts</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- INTERACTIVE COMMUNITY CAROUSEL MODAL -->
+    <div
+        id="community-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-community-name"
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#00142e]/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
+    >
+        <div class="relative w-full max-w-5xl bg-brand-navyDeep border border-white/15 shadow-2xl text-white my-auto overflow-hidden">
+            <!-- Modal Top Bar -->
+            <div class="flex items-center justify-between px-6 py-4 bg-[#050505]/70 border-b border-white/10">
+                <div class="flex items-center gap-4">
+                    <span id="modal-counter" class="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-lime">1 / 16</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="modal-prev" aria-label="Previous community" class="w-9 h-9 border border-white/25 hover:border-brand-lime hover:bg-brand-lime text-white hover:text-brand-navy flex items-center justify-center transition-colors cursor-pointer">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" id="modal-next" aria-label="Next community" class="w-9 h-9 border border-white/25 hover:border-brand-lime hover:bg-brand-lime text-white hover:text-brand-navy flex items-center justify-center transition-colors cursor-pointer">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="button" id="modal-close" aria-label="Close community summary" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-stone-300 hover:text-brand-lime transition-colors cursor-pointer">
+                    <span class="hidden sm:inline">Close</span>
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Hero Banner -->
+            <div class="relative px-6 sm:px-10 py-10 bg-brand-navy border-b border-white/10 overflow-hidden">
+                <div class="ambient-glow w-[28rem] h-[28rem] top-[-10rem] right-[-8rem]"></div>
+                <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <span id="modal-region" class="inline-block text-[10px] font-semibold uppercase tracking-[0.26em] text-brand-navy bg-brand-lime px-3 py-1 mb-4">Halton Region</span>
+                        <h2 id="modal-community-name" class="font-serif text-4xl sm:text-5xl font-light text-white leading-tight">Burlington</h2>
+                        <p id="modal-tagline" class="font-serif italic text-lg text-stone-300 mt-1"></p>
+                    </div>
+                    <div class="md:text-right shrink-0">
+                        <span class="block text-[10px] uppercase tracking-[0.22em] text-stone-400">Approx. Population</span>
+                        <p id="modal-population" class="font-serif text-3xl text-brand-lime font-light mt-0.5"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body Content -->
+            <div class="px-6 sm:px-10 py-8 space-y-7 max-h-[65vh] overflow-y-auto">
+                <!-- Quick Highlight Pills -->
+                <div id="modal-highlights" class="flex flex-wrap gap-2"></div>
+
+                <!-- Overview -->
+                <p id="modal-overview" class="text-stone-200 font-light text-base leading-relaxed"></p>
+
+                <!-- 4 Structured Insight Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white/5 border border-white/10 p-5">
+                        <p class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">
+                            <i data-lucide="landmark" class="w-3.5 h-3.5"></i> Attractions &amp; Landmarks
+                        </p>
+                        <p id="modal-attractions" class="text-sm text-stone-200 font-light leading-relaxed"></p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-5">
+                        <p class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">
+                            <i data-lucide="trees" class="w-3.5 h-3.5"></i> Nature &amp; Parks
+                        </p>
+                        <p id="modal-nature" class="text-sm text-stone-200 font-light leading-relaxed"></p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-5">
+                        <p class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">
+                            <i data-lucide="train-front" class="w-3.5 h-3.5"></i> Lifestyle &amp; Commute
+                        </p>
+                        <p id="modal-lifestyle" class="text-sm text-stone-200 font-light leading-relaxed"></p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-5">
+                        <p class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">
+                            <i data-lucide="home" class="w-3.5 h-3.5"></i> Typical Housing Mix
+                        </p>
+                        <p id="modal-housing" class="text-sm text-stone-200 font-light leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Bottom Action CTAs -->
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-4 border-t border-white/10">
+                    <a id="modal-cta-ask" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                        <span>Ask Ken About This Area</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a id="modal-cta-alerts" href="../listings/#buyer-alerts" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                        <i data-lucide="bell" class="w-4 h-4 text-brand-lime"></i>
+                        <span>Get Area Listing Alerts</span>
+                    </a>
+                    <a href="tel:9056301225" class="inline-flex items-center justify-center gap-2 bg-transparent hover:border-brand-lime text-stone-300 hover:text-white border border-white/20 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:ml-auto">
+                        <i data-lucide="phone" class="w-4 h-4 text-brand-lime"></i>
+                        <span>905-630-1225</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL OBSIDIAN FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-20 overflow-hidden border-t-4 border-brand-lime">
+        <div class="ambient-glow w-[48rem] h-[48rem] top-[-24rem] left-1/2 -translate-x-1/2"></div>
+        <video src="../assets/video/ambient-bg.mp4" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" autoplay loop muted playsinline aria-hidden="true"></video>
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center border-b border-white/10 pb-14 mb-10">
+                <div class="flex justify-center md:justify-start">
+                    <a href="../index.html"><img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-16 w-auto opacity-80 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0" /></a>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-2 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-5">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+                    <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:sales@kenmorgan.ca" class="hover:text-white transition-colors">sales@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.linkedin.com/in/kenmorganrealty/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="https://www.instagram.com/kenmorganrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-10 w-auto opacity-65 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0 mb-3" />
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc.<br>Independently Owned &amp; Operated</p>
+                </div>
+            </div>
+            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+                <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
+                <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scrollToTopBtn" type="button" aria-label="Scroll back to top" class="fixed bottom-24 md:bottom-10 right-6 md:right-10 bg-white/90 backdrop-blur-md border border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy p-4 rounded-none shadow-2xl z-40 opacity-0 pointer-events-none transition-all duration-500 hover:-translate-y-1 focus:outline-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- MOBILE STICKY CTA BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 flex gap-3 z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+        <a href="tel:9056301225" class="flex-1 flex justify-center items-center gap-2 bg-transparent text-brand-navy border border-brand-navy py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i><span>Call</span>
+        </a>
+        <a href="../contact/" class="flex-1 flex justify-center items-center gap-2 bg-brand-navy text-white py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Inquire</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const communities = [
+                {
+                    name: "Burlington",
+                    region: "Halton Region",
+                    tagline: "Waterfront Polish Meets Escarpment Calm",
+                    population: "186,948",
+                    highlights: ["Spencer Smith Park", "Royal Botanical Gardens", "Brant Street Pier", "3 GO Stations"],
+                    overview: "Set directly between Lake Ontario and the Niagara Escarpment in the heart of the Golden Horseshoe, Burlington consistently earns praise for its balanced quality of life, well-kept neighbourhoods, and easy access between Toronto and Hamilton.",
+                    attractions: "Royal Botanical Gardens spanning more than 2,700 acres, Brant Street Pier, Burlington Performing Arts Centre, Art Gallery of Burlington, and lively summer waterfront festivals.",
+                    nature: "Over 115 public parks, Mount Nemo lookout, Bronte Creek Provincial Park, Kerncliff Park, and scenic Bruce Trail corridors.",
+                    lifestyle: "Active family recreation with community centres, pools, ice pads, and golf courses, plus direct QEW/403/407 highways and three Lakeshore West GO Transit stations.",
+                    housing: "Lakefront estates, mature detached homes in Roseland and Shoreacres, modern executive townhomes, and sleek downtown waterfront condominiums."
+                },
+                {
+                    name: "Oakville",
+                    region: "Halton Region",
+                    tagline: "Harbour Heritage & Architectural Distinction",
+                    population: "182,520",
+                    highlights: ["Oakville Harbour", "Bronte Village", "Glen Abbey", "Top Schools"],
+                    overview: "With roots dating back to 1827 along Lake Ontario, Oakville pairs historic harbour villages and tree-lined streets with refined retail districts, corporate headquarters, and sought-after public and private schooling.",
+                    attractions: "Downtown Lakeshore boutiques and dining, Bronte Harbour marina, Kerr Village arts corridor, Glen Abbey golf heritage, and major automotive and corporate offices.",
+                    nature: "Continuous waterfront cycling paths, Sixteen Mile Creek ravine trails, harbour parks, and protected greenbelt corridors.",
+                    lifestyle: "Polished lakeside living suited to executives and families looking for strong neighbourhood stability and smooth GO Transit or QEW commutes into Toronto.",
+                    housing: "Custom luxury residences, restored heritage homes near the lake, spacious suburban detached homes, and upscale mid-rise suites."
+                },
+                {
+                    name: "Hamilton",
+                    region: "Hamilton Area",
+                    tagline: "Bold Character, Culture & Escarpment Views",
+                    population: "490,268",
+                    highlights: ["100+ Waterfalls", "McMaster University", "James St. North", "Creative Scene"],
+                    overview: "Dramatically split between the waterfront lower city and the Escarpment Mountain above, Hamilton brings together world-class healthcare and education, thriving film and creative industries, and remarkable architectural variety.",
+                    attractions: "McMaster University, Mohawk College, Canadian Warplane Heritage Museum, Tim Hortons Field, vibrant James Street North and Locke Street corridors, and major film production studios.",
+                    nature: "Celebrated worldwide for more than 100 waterfalls, Bruce Trail escarpment lookouts, Bayfront Park, and sweeping Royal Botanical Gardens trails.",
+                    lifestyle: "Energetic urban living with independent restaurants and arts festivals, supported by QEW, 403, the Linc, and growing GO rail service at West Harbour and Confederation.",
+                    housing: "Historic century brick homes, loft conversions, post-war Mountain bungalows, contemporary townhomes, and multi-unit investment properties."
+                },
+                {
+                    name: "Ancaster",
+                    region: "Hamilton Area",
+                    tagline: "Historic Village Grace Atop the Escarpment",
+                    population: "33,000",
+                    highlights: ["Historic Village Core", "Tiffany Falls", "Golf & Country Club", "Estate Lots"],
+                    overview: "Established in 1793 as one of Ontario's earliest settlements, Ancaster offers peaceful, upscale living framed by conservation valleys, mature trees, and a picturesque heritage village centre.",
+                    attractions: "Wilson Street historic shops and restaurants, heritage mill inns, Ancaster Fairgrounds, and prestigious private golf clubs.",
+                    nature: "Dundas Valley conservation trails, Tiffany Falls, Sherman Falls, and protected escarpment woodland woven right beside residential streets.",
+                    lifestyle: "Quiet, family-oriented prestige with quick Highway 403 and Lincoln Alexander Parkway links toward Burlington, downtown Hamilton, and the GTA.",
+                    housing: "Custom executive estates on wide lots, classic brick two-storey homes, serene cul-de-sac residences, and refined enclave townhomes."
+                },
+                {
+                    name: "Waterdown",
+                    region: "Hamilton Area",
+                    tagline: "Growing Escarpment Hub With Small-Town Warmth",
+                    population: "30,000+",
+                    highlights: ["Grindstone Falls", "Main St. Village", "Bruce Trail", "Minutes to Aldershot GO"],
+                    overview: "Resting right along the Niagara Escarpment edge directly above Burlington, Waterdown blends a welcoming heritage village core with thoughtful modern neighbourhoods and expanding family amenities.",
+                    attractions: "Historic Main Street cafés and boutiques, a modern YMCA recreation complex, expanding retail plazas, and year-round community events.",
+                    nature: "Smokey Hollow / Grindstone Falls lookout, conservation trails, and immediate Bruce Trail access right at the edge of town.",
+                    lifestyle: "Positioned at Highways 5 and 6 with Aldershot GO just minutes down the escarpment—delivering suburban breathing room without losing commuter speed.",
+                    housing: "Character village homes, modern family detached subdivisions, contemporary townhomes, and nearby semi-rural acreage options."
+                },
+                {
+                    name: "Stoney Creek",
+                    region: "Hamilton Area",
+                    tagline: "Lakeside Roots & Escarpment Horizons",
+                    population: "62,292",
+                    highlights: ["Battlefield Park", "Lake Ontario Shoreline", "Winona Heritage", "Mountain & Lower City"],
+                    overview: "Stretching along western Lake Ontario east of Hamilton and up onto the escarpment, Stoney Creek pairs proud agricultural roots and historic sites with spacious suburban living and waterfront parks.",
+                    attractions: "Battlefield House Museum & Park, the celebrated annual Winona Peach Festival, orchard farm markets, and growing Fifty Road dining and retail.",
+                    nature: "Lakefront trails, escarpment lookouts, Confederation Beach Park proximity, and rolling fruit-belt green space.",
+                    lifestyle: "Relaxed family living with direct QEW and Red Hill Valley Parkway connectivity toward both Halton and Niagara.",
+                    housing: "Lakeside custom builds, classic 1970s–2000s detached homes, modern townhouse communities, and escarpment-edge family residences."
+                },
+                {
+                    name: "Dundas",
+                    region: "Hamilton Area",
+                    tagline: "Artistic Valley Town Framed by Nature",
+                    population: "20,000",
+                    highlights: ["Dundas Peak", "Webster's & Tew's Falls", "Historic Main St.", "Arts Community"],
+                    overview: "Tucked gracefully inside a sheltered valley beneath the Niagara Escarpment, Dundas retains an unmistakable storybook identity—preserving historic streetscapes largely surrounded by protected conservation land.",
+                    attractions: "Dundas Valley School of Art, Carnegie Gallery, walkable independent boutiques and pubs along King Street, and annual summer festivals.",
+                    nature: "Direct access to Dundas Valley Conservation Area, Cootes Paradise, Webster's Falls, Tew's Falls, and dramatic Dundas Peak vistas.",
+                    lifestyle: "Tight-knit, creative small-town pace located only minutes from McMaster University, hospitals, and downtown Hamilton.",
+                    housing: "Restored Victorian and Edwardian homes, tree-lined century neighbourhoods, quiet valley side-splits, and select modern infill residences."
+                },
+                {
+                    name: "Grimsby",
+                    region: "Niagara Region",
+                    tagline: "Lakeside Gateway to Niagara Wine Country",
+                    population: "27,000",
+                    highlights: ["Grimsby Beach", "Wine Country Gateway", "Bruce Trail", "Lakefront Parks"],
+                    overview: "Nestled tightly between the shores of Lake Ontario and the Niagara Escarpment, Grimsby marks the scenic entrance to Niagara's orchards and wineries while staying closely connected to Hamilton and Halton.",
+                    attractions: "Local wineries and craft producers, colourful heritage cottages of Grimsby Beach, Grimsby Museum, Public Art Gallery, and West Niagara YMCA.",
+                    nature: "Dramatic escarpment Bruce Trail climbs, waterfront paths, Greenbelt fruit orchards, and panoramic Lake Ontario vistas.",
+                    lifestyle: "Easygoing coastal charm paired with QEW convenience, attracting remote professionals, downsizers, and growing families.",
+                    housing: "Modern lakeside condominiums and townhomes, established family subdivisions, custom hillside properties, and quaint historic cottages."
+                },
+                {
+                    name: "Flamborough",
+                    region: "Hamilton Area",
+                    tagline: "Expansive Countryside Minutes From City Life",
+                    population: "30,000",
+                    highlights: ["Acreage Estates", "Westfield Heritage", "African Lion Safari", "Conservation Lands"],
+                    overview: "Spanning scenic rural hamlets atop the Niagara Escarpment—including Carlisle, Copetown, Greensville, Freelton, Millgrove, Rockton, and Lynden—Flamborough offers space, privacy, and pastoral beauty.",
+                    attractions: "Westfield Heritage Village, African Lion Safari, Rockton World's Fair, golf clubs, and country farm markets.",
+                    nature: "Protected Beverly Swamp watershed, escarpment trails, quiet cycling roads, and sprawling conservation forests.",
+                    lifestyle: "Ideal for buyers dreaming of wide-open skies, hobby farms, or workshop space while keeping practical highway reach to Burlington, Hamilton, and Cambridge.",
+                    housing: "Custom rural estates on multi-acre lots, updated farmhouses, secluded wooded retreats, and charming hamlet homes."
+                },
+                {
+                    name: "Carlisle",
+                    region: "Hamilton Area",
+                    tagline: "Quiet Country Living, Effortlessly Connected",
+                    population: "2,500",
+                    highlights: ["Courtcliffe Park", "Golf Courses", "Large Lots", "Close to Waterdown"],
+                    overview: "Located roughly 15 kilometres north of Waterdown amidst peaceful Flamborough countryside, Carlisle delivers genuine village camaraderie and lush green space within an easy drive of urban hubs.",
+                    attractions: "Courtcliffe Park's streams, trails, and sports fields, neighbouring golf courses, and community-centred village traditions.",
+                    nature: "Bronte Creek watershed, Carlisle Conservation Area trails, mature canopies, and quiet rural vistas.",
+                    lifestyle: "Serene, low-traffic pace prized by families seeking bigger yards, clear night skies, and quick access to Waterdown, Burlington, and Highway 401/403.",
+                    housing: "Generously sized detached homes on estate lots, classic ranch bungalows, and custom countryside residences."
+                },
+                {
+                    name: "Milton",
+                    region: "Halton Region",
+                    tagline: "Dynamic Growth Beside the Escarpment",
+                    population: "84,362",
+                    highlights: ["Rattlesnake Point", "Crawford Lake", "Milton GO Line", "Modern Amenities"],
+                    overview: "Roughly 40 kilometres west of Downtown Toronto along Highway 401, Milton pairs one of Ontario's fastest-growing family communities with dramatic UNESCO Biosphere Reserve escarpment scenery.",
+                    attractions: "Vibrant historic Main Street, Mattamy National Cycling Centre, expanding retail and dining hubs, and modern recreation facilities.",
+                    nature: "Rattlesnake Point, Crawford Lake, Kelso Conservation Area (skiing and swimming), and rugged rock-climbing trails along the Bruce Trail.",
+                    lifestyle: "High-energy suburban living anchored by the Milton GO Transit line, Highway 401/407 connectivity, and quick Pearson Airport reach.",
+                    housing: "Contemporary master-planned family subdivisions, modern townhomes, classic downtown brick homes, and rural escarpment properties."
+                },
+                {
+                    name: "Mississauga",
+                    region: "Peel Region",
+                    tagline: "Waterfront Urbanity & Global Connectivity",
+                    population: "713,443",
+                    highlights: ["Port Credit", "Square One", "Pearson Airport", "Credit River"],
+                    overview: "As Canada's sixth-largest city bordering Lake Ontario in the western GTA, Mississauga combines major corporate strength and global air connectivity with vibrant lakeside villages and ravine trails.",
+                    attractions: "Square One Shopping Centre, Celebration Square festivals, lively Port Credit and Streetsville main streets, and Toronto Pearson International Airport.",
+                    nature: "Credit River Valley trails, Kariya Park, waterfront parks, and miles of continuous Lake Ontario cycling paths.",
+                    lifestyle: "Cosmopolitan urban convenience for corporate professionals and families, connected by multiple GO lines, Highways 401/403/QEW, and expanding transit.",
+                    housing: "High-rise city-centre condos, waterfront townhomes, mature Credit River luxury estates, and diverse suburban family neighbourhoods."
+                },
+                {
+                    name: "Toronto",
+                    region: "Greater Toronto Area",
+                    tagline: "Canada's Dynamic Cultural & Financial Capital",
+                    population: "2,615,060",
+                    highlights: ["Financial District", "Toronto Islands", "High Park", "Global Dining"],
+                    overview: "Canada's largest metropolis and provincial capital blends iconic skyscrapers, world-leading financial, tech, and life-sciences hubs, and richly distinct multicultural neighbourhoods from lakefront to ravine.",
+                    attractions: "CN Tower, Financial & Entertainment Districts, world-class theatre and museums, major sports venues, and acclaimed dining across dozens of neighbourhoods.",
+                    nature: "Toronto Islands, High Park, the Don Valley ravine network, waterfront boardwalks, and urban parks across every ward.",
+                    lifestyle: "Unmatched big-city pace supported by TTC subway/streetcars, UP Express, and regional GO rail connections.",
+                    housing: "Architectural glass condos, historic Victorian semis and row houses, mid-century ravine residences, and prestigious estate enclaves."
+                },
+                {
+                    name: "Niagara-on-the-Lake",
+                    region: "Niagara Region",
+                    tagline: "Timeless Vineyards & Historic Elegance",
+                    population: "19,088",
+                    highlights: ["Shaw Festival", "Old Town Queen St.", "Estate Wineries", "Fort George"],
+                    overview: "Gracefully positioned where the Niagara River meets Lake Ontario, Niagara-on-the-Lake charms visitors and residents with preserved 19th-century architecture, acclaimed theatre, and rolling vineyard estates.",
+                    attractions: "Shaw Festival Theatre, Queen Street boutiques and historic inns, Fort George National Historic Site, and dozens of celebrated estate wineries.",
+                    nature: "Lush orchards, lakeside parks, Niagara River Recreation Trail cycling, and quiet botanical gardens.",
+                    lifestyle: "Refined, leisurely wine-country rhythm favored by culinary enthusiasts, golfers, cyclists, and discerning downsizers.",
+                    housing: "Restored heritage homes, custom vineyard estates, upscale gated communities, and quiet modern bungalows."
+                },
+                {
+                    name: "St. Catharines",
+                    region: "Niagara Region",
+                    tagline: "Four-Season Trails & Garden City Value",
+                    population: "136,803",
+                    highlights: ["Welland Canal", "Brock University", "Short Hills Park", "Performing Arts"],
+                    overview: "The largest city in the Niagara Region sits between Lake Ontario and the Welland Canal, pairing rich maritime history, university energy, and arts venues with compelling affordability relative to the GTA.",
+                    attractions: "Welland Canal Lock 3 museum and viewing platform, Brock University, FirstOntario Performing Arts Centre, Meridian Centre, and Montebello Park.",
+                    nature: "More than 1,000 acres of parks and gardens, Short Hills Provincial Park, Twelve Mile Creek trails, and Martindale Pond rowing heritage.",
+                    lifestyle: "Welcoming four-season living near wineries and the U.S. border, with QEW access attracting both remote workers and growing families.",
+                    housing: "Character century homes, leafy detached family pockets, waterfront cottages, townhomes, and accessible starter properties."
+                },
+                {
+                    name: "Guelph",
+                    region: "Wellington County",
+                    tagline: "Limestone Heritage & Riverfront Vitality",
+                    population: "143,740",
+                    highlights: ["Univ. of Guelph", "Limestone Downtown", "Speed & Eramosa Rivers", "Farmers' Market"],
+                    overview: "Founded in 1827 and anchored by historic limestone architecture and the University of Guelph, the Royal City blends strong agri-food and manufacturing roots with a lively, community-minded cultural core.",
+                    attractions: "Church of Our Lady Immaculate, bustling year-round farmers' market, Guelph Jazz Festival, craft brewing heritage, and independent downtown dining.",
+                    nature: "Twin Speed and Eramosa Rivers, Royal City Park, miles of riverside walking paths, and Guelph Lake Conservation Area.",
+                    lifestyle: "Distinct small-city warmth paired with innovation, strong local employment, and Highway 6/7/401 plus GO rail access.",
+                    housing: "Charming stone and brick heritage homes, riverside bungalows, contemporary south-end subdivisions, and urban loft conversions."
+                }
+            ];
+
+            const grid = document.getElementById('communities-grid');
+            const emptyState = document.getElementById('communities-empty');
+            const countEl = document.getElementById('community-count');
+            const searchInput = document.getElementById('community-search');
+            const regionPills = document.querySelectorAll('.region-pill');
+
+            const modal = document.getElementById('community-modal');
+            const modalCounter = document.getElementById('modal-counter');
+            const modalRegion = document.getElementById('modal-region');
+            const modalName = document.getElementById('modal-community-name');
+            const modalTagline = document.getElementById('modal-tagline');
+            const modalPop = document.getElementById('modal-population');
+            const modalHighlights = document.getElementById('modal-highlights');
+            const modalOverview = document.getElementById('modal-overview');
+            const modalAttractions = document.getElementById('modal-attractions');
+            const modalNature = document.getElementById('modal-nature');
+            const modalLifestyle = document.getElementById('modal-lifestyle');
+            const modalHousing = document.getElementById('modal-housing');
+            const modalCtaAsk = document.querySelector('#modal-cta-ask span');
+            const modalCtaAlerts = document.querySelector('#modal-cta-alerts span');
+            const modalClose = document.getElementById('modal-close');
+            const modalPrev = document.getElementById('modal-prev');
+            const modalNext = document.getElementById('modal-next');
+
+            let activeRegion = 'All Regions';
+            let filtered = communities.slice();
+            let currentIndex = 0;
+
+            function renderGrid() {
+                const query = (searchInput.value || '').trim().toLowerCase();
+                filtered = communities.filter((c) => {
+                    const regionOk = activeRegion === 'All Regions' || c.region === activeRegion;
+                    if (!regionOk) return false;
+                    if (!query) return true;
+                    const hay = `${c.name} ${c.region} ${c.tagline} ${c.highlights.join(' ')} ${c.overview} ${c.attractions} ${c.nature} ${c.lifestyle} ${c.housing}`.toLowerCase();
+                    return hay.includes(query);
+                });
+
+                countEl.textContent = `Showing ${filtered.length} of ${communities.length} communities`;
+                grid.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+                emptyState.classList.add('hidden');
+
+                filtered.forEach((c, idx) => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'group text-left bg-white border border-stone-200 hover:border-brand-lime transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-lime';
+                    card.innerHTML = `
+                        <div class="relative bg-brand-navy px-6 py-5 border-b-2 border-brand-lime overflow-hidden w-full">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[9px] font-semibold uppercase tracking-[0.22em] text-brand-lime">${c.region}</span>
+                                <span class="text-[10px] font-medium text-stone-300">Pop. ${c.population}</span>
+                            </div>
+                            <h2 class="font-serif text-2xl font-light text-white group-hover:text-brand-lime transition-colors">${c.name}</h2>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 w-full">
+                            <p class="font-serif italic text-sm text-brand-navy/80 mb-4">"${c.tagline}"</p>
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                ${c.highlights.slice(0, 2).map((h) => `<span class="text-[10px] font-medium bg-stone-100 text-stone-600 px-2.5 py-1 border border-stone-200">${h}</span>`).join('')}
+                            </div>
+                            <span class="mt-auto inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-navy group-hover:text-brand-lime transition-colors">
+                                <span>Explore Area</span>
+                                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                            </span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openModal(idx));
+                    grid.appendChild(card);
+                });
+            }
+
+            function populateModal(index) {
+                if (!filtered.length) return;
+                currentIndex = (index + filtered.length) % filtered.length;
+                const c = filtered[currentIndex];
+                const globalPos = communities.findIndex((item) => item.name === c.name) + 1;
+
+                modalCounter.textContent = filtered.length === communities.length
+                    ? `${globalPos} / ${communities.length}`
+                    : `${currentIndex + 1} / ${filtered.length} (Filtered)`;
+                modalRegion.textContent = c.region;
+                modalName.textContent = c.name;
+                modalTagline.textContent = `"${c.tagline}"`;
+                modalPop.textContent = c.population;
+                modalHighlights.innerHTML = c.highlights.map((h) => `<span class="text-[10px] font-semibold uppercase tracking-[0.16em] bg-white/10 text-stone-100 border border-white/20 px-3 py-1.5">${h}</span>`).join('');
+                modalOverview.textContent = c.overview;
+                modalAttractions.textContent = c.attractions;
+                modalNature.textContent = c.nature;
+                modalLifestyle.textContent = c.lifestyle;
+                modalHousing.textContent = c.housing;
+                if (modalCtaAsk) modalCtaAsk.textContent = `Ask Ken About ${c.name}`;
+                if (modalCtaAlerts) modalCtaAlerts.textContent = `Get ${c.name} Alerts`;
+            }
+
+            function openModal(index) {
+                populateModal(index);
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            regionPills.forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    activeRegion = pill.getAttribute('data-region');
+                    regionPills.forEach((p) => {
+                        const active = p === pill;
+                        p.className = active
+                            ? 'region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-brand-navy bg-brand-navy text-white transition-colors cursor-pointer'
+                            : 'region-pill shrink-0 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer';
+                    });
+                    renderGrid();
+                });
+            });
+
+            searchInput.addEventListener('input', renderGrid);
+            modalClose.addEventListener('click', closeModal);
+            modalPrev.addEventListener('click', () => populateModal(currentIndex - 1));
+            modalNext.addEventListener('click', () => populateModal(currentIndex + 1));
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+            document.addEventListener('keydown', (e) => {
+                if (modal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeModal();
+                else if (e.key === 'ArrowRight') populateModal(currentIndex + 1);
+                else if (e.key === 'ArrowLeft') populateModal(currentIndex - 1);
+            });
+
+            renderGrid();
+        });
+    </script>
+</body>
+</html>

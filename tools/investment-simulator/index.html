@@ -1241,20 +1241,142 @@
             0% { transform: translate(-50%, -50%) rotate(0deg); }
             100% { transform: translate(-50%, -50%) rotate(360deg); }
         }
+            /* --- UNIFIED FLAGSHIP HEADER (matches main site) --- */
+        header.km-site-header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e7e5e4;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: none;
+            text-align: left;
+        }
+        .km-header-inner {
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .km-logo-link { display: flex; align-items: center; flex-shrink: 0; }
+        .km-logo-img { height: 68px; width: auto; object-fit: contain; display: block; }
+        .km-nav { display: flex; align-items: center; gap: 20px; }
+        .km-nav a {
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #78716c;
+            text-decoration: none;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .km-nav a:hover { color: #002A5C; border-bottom-color: rgba(164, 194, 20, 0.6); }
+        .km-nav a.km-active { color: #002A5C; border-bottom-color: #A4C214; }
+        .km-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+        .km-casora { height: 34px; width: auto; object-fit: contain; opacity: 0.9; display: block; }
+        .km-divider { height: 28px; width: 1px; background: #e7e5e4; display: block; }
+        .km-cta {
+            background: #002A5C;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            padding: 10px 20px;
+            white-space: nowrap;
+            transition: background 0.25s, color 0.25s;
+        }
+        .km-cta:hover { background: #A4C214; color: #002A5C; }
+        .km-mob-btn {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            color: #002A5C;
+            padding: 9px;
+            cursor: pointer;
+        }
+        .km-mob-menu {
+            display: none;
+            background: #ffffff;
+            border-top: 1px solid #e7e5e4;
+            padding: 18px 24px 22px;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .km-mob-menu.km-open { display: flex; }
+        .km-mob-menu a {
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #57534e;
+            text-decoration: none;
+            padding: 4px 0 4px 12px;
+        }
+        .km-mob-menu a.km-active { color: #002A5C; border-left: 2px solid #A4C214; }
+        @media (max-width: 1279px) {
+            .km-nav { display: none; }
+            .km-mob-btn { display: inline-flex; align-items: center; justify-content: center; }
+        }
+        @media (max-width: 639px) {
+            .km-casora, .km-divider, .km-cta { display: none; }
+            .km-logo-img { height: 54px; }
+            .km-header-inner { height: 76px; padding: 0 16px; }
+        }
+        @media print { header.km-site-header { display: none !important; } }
     </style>
 </head>
 <body>
-    <header>
-        <div class="brand-container" style="flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-            <a href="../" style="color:#002A5C; text-decoration:none; font-size:0.75rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; padding:8px 0;">&larr; Client Tools</a>
-            <div style="display:flex; align-items:center; gap:14px;">
-            <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Logo" class="brand-logo">
-            <div class="brand-text">
-                <h2>KEN MORGAN</h2>
-                <span>REALTOR&reg; | Casora Realty Inc.</span>
+        <header class="km-site-header">
+        <div class="km-header-inner">
+            <a href="../../index.html" class="km-logo-link" aria-label="Ken Morgan Real Estate Home">
+                <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="km-logo-img">
+            </a>
+            <nav aria-label="Main navigation" class="km-nav">
+                <a href="../../index.html">Home</a>
+                <a href="../../listings/">Listings</a>
+                <a href="../../sellers/">Sellers</a>
+                <a href="../../buyers/">Buyers</a>
+                <a href="../../communities/">Communities</a>
+                <a href="../" class="km-active">Tools</a>
+                <a href="../../guides/">Guides</a>
+                <a href="../../testimonials/">Testimonials</a>
+                <a href="../../about/">About</a>
+            </nav>
+            <div class="km-right">
+                <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="km-casora">
+                <span class="km-divider" aria-hidden="true"></span>
+                <a href="../../contact/" class="km-cta">Contact</a>
+                <button type="button" id="km-sim-toggle" aria-expanded="false" aria-label="Toggle navigation menu" class="km-mob-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
             </div>
-            </div>
-            <a href="../../contact/" style="background:#002A5C; color:#fff; text-decoration:none; font-size:0.72rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; padding:10px 18px;">Contact Ken</a>
+        </div>
+        <div id="km-sim-menu" class="km-mob-menu">
+            <a href="../../index.html">Home</a>
+            <a href="../../listings/">Listings</a>
+            <a href="../../sellers/">Sellers</a>
+            <a href="../../buyers/">Buyers</a>
+            <a href="../../communities/">Communities</a>
+            <a href="../" class="km-active">Tools</a>
+            <a href="../../guides/">Guides</a>
+            <a href="../../testimonials/">Testimonials</a>
+            <a href="../../about/">About</a>
+            <a href="../../contact/" style="margin-top:8px; background:#002A5C; color:#fff; text-align:center; padding:12px 16px;">Contact Ken</a>
         </div>
     </header>
 
@@ -2958,6 +3080,18 @@
         // Initialize the application
         renderImprovements();
         updateSimulation();
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('km-sim-toggle');
+            const menu = document.getElementById('km-sim-menu');
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    const open = menu.classList.toggle('km-open');
+                    btn.setAttribute('aria-expanded', String(open));
+                });
+            }
+        });
     </script>
 </body>
 </html>
