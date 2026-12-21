@@ -1,0 +1,209 @@
+:root {
+    --color-brand-navy: #002A5C;
+    --color-brand-navy-deep: #001E42;
+    --color-brand-obsidian: #050505;
+    --color-brand-lime: #A4C214;
+    --color-brand-lime-hover: #B5D41B;
+    --color-brand-stone: #FAFAF9;
+    --color-white: #FFFFFF;
+    --color-text-body: #1E293B;
+    --color-text-muted: #78716C;
+
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* Smooth scrolling and horizontal overflow protection */
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-brand-stone);
+    color: var(--color-text-body);
+}
+
+/* Scale-down fade-up scroll reveal */
+.reveal-element {
+    opacity: 0;
+    transform: translateY(40px) scale(1.03);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+}
+
+.reveal-element.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Ambient radial glow motif for dark navy and obsidian sections */
+@keyframes ambientPulse {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.15;
+    }
+    50% {
+        transform: scale(1.1) translate(2%, 2%);
+        opacity: 0.25;
+    }
+    100% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.15;
+    }
+}
+
+.ambient-glow {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(164, 194, 20, 0.35), transparent);
+    filter: blur(50px);
+    animation: ambientPulse 12s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ambient-glow-white {
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.15), transparent);
+    animation-duration: 15s;
+    animation-direction: alternate-reverse;
+}
+
+/* Editorial hairline dividers */
+.editorial-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 42, 92, 0.2), transparent);
+}
+
+.editorial-line-light {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Gallery and lightbox hover transitions */
+.gallery-image-container img {
+    transition: opacity 0.3s ease-in-out,
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover .gallery-image-container img {
+    transform: scale(1.05);
+}
+
+.gallery-nav {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#modal-image-container:hover .gallery-nav {
+    opacity: 1;
+}
+
+#modal-image {
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Interactive Before/After Virtual Staging Comparison Slider */
+.staging-compare {
+    --split: 50%;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    background-color: #001E42;
+}
+
+.staging-compare img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.staging-after {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    will-change: clip-path;
+}
+
+.staging-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 2px;
+    transform: translateX(-50%);
+    background-color: var(--color-brand-lime);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.staging-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 9999px;
+    background-color: var(--color-brand-navy);
+    border: 2px solid var(--color-brand-lime);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.staging-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 20;
+}
+
+.staging-badge {
+    position: absolute;
+    top: 1rem;
+    z-index: 15;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: none;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal-element {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .ambient-glow {
+        animation: none;
+    }
+
+    .gallery-image-container img {
+        transition: none;
+    }
+}
