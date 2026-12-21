@@ -641,6 +641,8 @@
                 modalHousing.textContent = c.housing;
                 if (modalCtaAsk) modalCtaAsk.textContent = `Ask Ken About ${c.name}`;
                 if (modalCtaAlerts) modalCtaAlerts.textContent = `Get ${c.name} Alerts`;
+                const modalCtaAlertsLink = document.getElementById('modal-cta-alerts');
+                if (modalCtaAlertsLink) modalCtaAlertsLink.href = '../listings/?area=' + encodeURIComponent(c.name) + '#buyer-alerts';
             }
 
             function openModal(index) {

@@ -163,22 +163,61 @@
                                 <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
 
                                 <div>
-                                    <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-lime mb-3">Target Markets</span>
-                                    <div class="flex flex-wrap gap-2.5">
-                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-lime">Target Markets (16 Communities)</span>
+                                        <div class="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.16em]">
+                                            <button type="button" id="markets-select-all" class="text-stone-300 hover:text-brand-lime underline cursor-pointer">Select All</button>
+                                            <button type="button" id="markets-clear-all" class="text-stone-300 hover:text-brand-lime underline cursor-pointer">Clear</button>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
                                             <input type="checkbox" name="markets[]" value="Burlington" checked class="accent-[#A4C214]" /><span>Burlington</span>
                                         </label>
-                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
                                             <input type="checkbox" name="markets[]" value="Oakville" class="accent-[#A4C214]" /><span>Oakville</span>
                                         </label>
-                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
-                                            <input type="checkbox" name="markets[]" value="Waterdown" class="accent-[#A4C214]" /><span>Waterdown</span>
-                                        </label>
-                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
                                             <input type="checkbox" name="markets[]" value="Hamilton" class="accent-[#A4C214]" /><span>Hamilton</span>
                                         </label>
-                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-4 py-2 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
                                             <input type="checkbox" name="markets[]" value="Ancaster" class="accent-[#A4C214]" /><span>Ancaster</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Waterdown" class="accent-[#A4C214]" /><span>Waterdown</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Stoney Creek" class="accent-[#A4C214]" /><span>Stoney Creek</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Dundas" class="accent-[#A4C214]" /><span>Dundas</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Grimsby" class="accent-[#A4C214]" /><span>Grimsby</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Flamborough" class="accent-[#A4C214]" /><span>Flamborough</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Carlisle" class="accent-[#A4C214]" /><span>Carlisle</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Milton" class="accent-[#A4C214]" /><span>Milton</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Mississauga" class="accent-[#A4C214]" /><span>Mississauga</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Toronto" class="accent-[#A4C214]" /><span>Toronto</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Niagara-on-the-Lake" class="accent-[#A4C214]" /><span>Niagara-on-the-Lake</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="St. Catharines" class="accent-[#A4C214]" /><span>St. Catharines</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white cursor-pointer hover:border-brand-lime">
+                                            <input type="checkbox" name="markets[]" value="Guelph" class="accent-[#A4C214]" /><span>Guelph</span>
                                         </label>
                                     </div>
                                 </div>
@@ -330,6 +369,25 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Market checkbox Select All / Clear & ?area= pre-selection
+            const marketBoxes = Array.from(document.querySelectorAll('input[name="markets[]"]'));
+            const selectAllBtn = document.getElementById('markets-select-all');
+            const clearAllBtn = document.getElementById('markets-clear-all');
+            if (selectAllBtn) {
+                selectAllBtn.addEventListener('click', () => marketBoxes.forEach((b) => { b.checked = true; }));
+            }
+            if (clearAllBtn) {
+                clearAllBtn.addEventListener('click', () => marketBoxes.forEach((b) => { b.checked = false; }));
+            }
+            const preselectArea = new URLSearchParams(window.location.search).get('area');
+            if (preselectArea) {
+                const match = marketBoxes.find((b) => b.value.toLowerCase() === preselectArea.trim().toLowerCase());
+                if (match) {
+                    marketBoxes.forEach((b) => { b.checked = false; });
+                    match.checked = true;
+                }
+            }
+
             const form = document.getElementById('buyer-alert-form');
             const statusBox = document.getElementById('alert-status');
 
