@@ -53,7 +53,8 @@
                     <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-90 object-contain" />
                     <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
                     <a href="../listings/" aria-label="Search live MLS® listings" title="Search Live MLS® Listings" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-[#A4C214]/15 transition-colors flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
-                    <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-[#002A5C] hover:bg-[#A4C214] text-white hover:text-[#002A5C] border border-[#002A5C] hover:border-[#A4C214] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 whitespace-nowrap">
+                    <a href="../sellers/#valuation" class="hidden sm:inline-flex items-center justify-center bg-[#A4C214] hover:bg-[#B5D41B] text-[#002A5C] border border-[#A4C214] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.15em] transition-all duration-300 whitespace-nowrap km-eval-glow">Free Evaluation</a>
+                    <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-white hover:bg-[#002A5C] text-[#002A5C] hover:text-white border border-[#002A5C] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 whitespace-nowrap">
                         <span>Contact</span>
                     </a>
                     <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="xl:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-stone-50 transition-colors cursor-pointer">
@@ -74,6 +75,7 @@
                 <a href="../guides/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Guides</a>
                 <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Testimonials</a>
                 <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">About</a>
+                <a href="../sellers/#valuation" class="mt-3 inline-flex items-center justify-center bg-[#A4C214] text-[#002A5C] hover:bg-[#B5D41B] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-colors km-eval-glow">Free Home Evaluation</a>
                 <a href="../contact/" class="mt-2 inline-flex items-center justify-center bg-[#002A5C] text-white hover:bg-[#A4C214] hover:text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Me</a>
             </nav>
         </div>
@@ -107,14 +109,18 @@
                         Whether you're purchasing your first home, upgrading for a growing family, or investing across Halton and Hamilton, pair 25 years of hyper-local insight with objective data to secure the right property at the right value.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="../contact/" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
-                            <span>Schedule a Buyer Strategy Call</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-4">
+                        <a href="../listings/#buyer-alerts" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 km-eval-glow">
+                            <span>Set Up Buyer Alerts</span>
+                            <i data-lucide="bell" class="w-4 h-4"></i>
                         </a>
-                        <a href="#markets" class="inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/15 text-white border border-white/30 hover:border-brand-lime px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 backdrop-blur-sm">
-                            <span>Explore Local Markets</span>
-                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-lime"></i>
+                        <a href="../tools/home-financing-toolkit/#affordability" class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white border border-white/40 hover:border-brand-lime px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 backdrop-blur-sm">
+                            <span>Affordability Calculator</span>
+                            <i data-lucide="calculator" class="w-4 h-4 text-brand-lime"></i>
+                        </a>
+                        <a href="../contact/" class="inline-flex items-center justify-center gap-2 text-stone-200 hover:text-brand-lime px-4 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                            <span>Book a Strategy Call</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
                     </div>
                 </div>
@@ -124,12 +130,12 @@
         <!-- BUYER PLAYBOOK JUMP BAR -->
         <div class="bg-[#001e42] border-b border-white/10">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap justify-center gap-4 sm:gap-8 text-[11px] font-semibold uppercase tracking-[0.2em]">
+                <a href="../listings/#buyer-alerts" class="text-brand-lime hover:text-white transition-colors">Buyer Alerts &amp; Recent Sales</a>
+                <a href="../tools/home-financing-toolkit/#affordability" class="text-stone-300 hover:text-brand-lime transition-colors">Affordability Calculator</a>
                 <a href="#markets" class="text-stone-300 hover:text-brand-lime transition-colors">5 Core Markets</a>
-                <a href="../communities/" class="text-brand-lime hover:text-white transition-colors">All 16 Communities</a>
+                <a href="../communities/" class="text-stone-300 hover:text-brand-lime transition-colors">All 16 Communities</a>
                 <a href="#roadmap" class="text-stone-300 hover:text-brand-lime transition-colors">4-Step Roadmap</a>
                 <a href="#closing-costs" class="text-stone-300 hover:text-brand-lime transition-colors">Closing Costs &amp; Rebates</a>
-                <a href="#schools" class="text-stone-300 hover:text-brand-lime transition-colors">School Boards</a>
-                <a href="../tools/" class="text-stone-300 hover:text-brand-lime transition-colors">Client Tools</a>
             </div>
         </div>
 
@@ -229,16 +235,18 @@
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-4 items-stretch">
-                            <div class="relative bg-white/5 border border-white/15 p-6">
+                            <div class="relative bg-white/5 border border-white/15 p-6 flex flex-col">
                                 <span class="font-serif text-3xl text-brand-lime font-light block mb-3">01</span>
-                                <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-2">Pre-Approval</h4>
-                                <p class="text-xs text-stone-300 font-light leading-relaxed">Confirm budget, down payment &amp; closing cash comfortably.</p>
+                                <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-2">Affordability &amp; Pre-Approval</h4>
+                                <p class="text-xs text-stone-300 font-light leading-relaxed mb-3">Confirm budget, down payment &amp; closing cash comfortably.</p>
+                                <a href="../tools/home-financing-toolkit/#affordability" class="mt-auto text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-lime hover:text-white transition-colors">Open Affordability Calculator &rarr;</a>
                                 <svg class="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-lime z-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </div>
-                            <div class="relative bg-white/5 border border-white/15 p-6">
+                            <div class="relative bg-white/5 border border-white/15 p-6 flex flex-col">
                                 <span class="font-serif text-3xl text-brand-lime font-light block mb-3">02</span>
-                                <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-2">Market Intel</h4>
-                                <p class="text-xs text-stone-300 font-light leading-relaxed">Curated alerts across the exact streets &amp; schools you want.</p>
+                                <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-2">New Listings &amp; Recent Sales</h4>
+                                <p class="text-xs text-stone-300 font-light leading-relaxed mb-3">Custom alerts for both new listings and recent sales in your areas.</p>
+                                <a href="../listings/#buyer-alerts" class="mt-auto text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-lime hover:text-white transition-colors">Set Up Buyer Alerts &rarr;</a>
                                 <svg class="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-lime z-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </div>
                             <div class="relative bg-white/5 border border-white/15 p-6">

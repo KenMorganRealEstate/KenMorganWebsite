@@ -1347,6 +1347,31 @@
             flex-shrink: 0;
             transition: border-color 0.2s, background-color 0.2s;
         }
+        @keyframes kmEvalBreath {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(164, 194, 20, 0.38), 0 4px 12px rgba(0, 42, 92, 0.12); }
+            50% { box-shadow: 0 0 0 5px rgba(164, 194, 20, 0), 0 4px 18px rgba(164, 194, 20, 0.32); }
+        }
+        .km-eval-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #A4C214;
+            color: #002A5C;
+            border: 1px solid #A4C214;
+            padding: 9px 15px;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.25s, color 0.25s;
+            animation: kmEvalBreath 3.8s ease-in-out infinite;
+        }
+        .km-eval-btn:hover { background: #B5D41B; animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .km-eval-btn { animation: none; } }
+        @media (max-width: 639px) { .km-eval-btn { display: none; } }
         .km-search:hover {
             border-color: #A4C214;
             background: rgba(164, 194, 20, 0.15);
@@ -1384,13 +1409,15 @@
                 <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="km-casora">
                 <span class="km-divider" aria-hidden="true"></span>
                 <a href="../../listings/" class="km-search" aria-label="Search live MLS® listings" title="Search Live MLS® Listings"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
-                <a href="../../contact/" class="km-cta">Contact</a>
+                <a href="../../sellers/#valuation" class="km-eval-btn km-eval-glow">Free Evaluation</a>
+                <a href="../../contact/" class="km-cta" style="background:transparent;color:#002A5C;">Contact</a>
                 <button type="button" id="km-sim-toggle" aria-expanded="false" aria-label="Toggle navigation menu" class="km-mob-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
                 </button>
             </div>
         </div>
         <div id="km-sim-menu" class="km-mob-menu">
+            <a href="../../sellers/#valuation" class="km-eval-btn" style="display:inline-flex;margin-top:8px;padding:12px 16px;">Free Home Evaluation</a>
             <a href="../../index.html">Home</a>
             <a href="../../listings/">Listings</a>
             <a href="../../sellers/">Sellers</a>
