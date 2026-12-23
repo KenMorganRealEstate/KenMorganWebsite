@@ -205,6 +205,15 @@ body {
     animation-play-state: paused;
 }
 
+@keyframes kmDotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.72; }
+}
+
+.km-bell-dot {
+    animation: kmDotPulse 2.8s ease-in-out infinite;
+}
+
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -218,7 +227,8 @@ body {
     }
 
     .ambient-glow,
-    .km-eval-glow {
+    .km-eval-glow,
+    .km-bell-dot {
         animation: none;
     }
 
