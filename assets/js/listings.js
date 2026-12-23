@@ -3,7 +3,7 @@
 
     const DATA_URL = '../assets/data/listings.json';
     const BADGE_URL = '../assets/images/logos/powered-by-realtor-ca.svg';
-    const HEADSHOT_URL = '../assets/images/shared/ken-morgan-headshot.png';
+    const HEADSHOT_URL = '../assets/images/shared/ken-morgan-suit-headshot.png';
     const PLACEHOLDER_IMG = '../assets/images/shared/showcase-living-staged.jpg';
     const WEB3FORMS_KEY = '603499e7-1839-4fb6-b948-7654608b8ef1';
     const PAGE_SIZE = 24;
