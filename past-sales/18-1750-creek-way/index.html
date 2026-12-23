@@ -437,75 +437,15 @@
             </p>
         </section>
 
-        <!-- INLINE CINEMA VIDEO TOUR SECTION (SplatFactory-Inspired Theater Player) -->
-        <section id="video-tour" class="bg-[#050505] py-16 md:py-24 relative overflow-hidden">
-            <div class="ambient-glow w-[44rem] h-[44rem] top-[-18rem] left-1/2 -translate-x-1/2"></div>
-            <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-                <div class="text-center mb-10">
-                    <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-3">Video Showcase</span>
-                    <h2 class="text-3xl md:text-5xl font-serif text-white font-light">Cinematic Tour</h2>
-                    <p class="text-stone-400 text-sm md:text-base font-light mt-3 max-w-xl mx-auto">Watch right inside the page&mdash;scroll away anytime, or click <strong class="text-white font-medium">Fullscreen</strong> for full theater view.</p>
-                </div>
-
-                <div id="cinema-player" class="cinema-player rounded-2xl overflow-hidden bg-black border border-white/15 shadow-2xl">
-                    <!-- Branded Top Theater Strip -->
-                    <div class="bg-white/95 backdrop-blur-md px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 border-b border-stone-200">
-                        <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
-                        <div class="text-center min-w-0">
-                            <p class="text-xs sm:text-sm font-semibold text-brand-navy leading-tight truncate">Watch Video Showcase</p>
-                            <p class="text-[10px] sm:text-xs text-stone-500 font-light truncate">18-1750 Creek Way Drive, Burlington</p>
-                        </div>
-                        <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-5 sm:h-7 w-auto object-contain shrink-0 hidden sm:block" />
-                    </div>
-
-                    <!-- 16:9 Video Stage -->
-                    <div id="cinema-stage" class="cinema-stage relative w-full aspect-video bg-black overflow-hidden">
-                        <video
-                            id="cinema-video"
-                            src="https://raw.githubusercontent.com/KenMorganRealEstate/1750/main/Listing%201750-18%20Creek%20Way,%20Burlington.mp4"
-                            poster="images/exterior-hero.jpg"
-                            playsinline
-                            preload="metadata"
-                            class="w-full h-full object-contain bg-black cursor-pointer"
-                        ></video>
-
-                        <!-- Center Big Play Overlay (visible when paused) -->
-                        <button id="cinema-big-play" type="button" aria-label="Play Cinematic Tour" class="absolute inset-0 flex flex-col items-center justify-center bg-black/35 hover:bg-black/20 transition-colors cursor-pointer group z-10">
-                            <span class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-brand-lime bg-brand-navyDeep/80 backdrop-blur-sm flex items-center justify-center shadow-[0_0_40px_rgba(164,194,20,0.3)] group-hover:scale-105 group-hover:bg-brand-lime transition-all duration-300">
-                                <svg class="w-8 h-8 sm:w-10 sm:h-10 text-white group-hover:text-brand-navy ml-1 transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                            </span>
-                            <span class="mt-4 rounded-full bg-black/65 border border-white/20 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white backdrop-blur-sm">Play Cinematic Film</span>
-                        </button>
-
-                        <!-- Floating Bottom Glassmorphic Lime-Glow Controls -->
-                        <div class="cinema-controls-wrap absolute inset-x-0 bottom-0 pt-10 pb-4 px-4 sm:px-6 bg-gradient-to-t from-black/85 via-black/40 to-transparent z-20 flex flex-col items-center gap-3">
-                            <!-- Lime Progress Scrub Bar -->
-                            <div class="w-full max-w-3xl flex items-center gap-3">
-                                <span id="cinema-time-current" class="text-[10px] font-mono text-stone-300 w-9 text-right">0:00</span>
-                                <div id="cinema-progress-track" class="relative flex-1 h-1.5 bg-white/25 rounded-full cursor-pointer overflow-hidden" role="slider" aria-label="Video progress" tabindex="0">
-                                    <div id="cinema-progress-fill" class="h-full bg-brand-lime rounded-full w-0"></div>
-                                </div>
-                                <span id="cinema-time-total" class="text-[10px] font-mono text-stone-300 w-9">0:00</span>
-                            </div>
-
-                            <!-- Glassmorphic Pill Buttons -->
-                            <div class="flex flex-wrap items-center justify-center gap-2">
-                                <button id="cinema-play-btn" type="button" class="cinema-pill" aria-label="Play or pause video">
-                                    <span id="cinema-play-label">&#9654; Play</span>
-                                </button>
-                                <button id="cinema-mute-btn" type="button" class="cinema-pill" aria-label="Mute or unmute audio">
-                                    <span id="cinema-mute-label">&#128266; Audio</span>
-                                </button>
-                                <button id="cinema-restart-btn" type="button" class="cinema-pill" aria-label="Restart video">
-                                    <span>&#8634; Restart</span>
-                                </button>
-                                <button id="cinema-fullscreen-btn" type="button" class="cinema-pill" aria-label="Toggle fullscreen">
-                                    <span id="cinema-fullscreen-label">&#x26F6; Fullscreen</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!-- LUXURY PARALLAX VIDEO TOUR BANNER (Launches SplatFactory-Style Fullscreen Cinema Takeover) -->
+        <section id="video-tour" class="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center bg-fixed bg-center bg-cover reveal-element" style="background-image: url('images/exterior-hero.jpg');">
+            <div class="absolute inset-0 bg-[#001e42]/60 transition-colors duration-700 hover:bg-[#001e42]/40"></div>
+            <div class="relative z-10 text-center flex flex-col items-center">
+                <button id="open-cinema-theater" type="button" aria-label="Play Cinematic Tour video" class="group flex items-center justify-center w-24 h-24 rounded-full border-2 border-brand-lime/80 bg-brand-navyDeep/40 backdrop-blur-sm hover:bg-brand-lime hover:border-brand-lime transition-all duration-500 shadow-[0_0_40px_rgba(0,0,0,0.45)] hover:scale-105 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-lime">
+                    <svg class="w-9 h-9 text-white group-hover:text-brand-navy ml-1 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <h3 class="mt-8 text-white font-serif text-3xl md:text-4xl font-light tracking-wider drop-shadow-lg">Cinematic Tour</h3>
+                <span class="block mt-3 text-brand-lime text-xs tracking-[0.25em] uppercase font-semibold">Watch the Film</span>
             </div>
         </section>
 
@@ -917,6 +857,61 @@
         </a>
     </div>
 
+    <!-- FULLSCREEN CINEMA THEATER TAKEOVER (Matches SplatFactory 1:1) -->
+    <div id="cinema-player" class="cinema-player fixed inset-0 z-[110] bg-black flex flex-col opacity-0 pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="Watch Video Showcase">
+        <!-- Branded Top Theater Bar -->
+        <div class="bg-white/95 backdrop-blur-md px-4 sm:px-8 py-2.5 flex items-center justify-between gap-4 border-b border-stone-200 shrink-0">
+            <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-9 sm:h-11 w-auto object-contain shrink-0" />
+            <div class="text-center min-w-0">
+                <p class="text-xs sm:text-sm font-semibold text-brand-navy leading-tight truncate">Watch Video Showcase</p>
+                <p class="text-[10px] sm:text-xs text-stone-500 font-light truncate">18-1750 Creek Way Drive, Burlington</p>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <button id="cinema-close-top" type="button" class="rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] shadow-[0_0_16px_rgba(164,194,20,0.45)] transition-all cursor-pointer whitespace-nowrap">
+                    &larr; Return to Property
+                </button>
+                <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-6 sm:h-7 w-auto object-contain hidden md:block" />
+            </div>
+        </div>
+
+        <!-- Full-Bleed Black Theater Video Stage -->
+        <div id="cinema-stage" class="cinema-stage relative flex-1 min-h-0 w-full bg-black overflow-hidden flex items-center justify-center">
+            <video
+                id="cinema-video"
+                src="https://raw.githubusercontent.com/KenMorganRealEstate/1750/main/Listing%201750-18%20Creek%20Way,%20Burlington.mp4"
+                poster="images/exterior-hero.jpg"
+                playsinline
+                preload="metadata"
+                class="w-full h-full object-contain bg-black cursor-pointer"
+            ></video>
+
+            <!-- Floating Bottom Glassmorphic Lime-Glow Controls -->
+            <div class="cinema-controls-wrap absolute inset-x-0 bottom-0 pt-12 pb-5 px-4 sm:px-6 bg-gradient-to-t from-black/85 via-black/40 to-transparent z-20 flex flex-col items-center gap-3">
+                <div class="w-full max-w-3xl flex items-center gap-3">
+                    <span id="cinema-time-current" class="text-[10px] font-mono text-stone-300 w-9 text-right">0:00</span>
+                    <div id="cinema-progress-track" class="relative flex-1 h-1.5 bg-white/25 rounded-full cursor-pointer overflow-hidden" role="slider" aria-label="Video progress" tabindex="0">
+                        <div id="cinema-progress-fill" class="h-full bg-brand-lime rounded-full w-0"></div>
+                    </div>
+                    <span id="cinema-time-total" class="text-[10px] font-mono text-stone-300 w-9">0:00</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button id="cinema-play-btn" type="button" class="cinema-pill" aria-label="Play or pause video">
+                        <span id="cinema-play-label">&#10074;&#10074; Pause</span>
+                    </button>
+                    <button id="cinema-mute-btn" type="button" class="cinema-pill" aria-label="Mute or unmute audio">
+                        <span id="cinema-mute-label">&#128266; Audio</span>
+                    </button>
+                    <button id="cinema-fullscreen-btn" type="button" class="cinema-pill" aria-label="Toggle fullscreen">
+                        <span id="cinema-fullscreen-label">&#x26F6; Fullscreen</span>
+                    </button>
+                    <button id="cinema-close-bottom" type="button" class="cinema-pill" aria-label="Return to property">
+                        <span>&larr; Return to Property</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- FULL-WIDTH TRIPLE CURTAIN LIGHTBOX (V2) -->
     <div id="modal" class="fixed inset-0 bg-[#050505]/95 opacity-0 pointer-events-none transition-opacity duration-300 z-[95] flex flex-col items-center justify-center p-4 sm:p-8 backdrop-blur-xl">
         <div class="w-full max-w-6xl flex items-center justify-between gap-4 mb-4">
@@ -950,16 +945,17 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // =================================================================
-            // INLINE CINEMA THEATER PLAYER (Zero friction, Fullscreen supported)
+            // FULLSCREEN CINEMA THEATER TAKEOVER (SplatFactory 1:1 style)
             // =================================================================
+            const openTheaterBtn = document.getElementById('open-cinema-theater');
             const cinemaPlayer = document.getElementById('cinema-player');
             const cinemaVideo = document.getElementById('cinema-video');
-            const cinemaBigPlay = document.getElementById('cinema-big-play');
+            const cinemaCloseTop = document.getElementById('cinema-close-top');
+            const cinemaCloseBottom = document.getElementById('cinema-close-bottom');
             const cinemaPlayBtn = document.getElementById('cinema-play-btn');
             const cinemaPlayLabel = document.getElementById('cinema-play-label');
             const cinemaMuteBtn = document.getElementById('cinema-mute-btn');
             const cinemaMuteLabel = document.getElementById('cinema-mute-label');
-            const cinemaRestartBtn = document.getElementById('cinema-restart-btn');
             const cinemaFsBtn = document.getElementById('cinema-fullscreen-btn');
             const cinemaFsLabel = document.getElementById('cinema-fullscreen-label');
             const cinemaTrack = document.getElementById('cinema-progress-track');
@@ -988,10 +984,25 @@
                 if (!cinemaVideo) return;
                 const playing = !cinemaVideo.paused && !cinemaVideo.ended;
                 cinemaPlayer?.classList.toggle('is-playing', playing);
-                if (cinemaBigPlay) cinemaBigPlay.classList.toggle('hidden', playing);
                 if (cinemaPlayLabel) cinemaPlayLabel.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
                 if (cinemaMuteLabel) cinemaMuteLabel.innerHTML = cinemaVideo.muted ? '&#128263; Unmute' : '&#128266; Audio';
                 resetIdle();
+            }
+
+            function openTheater() {
+                if (!cinemaPlayer || !cinemaVideo) return;
+                cinemaPlayer.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden';
+                cinemaVideo.play().catch(() => {});
+                syncCinemaUI();
+            }
+
+            function closeTheater() {
+                if (!cinemaPlayer || !cinemaVideo) return;
+                if (document.fullscreenElement) document.exitFullscreen?.();
+                cinemaVideo.pause();
+                cinemaPlayer.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = '';
             }
 
             function toggleCinemaPlay() {
@@ -1000,7 +1011,9 @@
                 else cinemaVideo.pause();
             }
 
-            cinemaBigPlay?.addEventListener('click', toggleCinemaPlay);
+            openTheaterBtn?.addEventListener('click', openTheater);
+            cinemaCloseTop?.addEventListener('click', closeTheater);
+            cinemaCloseBottom?.addEventListener('click', closeTheater);
             cinemaPlayBtn?.addEventListener('click', toggleCinemaPlay);
             cinemaVideo?.addEventListener('click', toggleCinemaPlay);
             cinemaVideo?.addEventListener('play', syncCinemaUI);
@@ -1020,11 +1033,6 @@
                 if (!cinemaVideo) return;
                 cinemaVideo.muted = !cinemaVideo.muted;
                 syncCinemaUI();
-            });
-            cinemaRestartBtn?.addEventListener('click', () => {
-                if (!cinemaVideo) return;
-                cinemaVideo.currentTime = 0;
-                cinemaVideo.play().catch(() => {});
             });
             cinemaTrack?.addEventListener('click', (e) => {
                 if (!cinemaVideo || !cinemaVideo.duration) return;
@@ -1266,8 +1274,9 @@ const properties = [
             modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
             document.addEventListener('keydown', (e) => {
+                const theaterOpen = cinemaPlayer && !cinemaPlayer.classList.contains('pointer-events-none');
                 const modalOpen = modal && !modal.classList.contains('pointer-events-none');
-                if (e.key === 'Escape') { if (modalOpen) closeModal(); }
+                if (e.key === 'Escape') { if (theaterOpen) closeTheater(); if (modalOpen) closeModal(); }
                 else if (modalOpen && e.key === 'ArrowRight') { currentIdx = (currentIdx + 1) % properties.length; renderModal(); }
                 else if (modalOpen && e.key === 'ArrowLeft') { currentIdx = (currentIdx - 1 + properties.length) % properties.length; renderModal(); }
             });
