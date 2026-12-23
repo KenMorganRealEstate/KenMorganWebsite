@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-1750 Creek Way — V3 Magazine Spotlight Showcase (Preview) | Ken Morgan</title>
+    <meta name="description" content="Explore the bespoke digital marketing showcase created by Ken Morgan, REALTOR® (Casora Realty Inc.) for 18-1750 Creek Way Drive, Burlington — featuring cinematic video, interactive virtual staging, and editorial presentation.">
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Shared Brand Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../../assets/css/brand.css">
+
+    <!-- Lucide Icons & Shared Site Scripts -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="../../assets/js/site.js" defer></script>
+
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        /* Enhanced drag-slider styling */
+        .compare-stage {
+            --split: 50%;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            background: #001E42;
+            cursor: ew-resize;
+        }
+        .compare-stage img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .compare-stage.contain-fit img { object-fit: contain; }
+        .compare-left-layer {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 calc(100% - var(--split)) 0 0);
+            will-change: clip-path;
+        }
+        .compare-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: var(--split);
+            width: 2px;
+            transform: translateX(-50%);
+            background: #A4C214;
+            box-shadow: 0 0 14px rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+            z-index: 12;
+        }
+        .compare-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background: #002A5C;
+            border: 2px solid #A4C214;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .compare-stage:hover .compare-knob,
+        .compare-stage.dragging .compare-knob {
+            transform: translate(-50%, -50%) scale(1.08);
+            background: #A4C214;
+            color: #002A5C;
+        }
+        .compare-label {
+            position: absolute;
+            top: 0.75rem;
+            z-index: 14;
+            padding: 0.28rem 0.65rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            pointer-events: none;
+            border-radius: 9999px;
+        }
+        .compare-hint {
+            position: absolute;
+            bottom: 0.85rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            padding: 0.3rem 0.85rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            background: rgba(0, 30, 66, 0.86);
+            color: #FFFFFF;
+            border: 1px solid rgba(164, 194, 20, 0.7);
+            border-radius: 9999px;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            white-space: nowrap;
+        }
+        .compare-stage.interacted .compare-hint { opacity: 0; }
+        .compare-range-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 20;
+        }
+        /* Dual-handle 3-way curtain slider */
+        .triple-stage {
+            --split-a: 33%;
+            --split-b: 66%;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            background: #001E42;
+        }
+        .triple-stage img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .triple-stage.contain-fit img { object-fit: contain; }
+        .triple-layer-mid {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 calc(100% - var(--split-b)) 0 var(--split-a));
+            will-change: clip-path;
+        }
+        .triple-layer-left {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 calc(100% - var(--split-a)) 0 0);
+            will-change: clip-path;
+        }
+        .triple-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 28px;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 22;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .triple-handle::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            background: #A4C214;
+            box-shadow: 0 0 14px rgba(0, 0, 0, 0.65);
+        }
+        .triple-handle-a { left: var(--split-a); }
+        .triple-handle-b { left: var(--split-b); }
+        .triple-handle .triple-knob {
+            position: relative;
+            z-index: 2;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background: #002A5C;
+            border: 2px solid #A4C214;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .triple-handle:hover .triple-knob,
+        .triple-handle.active .triple-knob {
+            transform: scale(1.1);
+            background: #A4C214;
+            color: #002A5C;
+        }
+        .triple-badge {
+            position: absolute;
+            bottom: 0.75rem;
+            z-index: 16;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            border-radius: 9999px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .thumb-strip { scrollbar-width: thin; scrollbar-color: rgba(164, 194, 20, 0.75) rgba(255, 255, 255, 0.08); }
+        .thumb-strip::-webkit-scrollbar { height: 6px; }
+        .thumb-strip::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.08); }
+        .thumb-strip::-webkit-scrollbar-thumb { background: rgba(164, 194, 20, 0.75); border-radius: 9999px; }
+    </style>
+
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+        <!-- UNIFIED FLAGSHIP HEADER -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+                <a href="../../index.html" class="flex-shrink-0 flex items-center" aria-label="Ken Morgan Real Estate Home">
+                    <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-14 md:h-[72px] w-auto object-contain transition-transform duration-500 hover:scale-105" />
+                </a>
+
+                <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-5 2xl:gap-7">
+                    <a href="../../index.html" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Home</a>
+                    <a href="../../listings/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Listings</a>
+                    <a href="../../sellers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Sellers</a>
+                    <a href="../../buyers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Buyers</a>
+                    <a href="../../communities/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Communities</a>
+                    <a href="../../tools/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Tools</a>
+                    <a href="../../guides/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Guides</a>
+                    <a href="../../testimonials/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Testimonials</a>
+                    <a href="../../about/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">About</a>
+                </nav>
+
+                <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
+                    <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-90 object-contain" />
+                    <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
+                    <a href="../../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-[#002A5C] hover:bg-[#A4C214] text-white hover:text-[#002A5C] border border-[#002A5C] hover:border-[#A4C214] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 whitespace-nowrap">
+                        <span>Contact</span>
+                    </a>
+                    <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="xl:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-stone-50 transition-colors cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-mobile-menu class="hidden xl:hidden bg-white border-t border-stone-200 shadow-lg">
+            <nav aria-label="Mobile navigation" class="px-6 py-6 flex flex-col gap-3">
+                <a href="../../index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Home</a>
+                <a href="../../listings/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Listings</a>
+                <a href="../../sellers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Sellers</a>
+                <a href="../../buyers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Buyers</a>
+                <a href="../../communities/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Communities</a>
+                <a href="../../tools/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Tools</a>
+                <a href="../../guides/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Guides</a>
+                <a href="../../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Testimonials</a>
+                <a href="../../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">About</a>
+                <a href="../../contact/" class="mt-2 inline-flex items-center justify-center bg-[#002A5C] text-white hover:bg-[#A4C214] hover:text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (SOLD SHOWCASE) -->
+    <div class="relative h-[75vh] min-h-[560px] w-full bg-brand-navy flex items-end pb-12 overflow-hidden reveal-element is-visible">
+
+        <!-- Ambient Glow Elements -->
+        <div class="ambient-glow w-[50rem] h-[50rem] top-[-20rem] left-[-10rem]"></div>
+        <div class="ambient-glow ambient-glow-white w-[40rem] h-[40rem] bottom-[-10rem] right-[-10rem]"></div>
+
+        <!-- Background Video (MP4 with local poster fallback) -->
+        <video
+            src="https://raw.githubusercontent.com/KenMorganRealEstate/1750/main/Listing%201750-18%20Creek%20Way,%20Burlington.mp4"
+            poster="../18-1750-creek-way/images/exterior-hero.jpg"
+            class="absolute inset-0 w-full h-full object-cover opacity-70 pointer-events-none"
+            autoplay
+            loop
+            muted
+            playsinline
+        ></video>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/45 to-transparent"></div>
+
+        <!-- Hero Property Info -->
+        <div class="relative z-10 w-full">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 text-white">
+                    <div class="max-w-3xl">
+                        <!-- Sold Showcase Badge -->
+                        <span class="inline-block tracking-[0.28em] text-brand-lime text-xs font-semibold uppercase mb-6 border-b border-brand-lime/40 pb-2">
+                            Sold Showcase &middot; Burlington Past Sale
+                        </span>
+                        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-4 tracking-tight leading-tight">
+                            18-1750 <i class="text-brand-lime/90 font-serif">Creek Way</i> Drive
+                        </h1>
+                        <p class="text-lg md:text-xl text-stone-300 font-light tracking-wide flex items-center gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-lime"></i> Burlington, Ontario
+                        </p>
+                    </div>
+                    <div class="md:text-right flex flex-col items-start md:items-end">
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-stone-300 font-semibold mb-1.5">Listed At</span>
+                        <div class="flex items-center gap-3 mb-6">
+                            <p class="text-3xl sm:text-4xl md:text-5xl font-serif font-light text-white">
+                                $749,900
+                            </p>
+                            <span class="bg-brand-lime text-brand-navy text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1.5">
+                                Sold
+                            </span>
+                        </div>
+                        <a href="../../index.html#consultation" class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/30 hover:border-brand-lime px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-500 backdrop-blur-md">
+                            Sell With This Level of Marketing
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTION BUTTONS -->
+    <div class="bg-[#001e42] relative z-20">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 reveal-element">
+            <div class="flex flex-wrap justify-center gap-6 md:gap-16">
+                <a href="#gallery" class="flex items-center gap-3 text-stone-400 hover:text-white transition-colors group">
+                    <i data-lucide="camera" class="w-5 h-5 text-brand-lime group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-xs font-medium uppercase tracking-[0.15em]">Photo Gallery</span>
+                </a>
+                <span class="text-stone-600 hidden sm:inline">|</span>
+                <a href="#video-tour" class="flex items-center gap-3 text-stone-400 hover:text-white transition-colors group">
+                    <i data-lucide="video" class="w-5 h-5 text-brand-lime group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-xs font-medium uppercase tracking-[0.15em]">Cinematic Tour</span>
+                </a>
+                <span class="text-stone-600 hidden sm:inline">|</span>
+                <a href="#location" class="flex items-center gap-3 text-stone-400 hover:text-white transition-colors group">
+                    <i data-lucide="map" class="w-5 h-5 text-brand-lime group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="text-xs font-medium uppercase tracking-[0.15em]">Location</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main class="w-full bg-white">
+
+        <!-- PROPERTY INTRO & STATS -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 py-24 text-center reveal-element">
+            <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-4">Property Overview</span>
+            <h2 class="text-4xl md:text-5xl font-serif text-brand-navy font-light mb-10 leading-snug">
+                A beautiful, fully-furnished townhome <br>nestled in a quiet cul-de-sac.
+            </h2>
+
+            <div class="editorial-line w-32 mx-auto mb-10"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 text-stone-800 mb-10">
+                <div class="flex flex-col items-center">
+                    <span class="text-3xl font-serif mb-1">3</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-semibold">Bedrooms</span>
+                </div>
+                <div class="w-px h-10 bg-stone-200"></div>
+                <div class="flex flex-col items-center">
+                    <span class="text-3xl font-serif mb-1">3</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-semibold">Bathrooms</span>
+                </div>
+                <div class="w-px h-10 bg-stone-200"></div>
+                <div class="flex flex-col items-center">
+                    <span class="text-3xl font-serif mb-1">1,393</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-semibold">Square Feet</span>
+                </div>
+            </div>
+
+            <p class="text-stone-500 leading-relaxed text-lg font-light">
+                This elegant corner unit offers a bright, open-concept floor plan ideally situated near shopping, schools, and parks. Featuring a spacious kitchen with a stunning stone backsplash, this home is designed for both comfort and convenience.
+            </p>
+        </section>
+
+        <!-- LUXURY PARALLAX VIDEO TOUR SECTION -->
+        <section id="video-tour" class="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center bg-fixed bg-center bg-cover reveal-element" style="background-image: url('../18-1750-creek-way/images/exterior-hero.jpg');">
+            <!-- Dark Overlay for contrast -->
+            <div class="absolute inset-0 bg-[#001e42]/60 transition-colors duration-700 hover:bg-[#001e42]/40"></div>
+
+            <div class="relative z-10 text-center flex flex-col items-center">
+                <!-- Floating Play Button -->
+                <button id="open-cinematic-video" type="button" aria-label="Play Cinematic Tour video" class="group flex items-center justify-center w-24 h-24 rounded-full border border-white/50 bg-white/5 backdrop-blur-sm hover:bg-white hover:border-white transition-all duration-700 shadow-[0_0_40px_rgba(0,0,0,0.3)] hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/50">
+                    <i data-lucide="play" class="w-8 h-8 text-white group-hover:text-brand-navy ml-1 transition-colors duration-700"></i>
+                </button>
+                <h3 class="mt-8 text-white font-serif text-3xl font-light tracking-wider drop-shadow-lg">Cinematic Tour</h3>
+                <span class="block mt-3 text-stone-300 text-xs tracking-[0.2em] uppercase font-semibold">Watch the Film</span>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE GALLERY SECTION (V3: Magazine Spotlight Showcase) -->
+        <section id="gallery" class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-24">
+            <!-- Part 1: 4 Signature Transformations (Big Inline Hero Sliders) -->
+            <div>
+                <div class="text-center mb-14">
+                    <span class="inline-block bg-brand-lime/15 text-brand-navy border border-brand-lime/50 rounded-full px-4 py-1 text-[10px] font-bold tracking-[0.24em] uppercase mb-4">Test Variant 3 &middot; Magazine Spotlight</span>
+                    <h2 class="text-4xl md:text-5xl font-serif text-brand-navy font-light mb-5">Signature Transformations</h2>
+                    <p class="text-stone-500 text-base md:text-lg font-light max-w-2xl mx-auto">
+                        Drag right across our four featured rooms&mdash;no clicking required. Switch any room between <i class="font-serif">Empty</i>, <i class="font-serif">Staged</i>, and <i class="font-serif">Real</i> comparisons.
+                    </p>
+                    <div class="editorial-line w-24 mx-auto mt-8"></div>
+                </div>
+                <div id="spotlight-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-10"></div>
+            </div>
+
+            <!-- Part 2: Complete Clean 23-Room Gallery (Zero Clutter + Filter Pills + Slider Lightbox) -->
+            <div>
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-2">Every Angle</span>
+                        <h2 class="text-3xl md:text-4xl font-serif text-brand-navy font-light">Complete 23-Room Gallery</h2>
+                        <p class="text-stone-500 text-sm font-light mt-2">Click any room to launch the full interactive slider lightbox (supports both Pair Slider &amp; 3-Way Curtain mode).</p>
+                    </div>
+                    <div id="room-filters" class="flex flex-wrap gap-2">
+                        <button type="button" data-filter="all" class="filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-brand-navy text-white border border-brand-navy cursor-pointer transition-colors">All (23)</button>
+                        <button type="button" data-filter="interactive" class="filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-stone-600 border border-stone-200 hover:border-brand-navy cursor-pointer transition-colors">3-View (15)</button>
+                        <button type="button" data-filter="living" class="filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-stone-600 border border-stone-200 hover:border-brand-navy cursor-pointer transition-colors">Living &amp; Kitchen</button>
+                        <button type="button" data-filter="bedrooms" class="filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-stone-600 border border-stone-200 hover:border-brand-navy cursor-pointer transition-colors">Bedrooms &amp; Office</button>
+                        <button type="button" data-filter="exterior" class="filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-stone-600 border border-stone-200 hover:border-brand-navy cursor-pointer transition-colors">Exterior &amp; Yard</button>
+                        <button type="button" data-filter="baths" class="filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-white text-stone-600 border border-stone-200 hover:border-brand-navy cursor-pointer transition-colors">Baths &amp; Plan</button>
+                    </div>
+                </div>
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- COMPREHENSIVE PROPERTY DETAILS -->
+        <section class="bg-stone-50 py-24 reveal-element">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Listing Description -->
+                <div class="max-w-4xl mx-auto mb-20 text-center">
+                    <h3 class="text-3xl font-serif text-brand-navy font-light mb-8">The Residence</h3>
+                    <p class="text-stone-500 leading-relaxed text-lg font-light text-left md:text-center mb-8">
+                        Experience refined living in this stunning, nearly fully-furnished corner townhome. The main level welcomes you with an open foyer, a convenient two-piece powder room, and seamless access to the garage. The heart of the home, a bright Great Room, overlooks a chef-inspired eat-in kitchen complete with extensive cabinetry and premium stone backsplash. Step through the garden door to a fully fenced, tranquil backyard oasis featuring a deck and stone patio. The upper level offers three spacious bedrooms, including an expansive primary suite with a large walk-in closet and oversized en-suite bathroom. Additional highlights include a versatile open office space, convenient upper-level laundry, and an unspoiled lower level ready for your custom touch.
+                    </p>
+                    <span class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-navy border-b border-brand-navy pb-1">
+                        Corporate, Burlington
+                    </span>
+                </div>
+
+                <!-- PREMIUM UPGRADES CHECKLIST (With Glow) -->
+                <div class="bg-brand-navy p-10 md:p-16 rounded-none text-white relative overflow-hidden reveal-element mb-20">
+                    <div class="ambient-glow w-[30rem] h-[30rem] top-[-10rem] right-[-5rem]"></div>
+                    <div class="ambient-glow ambient-glow-white w-[20rem] h-[20rem] bottom-[-5rem] left-[-5rem]"></div>
+
+                    <div class="relative z-10 max-w-5xl mx-auto">
+                        <div class="text-center mb-12">
+                            <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-4">Exceptional Details</span>
+                            <h3 class="text-4xl font-serif font-light text-white">Premium Finishes</h3>
+                            <div class="editorial-line-light w-24 mx-auto mt-6"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                            <div class="flex items-start gap-4 border-b border-white/10 pb-4">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-lime shrink-0 mt-1"></i>
+                                <p class="text-stone-300 font-light tracking-wide">Desirable corner unit in a quiet cul-de-sac</p>
+                            </div>
+                            <div class="flex items-start gap-4 border-b border-white/10 pb-4">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-lime shrink-0 mt-1"></i>
+                                <p class="text-stone-300 font-light tracking-wide">Bright open-concept Great Room</p>
+                            </div>
+                            <div class="flex items-start gap-4 border-b border-white/10 pb-4">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-lime shrink-0 mt-1"></i>
+                                <p class="text-stone-300 font-light tracking-wide">Chef's kitchen with stone backsplash</p>
+                            </div>
+                            <div class="flex items-start gap-4 border-b border-white/10 pb-4">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-lime shrink-0 mt-1"></i>
+                                <p class="text-stone-300 font-light tracking-wide">Primary suite with walk-in closet and oversized en-suite</p>
+                            </div>
+                            <div class="flex items-start gap-4 border-b border-white/10 pb-4">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-lime shrink-0 mt-1"></i>
+                                <p class="text-stone-300 font-light tracking-wide">Fully fenced backyard with deck and stone patio</p>
+                            </div>
+                            <div class="flex items-start gap-4 border-b border-white/10 pb-4">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-lime shrink-0 mt-1"></i>
+                                <p class="text-stone-300 font-light tracking-wide">Upper-level office area</p>
+                            </div>
+                            <div class="flex items-start gap-4 border-b border-white/10 pb-4">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-lime shrink-0 mt-1"></i>
+                                <p class="text-stone-300 font-light tracking-wide">Smart home Nest Thermostat and detection systems</p>
+                            </div>
+                            <div class="flex items-start gap-4 border-b border-white/10 pb-4">
+                                <i data-lucide="check" class="w-5 h-5 text-brand-lime shrink-0 mt-1"></i>
+                                <p class="text-stone-300 font-light tracking-wide">Roof re-shingled in 2017</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Dive Specs -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 reveal-element">
+                    <!-- Property Summary -->
+                    <div class="bg-white p-10 border border-stone-200">
+                        <h4 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-navy mb-8 border-b border-stone-100 pb-4">
+                            Summary
+                        </h4>
+                        <ul class="space-y-5 text-sm text-stone-500 font-light">
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Property Type</span> <span>Townhouse</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Bedrooms</span> <span>3</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Bathrooms</span> <span>3</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Square Feet</span> <span>1,393</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Taxes</span> <span>$3,001</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Condo Fee</span> <span>$102.80</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Interior & Building Features -->
+                    <div class="bg-white p-10 border border-stone-200">
+                        <h4 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-navy mb-8 border-b border-stone-100 pb-4">
+                            Interior
+                        </h4>
+                        <ul class="space-y-5 text-sm text-stone-500 font-light">
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Heating</span> <span>Forced Air Gas</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Cooling</span> <span>Central Air</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Basement</span> <span class="text-right">Full, Unfinished</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Laundry</span> <span>In-Suite</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Exterior & Land -->
+                    <div class="bg-white p-10 border border-stone-200">
+                        <h4 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-navy mb-8 border-b border-stone-100 pb-4">
+                            Exterior
+                        </h4>
+                        <ul class="space-y-5 text-sm text-stone-500 font-light">
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Style</span> <span>2 Storey</span></li>
+                            <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Exterior</span> <span>Brick</span></li>
+                            <li class="flex flex-col gap-1 mt-2">
+                                <span class="text-stone-800 font-medium">Roof</span>
+                                <span class="text-right">Asphalt Shingle</span>
+                            </li>
+                            <li class="flex justify-between items-center mt-2"><span class="text-stone-800 font-medium">Parking</span> <span>1 Space</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Room Measurements & Appliances -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-10 reveal-element">
+                    <!-- Included Features & Appliances -->
+                    <div class="bg-white p-10 border border-stone-200">
+                        <h4 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-navy mb-8 border-b border-stone-100 pb-4">
+                            Included Features &amp; Appliances
+                        </h4>
+                        <div class="flex flex-wrap gap-3 text-sm text-stone-500 font-light mb-8">
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">All existing furniture</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">Mounted TVs</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">Fridge</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">Stove</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">B/I Dishwasher</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">Washer &amp; Dryer</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">All electrical light fixtures</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">Window coverings</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">Security camera system</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">Nest thermostat</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">Nest smoke/carbon monoxide detection system</span>
+                            <span class="px-4 py-2 border border-stone-200 rounded-sm bg-stone-50">GDO and remotes</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mb-8 italic">Excludes bed in bedroom #2.</p>
+
+                        <h5 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-navy mb-4">Rental Equipment:</h5>
+                        <div class="flex flex-wrap gap-2 text-sm text-stone-500 font-light">
+                            <span class="bg-brand-navy text-white px-5 py-2.5 rounded-sm tracking-[0.1em] font-semibold text-xs">Hot Water Heater</span>
+                        </div>
+                    </div>
+
+                    <!-- Measurements -->
+                    <div class="bg-white p-10 border border-stone-200">
+                        <h4 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-navy mb-8 border-b border-stone-100 pb-4">
+                            Room Measurements
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 text-sm text-stone-500 font-light">
+                            <div>
+                                <h5 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-navy mb-5">Main Level</h5>
+                                <ul class="space-y-4">
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Living Room</span> <span>21'3" x 10'2"</span></li>
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Kitchen</span> <span>16' x 8'5"</span></li>
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Bathroom</span> <span>2-Piece</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-navy mb-5">Second Level</h5>
+                                <ul class="space-y-4">
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Primary Bedroom</span> <span>13'10" x 10'6"</span></li>
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Bedroom</span> <span>14'10" x 8'8"</span></li>
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Bedroom</span> <span>11'4" x 9'11"</span></li>
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Office</span> <span>11'7" x 9'11"</span></li>
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Bathroom</span> <span>4-Piece</span></li>
+                                    <li class="flex justify-between items-center"><span class="text-stone-800 font-medium">Bathroom</span> <span>4-Piece</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FINANCING CTA (With glow) -->
+        <section class="py-24 reveal-element">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6">
+                <div class="bg-brand-navy p-12 md:p-20 text-center relative overflow-hidden">
+                    <div class="ambient-glow w-[40rem] h-[40rem] top-[-20rem] right-[-10rem]"></div>
+                    <div class="relative z-10 max-w-2xl mx-auto">
+                        <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-4">Financial Services</span>
+                        <h2 class="text-4xl font-serif font-light text-white mb-6">Need a Mortgage?</h2>
+                        <p class="text-stone-300 text-lg font-light mb-10">
+                            Connect with our preferred lending partners to get pre-approved or discuss financing options tailored to your next home.
+                        </p>
+                        <a href="../../index.html#consultation" class="inline-block bg-transparent hover:bg-brand-lime text-white hover:text-brand-navy border border-brand-lime px-10 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                            Explore Financing
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCAL RESOURCES -->
+        <section class="py-16 reveal-element">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-4">Discover</span>
+                    <h2 class="text-4xl font-serif text-brand-navy font-light mb-6">Property Resources</h2>
+                    <div class="editorial-line w-24 mx-auto mt-6"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-stone-200 border border-stone-200">
+                    <a href="https://www.burlington.ca/" target="_blank" rel="noopener noreferrer" class="group block bg-white relative overflow-hidden">
+                        <div class="aspect-[4/3] overflow-hidden relative bg-stone-100">
+                            <img src="../18-1750-creek-way/images/exterior-hero.jpg" alt="About Burlington" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-90 group-hover:opacity-100" />
+                            <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition duration-500"></div>
+                        </div>
+                        <div class="p-8 text-center bg-white relative z-10 -mt-10 mx-6 border border-stone-100 transition-transform duration-500 group-hover:-translate-y-2">
+                            <h3 class="text-sm font-semibold tracking-[0.2em] uppercase text-brand-navy mb-2">About Burlington</h3>
+                            <p class="text-stone-500 font-light text-sm italic">Visit the official city homepage.</p>
+                        </div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1h7rYPrrBzmm6w-HwaUdBUSI480H86Cd6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="group block bg-white relative overflow-hidden">
+                        <div class="aspect-[4/3] overflow-hidden relative bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Neighbourhood Stats" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-90 group-hover:opacity-100" />
+                            <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition duration-500"></div>
+                        </div>
+                        <div class="p-8 text-center bg-white relative z-10 -mt-10 mx-6 border border-stone-100 transition-transform duration-500 group-hover:-translate-y-2">
+                            <h3 class="text-sm font-semibold tracking-[0.2em] uppercase text-brand-navy mb-2">Neighbourhood Stats</h3>
+                            <p class="text-stone-500 font-light text-sm italic">View neighbourhood statistics PDF.</p>
+                        </div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/14Sdv9NEtcZm2o91IruXPlLhz8FYa9ZKP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="group block bg-white relative overflow-hidden">
+                        <div class="aspect-[4/3] overflow-hidden relative bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Financing Guide" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-90 group-hover:opacity-100" />
+                            <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition duration-500"></div>
+                        </div>
+                        <div class="p-8 text-center bg-white relative z-10 -mt-10 mx-6 border border-stone-100 transition-transform duration-500 group-hover:-translate-y-2">
+                            <h3 class="text-sm font-semibold tracking-[0.2em] uppercase text-brand-navy mb-2">Financing Guide</h3>
+                            <p class="text-stone-500 font-light text-sm italic">Download affordability options.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCATION SECTION -->
+        <section id="location" class="py-24 bg-stone-50 reveal-element">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-4">Geography</span>
+                    <h2 class="text-4xl font-serif text-brand-navy font-light mb-6">Map &amp; Street View</h2>
+                    <div class="editorial-line w-24 mx-auto mt-6"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-px bg-stone-200 border border-stone-200">
+                    <div class="w-full h-[500px] bg-stone-100 relative group">
+                        <iframe
+                            src="https://maps.google.com/maps?q=18-1750%20Creek%20Way%20Drive%20Burlington%2C%20Ontario&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="100%" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0 grayscale hover:grayscale-0 transition-all duration-500"
+                        ></iframe>
+                        <div class="absolute bottom-4 left-4 z-10 opacity-90 group-hover:opacity-100 transition-opacity">
+                            <a href="https://www.google.com/maps/search/?api=1&query=18-1750%20Creek%20Way%20Drive%20Burlington%2C%20Ontario" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/95 hover:bg-white text-brand-navy text-[11px] font-bold uppercase tracking-wider shadow-md rounded border border-stone-200">
+                                <span>Open in Google Maps</span>
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-full h-[500px] bg-stone-100 relative group">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!4v1787920470558!6m8!1m7!1sFYv0TYSx4eYzjrM2hnUFiQ!2m2!1d43.39407348531768!2d-79.78041961933428!3f216.948842763818!4f2.385935710642727!5f2.095392936780156"
+                            width="100%" height="100%" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0"
+                        ></iframe>
+                        <div class="absolute bottom-4 left-4 z-10 opacity-90 group-hover:opacity-100 transition-opacity">
+                            <a href="https://www.google.com/maps/search/?api=1&query=18-1750%20Creek%20Way%20Drive%20Burlington%2C%20Ontario" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/95 hover:bg-white text-brand-navy text-[11px] font-bold uppercase tracking-wider shadow-md rounded border border-stone-200">
+                                <span>View 360&deg; on Google Maps</span>
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELLING CTA -->
+        <section class="py-24 text-center reveal-element">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6">
+                <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-6">Elevate Your Listing</span>
+                <h2 class="text-3xl md:text-5xl font-serif text-brand-navy font-light mb-10 leading-tight">
+                    Interested in selling your home <br>with this level of marketing?
+                </h2>
+                <a href="../../index.html#consultation" class="inline-block bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy px-12 py-5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors duration-500">
+                    Request a Marketing Plan
+                </a>
+
+                <div class="mt-20 pt-12 border-t border-stone-200">
+                    <p class="text-stone-400 mb-6 font-semibold uppercase tracking-[0.2em] text-xs">Explore more</p>
+                    <a href="../../index.html" class="inline-flex items-center gap-3 text-brand-navy font-serif text-xl italic hover:text-brand-lime transition-colors duration-300 group">
+                        Return to KenMorgan.ca
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- GLOBAL OBSIDIAN FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-20 overflow-hidden border-t-4 border-brand-lime">
+        <div class="ambient-glow w-[48rem] h-[48rem] top-[-24rem] left-1/2 -translate-x-1/2"></div>
+        <video
+            src="../../assets/video/ambient-bg.mp4"
+            class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen"
+            autoplay
+            loop
+            muted
+            playsinline
+            aria-hidden="true"
+        ></video>
+
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center border-b border-white/10 pb-14 mb-10">
+                <!-- Left Logo -->
+                <div class="flex justify-center md:justify-start">
+                    <a href="../../index.html">
+                        <img
+                            src="../../assets/images/logos/ken-morgan-logo.png"
+                            alt="Ken Morgan Real Estate"
+                            class="h-16 w-auto opacity-80 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0"
+                        />
+                    </a>
+                </div>
+
+                <!-- Center Contact & Quick Nav -->
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-2 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-5">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+
+                    <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:sales@kenmorgan.ca" class="hover:text-white transition-colors">sales@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.linkedin.com/in/kenmorganrealty/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-stone-400 hover:text-brand-lime transition-colors">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://www.instagram.com/kenmorganrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-stone-400 hover:text-brand-lime transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Brokerage Logo -->
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <img
+                        src="../../assets/images/logos/casora-primary-blue.png"
+                        alt="Casora Realty Inc."
+                        class="h-10 w-auto opacity-65 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0 mb-3"
+                    />
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">
+                        Casora Realty Inc.<br>Independently Owned &amp; Operated
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Legal & Disclaimer -->
+            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+                <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
+                <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button
+        id="scrollToTopBtn"
+        type="button"
+        aria-label="Scroll back to top"
+        class="fixed bottom-24 md:bottom-10 right-6 md:right-10 bg-white/90 backdrop-blur-md border border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy p-4 rounded-none shadow-2xl z-40 opacity-0 pointer-events-none transition-all duration-500 hover:-translate-y-1 focus:outline-none"
+    >
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- MOBILE STICKY CTA -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 flex gap-3 z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+        <a href="tel:9056301225" class="flex-1 flex justify-center items-center gap-2 bg-transparent text-brand-navy border border-brand-navy py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            Call
+        </a>
+        <a href="../../index.html#consultation" class="flex-1 flex justify-center items-center gap-2 bg-brand-navy text-white py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+            Sell With Us
+        </a>
+    </div>
+
+    <!-- CINEMATIC VIDEO MODAL -->
+    <div id="video-modal" class="fixed inset-0 bg-[#050505]/95 backdrop-blur-xl flex-col opacity-0 pointer-events-none transition-opacity duration-500 z-[100] flex items-center justify-center p-4 md:p-12">
+        <button id="close-video-modal" type="button" aria-label="Close video modal" class="absolute top-6 right-6 md:top-10 md:right-10 text-white/50 hover:text-white transition-colors duration-300 focus:outline-none z-50">
+            <i data-lucide="x" class="w-8 h-8 md:w-10 md:h-10"></i>
+        </button>
+        <div class="w-full max-w-6xl aspect-video bg-black shadow-2xl border border-white/10 relative rounded-sm overflow-hidden">
+            <div id="video-container" class="absolute inset-0 w-full h-full"></div>
+        </div>
+    </div>
+
+    <!-- MAGAZINE SLIDER LIGHTBOX WITH THUMBNAIL STRIP & CURTAIN TOGGLE (V3) -->
+    <div id="modal" class="fixed inset-0 bg-[#050505]/95 opacity-0 pointer-events-none transition-opacity duration-300 z-[95] flex flex-col p-4 sm:p-6 backdrop-blur-xl">
+        <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-4 mb-3">
+            <div>
+                <p id="modal-room-title" class="font-serif text-2xl sm:text-3xl font-light text-white"></p>
+                <p id="modal-room-counter" class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="modal-mode-toggle" type="button" class="rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] bg-white/10 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 cursor-pointer transition-colors hidden">Switch to 3-Way Curtain</button>
+                <button id="modal-close" type="button" aria-label="Close lightbox" class="rounded-full w-10 h-10 bg-white/10 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 flex items-center justify-center cursor-pointer transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="relative w-full max-w-6xl mx-auto flex-1 min-h-0 flex items-center justify-center">
+            <div id="modal-stage-host" class="w-full h-full max-h-[60vh] rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-brand-navyDeep"></div>
+            <button id="modal-prev-prop" type="button" aria-label="Previous room" class="rounded-full absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/15 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 flex items-center justify-center cursor-pointer transition-colors z-30">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button id="modal-next-prop" type="button" aria-label="Next room" class="rounded-full absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/15 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 flex items-center justify-center cursor-pointer transition-colors z-30">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="modal-controls" class="mt-3 flex flex-wrap justify-center gap-2"></div>
+
+        <div class="w-full max-w-6xl mx-auto mt-4">
+            <div id="modal-thumbs" class="thumb-strip flex items-center gap-2 overflow-x-auto pb-1"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const videoModal = document.getElementById('video-modal');
+const openVideoBtn = document.getElementById('open-cinematic-video');
+const closeVideoBtn = document.getElementById('close-video-modal');
+const videoContainer = document.getElementById('video-container');
+const videoURL = "https://raw.githubusercontent.com/KenMorganRealEstate/1750/main/Listing%201750-18%20Creek%20Way,%20Burlington.mp4";
+function openCinematicVideo() {
+    videoModal.classList.remove('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = 'hidden';
+    videoContainer.innerHTML = `<video class="w-full h-full object-cover outline-none" controls autoplay playsinline poster="../18-1750-creek-way/images/exterior-hero.jpg"><source src="${videoURL}" type="video/mp4">Your browser does not support the video tag.</video>`;
+}
+function closeCinematicVideo() {
+    videoModal.classList.add('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = '';
+    setTimeout(() => { videoContainer.innerHTML = ''; }, 500);
+}
+if (openVideoBtn) openVideoBtn.addEventListener('click', openCinematicVideo);
+if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeCinematicVideo);
+if (videoModal) videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeCinematicVideo(); });
+const IMG = "../18-1750-creek-way/images/";
+const properties = [
+    { id: "front-1", category: "exterior", type: "standard", name: "Front Exterior", thumbnail: IMG + "Front_real.jpg", images: { real: IMG + "Front_real.jpg" } },
+    { id: "front-2", category: "exterior", type: "standard", name: "Front Exterior 2", thumbnail: IMG + "Front_2_real.jpg", images: { real: IMG + "Front_2_real.jpg" } },
+    { id: "living-room-1", category: "living", spotlight: true, type: "interactive", name: "Living Room", subtitle: "Open-concept Great Room", thumbnail: IMG + "Living_Room__real.jpg", images: { real: IMG + "Living_Room__real.jpg", staged: IMG + "Living_Room__staged.jpg", empty: IMG + "Living_Room__empty.jpg" } },
+    { id: "living-room-2", category: "living", type: "interactive", name: "Living Room 2", thumbnail: IMG + "Living_Room2_real.jpg", images: { real: IMG + "Living_Room2_real.jpg", staged: IMG + "Living_Room2_staged.jpg", empty: IMG + "Living_Room2_empty.jpg" } },
+    { id: "living-room-3", category: "living", type: "interactive", name: "Living Room 3", thumbnail: IMG + "Living_Room3_real.jpg", images: { real: IMG + "Living_Room3_real.jpg", staged: IMG + "Living_Room3_staged.jpg", empty: IMG + "Living_Room3_empty.jpg" } },
+    { id: "kitchen-1", category: "living", spotlight: true, type: "interactive", name: "Kitchen", subtitle: "Chef-inspired eat-in kitchen", thumbnail: IMG + "Kitchen_real.jpg", images: { real: IMG + "Kitchen_real.jpg", staged: IMG + "Kitchen_staged.jpg", empty: IMG + "Kitchen_empty.jpg" } },
+    { id: "kitchen-2", category: "living", type: "interactive", name: "Kitchen 2", thumbnail: IMG + "Kitchen2_real.jpg", images: { real: IMG + "Kitchen2_real.jpg", staged: IMG + "Kitchen2_staged.jpg", empty: IMG + "Kitchen2_empty.jpg" } },
+    { id: "entrance-2", category: "living", type: "interactive", name: "Entrance", thumbnail: IMG + "Entrance_2_real.jpg", images: { real: IMG + "Entrance_2_real.jpg", staged: IMG + "Entrance_2_staged.jpg", empty: IMG + "Entrance_2_empty.jpg" } },
+    { id: "powder-room", category: "baths", type: "standard", name: "Powder Room", thumbnail: IMG + "Powder_Room_real.jpg", images: { real: IMG + "Powder_Room_real.jpg" } },
+    { id: "main-bedroom", category: "bedrooms", spotlight: true, type: "interactive", name: "Primary Bedroom", subtitle: "Expansive suite with walk-in closet", thumbnail: IMG + "Main_Bedroom_real.jpg", images: { real: IMG + "Main_Bedroom_real.jpg", staged: IMG + "Main_Bedroom_staged.jpg", empty: IMG + "Main_Bedroom_empty.jpg" } },
+    { id: "main-bedroom-1", category: "bedrooms", type: "interactive", name: "Primary Bedroom 2", thumbnail: IMG + "Main_Bedroom1_real.jpg", images: { real: IMG + "Main_Bedroom1_real.jpg", staged: IMG + "Main_Bedroom1_staged.jpg", empty: IMG + "Main_Bedroom1_empty.jpg" } },
+    { id: "ensuite-bath", category: "baths", type: "standard", name: "Ensuite Bathroom", thumbnail: IMG + "Ensuite_Bath_real.jpg", images: { real: IMG + "Ensuite_Bath_real.jpg" } },
+    { id: "ensuite-bath-1", category: "baths", type: "standard", name: "Ensuite Bathroom 2", thumbnail: IMG + "Ensuite_Bath1_real.jpg", images: { real: IMG + "Ensuite_Bath1_real.jpg" } },
+    { id: "bedroom-2", category: "bedrooms", type: "interactive", name: "Bedroom 2", thumbnail: IMG + "Bedroom_2_real.jpg", images: { real: IMG + "Bedroom_2_real.jpg", staged: IMG + "Bedroom_2_staged.jpg", empty: IMG + "Bedroom_2_empty.jpg" } },
+    { id: "bedroom-3", category: "bedrooms", type: "interactive", name: "Bedroom 3", thumbnail: IMG + "Bedroom_3_real.jpg", images: { real: IMG + "Bedroom_3_real.jpg", staged: IMG + "Bedroom_3_staged.jpg", empty: IMG + "Bedroom_3_empty.jpg" } },
+    { id: "main-bathroom", category: "baths", type: "standard", name: "Main Bathroom", thumbnail: IMG + "Main_Bathroom_real.jpg", images: { real: IMG + "Main_Bathroom_real.jpg" } },
+    { id: "office", category: "bedrooms", type: "interactive", name: "Upper-Level Office", thumbnail: IMG + "Office_real.jpg", images: { real: IMG + "Office_real.jpg", staged: IMG + "Office_staged.jpg", empty: IMG + "Office_empty.jpg" } },
+    { id: "laundry", category: "baths", type: "standard", name: "Laundry", thumbnail: IMG + "Laundry_real.jpg", images: { real: IMG + "Laundry_real.jpg" } },
+    { id: "backyard-1", category: "exterior", spotlight: true, type: "interactive", name: "Backyard", subtitle: "Fully fenced oasis with deck & patio", thumbnail: IMG + "Backyard_real.jpg", images: { real: IMG + "Backyard_real.jpg", staged: IMG + "Backyard_staged.jpg", empty: IMG + "Backyard_empty.jpg" } },
+    { id: "backyard-2", category: "exterior", type: "interactive", name: "Backyard 2", thumbnail: IMG + "Backyard_2_real.jpg", images: { real: IMG + "Backyard_2_real.jpg", staged: IMG + "Backyard_2_staged.jpg", empty: IMG + "Backyard_2_empty.jpg" } },
+    { id: "backyard-3", category: "exterior", type: "interactive", name: "Backyard 3", thumbnail: IMG + "Backyard_3_real.jpg", images: { real: IMG + "Backyard_3_real.jpg", staged: IMG + "Backyard_3_staged.jpg", empty: IMG + "Backyard_3_empty.jpg" } },
+    { id: "backyard-4", category: "exterior", type: "interactive", name: "Backyard 4", thumbnail: IMG + "Backyard_4_real.jpg", images: { real: IMG + "Backyard_4_real.jpg", staged: IMG + "Backyard_4_staged.jpg", empty: IMG + "Backyard_4_empty.jpg" } },
+    { id: "floor-plan", category: "baths", type: "standard", name: "Floor Plan", thumbnail: IMG + "floorplan.jpg", images: { real: IMG + "floorplan.jpg" } }
+];
+
+            const PAIRS = {
+                'empty-staged': { left: 'empty', right: 'staged', label: 'Empty ↔ Staged' },
+                'real-staged':  { left: 'real',  right: 'staged', label: 'Real ↔ Staged' },
+                'real-empty':   { left: 'real',  right: 'empty',  label: 'Real ↔ Empty' }
+            };
+            const ARROWS_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>';
+            const MIN_GAP = 6;
+
+            const spotPairs = {};
+            let activeFilter = 'all';
+            let modalMode = 'pair'; // 'pair' | 'triple'
+            let modalPair = 'empty-staged';
+            let currentIdx = 0;
+
+            function buildPairSlider(prop, pairKey, opts = {}) {
+                const cfg = PAIRS[pairKey] || PAIRS['empty-staged'];
+                return `
+                    <div class="compare-stage ${opts.contain ? 'contain-fit' : ''} w-full ${opts.aspectClass || 'aspect-[16/10]'}" style="--split:50%" data-prop-id="${prop.id}">
+                        <img src="${prop.images[cfg.right]}" alt="${prop.name} — ${cfg.right}" loading="lazy">
+                        <div class="compare-left-layer">
+                            <img src="${prop.images[cfg.left]}" alt="${prop.name} — ${cfg.left}" loading="lazy">
+                        </div>
+                        <span class="compare-label left-3 bg-brand-navyDeep/85 text-white border border-white/20">${cfg.left}</span>
+                        <span class="compare-label right-3 bg-brand-lime text-brand-navy">${cfg.right}</span>
+                        ${opts.showHint ? '<span class="compare-hint">Drag to Compare</span>' : ''}
+                        <div class="compare-divider"><div class="compare-knob">${ARROWS_SVG}</div></div>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare ${cfg.left} and ${cfg.right} views of ${prop.name}" class="compare-range-input">
+                    </div>
+                `;
+            }
+
+            function bindPairSlider(stage) {
+                const input = stage.querySelector('.compare-range-input');
+                if (!input) return;
+                input.addEventListener('input', () => {
+                    stage.style.setProperty('--split', `${input.value}%`);
+                    stage.classList.add('interacted');
+                });
+                input.addEventListener('pointerdown', () => stage.classList.add('dragging'));
+                input.addEventListener('pointerup', () => stage.classList.remove('dragging'));
+                input.addEventListener('pointercancel', () => stage.classList.remove('dragging'));
+            }
+
+            function buildTripleSlider(prop) {
+                return `
+                    <div class="triple-stage contain-fit w-full h-full min-h-[340px] max-h-[60vh]" style="--split-a:33%; --split-b:66%" data-a="33" data-b="66">
+                        <img src="${prop.images.real}" alt="${prop.name} — Real">
+                        <div class="triple-layer-mid"><img src="${prop.images.staged}" alt="${prop.name} — Staged"></div>
+                        <div class="triple-layer-left"><img src="${prop.images.empty}" alt="${prop.name} — Empty"></div>
+                        <span class="triple-badge left-3 bg-brand-navyDeep/85 text-white border border-white/20" data-badge="empty">Empty</span>
+                        <span class="triple-badge left-1/2 -translate-x-1/2 bg-brand-lime text-brand-navy" data-badge="staged">Staged</span>
+                        <span class="triple-badge right-3 bg-white/90 text-brand-navy border border-stone-300" data-badge="real">Real</span>
+                        <button type="button" class="triple-handle triple-handle-a" data-handle="a" aria-label="Drag divider between Empty and Staged"><span class="triple-knob">${ARROWS_SVG}</span></button>
+                        <button type="button" class="triple-handle triple-handle-b" data-handle="b" aria-label="Drag divider between Staged and Real"><span class="triple-knob">${ARROWS_SVG}</span></button>
+                    </div>
+                `;
+            }
+
+            function bindTripleSlider(stage) {
+                const setSplits = (a, b) => {
+                    a = Math.max(0, Math.min(100 - MIN_GAP, a));
+                    b = Math.max(a + MIN_GAP, Math.min(100, b));
+                    stage.dataset.a = a.toFixed(1);
+                    stage.dataset.b = b.toFixed(1);
+                    stage.style.setProperty('--split-a', `${a}%`);
+                    stage.style.setProperty('--split-b', `${b}%`);
+                    stage.querySelector('[data-badge="empty"]').style.opacity = a > 10 ? '1' : '0';
+                    stage.querySelector('[data-badge="staged"]').style.opacity = (b - a) > 16 ? '1' : '0';
+                    stage.querySelector('[data-badge="real"]').style.opacity = (100 - b) > 10 ? '1' : '0';
+                };
+                setSplits(33, 66);
+                stage.querySelectorAll('.triple-handle').forEach(handle => {
+                    const which = handle.dataset.handle;
+                    handle.addEventListener('pointerdown', (e) => { e.preventDefault(); handle.setPointerCapture(e.pointerId); handle.classList.add('active'); });
+                    handle.addEventListener('pointermove', (e) => {
+                        if (!handle.hasPointerCapture(e.pointerId)) return;
+                        const rect = stage.getBoundingClientRect();
+                        const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                        let a = parseFloat(stage.dataset.a), b = parseFloat(stage.dataset.b);
+                        if (which === 'a') a = Math.min(pct, b - MIN_GAP); else b = Math.max(pct, a + MIN_GAP);
+                        setSplits(a, b);
+                    });
+                    const end = (e) => { handle.classList.remove('active'); try { if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId); } catch (_) {} };
+                    handle.addEventListener('pointerup', end);
+                    handle.addEventListener('pointercancel', end);
+                });
+            }
+
+            // Render Part 1: 4 Spotlight Hero Sliders
+            const spotGrid = document.getElementById('spotlight-grid');
+            const spotlights = properties.filter(p => p.spotlight);
+
+            function renderSpotPairButtons(prop, activePair) {
+                return Object.entries(PAIRS).map(([key, cfg]) => {
+                    const active = key === activePair;
+                    return `<button type="button" data-spot-pair="${key}" data-prop-id="${prop.id}" class="rounded-full border px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] cursor-pointer transition-colors ${active ? 'bg-brand-navy text-white border-brand-navy' : 'bg-stone-50 text-stone-500 border-stone-200 hover:border-brand-navy hover:text-brand-navy'}">${cfg.label}</button>`;
+                }).join('');
+            }
+
+            function renderSpotlights() {
+                spotGrid.innerHTML = spotlights.map(prop => {
+                    const pk = spotPairs[prop.id] || 'empty-staged';
+                    return `
+                        <article class="rounded-2xl overflow-hidden bg-white border border-stone-200 shadow-md hover:shadow-2xl transition-shadow duration-300 flex flex-col">
+                            <div class="spot-slot" data-spot-slot="${prop.id}">
+                                ${buildPairSlider(prop, pk, { showHint: true, aspectClass: 'aspect-[16/10]' })}
+                            </div>
+                            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="font-serif text-2xl font-light text-brand-navy">${prop.name}</h3>
+                                    <p class="text-xs text-stone-500 font-light mt-0.5">${prop.subtitle || ''}</p>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5" data-spot-group="${prop.id}">
+                                    ${renderSpotPairButtons(prop, pk)}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+                spotGrid.querySelectorAll('.compare-stage').forEach(bindPairSlider);
+            }
+
+            spotGrid.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-spot-pair]');
+                if (!btn) return;
+                const propId = btn.dataset.propId;
+                const pk = btn.dataset.spotPair;
+                const prop = properties.find(p => p.id === propId);
+                if (!prop) return;
+                spotPairs[propId] = pk;
+                const slot = spotGrid.querySelector(`[data-spot-slot="${propId}"]`);
+                const group = spotGrid.querySelector(`[data-spot-group="${propId}"]`);
+                slot.innerHTML = buildPairSlider(prop, pk, { showHint: false, aspectClass: 'aspect-[16/10]' });
+                bindPairSlider(slot.querySelector('.compare-stage'));
+                group.innerHTML = renderSpotPairButtons(prop, pk);
+            });
+
+            // Render Part 2: Ultra-Clean 23-Room Magazine Grid
+            const galleryGrid = document.getElementById('gallery-grid');
+
+            function renderGrid() {
+                const list = properties.filter(p => {
+                    if (activeFilter === 'all') return true;
+                    if (activeFilter === 'interactive') return p.type === 'interactive';
+                    return p.category === activeFilter;
+                });
+                galleryGrid.innerHTML = list.map(prop => `
+                    <button type="button" data-open-id="${prop.id}" class="rounded-xl overflow-hidden bg-white border border-stone-200 hover:border-brand-navy/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left flex flex-col group cursor-pointer">
+                        <div class="relative w-full aspect-[4/3] bg-stone-100 overflow-hidden">
+                            <img src="${prop.type === 'interactive' ? prop.images.staged : prop.thumbnail}" alt="${prop.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none"></div>
+                            ${prop.type === 'interactive'
+                                ? '<span class="absolute top-3 right-3 rounded-full bg-brand-lime text-brand-navy text-[9px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 shadow">3-View Slider</span>'
+                                : '<span class="absolute top-3 right-3 rounded-full bg-brand-navyDeep/80 text-white text-[9px] font-semibold uppercase tracking-[0.16em] px-2.5 py-1 backdrop-blur-sm">Photo</span>'}
+                            <span class="absolute bottom-3 left-3 text-white font-serif text-lg drop-shadow">${prop.name}</span>
+                        </div>
+                    </button>
+                `).join('');
+            }
+
+            document.getElementById('room-filters').addEventListener('click', (e) => {
+                const btn = e.target.closest('.filter-pill');
+                if (!btn) return;
+                activeFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-pill').forEach(b => {
+                    const active = b === btn;
+                    b.className = 'filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] border cursor-pointer transition-colors ' + (active ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-stone-600 border-stone-200 hover:border-brand-navy');
+                });
+                renderGrid();
+            });
+
+            galleryGrid.addEventListener('click', (e) => {
+                const card = e.target.closest('[data-open-id]');
+                if (card) openModalById(card.dataset.openId);
+            });
+
+            // Lightbox
+            const modal = document.getElementById('modal');
+            const modalHost = document.getElementById('modal-stage-host');
+            const modalTitle = document.getElementById('modal-room-title');
+            const modalCounter = document.getElementById('modal-room-counter');
+            const modalControls = document.getElementById('modal-controls');
+            const modalThumbs = document.getElementById('modal-thumbs');
+            const modeToggleBtn = document.getElementById('modal-mode-toggle');
+
+            function renderThumbs() {
+                modalThumbs.innerHTML = properties.map((p, idx) => `
+                    <button type="button" data-thumb-idx="${idx}" aria-label="Jump to ${p.name}" class="flex-shrink-0 w-20 h-14 rounded-lg overflow-hidden cursor-pointer transition-all ${idx === currentIdx ? 'ring-2 ring-brand-lime opacity-100' : 'opacity-50 hover:opacity-85'}">
+                        <img src="${p.type === 'interactive' ? p.images.staged : p.thumbnail}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy">
+                    </button>
+                `).join('');
+                const active = modalThumbs.querySelector(`[data-thumb-idx="${currentIdx}"]`);
+                if (active) active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+
+            function renderModal() {
+                const prop = properties[currentIdx];
+                modalTitle.textContent = prop.name;
+                modalCounter.textContent = `Room ${currentIdx + 1} of ${properties.length}${prop.type === 'interactive' ? ' · Interactive Transformation' : ' · Original Photo'}`;
+
+                if (prop.type === 'interactive') {
+                    modeToggleBtn.classList.remove('hidden');
+                    modeToggleBtn.textContent = modalMode === 'pair' ? 'Switch to 3-Way Curtain' : 'Switch to Pair Slider';
+                    if (modalMode === 'triple') {
+                        modalHost.innerHTML = buildTripleSlider(prop);
+                        bindTripleSlider(modalHost.querySelector('.triple-stage'));
+                        modalControls.innerHTML = '<span class="rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-stone-300 border border-white/20">Drag either lime bar to peel Empty &middot; Staged &middot; Real</span>';
+                    } else {
+                        modalHost.innerHTML = buildPairSlider(prop, modalPair, { contain: true, aspectClass: 'h-full min-h-[340px] max-h-[60vh]', showHint: true });
+                        bindPairSlider(modalHost.querySelector('.compare-stage'));
+                        modalControls.innerHTML = Object.entries(PAIRS).map(([key, cfg]) => {
+                            const active = key === modalPair;
+                            return `<button type="button" data-modal-pair="${key}" class="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] border transition-colors cursor-pointer ${active ? 'bg-brand-lime text-brand-navy border-brand-lime' : 'bg-white/10 text-white border-white/25 hover:border-brand-lime'}">${cfg.label}</button>`;
+                        }).join('');
+                    }
+                } else {
+                    modeToggleBtn.classList.add('hidden');
+                    modalHost.innerHTML = `<div class="w-full h-full min-h-[340px] max-h-[60vh] flex items-center justify-center bg-brand-navyDeep"><img src="${prop.thumbnail}" alt="${prop.name}" class="max-w-full max-h-[60vh] object-contain"></div>`;
+                    modalControls.innerHTML = '<span class="rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-stone-300 border border-white/20">Original Photograph</span>';
+                }
+                renderThumbs();
+            }
+
+            function openModalById(id) {
+                const idx = properties.findIndex(p => p.id === id);
+                if (idx === -1) return;
+                currentIdx = idx;
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden';
+                renderModal();
+            }
+
+            function closeModal() {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = '';
+            }
+
+            modeToggleBtn.addEventListener('click', () => { modalMode = modalMode === 'pair' ? 'triple' : 'pair'; renderModal(); });
+            modalControls.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-modal-pair]');
+                if (!btn) return;
+                modalPair = btn.dataset.modalPair;
+                renderModal();
+            });
+            modalThumbs.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-thumb-idx]');
+                if (!btn) return;
+                currentIdx = parseInt(btn.dataset.thumbIdx, 10);
+                renderModal();
+            });
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('modal-prev-prop').addEventListener('click', () => { currentIdx = (currentIdx - 1 + properties.length) % properties.length; renderModal(); });
+            document.getElementById('modal-next-prop').addEventListener('click', () => { currentIdx = (currentIdx + 1) % properties.length; renderModal(); });
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+            document.addEventListener('keydown', (e) => {
+                const videoOpen = videoModal && !videoModal.classList.contains('pointer-events-none');
+                const modalOpen = modal && !modal.classList.contains('pointer-events-none');
+                if (e.key === 'Escape') { if (videoOpen) closeCinematicVideo(); if (modalOpen) closeModal(); }
+                else if (modalOpen && e.key === 'ArrowRight') { currentIdx = (currentIdx + 1) % properties.length; renderModal(); }
+                else if (modalOpen && e.key === 'ArrowLeft') { currentIdx = (currentIdx - 1 + properties.length) % properties.length; renderModal(); }
+            });
+
+            renderSpotlights();
+            renderGrid();
+        });
+    </script>
+
+    <!-- TEMPORARY HIDDEN TEST SWITCHER (Not in main nav; compare all 4 versions easily) -->
+    <div class="hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-1 bg-brand-navyDeep/95 backdrop-blur-md border border-brand-lime/50 rounded-full p-1.5 shadow-2xl">
+        <span class="px-2.5 text-[9px] font-bold uppercase tracking-[0.2em] text-brand-lime">Preview:</span>
+        <a href="../18-1750-creek-way/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">Original</a><a href="../18-1750-creek-way-pair-slider/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">V1: Pair Slider</a><a href="../18-1750-creek-way-triple-curtain/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">V2: Triple Curtain</a><a href="../18-1750-creek-way-magazine-spotlight/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors bg-brand-lime text-brand-navy font-bold">V3: Magazine Spotlight</a>
+    </div>
+</body>
+</html>

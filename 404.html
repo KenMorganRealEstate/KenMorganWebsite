@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Moved | Ken Morgan, REALTOR&reg;</title>
+    <meta name="description" content="Explore live MLS® listings, home valuations, local community guides, and direct concierge real estate service with Ken Morgan, REALTOR® (Casora Realty Inc.).">
+    <script>
+        (function () {
+            var base = window.location.hostname.endsWith('github.io') ? '/KenMorganWebsite/' : '/';
+            var b = document.createElement('base');
+            b.href = base;
+            document.head.appendChild(b);
+        })();
+    </script>
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Shared Brand Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/brand.css">
+
+    <!-- Lucide Icons & Shared Site Scripts -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="assets/js/site.js" defer></script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+    <!-- UNIFIED FLAGSHIP HEADER -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+                <a href="index.html" class="flex-shrink-0 flex items-center" aria-label="Ken Morgan Real Estate Home">
+                    <img src="assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-14 md:h-[72px] w-auto object-contain transition-transform duration-500 hover:scale-105" />
+                </a>
+
+                <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-5 2xl:gap-7">
+                    <a href="index.html" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Home</a>
+                    <a href="listings/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Listings</a>
+                    <a href="sellers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Sellers</a>
+                    <a href="buyers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Buyers</a>
+                    <a href="communities/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Communities</a>
+                    <a href="tools/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Tools</a>
+                    <a href="guides/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Guides</a>
+                    <a href="testimonials/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Testimonials</a>
+                    <a href="about/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">About</a>
+                </nav>
+
+                <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
+                    <img src="assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-90 object-contain" />
+                    <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
+                    <a href="contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-[#002A5C] hover:bg-[#A4C214] text-white hover:text-[#002A5C] border border-[#002A5C] hover:border-[#A4C214] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 whitespace-nowrap">
+                        <span>Contact</span>
+                    </a>
+                    <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="xl:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-stone-50 transition-colors cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-mobile-menu class="hidden xl:hidden bg-white border-t border-stone-200 shadow-lg">
+            <nav aria-label="Mobile navigation" class="px-6 py-6 flex flex-col gap-3">
+                <a href="index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Home</a>
+                <a href="listings/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Listings</a>
+                <a href="sellers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Sellers</a>
+                <a href="buyers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Buyers</a>
+                <a href="communities/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Communities</a>
+                <a href="tools/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Tools</a>
+                <a href="guides/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Guides</a>
+                <a href="testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Testimonials</a>
+                <a href="about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">About</a>
+                <a href="contact/" class="mt-2 inline-flex items-center justify-center bg-[#002A5C] text-white hover:bg-[#A4C214] hover:text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO / CONCIERGE REDIRECT BAND -->
+        <section class="relative bg-brand-navy text-white py-20 md:py-28 overflow-hidden">
+            <div class="ambient-glow w-[38rem] h-[38rem] top-[-14rem] right-[-10rem]"></div>
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
+                <span class="inline-block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] border-b border-brand-lime/40 pb-2 mb-6">
+                    Welcome to the New KenMorgan.ca
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light leading-tight mb-5">
+                    This Page Has Moved to Our <i class="font-serif text-brand-lime">New Website.</i>
+                </h1>
+                <p class="text-stone-300 text-base sm:text-lg font-light max-w-2xl mx-auto mb-8 leading-relaxed">
+                    If you arrived from an older bookmark or search link, we&rsquo;ve redesigned kenmorgan.ca from the ground up with faster MLS&reg; property search, interactive maps, and modern client tools.
+                </p>
+
+                <!-- Smart Legacy Route Hint (shown automatically when old URL matches a known section) -->
+                <div id="legacy-route-hint" class="hidden max-w-xl mx-auto mb-8 rounded-xl bg-brand-navyDeep/90 border border-brand-lime/60 px-6 py-4 text-left">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-lime mb-1">Suggested Destination</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p id="legacy-route-label" class="text-sm text-stone-200 font-light"></p>
+                        <a id="legacy-route-link" href="index.html" class="rounded-lg inline-flex items-center justify-center bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors shrink-0">
+                            Go There Now &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="index.html" class="rounded-lg inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                        <span>Visit Homepage</span>
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                    </a>
+                    <a href="listings/" class="rounded-lg inline-flex items-center justify-center gap-2 border border-white/35 hover:border-brand-lime text-white hover:text-brand-lime px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
+                        <span>Browse Live MLS&reg; Listings</span>
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 POPULAR DESTINATIONS -->
+        <section class="py-16 md:py-24 bg-stone-50">
+            <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="text-center mb-12">
+                    <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-3">Quick Navigation</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-light text-brand-navy">Where Would You Like to Go?</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="listings/" class="rounded-xl bg-white border border-stone-200 hover:border-brand-navy/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-7 flex flex-col">
+                        <span class="w-11 h-11 rounded-full bg-brand-lime/15 text-brand-navy flex items-center justify-center mb-5">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </span>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">Live MLS&reg; Search</h3>
+                        <p class="text-sm text-stone-500 font-light leading-relaxed mb-5">Browse active residential listings &amp; interactive maps across 11 Halton &amp; Hamilton markets.</p>
+                        <span class="mt-auto text-xs font-semibold uppercase tracking-[0.18em] text-brand-navy">Explore Listings &rarr;</span>
+                    </a>
+
+                    <a href="sellers/" class="rounded-xl bg-white border border-stone-200 hover:border-brand-navy/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-7 flex flex-col">
+                        <span class="w-11 h-11 rounded-full bg-brand-lime/15 text-brand-navy flex items-center justify-center mb-5">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        </span>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">Free Home Valuation</h3>
+                        <p class="text-sm text-stone-500 font-light leading-relaxed mb-5">Request a deep-market property evaluation and preview our 4-Stage Luxury Launch strategy.</p>
+                        <span class="mt-auto text-xs font-semibold uppercase tracking-[0.18em] text-brand-navy">Seller Strategy &rarr;</span>
+                    </a>
+
+                    <a href="communities/" class="rounded-xl bg-white border border-stone-200 hover:border-brand-navy/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-7 flex flex-col">
+                        <span class="w-11 h-11 rounded-full bg-brand-lime/15 text-brand-navy flex items-center justify-center mb-5">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </span>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">16 Communities</h3>
+                        <p class="text-sm text-stone-500 font-light leading-relaxed mb-5">Explore local neighbourhood insights from Burlington and Oakville to Hamilton and Niagara.</p>
+                        <span class="mt-auto text-xs font-semibold uppercase tracking-[0.18em] text-brand-navy">View Areas &rarr;</span>
+                    </a>
+
+                    <div class="rounded-xl bg-brand-navyDeep text-white p-7 flex flex-col border-t-4 border-brand-lime">
+                        <span class="w-11 h-11 rounded-full bg-white/10 text-brand-lime flex items-center justify-center mb-5">
+                            <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        </span>
+                        <h3 class="font-serif text-2xl font-light text-white mb-2">Direct Concierge</h3>
+                        <p class="text-sm text-stone-300 font-light leading-relaxed mb-5">Need help finding a specific listing or address? Reach Ken directly by phone or private note.</p>
+                        <div class="mt-auto space-y-2">
+                            <a href="tel:9056301225" class="block text-sm font-medium text-brand-lime hover:underline">905-630-1225</a>
+                            <a href="contact/" class="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-white hover:text-brand-lime">Contact Ken &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL OBSIDIAN FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-20 overflow-hidden border-t-4 border-brand-lime">
+        <div class="ambient-glow w-[48rem] h-[48rem] top-[-24rem] left-1/2 -translate-x-1/2"></div>
+        <video src="assets/video/ambient-bg.mp4" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" autoplay loop muted playsinline aria-hidden="true"></video>
+
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center border-b border-white/10 pb-14 mb-10">
+                <div class="flex justify-center md:justify-start">
+                    <a href="index.html"><img src="assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-16 w-auto opacity-80 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0" /></a>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-2 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-5">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+                    <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:sales@kenmorgan.ca" class="hover:text-white transition-colors">sales@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://www.linkedin.com/in/kenmorganrealty/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="https://www.instagram.com/kenmorganrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-stone-400 hover:text-brand-lime transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <img src="assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-10 w-auto opacity-65 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0 mb-3" />
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc.<br>Independently Owned &amp; Operated</p>
+                </div>
+            </div>
+            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+                <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
+                <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scrollToTopBtn" type="button" aria-label="Scroll back to top" class="fixed bottom-24 md:bottom-10 right-6 md:right-10 bg-white/90 backdrop-blur-md border border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy p-4 rounded-none shadow-2xl z-40 opacity-0 pointer-events-none transition-all duration-500 hover:-translate-y-1 focus:outline-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var path = window.location.pathname.toLowerCase();
+            var routes = [
+                { re: /propert|listing|idx|search|mls/, href: 'listings/', label: 'Looking for homes or MLS® listings?' },
+                { re: /worth|eval|sell|market/, href: 'sellers/', label: 'Looking for a free home evaluation or selling guide?' },
+                { re: /buy/, href: 'buyers/', label: 'Looking for our Ontario buyer guide?' },
+                { re: /calc|mort|financ/, href: 'tools/', label: 'Looking for mortgage & rent-vs-buy calculators?' },
+                { re: /communit|area|neighbo/, href: 'communities/', label: 'Looking for local community guides?' },
+                { re: /testimon|review/, href: 'testimonials/', label: 'Looking for client testimonials?' },
+                { re: /about|profile/, href: 'about/', label: 'Looking for Ken Morgan’s profile?' },
+                { re: /contact/, href: 'contact/', label: 'Looking to contact Ken directly?' }
+            ];
+            for (var i = 0; i < routes.length; i++) {
+                if (routes[i].re.test(path)) {
+                    var hint = document.getElementById('legacy-route-hint');
+                    var label = document.getElementById('legacy-route-label');
+                    var link = document.getElementById('legacy-route-link');
+                    if (hint && label && link) {
+                        label.textContent = routes[i].label;
+                        link.href = routes[i].href;
+                        hint.classList.remove('hidden');
+                    }
+                    break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

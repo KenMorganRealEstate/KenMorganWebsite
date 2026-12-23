@@ -1,6 +1,6 @@
-# Ken Morgan Real Estate Website (`kenmorgan.ca`)
+# Ken Morgan Real Estate Website (`https://kenmorgan.ca`)
 
-This is the clean production repository for **Ken Morgan Real Estate** (CASORA Brokerage, Burlington, Ontario), hosted for free on GitHub Pages.
+Production repository for **Ken Morgan Real Estate** (Casora Realty Inc., Burlington, Ontario), hosted at \$0 on GitHub Pages with automated twice-daily CREA DDF&reg; MLS&reg; listing sync.
 
 ---
 
@@ -8,20 +8,34 @@ This is the clean production repository for **Ken Morgan Real Estate** (CASORA B
 
 ```text
 KenMorganWebsite/
-├── .nojekyll                      # Tells GitHub Pages to serve files directly as-is
+├── .nojekyll                      # Serves static files directly without Jekyll processing
+├── .gitignore                     # Keeps .env and local caches out of Git
+├── .env.example                   # Template for optional local CREA DDF® testing
+├── CNAME                          # Custom domain binding (kenmorgan.ca)
+├── 404.html                       # Branded fallback catching legacy InCom URLs
+├── robots.txt                     # Search engine crawl directives
+├── sitemap.xml                    # Canonical https://kenmorgan.ca URL sitemap
 ├── README.md                      # This guide
 ├── STYLE_GUIDE.md                 # Brand design system & page rules
-├── index.html                     # Homepage (coming next)
+├── index.html                     # Flagship Homepage
+├── .github/workflows/
+│   └── sync-ddf.yml               # Twice-daily GitHub Actions CREA DDF® sync
+├── scripts/
+│   └── sync_ddf.py                # OAuth2 + OData sync script (11 Ontario markets)
 ├── assets/
 │   ├── css/
 │   │   └── brand.css              # Shared palette, animations, dividers, gallery styles
+│   ├── data/
+│   │   └── listings.json          # Auto-updated active MLS® inventory (JSON)
 │   ├── js/
 │   │   ├── tailwind-config.js     # Shared Tailwind fonts & brand colors
-│   │   └── site.js                # Icons, scroll reveals, mobile menu, scroll-to-top, year
+│   │   ├── site.js                # Icons, scroll reveals, mobile menu, scroll-to-top, year
+│   │   └── listings.js            # Grid, Interactive Map, Detail View & Mortgage Calculator
 │   └── images/
-│       ├── logos/                 # Local copies of Ken Morgan & CASORA logos
-│       └── shared/                # Shared photos (headshots, Burlington imagery, banners)
-├── listings/                      # Main Nav: Active & featured listings + alert form
+│       ├── logos/                 # Ken Morgan, CASORA & Powered by REALTOR.ca® badges
+│       ├── communities/           # 16 Southern Ontario community photographs
+│       └── shared/                # Shared photos (headshots, staging sliders, banners)
+├── listings/                      # Main Nav: Live MLS® search, map & Private Area Alerts
 ├── sellers/                       # Main Nav: Seller strategy + prep checklist
 │   └── sample-valuation-report/   # Anonymized 10-slide sample valuation presentation
 ├── buyers/                        # Main Nav: Buyer roadmap, closing costs & school boards
@@ -33,45 +47,38 @@ KenMorganWebsite/
 ├── testimonials/                  # Main Nav: Client reviews & submission form
 ├── about/                         # Main Nav: About Ken Morgan & Casora Realty Inc.
 ├── contact/                       # Main Nav: Web3Forms contact & office map
-└── past-sales/                    # Background / Hidden from main menu until 3–4 showcases exist
-    └── 18-1750-creek-way/
-        └── images/                # First showcase property microsite assets
+├── terms/                         # CREA DDF® Terms of Use, Trademarks & Privacy Policy
+└── past-sales/                    # Background Sold Showcases (omitted from top nav)
+    └── 18-1750-creek-way/         # 18-1750 Creek Way Drive interactive showcase
 ```
 
-> **Note on `past-sales/`:** Pages inside `past-sales/` are live at their direct URLs (and can be linked from `/sellers/` or shared directly with listing prospects), but remain omitted from the main navigation bar until you have a handful of showcases ready.
+---
+
+## Automated CREA DDF&reg; Sync (GitHub Actions)
+
+- Workflow: `.github/workflows/sync-ddf.yml` runs automatically every 12 hours (`17 11,23 * * *`) and supports manual runs via **Actions &rarr; Sync CREA DDF Listings &rarr; Run workflow**.
+- Credentials (`CREA_CLIENT_ID` and `CREA_CLIENT_SECRET`) are stored strictly in **GitHub Repository Settings &rarr; Secrets and variables &rarr; Actions** and never committed to the repository.
+
+---
+
+## Custom Domain DNS Reference (`kenmorgan.ca`)
+
+Keep your **Google Workspace `MX` and email `TXT` records untouched** so `sales@kenmorgan.ca` continues uninterrupted. Only update web routing records at your registrar:
+
+| Type | Host / Name | Points To |
+| :--- | :--- | :--- |
+| `A` | `@` | `185.199.108.153` |
+| `A` | `@` | `185.199.109.153` |
+| `A` | `@` | `185.199.110.153` |
+| `A` | `@` | `185.199.111.153` |
+| `CNAME` | `www` | `kenmorganrealestate.github.io` |
+
+Once DNS propagates, enable **Enforce HTTPS** in **Settings &rarr; Pages**.
 
 ---
 
 ## Everyday Workflow (Antigravity + GitHub Desktop)
 
-1. **Edit in Antigravity:** Build or update pages right inside this folder (`C:\Users\ME 2025\Documents\GitHub\KenMorganWebsite`).
-2. **Preview Locally:** Double-click any `index.html` file (or open it in your browser) to check the layout and links.
-3. **Publish with GitHub Desktop:**
-   - Open **GitHub Desktop**.
-   - Review the changed files.
-   - Enter a short **Summary** (for example: `Set up website foundation`).
-   - Click **Commit to main**, then click **Push origin**.
-   - GitHub Pages updates automatically within about 60 seconds.
-
----
-
-## Relative Path Rule
-
-Always use **relative paths** for internal links and assets rather than root-leading `/assets/...` paths:
-
-- From root (`index.html`): `assets/css/brand.css`, `assets/images/logos/ken-morgan-logo.png`, `contact/`
-- From a 1st-level page (`sellers/index.html`): `../assets/css/brand.css`, `../contact/`
-- From a 2nd-level page (`past-sales/18-1750-creek-way/index.html`): `../../assets/css/brand.css`, `../../contact/`
-
-This ensures every page works identically when opened locally on your computer, on GitHub's preview URL (`https://kenmorganrealestate.github.io/KenMorganWebsite/`), and on the live domain (`https://kenmorgan.ca/`).
-
----
-
-## Domain & HTTPS (`CNAME` — Phase 5)
-
-Do **not** add a `CNAME` file until Phase 5, when you are ready to switch `kenmorgan.ca` over from Incom:
-
-1. Build and test the full site on GitHub's preview URL (`https://kenmorganrealestate.github.io/KenMorganWebsite/`).
-2. Add the `CNAME` file containing `kenmorgan.ca` (via GitHub Pages settings).
-3. At your domain registrar (formerly iPowerWeb), update **only** the website DNS records (`A` records for the apex domain and `CNAME` record for `www`) — **leave your Google Workspace `MX` records untouched** so `sales@kenmorgan.ca` email keeps working uninterrupted.
-4. Once DNS propagates, enable **Enforce HTTPS** in GitHub Pages settings.
+1. Open **GitHub Desktop** and click **Pull origin** first (to pull any `listings.json` updates committed by GitHub Actions).
+2. Edit files in `C:\Users\ME 2025\Documents\GitHub\KenMorganWebsite`.
+3. Commit to `main` and click **Push origin**. GitHub Pages deploys within ~60 seconds.
