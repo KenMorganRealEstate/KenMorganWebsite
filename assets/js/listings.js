@@ -1841,7 +1841,34 @@
         });
         el.applyBtn?.addEventListener('click', () => applyFilters(true));
 
-        [el.citySelect, el.priceSelect, el.bedsSelect, el.typeSelect, el.sortSelect].forEach((control) => {
+        el.citySelect?.addEventListener('change', () => {
+            if (state.mode === 'canada') {
+                // Switch seamlessly back to Halton & Hamilton and show the chosen city on the map
+                state.mode = 'local';
+                const activeCls = ['bg-brand-navy', 'text-white'];
+                const inactiveCls = ['text-brand-navy', 'hover:text-brand-lime'];
+                if (el.modeLocalBtn) {
+                    el.modeLocalBtn.setAttribute('aria-pressed', 'true');
+                    el.modeLocalBtn.classList.remove(...inactiveCls);
+                    el.modeLocalBtn.classList.add(...activeCls);
+                }
+                if (el.modeCanadaBtn) {
+                    el.modeCanadaBtn.setAttribute('aria-pressed', 'false');
+                    el.modeCanadaBtn.classList.remove(...activeCls);
+                    el.modeCanadaBtn.classList.add(...inactiveCls);
+                }
+                el.canadaJumpBar?.classList.add('hidden');
+                updateLastUpdatedLabel();
+                applyFilters(true);
+                if (state.view === 'map' && state.map) {
+                    setTimeout(() => state.map.invalidateSize(), 60);
+                }
+                return;
+            }
+            applyFilters(true);
+        });
+
+        [el.priceSelect, el.bedsSelect, el.typeSelect, el.sortSelect].forEach((control) => {
             control?.addEventListener('change', () => applyFilters(true));
         });
 
