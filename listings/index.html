@@ -112,7 +112,7 @@
     <script src="../assets/js/site.js" defer></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
-    <script src="../assets/js/listings.js?v=20261223a" defer></script>
+    <script src="../assets/js/listings.js?v=20261223b" defer></script>
 </head>
 <body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
 
@@ -219,9 +219,17 @@
                         </h2>
                         <p id="mls-last-updated" class="text-xs text-stone-500 font-light tracking-wide mt-2">Checking feed sync status...</p>
                     </div>
-                    <a href="https://www.realtor.ca/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-navy hover:text-brand-lime transition-colors self-start lg:self-auto">
-                        <span>Looking outside Halton &amp; Hamilton? Explore all of Canada on REALTOR.ca &rarr;</span>
-                    </a>
+                    <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+                        <div class="inline-flex items-center rounded-full bg-white border border-stone-200 p-1 shadow-sm" role="group" aria-label="Switch search region">
+                            <button id="mls-mode-local" type="button" aria-pressed="true" class="rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] bg-brand-navy text-white transition-colors cursor-pointer whitespace-nowrap">
+                                Halton &amp; Hamilton
+                            </button>
+                            <button id="mls-mode-canada" type="button" aria-pressed="false" class="rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-brand-navy hover:text-brand-lime transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-lime inline-block"></span>
+                                <span>All of Canada (Live)</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Sleek Rounded Pill Search Bar (Barbara Beers inspired, CASORA Navy & Lime) -->
@@ -311,6 +319,21 @@
 
                 <!-- Interactive Map View (Lazy-initialized on first open) -->
                 <div id="mls-map-wrapper" class="hidden">
+                    <div id="mls-canada-jumpbar" class="hidden bg-brand-navyDeep text-white px-5 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mr-2">Jump to:</span>
+                            <button type="button" data-canada-jump="43.6532,-79.3832,12" class="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] bg-white/10 hover:bg-brand-lime hover:text-brand-navy transition-colors cursor-pointer">Toronto</button>
+                            <button type="button" data-canada-jump="43.2557,-79.0717,12" class="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] bg-white/10 hover:bg-brand-lime hover:text-brand-navy transition-colors cursor-pointer">Niagara</button>
+                            <button type="button" data-canada-jump="45.4215,-75.6972,12" class="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] bg-white/10 hover:bg-brand-lime hover:text-brand-navy transition-colors cursor-pointer">Ottawa</button>
+                            <button type="button" data-canada-jump="45.5017,-73.5673,12" class="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] bg-white/10 hover:bg-brand-lime hover:text-brand-navy transition-colors cursor-pointer">Montreal</button>
+                            <button type="button" data-canada-jump="51.0447,-114.0719,12" class="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] bg-white/10 hover:bg-brand-lime hover:text-brand-navy transition-colors cursor-pointer">Calgary</button>
+                            <button type="button" data-canada-jump="49.2827,-123.1207,12" class="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] bg-white/10 hover:bg-brand-lime hover:text-brand-navy transition-colors cursor-pointer">Vancouver</button>
+                            <button type="button" data-canada-jump="44.6488,-63.5752,12" class="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] bg-white/10 hover:bg-brand-lime hover:text-brand-navy transition-colors cursor-pointer">Halifax</button>
+                        </div>
+                        <button id="mls-canada-search-area" type="button" class="rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-1 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">
+                            Refresh This Area
+                        </button>
+                    </div>
                     <div id="mls-map-banner" class="bg-brand-navy text-white text-xs font-light tracking-wide px-5 py-3 border-b-2 border-brand-lime"></div>
                     <div id="mls-map" class="w-full h-[560px] md:h-[640px] border border-stone-200 bg-stone-100 z-10"></div>
                 </div>

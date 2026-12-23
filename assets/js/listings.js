@@ -2,6 +2,7 @@
     'use strict';
 
     const DATA_URL = '../assets/data/listings.json';
+    const CANADA_WORKER_URL = 'https://kenmorgan-ddf-canada.kenmorgan3001-132.workers.dev';
     const BADGE_URL = '../assets/images/logos/powered-by-realtor-ca.svg';
     const HEADSHOT_URL = '../assets/images/shared/ken-morgan-suit-headshot.png';
     const PLACEHOLDER_IMG = '../assets/images/shared/showcase-living-staged.jpg';
@@ -30,6 +31,11 @@
         targetCities: FALLBACK_CITIES.slice(),
         lastUpdatedUtc: null,
         currentPage: 1,
+        mode: 'local', // 'local' (Halton & Hamilton JSON) | 'canada' (live Cloudflare Worker)
+        canadaListings: [],
+        canadaFetching: false,
+        canadaFetchTimer: null,
+        canadaLastBboxKey: '',
         view: 'grid', // 'grid' | 'map'
         map: null,
         clusterGroup: null,
@@ -60,6 +66,10 @@
         el.resetBtn = document.getElementById('mls-filter-reset');
         el.viewGridBtn = document.getElementById('mls-view-grid');
         el.viewMapBtn = document.getElementById('mls-view-map');
+        el.modeLocalBtn = document.getElementById('mls-mode-local');
+        el.modeCanadaBtn = document.getElementById('mls-mode-canada');
+        el.canadaJumpBar = document.getElementById('mls-canada-jumpbar');
+        el.canadaRefreshBtn = document.getElementById('mls-canada-search-area');
         el.gridContainer = document.getElementById('mls-grid');
         el.pagination = document.getElementById('mls-pagination');
         el.mapWrapper = document.getElementById('mls-map-wrapper');
@@ -275,11 +285,9 @@
 
     function findListingByKey(key) {
         if (!key) return null;
-        return (
-            state.allListings.find(
-                (item) => String(item.key || item.id) === String(key) || String(item.id) === String(key)
-            ) || null
-        );
+        const k = String(key);
+        const match = (item) => String(item.key || item.id) === k || String(item.id) === k;
+        return state.allListings.find(match) || state.canadaListings.find(match) || null;
     }
 
     // -----------------------------------------------------------------------
@@ -387,6 +395,11 @@
     function applyFilters(resetPage = false) {
         if (resetPage) state.currentPage = 1;
 
+        if (state.mode === 'canada') {
+            applyCanadaFiltersAndRender(resetPage);
+            return;
+        }
+
         const keyword = (el.searchInput?.value || '').trim().toLowerCase();
         const city = (el.citySelect?.value || '').trim().toLowerCase();
         const priceRange = (el.priceSelect?.value || '').trim();
@@ -465,6 +478,132 @@
         if (el.typeSelect) el.typeSelect.value = '';
         if (el.sortSelect) el.sortSelect.value = 'newest';
         applyFilters(true);
+    }
+
+    function setMode(nextMode) {
+        const target = nextMode === 'canada' ? 'canada' : 'local';
+        if (state.mode === target) return;
+        state.mode = target;
+
+        const activeCls = ['bg-brand-navy', 'text-white'];
+        const inactiveCls = ['text-brand-navy', 'hover:text-brand-lime'];
+        const styleBtn = (btn, isActive) => {
+            if (!btn) return;
+            btn.setAttribute('aria-pressed', String(isActive));
+            btn.classList.remove(...activeCls, ...inactiveCls);
+            btn.classList.add(...(isActive ? activeCls : inactiveCls));
+        };
+        styleBtn(el.modeLocalBtn, target === 'local');
+        styleBtn(el.modeCanadaBtn, target === 'canada');
+
+        if (target === 'canada') {
+            el.canadaJumpBar?.classList.remove('hidden');
+            setView('map', false);
+            ensureMapInitialized();
+            if (state.map) {
+                state.map.setView([43.6532, -79.3832], 10);
+                setTimeout(() => {
+                    state.map.invalidateSize();
+                    fetchCanadaViewportListings(true);
+                }, 80);
+            }
+            if (el.statusBar) el.statusBar.textContent = 'Live Mode: All of Canada (via CREA DDF® Cloudflare Worker)';
+        } else {
+            el.canadaJumpBar?.classList.add('hidden');
+            updateLastUpdatedLabel();
+            applyFilters(true);
+        }
+    }
+
+    function applyCanadaFiltersAndRender(resetPage = false) {
+        if (resetPage) state.currentPage = 1;
+        const keyword = (el.searchInput?.value || '').trim().toLowerCase();
+        const priceRange = (el.priceSelect?.value || '').trim();
+        const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
+        const propType = (el.typeSelect?.value || '').trim().toLowerCase();
+        const sortBy = el.sortSelect?.value || 'newest';
+
+        let minPrice = 0;
+        let maxPrice = Infinity;
+        if (priceRange) {
+            const [lo, hi] = priceRange.split('-');
+            minPrice = lo ? Number(lo) : 0;
+            maxPrice = hi ? Number(hi) : Infinity;
+        }
+
+        const filtered = state.canadaListings.filter((item) => {
+            const price = Number(item.price) || 0;
+            if (price < minPrice || price > maxPrice) return false;
+            if (minBeds > 0 && !(Number(item.beds) >= minBeds)) return false;
+            if (propType && !String(item.property_type || '').toLowerCase().includes(propType)) return false;
+            if (keyword) {
+                const hay = [item.id, item.address, item.city, item.province, item.subdivision, item.office].filter(Boolean).join(' ').toLowerCase();
+                if (!hay.includes(keyword)) return false;
+            }
+            return true;
+        });
+
+        filtered.sort((a, b) => {
+            if (sortBy === 'price-asc') return (Number(a.price) || 0) - (Number(b.price) || 0);
+            if (sortBy === 'price-desc') return (Number(b.price) || 0) - (Number(a.price) || 0);
+            return (Date.parse(b.modified || '') || 0) - (Date.parse(a.modified || '') || 0);
+        });
+
+        state.filteredListings = filtered;
+        if (el.resultsSummary) {
+            el.resultsSummary.textContent = `${filtered.length.toLocaleString('en-CA')} live listings in view (All of Canada)`;
+        }
+        if (state.view === 'map') renderMapMarkers(true);
+        else renderGrid();
+    }
+
+    async function fetchCanadaViewportListings(force = false) {
+        if (state.mode !== 'canada' || !state.map) return;
+        const bounds = state.map.getBounds();
+        const zoom = state.map.getZoom();
+        const s = bounds.getSouth().toFixed(4);
+        const w = bounds.getWest().toFixed(4);
+        const n = bounds.getNorth().toFixed(4);
+        const e = bounds.getEast().toFixed(4);
+        const priceRange = (el.priceSelect?.value || '').trim();
+        const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
+        const key = `${s},${w},${n},${e}|${priceRange}|${minBeds}`;
+        if (!force && key === state.canadaLastBboxKey) return;
+        state.canadaLastBboxKey = key;
+
+        if (zoom < 6) {
+            if (el.mapBanner) el.mapBanner.textContent = 'All of Canada Live Mode — Zoom in (or click a city pill above) to load live MLS® listings for that region.';
+            return;
+        }
+
+        const params = new URLSearchParams({ south: s, west: w, north: n, east: e, limit: '150' });
+        if (priceRange) {
+            const [lo, hi] = priceRange.split('-');
+            if (lo) params.set('minPrice', lo);
+            if (hi) params.set('maxPrice', hi);
+        }
+        if (minBeds > 0) params.set('minBeds', String(minBeds));
+
+        state.canadaFetching = true;
+        if (el.mapBanner) el.mapBanner.textContent = 'Searching live CREA DDF® listings across this map area...';
+
+        try {
+            const resp = await fetch(`${CANADA_WORKER_URL}/listings?${params.toString()}`, {
+                headers: { Accept: 'application/json' },
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            const incoming = Array.isArray(data.listings) ? data.listings : [];
+            state.canadaListings = incoming;
+            state.canadaFetching = false;
+            applyCanadaFiltersAndRender(true);
+            if (el.mapBanner) {
+                el.mapBanner.textContent = `All of Canada Live Map — Showing ${incoming.length} active MLS® listing${incoming.length === 1 ? '' : 's'} in this area. Pan or zoom anywhere in Canada!`;
+            }
+        } catch (_) {
+            state.canadaFetching = false;
+            if (el.mapBanner) el.mapBanner.textContent = 'Unable to reach live Canada search right now. Click "Refresh This Area" or switch back to Halton & Hamilton.';
+        }
     }
 
     // -----------------------------------------------------------------------
@@ -710,6 +849,11 @@
             state.clusterGroup = window.L.layerGroup().addTo(map);
         }
         state.map = map;
+        map.on('moveend', () => {
+            if (state.mode !== 'canada') return;
+            clearTimeout(state.canadaFetchTimer);
+            state.canadaFetchTimer = setTimeout(() => fetchCanadaViewportListings(false), 450);
+        });
     }
 
     function buildPopupHtml(listing) {
@@ -752,7 +896,7 @@
         `;
     }
 
-    function renderMapMarkers() {
+    function renderMapMarkers(skipFitBounds = false) {
         ensureMapInitialized();
         if (!state.map || !state.clusterGroup) return;
         state.clusterGroup.clearLayers();
@@ -762,13 +906,13 @@
             const lng = Number(item.lng);
             return Number.isFinite(lat) && Number.isFinite(lng) && lat > 40 && lat < 85 && lng < -50 && lng > -145;
         });
-        if (el.mapBanner) {
+        if (el.mapBanner && !skipFitBounds) {
             el.mapBanner.textContent = isPreSyncState()
                 ? 'Interactive map is ready and centered on Burlington & Hamilton.'
                 : `Showing ${mappable.length.toLocaleString('en-CA')} mapped listing${mappable.length === 1 ? '' : 's'} out of ${totalMatching.toLocaleString('en-CA')} matching propert${totalMatching === 1 ? 'y' : 'ies'}.`;
         }
         if (mappable.length === 0) {
-            state.map.setView(DEFAULT_CENTER, DEFAULT_ZOOM);
+            if (!skipFitBounds) state.map.setView(DEFAULT_CENTER, DEFAULT_ZOOM);
             return;
         }
         const bounds = [];
@@ -792,8 +936,10 @@
             });
             state.clusterGroup.addLayer(marker);
         });
-        if (bounds.length === 1) state.map.setView(bounds[0], 14);
-        else state.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+        if (!skipFitBounds) {
+            if (bounds.length === 1) state.map.setView(bounds[0], 14);
+            else state.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+        }
     }
 
     // -----------------------------------------------------------------------
@@ -1702,6 +1848,19 @@
         el.resetBtn?.addEventListener('click', resetFilters);
         el.viewGridBtn?.addEventListener('click', () => setView('grid'));
         el.viewMapBtn?.addEventListener('click', () => setView('map'));
+        el.modeLocalBtn?.addEventListener('click', () => setMode('local'));
+        el.modeCanadaBtn?.addEventListener('click', () => setMode('canada'));
+        el.canadaRefreshBtn?.addEventListener('click', () => fetchCanadaViewportListings(true));
+
+        document.querySelectorAll('[data-canada-jump]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (!state.map) return;
+                const [lat, lng, zoom] = btn.getAttribute('data-canada-jump').split(',').map(Number);
+                if (Number.isFinite(lat) && Number.isFinite(lng)) {
+                    state.map.setView([lat, lng], zoom || 12);
+                }
+            });
+        });
 
         // Intercept top-nav "Listings" link when viewing a property detail to return smoothly
         document.querySelectorAll('header a[href="../listings/"]').forEach((link) => {
