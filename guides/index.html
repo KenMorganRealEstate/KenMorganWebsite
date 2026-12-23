@@ -99,52 +99,72 @@
             </div>
         </section>
 
-        <!-- CATEGORY FILTER PILLS -->
+        <!-- CATEGORY FILTER PILLS & SEARCH -->
         <section class="bg-white border-b border-stone-200">
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-wrap justify-center gap-2.5">
-                <button type="button" data-guide-cat="All Guides" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-brand-navy bg-brand-navy text-white transition-colors cursor-pointer">All Guides</button>
-                <button type="button" data-guide-cat="Selling" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Selling</button>
-                <button type="button" data-guide-cat="Buying" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Buying</button>
-                <button type="button" data-guide-cat="Financing" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Financing</button>
-                <button type="button" data-guide-cat="Local Living" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Local Living</button>
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap justify-center lg:justify-start gap-2.5">
+                    <button type="button" data-guide-cat="All Guides" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-brand-navy bg-brand-navy text-white transition-colors cursor-pointer">All Guides</button>
+                    <button type="button" data-guide-cat="Selling" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Selling</button>
+                    <button type="button" data-guide-cat="Buying" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Buying</button>
+                    <button type="button" data-guide-cat="Financing" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Financing</button>
+                    <button type="button" data-guide-cat="Local Living" class="guide-pill px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Local Living</button>
+                </div>
+                <div class="relative w-full lg:w-72 mx-auto lg:mx-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="guide-search" type="search" placeholder="Search guides (e.g. closing, TRESA)..." aria-label="Search guides" class="w-full pl-10 pr-4 py-2.5 text-xs border border-stone-300 focus:border-brand-navy focus:outline-none focus:ring-1 focus:ring-brand-lime bg-stone-50 focus:bg-white transition-colors" />
+                </div>
             </div>
         </section>
 
-        <!-- 6-GUIDE EDITORIAL GRID -->
+        <!-- EDITORIAL PLAYBOOK GRID -->
         <section class="bg-stone-50 py-16 md:py-24">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
                 <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Populated dynamically by JS -->
                 </div>
+                <p id="guides-empty" class="hidden text-center text-stone-500 py-16 text-sm font-light">No guides match your search. Try another keyword like <button type="button" data-quick-search="staging" class="underline text-brand-navy font-medium cursor-pointer">staging</button>, <button type="button" data-quick-search="closing" class="underline text-brand-navy font-medium cursor-pointer">closing</button>, or <button type="button" data-quick-search="TRESA" class="underline text-brand-navy font-medium cursor-pointer">TRESA</button>.</p>
             </div>
         </section>
     </main>
 
     <!-- FULL GUIDE READING MODAL -->
     <div id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#00142e]/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
-        <article class="relative w-full max-w-3xl bg-white shadow-2xl border-t-4 border-brand-lime my-auto overflow-hidden">
+        <article class="relative w-full max-w-4xl bg-white shadow-2xl border-t-4 border-brand-lime my-auto overflow-hidden">
             <div class="flex items-center justify-between px-6 sm:px-10 py-5 border-b border-stone-200 bg-stone-50">
                 <div class="flex items-center gap-3">
                     <span id="guide-modal-cat" class="text-[10px] font-semibold uppercase tracking-[0.22em] bg-brand-navy text-brand-lime px-3 py-1"></span>
                     <span id="guide-modal-time" class="text-[11px] text-stone-500 font-medium"></span>
                 </div>
-                <button type="button" id="guide-modal-close" aria-label="Close guide" class="text-stone-500 hover:text-brand-navy transition-colors cursor-pointer">
-                    <i data-lucide="x" class="w-6 h-6"></i>
-                </button>
+                <div class="flex items-center gap-3">
+                    <button type="button" id="guide-modal-print" aria-label="Print guide" title="Print or Save as PDF" class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-brand-navy border border-stone-300 hover:border-brand-navy px-3 py-1.5 transition-colors cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                        <span>Print</span>
+                    </button>
+                    <button type="button" id="guide-modal-close" aria-label="Close guide" class="text-stone-500 hover:text-brand-navy transition-colors cursor-pointer p-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
             </div>
 
-            <div class="px-6 sm:px-10 py-8 sm:py-10 max-h-[72vh] overflow-y-auto space-y-6">
+            <div id="guide-modal-scroll" class="px-6 sm:px-10 py-8 sm:py-10 max-h-[75vh] overflow-y-auto space-y-7">
                 <div class="aspect-[21/9] w-full overflow-hidden border border-stone-200 bg-brand-navy">
                     <img id="guide-modal-img" src="../assets/images/shared/showcase-living-staged.jpg" alt="" class="w-full h-full object-cover" />
                 </div>
                 <h2 id="guide-modal-title" class="font-serif text-3xl sm:text-4xl font-light text-brand-navy leading-tight"></h2>
                 <p id="guide-modal-intro" class="text-lg text-stone-600 font-light leading-relaxed border-l-2 border-brand-lime pl-5"></p>
-                <div id="guide-modal-body" class="space-y-6 text-slate-700 font-light leading-relaxed text-[15px]"></div>
+                <div id="guide-modal-takeaways" class="hidden bg-stone-50 border border-stone-200 border-l-4 border-l-brand-navy p-5 sm:p-6">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-navy mb-3">Key Takeaways</p>
+                    <ul id="guide-modal-takeaways-list" class="space-y-2 text-sm text-stone-700 font-light leading-relaxed list-disc pl-5 marker:text-brand-lime"></ul>
+                </div>
+                <div id="guide-modal-body" class="space-y-8 text-slate-700 font-light leading-relaxed text-[15px]"></div>
                 <div class="pt-6 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <p class="text-xs uppercase tracking-[0.18em] text-stone-400 font-semibold">Written by Ken Morgan, REALTOR&reg;</p>
-                    <a id="guide-modal-cta" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
-                        <span>Ask Ken a Question</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.18em] text-stone-500 font-semibold">Written by Ken Morgan, REALTOR&reg;</p>
+                        <p class="text-[11px] text-stone-400 font-light mt-1">General educational guide—always confirm exact tax, legal, or financing details with your lawyer, lender, or accountant.</p>
+                    </div>
+                    <a id="guide-modal-cta" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors flex-shrink-0">
+                        <span>Ask Me a Question</span>
+                        <span aria-hidden="true">&rarr;</span>
                     </a>
                 </div>
             </div>
@@ -201,118 +221,60 @@
         </a>
     </div>
 
+    <script src="../assets/js/guides-data.js?v=20261223a"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const guides = [
-                {
-                    category: "Selling",
-                    image: "../assets/images/shared/showcase-living-staged.jpg",
-                    readTime: "4 min read",
-                    title: "Preparing Your Home for Maximum Sale Value",
-                    summary: "Focus your prep budget where buyers actually look first—high-impact lighting, fresh paint, curb appeal, and effortless decluttering.",
-                    intro: "You rarely need a full renovation before listing. Strategic preparation removes buyer objections, elevates online photography, and strengthens your negotiating position from day one.",
-                    ctaText: "Open Interactive Prep Checklist",
-                    ctaHref: "../sellers/#prep-checklist",
-                    sections: [
-                        { heading: "1. Win the First 10 Seconds Outside", body: "Edge walkways, refresh garden beds, clear seasonal debris, wash exterior windows, and make the front door hardware spotless. Buyers start forming a price anchor before they even step inside." },
-                        { heading: "2. Brighten & Simplify Every Room", body: "Matching warm-neutral bulbs across fixtures, pulling heavy drapery back, and removing 30% of oversized furniture immediately expands visual square footage in photos and in person." },
-                        { heading: "3. Knock Out Small Maintenance Tells", body: "Leaky taps, sticky closet doors, scuffed baseboards, and tired bathroom caulking whisper 'deferred maintenance.' Spending a single weekend fixing tiny items pays back many times over at offer time." }
-                    ]
-                },
-                {
-                    category: "Selling",
-                    image: "../assets/images/shared/showcase-bedroom-staged.jpg",
-                    readTime: "3 min read",
-                    title: "Virtual Staging vs. Physical Staging: Turning Online Clicks Into Showings",
-                    summary: "How pairing real architectural photography with interactive Real / Staged / Empty views helps buyers truly understand room scale.",
-                    intro: "Over 90% of buyers judge a home on their phone before booking a tour. Showing empty rooms leaves scale and warmth to guesswork—while interactive staging keeps them engaged longer.",
-                    ctaText: "See 18-1750 Creek Way Showcase",
-                    ctaHref: "../past-sales/18-1750-creek-way/",
-                    sections: [
-                        { heading: "When Physical Staging Shines", body: "Vacant luxury homes or open-concept great rooms hosting heavy in-person foot traffic benefit hugely from tactile furniture and warm styling during showings." },
-                        { heading: "Where Interactive Virtual Staging Wins", body: "Offering a Real / Staged / Empty toggle gives buyers complete transparency alongside design inspiration—ideal for occupied homes, furnished rentals, or rooms undergoing paint refreshes." },
-                        { heading: "The Best Hybrid Strategy", body: "Declutter and style the key real-life spaces cleanly, then deploy high-end virtual staging and cinematic video online to capture maximum scroll-stopping attention." }
-                    ]
-                },
-                {
-                    category: "Financing",
-                    image: "../assets/images/shared/roi-investment-matrix.png",
-                    readTime: "5 min read",
-                    title: "Ontario Closing Costs & First-Time Buyer Rebates Explained",
-                    summary: "Budget accurately beyond your down payment—including provincial Land Transfer Tax, legal fees, title insurance, and up to $4,000 in Ontario rebates.",
-                    intro: "Surprises on closing week are completely avoidable. As a practical rule of thumb, set aside roughly 1.5% to 2% of your purchase price above your down payment for closing expenses.",
-                    ctaText: "Run Your Numbers in the Toolkit",
-                    ctaHref: "../tools/home-financing-toolkit/",
-                    sections: [
-                        { heading: "Pre-Purchase Costs", body: "Deposit funds (applied toward your purchase price), optional home inspection fees, and any specialty status certificate or appraisal reviews requested by your lender." },
-                        { heading: "Ontario Land Transfer Tax (No Municipal Tax in Halton/Hamilton)", body: "Ontario uses progressive brackets ranging from 0.5% up to 2.5% above $2M. Qualifying first-time buyers receive up to a $4,000 provincial rebate. (Only the City of Toronto charges an additional municipal LTT.)" },
-                        { heading: "Closing-Day Essentials", body: "Real estate lawyer fees and disbursements, title insurance, property tax/utility adjustments, and PST on high-ratio mortgage insurance (if putting less than 20% down)." }
-                    ]
-                },
-                {
-                    category: "Buying",
-                    image: "../assets/images/shared/showcase-kitchen-staged.jpg",
-                    readTime: "4 min read",
-                    title: "Buying & Selling Together: How to Time Your Move Without Stress",
-                    summary: "Should you buy first or sell first? Weigh bridge financing, closing gaps, and market speed before making your first move.",
-                    intro: "Coordinating two real estate transactions is all about aligning risk tolerance, local market speed, and cash flow—so you never feel rushed into a compromise home or price.",
-                    ctaText: "Compare Scenarios in Simulator",
-                    ctaHref: "../tools/investment-simulator/",
-                    sections: [
-                        { heading: "Selling First for Maximum Certainty", body: "In balanced markets, securing a firm sale first lets you shop with exact equity numbers and zero guesswork on monthly carrying costs. A longer closing gives ample time to find your next place." },
-                        { heading: "Buying First When Inventory Is Tight", body: "If you're targeting rare school pockets or specific streets, locking in the right home first can make sense—provided you pre-plan bridge financing and realistic pricing for your current property." },
-                        { heading: "Aligning Closing Dates", body: "Leaving a few overlapping days—or confirming short-term bridge eligibility with your lender—often eliminates the chaos of same-day moving trucks." }
-                    ]
-                },
-                {
-                    category: "Local Living",
-                    image: "../assets/images/communities/burlington.jpg",
-                    readTime: "4 min read",
-                    title: "Golden Horseshoe Commuter Guide: GO Transit, QEW/403 & Lifestyle",
-                    summary: "Balance commute times with lifestyle priorities across Burlington, Oakville, Waterdown, Hamilton, Ancaster, and Milton.",
-                    intro: "Choosing between Halton, Hamilton, and Niagara often comes down to how your weekday commute meets your weekend lifestyle—and each pocket offers a distinct blend.",
-                    ctaText: "Explore All 16 Communities",
-                    ctaHref: "../communities/",
-                    sections: [
-                        { heading: "Lakeshore West GO Corridor", body: "Oakville, Bronte, Appleby, Burlington, Aldershot, and West Harbour GO stations make rail commuting toward downtown Toronto practical while enjoying lakefront neighbourhoods." },
-                        { heading: "Escarpment & Highway 403/5/6 Access", body: "Waterdown, Dundas, Ancaster, and Flamborough give families conservation trails and charming village cores within easy driving distance of Aldershot GO, QEW, and Highway 403." },
-                        { heading: "Balancing Space vs. Proximity", body: "Moving 15–20 minutes further west or south often unlocks larger yards, character brick homes, or finished basements—making a tailored market comparison well worth the conversation." }
-                    ]
-                },
-                {
-                    category: "Selling",
-                    image: "../assets/images/shared/valuation-blueprint.png",
-                    readTime: "3 min read",
-                    title: "The First 14 Days on Market: Why Strategic Pricing Wins",
-                    summary: "Buyer activity peaks immediately after launch. Understand the pricing sweet spot that protects your equity instead of chasing the market downward.",
-                    intro: "Every listing enjoys its highest wave of eager, pre-approved buyers during the opening two weeks. Pricing accurately at launch turns that attention into stronger terms and cleaner offers.",
-                    ctaText: "Preview Sample Valuation Report",
-                    ctaHref: "../sellers/sample-valuation-report/",
-                    sections: [
-                        { heading: "The Danger of 'Testing the Market High'", body: "Overpricing often drives away the exact qualified buyers watching closely in week one—forcing later price reductions that invite lower bargain-hunting offers." },
-                        { heading: "Psychological Price Brackets", body: "Most buyers search online inside clean thresholds ($750K, $1M, $1.25M, $1.5M). Smart positioning keeps your home visible to the broadest pool of serious contenders." },
-                        { heading: "Data Over Guesswork", body: "Before hitting MLS, every Ken Morgan seller receives a custom Strategic Valuation Report weighing recent comparable sales, absorption rates, and neighbourhood demand curves." }
-                    ]
-                }
-            ];
-
+            const guides = Array.isArray(window.KM_GUIDES) ? window.KM_GUIDES : [];
             const grid = document.getElementById('guides-grid');
+            const emptyState = document.getElementById('guides-empty');
+            const searchInput = document.getElementById('guide-search');
             const pills = document.querySelectorAll('.guide-pill');
             const modal = document.getElementById('guide-modal');
+            const mScroll = document.getElementById('guide-modal-scroll');
             const mCat = document.getElementById('guide-modal-cat');
             const mTime = document.getElementById('guide-modal-time');
             const mTitle = document.getElementById('guide-modal-title');
             const mIntro = document.getElementById('guide-modal-intro');
+            const mTakeaways = document.getElementById('guide-modal-takeaways');
+            const mTakeawaysList = document.getElementById('guide-modal-takeaways-list');
             const mBody = document.getElementById('guide-modal-body');
             const mImg = document.getElementById('guide-modal-img');
             const mCta = document.getElementById('guide-modal-cta');
             const mClose = document.getElementById('guide-modal-close');
+            const mPrint = document.getElementById('guide-modal-print');
 
             let activeCat = 'All Guides';
+            let searchQuery = '';
+
+            // Add live counts to filter pills
+            pills.forEach((pill) => {
+                const cat = pill.getAttribute('data-guide-cat');
+                const count = cat === 'All Guides' ? guides.length : guides.filter((g) => g.category === cat).length;
+                pill.textContent = `${cat} (${count})`;
+            });
+
+            function matchesSearch(g, q) {
+                if (!q) return true;
+                const haystack = [
+                    g.title,
+                    g.category,
+                    g.summary,
+                    g.intro,
+                    ...(g.takeaways || []),
+                    ...(g.sections || []).flatMap((s) => [s.heading, s.body, ...(s.bullets || []), s.tip || ''])
+                ].join(' ').toLowerCase();
+                return haystack.includes(q);
+            }
 
             function render() {
-                const list = activeCat === 'All Guides' ? guides : guides.filter((g) => g.category === activeCat);
+                const q = searchQuery.trim().toLowerCase();
+                const list = guides.filter((g) => (activeCat === 'All Guides' || g.category === activeCat) && matchesSearch(g, q));
                 grid.innerHTML = '';
+                if (!list.length) {
+                    if (emptyState) emptyState.classList.remove('hidden');
+                    return;
+                }
+                if (emptyState) emptyState.classList.add('hidden');
                 list.forEach((g) => {
                     const card = document.createElement('button');
                     card.type = 'button';
@@ -344,14 +306,34 @@
                 mTitle.textContent = g.title;
                 mIntro.textContent = g.intro;
                 if (mImg) { mImg.src = g.image; mImg.alt = g.title; }
-                mBody.innerHTML = g.sections.map((s) => `
-                    <div>
-                        <h3 class="font-serif text-xl font-medium text-brand-navy mb-2">${s.heading}</h3>
-                        <p class="text-stone-600">${s.body}</p>
-                    </div>
-                `).join('');
+
+                if (Array.isArray(g.takeaways) && g.takeaways.length) {
+                    mTakeawaysList.innerHTML = g.takeaways.map((t) => `<li>${t}</li>`).join('');
+                    mTakeaways.classList.remove('hidden');
+                } else {
+                    mTakeaways.classList.add('hidden');
+                }
+
+                mBody.innerHTML = g.sections.map((s) => {
+                    const bulletsHtml = Array.isArray(s.bullets) && s.bullets.length
+                        ? `<ul class="mt-3 space-y-2 text-stone-600 list-disc pl-5 marker:text-brand-lime">${s.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
+                        : '';
+                    const tipHtml = s.tip
+                        ? `<div class="mt-4 bg-[#f5f8e6] border-l-4 border-brand-lime px-4 py-3.5 text-sm text-brand-navy"><span class="font-semibold uppercase tracking-[0.14em] text-[10px] block mb-1">Ken&rsquo;s Pro Tip</span><span class="font-light text-stone-700">${s.tip}</span></div>`
+                        : '';
+                    return `
+                        <section class="pb-6 border-b border-stone-100 last:border-b-0 last:pb-0">
+                            <h3 class="font-serif text-xl sm:text-2xl font-medium text-brand-navy mb-2.5">${s.heading}</h3>
+                            <p class="text-stone-600 leading-relaxed">${s.body}</p>
+                            ${bulletsHtml}
+                            ${tipHtml}
+                        </section>
+                    `;
+                }).join('');
+
                 mCta.href = g.ctaHref;
                 mCta.querySelector('span').textContent = g.ctaText;
+                if (mScroll) mScroll.scrollTop = 0;
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 document.body.style.overflow = 'hidden';
@@ -376,11 +358,34 @@
                 });
             });
 
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    searchQuery = searchInput.value;
+                    render();
+                });
+            }
+
+            document.querySelectorAll('[data-quick-search]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const kw = btn.getAttribute('data-quick-search');
+                    if (searchInput) searchInput.value = kw;
+                    searchQuery = kw;
+                    render();
+                });
+            });
+
+            if (mPrint) mPrint.addEventListener('click', () => window.print());
             mClose.addEventListener('click', closeGuide);
             modal.addEventListener('click', (e) => { if (e.target === modal) closeGuide(); });
             document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeGuide(); });
 
+            // Allow deep-linking to a specific guide via #guide-id
             render();
+            if (window.location.hash) {
+                const targetId = window.location.hash.slice(1);
+                const found = guides.find((g) => g.id === targetId);
+                if (found) openGuide(found);
+            }
         });
     </script>
 </body>
