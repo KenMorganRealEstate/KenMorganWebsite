@@ -26,6 +26,210 @@
     <!-- Lucide Icons & Shared Site Scripts -->
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="../../assets/js/site.js" defer></script>
+<style>
+        /* Enhanced drag-slider styling */
+        .compare-stage {
+            --split: 50%;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            background: #001E42;
+            cursor: ew-resize;
+        }
+        .compare-stage img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .compare-stage.contain-fit img { object-fit: contain; }
+        .compare-left-layer {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 calc(100% - var(--split)) 0 0);
+            will-change: clip-path;
+        }
+        .compare-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: var(--split);
+            width: 2px;
+            transform: translateX(-50%);
+            background: #A4C214;
+            box-shadow: 0 0 14px rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+            z-index: 12;
+        }
+        .compare-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background: #002A5C;
+            border: 2px solid #A4C214;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .compare-stage:hover .compare-knob,
+        .compare-stage.dragging .compare-knob {
+            transform: translate(-50%, -50%) scale(1.08);
+            background: #A4C214;
+            color: #002A5C;
+        }
+        .compare-label {
+            position: absolute;
+            top: 0.75rem;
+            z-index: 14;
+            padding: 0.28rem 0.65rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            pointer-events: none;
+            border-radius: 9999px;
+        }
+        .compare-hint {
+            position: absolute;
+            bottom: 0.85rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            padding: 0.3rem 0.85rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            background: rgba(0, 30, 66, 0.86);
+            color: #FFFFFF;
+            border: 1px solid rgba(164, 194, 20, 0.7);
+            border-radius: 9999px;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            white-space: nowrap;
+        }
+        .compare-stage.interacted .compare-hint { opacity: 0; }
+        .compare-range-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 20;
+        }
+        /* Dual-handle 3-way curtain slider */
+        .triple-stage {
+            --split-a: 33%;
+            --split-b: 66%;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            background: #001E42;
+        }
+        .triple-stage img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .triple-stage.contain-fit img { object-fit: contain; }
+        .triple-layer-mid {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 calc(100% - var(--split-b)) 0 var(--split-a));
+            will-change: clip-path;
+        }
+        .triple-layer-left {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 calc(100% - var(--split-a)) 0 0);
+            will-change: clip-path;
+        }
+        .triple-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 28px;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 22;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .triple-handle::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            background: #A4C214;
+            box-shadow: 0 0 14px rgba(0, 0, 0, 0.65);
+        }
+        .triple-handle-a { left: var(--split-a); }
+        .triple-handle-b { left: var(--split-b); }
+        .triple-handle .triple-knob {
+            position: relative;
+            z-index: 2;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background: #002A5C;
+            border: 2px solid #A4C214;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .triple-handle:hover .triple-knob,
+        .triple-handle.active .triple-knob {
+            transform: scale(1.1);
+            background: #A4C214;
+            color: #002A5C;
+        }
+        .triple-badge {
+            position: absolute;
+            bottom: 0.75rem;
+            z-index: 16;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            border-radius: 9999px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .thumb-strip { scrollbar-width: thin; scrollbar-color: rgba(164, 194, 20, 0.75) rgba(255, 255, 255, 0.08); }
+        .thumb-strip::-webkit-scrollbar { height: 6px; }
+        .thumb-strip::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.08); }
+        .thumb-strip::-webkit-scrollbar-thumb { background: rgba(164, 194, 20, 0.75); border-radius: 9999px; }
+    </style>
+
 </head>
 <body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
 
@@ -202,21 +406,27 @@
             </div>
         </section>
 
-        <!-- INTERACTIVE GALLERY SECTION -->
-        <section id="gallery" class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-24 reveal-element">
-            <div class="text-center mb-16">
-                <span class="block text-brand-lime text-xs font-semibold tracking-[0.25em] uppercase mb-4">Visual Tour</span>
-                <h2 class="text-4xl md:text-5xl font-serif text-brand-navy font-light mb-6">Interactive Gallery</h2>
-                <p class="text-stone-500 text-lg font-light max-w-2xl mx-auto">
-                    Visualize the potential. Toggle between <i class="font-serif">Real</i>, <i class="font-serif">Staged</i>, and <i class="font-serif">Empty</i> views to transform the space.
+        <!-- INTERACTIVE GALLERY SECTION (V2: Dual-Handle 3-Way Curtain Slider) -->
+        <section id="gallery" class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center mb-12">
+                <span class="inline-block bg-brand-lime/15 text-brand-navy border border-brand-lime/50 rounded-full px-4 py-1 text-[10px] font-bold tracking-[0.24em] uppercase mb-4">Interactive 3-Way Transformation</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-brand-navy font-light mb-5">See All Three Views at Once</h2>
+                <p class="text-stone-500 text-base md:text-lg font-light max-w-2xl mx-auto">
+                    Drag either glowing lime bar to peel across <strong class="font-medium text-brand-navy">Empty</strong>, <strong class="font-medium text-brand-navy">Staged</strong>, and <strong class="font-medium text-brand-navy">Real</strong> simultaneously inside one frame.
                 </p>
+
+                <!-- Quick Snap Presets -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 mt-8 bg-white border border-stone-200 rounded-full p-1.5 shadow-sm">
+                    <span class="pl-3 pr-1 text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400">Snap All:</span>
+                    <button type="button" data-preset="33,66" class="preset-btn rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-brand-navy text-white transition-colors cursor-pointer">Triple View</button>
+                    <button type="button" data-preset="10,90" class="preset-btn rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-600 hover:text-brand-navy transition-colors cursor-pointer">Focus Staged</button>
+                    <button type="button" data-preset="50,98" class="preset-btn rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-600 hover:text-brand-navy transition-colors cursor-pointer">Empty &harr; Staged</button>
+                    <button type="button" data-preset="2,50" class="preset-btn rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-600 hover:text-brand-navy transition-colors cursor-pointer">Staged &harr; Real</button>
+                </div>
                 <div class="editorial-line w-24 mx-auto mt-8"></div>
             </div>
 
-            <!-- Dynamic JavaScript Grid Injected Here -->
-            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
-                <!-- Content generated by JS -->
-            </div>
+            <div id="gallery-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
         </section>
 
         <!-- COMPREHENSIVE PROPERTY DETAILS -->
@@ -614,363 +824,253 @@
         </div>
     </div>
 
-    <!-- LIGHTBOX IMAGE MODAL -->
-    <div id="modal" class="fixed inset-0 bg-white/95 flex-col opacity-0 pointer-events-none transition-opacity duration-500 z-[90] flex items-center justify-center p-4 md:p-10 backdrop-blur-xl">
-        <div class="w-full max-w-7xl flex flex-col relative h-full">
-
-            <button id="modal-close" type="button" aria-label="Close image modal" class="absolute -top-2 right-0 md:top-0 md:-right-12 text-stone-400 hover:text-brand-navy transition-colors duration-300 z-50 focus:outline-none">
-                <i data-lucide="x" class="w-8 h-8"></i>
+    <!-- FULL-WIDTH TRIPLE CURTAIN LIGHTBOX (V2) -->
+    <div id="modal" class="fixed inset-0 bg-[#050505]/95 opacity-0 pointer-events-none transition-opacity duration-300 z-[95] flex flex-col items-center justify-center p-4 sm:p-8 backdrop-blur-xl">
+        <div class="w-full max-w-6xl flex items-center justify-between gap-4 mb-4">
+            <div>
+                <p id="modal-room-title" class="font-serif text-2xl sm:text-3xl font-light text-white"></p>
+                <p id="modal-room-counter" class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mt-0.5"></p>
+            </div>
+            <button id="modal-close" type="button" aria-label="Close lightbox" class="rounded-full w-11 h-11 bg-white/10 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 flex items-center justify-center cursor-pointer transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
             </button>
+        </div>
 
-            <div id="modal-image-container" class="relative w-full flex-1 flex items-center justify-center min-h-0 bg-stone-100 shadow-2xl">
-                <img id="modal-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Property View" class="w-auto h-auto max-w-full max-h-full object-contain mix-blend-multiply">
+        <div class="relative w-full max-w-6xl flex-1 min-h-0 flex items-center justify-center">
+            <div id="modal-stage-host" class="w-full h-full max-h-[68vh] rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-brand-navyDeep"></div>
+            <button id="modal-prev-prop" type="button" aria-label="Previous room" class="rounded-full absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/15 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 flex items-center justify-center cursor-pointer transition-colors z-30">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button id="modal-next-prop" type="button" aria-label="Next room" class="rounded-full absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/15 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 flex items-center justify-center cursor-pointer transition-colors z-30">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+        </div>
 
-                <button id="modal-prev-prop" type="button" aria-label="Previous image" class="gallery-nav absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-brand-navy text-brand-navy hover:text-white border border-stone-200 p-4 transition-all duration-300 shadow-lg z-10 focus:outline-none">
-                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
-                </button>
-                <button id="modal-next-prop" type="button" aria-label="Next image" class="gallery-nav absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-brand-navy text-brand-navy hover:text-white border border-stone-200 p-4 transition-all duration-300 shadow-lg z-10 focus:outline-none">
-                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
-                </button>
-            </div>
-
-            <!-- Controls Area (Real/Staged/Empty) -->
-            <div id="modal-buttons" class="flex justify-center p-6 mt-4 gap-4 shrink-0">
-                <!-- Dynamic Buttons -->
-            </div>
+        <div class="mt-5 flex flex-wrap justify-center gap-2 text-xs">
+            <button type="button" data-modal-preset="33,66" class="rounded-full px-4 py-2 bg-white/10 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 uppercase tracking-[0.14em] font-semibold cursor-pointer transition-colors">Triple 33 / 66</button>
+            <button type="button" data-modal-preset="10,90" class="rounded-full px-4 py-2 bg-white/10 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 uppercase tracking-[0.14em] font-semibold cursor-pointer transition-colors">Focus Staged</button>
+            <button type="button" data-modal-preset="50,98" class="rounded-full px-4 py-2 bg-white/10 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 uppercase tracking-[0.14em] font-semibold cursor-pointer transition-colors">Empty &harr; Staged</button>
+            <button type="button" data-modal-preset="2,50" class="rounded-full px-4 py-2 bg-white/10 hover:bg-brand-lime text-white hover:text-brand-navy border border-white/25 uppercase tracking-[0.14em] font-semibold cursor-pointer transition-colors">Staged &harr; Real</button>
         </div>
     </div>
 
-    <!-- PROPERTY SHOWCASE INTERACTIVE SCRIPTS (Video Modal + Gallery + Lightbox) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // ==========================================
-            // VIDEO MODAL LOGIC
-            // ==========================================
             const videoModal = document.getElementById('video-modal');
-            const openVideoBtn = document.getElementById('open-cinematic-video');
-            const closeVideoBtn = document.getElementById('close-video-modal');
-            const videoContainer = document.getElementById('video-container');
-            const videoURL = "https://raw.githubusercontent.com/KenMorganRealEstate/1750/main/Listing%201750-18%20Creek%20Way,%20Burlington.mp4";
+const openVideoBtn = document.getElementById('open-cinematic-video');
+const closeVideoBtn = document.getElementById('close-video-modal');
+const videoContainer = document.getElementById('video-container');
+const videoURL = "https://raw.githubusercontent.com/KenMorganRealEstate/1750/main/Listing%201750-18%20Creek%20Way,%20Burlington.mp4";
+function openCinematicVideo() {
+    videoModal.classList.remove('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = 'hidden';
+    videoContainer.innerHTML = `<video class="w-full h-full object-cover outline-none" controls autoplay playsinline poster="images/exterior-hero.jpg"><source src="${videoURL}" type="video/mp4">Your browser does not support the video tag.</video>`;
+}
+function closeCinematicVideo() {
+    videoModal.classList.add('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = '';
+    setTimeout(() => { videoContainer.innerHTML = ''; }, 500);
+}
+if (openVideoBtn) openVideoBtn.addEventListener('click', openCinematicVideo);
+if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeCinematicVideo);
+if (videoModal) videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeCinematicVideo(); });
+const IMG = "images/";
+const properties = [
+    { id: "front-1", category: "exterior", type: "standard", name: "Front Exterior", thumbnail: IMG + "Front_real.jpg", images: { real: IMG + "Front_real.jpg" } },
+    { id: "front-2", category: "exterior", type: "standard", name: "Front Exterior 2", thumbnail: IMG + "Front_2_real.jpg", images: { real: IMG + "Front_2_real.jpg" } },
+    { id: "living-room-1", category: "living", spotlight: true, type: "interactive", name: "Living Room", subtitle: "Open-concept Great Room", thumbnail: IMG + "Living_Room__real.jpg", images: { real: IMG + "Living_Room__real.jpg", staged: IMG + "Living_Room__staged.jpg", empty: IMG + "Living_Room__empty.jpg" } },
+    { id: "living-room-2", category: "living", type: "interactive", name: "Living Room 2", thumbnail: IMG + "Living_Room2_real.jpg", images: { real: IMG + "Living_Room2_real.jpg", staged: IMG + "Living_Room2_staged.jpg", empty: IMG + "Living_Room2_empty.jpg" } },
+    { id: "living-room-3", category: "living", type: "interactive", name: "Living Room 3", thumbnail: IMG + "Living_Room3_real.jpg", images: { real: IMG + "Living_Room3_real.jpg", staged: IMG + "Living_Room3_staged.jpg", empty: IMG + "Living_Room3_empty.jpg" } },
+    { id: "kitchen-1", category: "living", spotlight: true, type: "interactive", name: "Kitchen", subtitle: "Chef-inspired eat-in kitchen", thumbnail: IMG + "Kitchen_real.jpg", images: { real: IMG + "Kitchen_real.jpg", staged: IMG + "Kitchen_staged.jpg", empty: IMG + "Kitchen_empty.jpg" } },
+    { id: "kitchen-2", category: "living", type: "interactive", name: "Kitchen 2", thumbnail: IMG + "Kitchen2_real.jpg", images: { real: IMG + "Kitchen2_real.jpg", staged: IMG + "Kitchen2_staged.jpg", empty: IMG + "Kitchen2_empty.jpg" } },
+    { id: "entrance-2", category: "living", type: "interactive", name: "Entrance", thumbnail: IMG + "Entrance_2_real.jpg", images: { real: IMG + "Entrance_2_real.jpg", staged: IMG + "Entrance_2_staged.jpg", empty: IMG + "Entrance_2_empty.jpg" } },
+    { id: "powder-room", category: "baths", type: "standard", name: "Powder Room", thumbnail: IMG + "Powder_Room_real.jpg", images: { real: IMG + "Powder_Room_real.jpg" } },
+    { id: "main-bedroom", category: "bedrooms", spotlight: true, type: "interactive", name: "Primary Bedroom", subtitle: "Expansive suite with walk-in closet", thumbnail: IMG + "Main_Bedroom_real.jpg", images: { real: IMG + "Main_Bedroom_real.jpg", staged: IMG + "Main_Bedroom_staged.jpg", empty: IMG + "Main_Bedroom_empty.jpg" } },
+    { id: "main-bedroom-1", category: "bedrooms", type: "interactive", name: "Primary Bedroom 2", thumbnail: IMG + "Main_Bedroom1_real.jpg", images: { real: IMG + "Main_Bedroom1_real.jpg", staged: IMG + "Main_Bedroom1_staged.jpg", empty: IMG + "Main_Bedroom1_empty.jpg" } },
+    { id: "ensuite-bath", category: "baths", type: "standard", name: "Ensuite Bathroom", thumbnail: IMG + "Ensuite_Bath_real.jpg", images: { real: IMG + "Ensuite_Bath_real.jpg" } },
+    { id: "ensuite-bath-1", category: "baths", type: "standard", name: "Ensuite Bathroom 2", thumbnail: IMG + "Ensuite_Bath1_real.jpg", images: { real: IMG + "Ensuite_Bath1_real.jpg" } },
+    { id: "bedroom-2", category: "bedrooms", type: "interactive", name: "Bedroom 2", thumbnail: IMG + "Bedroom_2_real.jpg", images: { real: IMG + "Bedroom_2_real.jpg", staged: IMG + "Bedroom_2_staged.jpg", empty: IMG + "Bedroom_2_empty.jpg" } },
+    { id: "bedroom-3", category: "bedrooms", type: "interactive", name: "Bedroom 3", thumbnail: IMG + "Bedroom_3_real.jpg", images: { real: IMG + "Bedroom_3_real.jpg", staged: IMG + "Bedroom_3_staged.jpg", empty: IMG + "Bedroom_3_empty.jpg" } },
+    { id: "main-bathroom", category: "baths", type: "standard", name: "Main Bathroom", thumbnail: IMG + "Main_Bathroom_real.jpg", images: { real: IMG + "Main_Bathroom_real.jpg" } },
+    { id: "office", category: "bedrooms", type: "interactive", name: "Upper-Level Office", thumbnail: IMG + "Office_real.jpg", images: { real: IMG + "Office_real.jpg", staged: IMG + "Office_staged.jpg", empty: IMG + "Office_empty.jpg" } },
+    { id: "laundry", category: "baths", type: "standard", name: "Laundry", thumbnail: IMG + "Laundry_real.jpg", images: { real: IMG + "Laundry_real.jpg" } },
+    { id: "backyard-1", category: "exterior", spotlight: true, type: "interactive", name: "Backyard", subtitle: "Fully fenced oasis with deck & patio", thumbnail: IMG + "Backyard_real.jpg", images: { real: IMG + "Backyard_real.jpg", staged: IMG + "Backyard_staged.jpg", empty: IMG + "Backyard_empty.jpg" } },
+    { id: "backyard-2", category: "exterior", type: "interactive", name: "Backyard 2", thumbnail: IMG + "Backyard_2_real.jpg", images: { real: IMG + "Backyard_2_real.jpg", staged: IMG + "Backyard_2_staged.jpg", empty: IMG + "Backyard_2_empty.jpg" } },
+    { id: "backyard-3", category: "exterior", type: "interactive", name: "Backyard 3", thumbnail: IMG + "Backyard_3_real.jpg", images: { real: IMG + "Backyard_3_real.jpg", staged: IMG + "Backyard_3_staged.jpg", empty: IMG + "Backyard_3_empty.jpg" } },
+    { id: "backyard-4", category: "exterior", type: "interactive", name: "Backyard 4", thumbnail: IMG + "Backyard_4_real.jpg", images: { real: IMG + "Backyard_4_real.jpg", staged: IMG + "Backyard_4_staged.jpg", empty: IMG + "Backyard_4_empty.jpg" } },
+    { id: "floor-plan", category: "baths", type: "standard", name: "Floor Plan", thumbnail: IMG + "floorplan.jpg", images: { real: IMG + "floorplan.jpg" } }
+];
 
-            function openCinematicVideo() {
-                videoModal.classList.remove('opacity-0', 'pointer-events-none');
-                document.body.style.overflow = 'hidden';
-                videoContainer.innerHTML = `
-                    <video class="w-full h-full object-cover outline-none" controls autoplay playsinline poster="images/exterior-hero.jpg">
-                        <source src="${videoURL}" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
+            const ARROWS_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>';
+            const MIN_GAP = 6;
+
+            function buildTripleSlider(prop, a = 33, b = 66, opts = {}) {
+                const fitClass = opts.contain ? 'contain-fit' : '';
+                const aspectClass = opts.aspectClass || 'aspect-[16/10]';
+                return `
+                    <div class="triple-stage ${fitClass} w-full ${aspectClass}" style="--split-a:${a}%; --split-b:${b}%" data-a="${a}" data-b="${b}" data-prop-id="${prop.id}">
+                        <img src="${prop.images.real}" alt="${prop.name} — Real" loading="lazy">
+                        <div class="triple-layer-mid">
+                            <img src="${prop.images.staged}" alt="${prop.name} — Staged" loading="lazy">
+                        </div>
+                        <div class="triple-layer-left">
+                            <img src="${prop.images.empty}" alt="${prop.name} — Empty" loading="lazy">
+                        </div>
+                        <span class="triple-badge left-3 bg-brand-navyDeep/85 text-white border border-white/20" data-badge="empty">Empty</span>
+                        <span class="triple-badge left-1/2 -translate-x-1/2 bg-brand-lime text-brand-navy" data-badge="staged">Staged</span>
+                        <span class="triple-badge right-3 bg-white/90 text-brand-navy border border-stone-300" data-badge="real">Real</span>
+                        <button type="button" class="triple-handle triple-handle-a" data-handle="a" aria-label="Drag divider between Empty and Staged for ${prop.name}">
+                            <span class="triple-knob">${ARROWS_SVG}</span>
+                        </button>
+                        <button type="button" class="triple-handle triple-handle-b" data-handle="b" aria-label="Drag divider between Staged and Real for ${prop.name}">
+                            <span class="triple-knob">${ARROWS_SVG}</span>
+                        </button>
+                    </div>
                 `;
             }
 
-            function closeCinematicVideo() {
-                videoModal.classList.add('opacity-0', 'pointer-events-none');
-                document.body.style.overflow = '';
-                setTimeout(() => { videoContainer.innerHTML = ''; }, 500);
+            function setTripleSplits(stage, a, b) {
+                a = Math.max(0, Math.min(100 - MIN_GAP, a));
+                b = Math.max(a + MIN_GAP, Math.min(100, b));
+                stage.dataset.a = a.toFixed(1);
+                stage.dataset.b = b.toFixed(1);
+                stage.style.setProperty('--split-a', `${a}%`);
+                stage.style.setProperty('--split-b', `${b}%`);
+                const be = stage.querySelector('[data-badge="empty"]');
+                const bs = stage.querySelector('[data-badge="staged"]');
+                const br = stage.querySelector('[data-badge="real"]');
+                if (be) be.style.opacity = a > 10 ? '1' : '0';
+                if (bs) bs.style.opacity = (b - a) > 16 ? '1' : '0';
+                if (br) br.style.opacity = (100 - b) > 10 ? '1' : '0';
             }
 
-            if (openVideoBtn) openVideoBtn.addEventListener('click', openCinematicVideo);
-            if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeCinematicVideo);
-            if (videoModal) {
-                videoModal.addEventListener('click', (e) => {
-                    if (e.target === videoModal) closeCinematicVideo();
+            function bindTripleSlider(stage) {
+                const handles = stage.querySelectorAll('.triple-handle');
+                setTripleSplits(stage, parseFloat(stage.dataset.a || '33'), parseFloat(stage.dataset.b || '66'));
+
+                handles.forEach((handle) => {
+                    const which = handle.dataset.handle;
+                    const move = (clientX) => {
+                        const rect = stage.getBoundingClientRect();
+                        if (!rect.width) return;
+                        const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+                        let a = parseFloat(stage.dataset.a);
+                        let b = parseFloat(stage.dataset.b);
+                        if (which === 'a') a = Math.min(pct, b - MIN_GAP);
+                        else b = Math.max(pct, a + MIN_GAP);
+                        setTripleSplits(stage, a, b);
+                    };
+                    handle.addEventListener('pointerdown', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handle.setPointerCapture(e.pointerId);
+                        handle.classList.add('active');
+                    });
+                    handle.addEventListener('pointermove', (e) => {
+                        if (!handle.hasPointerCapture(e.pointerId)) return;
+                        move(e.clientX);
+                    });
+                    const end = (e) => {
+                        handle.classList.remove('active');
+                        try { if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId); } catch (_) {}
+                    };
+                    handle.addEventListener('pointerup', end);
+                    handle.addEventListener('pointercancel', end);
+                    // Keyboard tweak support
+                    handle.addEventListener('keydown', (e) => {
+                        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                        e.preventDefault();
+                        const step = e.key === 'ArrowRight' ? 4 : -4;
+                        let a = parseFloat(stage.dataset.a);
+                        let b = parseFloat(stage.dataset.b);
+                        if (which === 'a') a = Math.min(Math.max(0, a + step), b - MIN_GAP);
+                        else b = Math.max(Math.min(100, b + step), a + MIN_GAP);
+                        setTripleSplits(stage, a, b);
+                    });
                 });
             }
 
-            // ==========================================
-            // DYNAMIC GALLERY LOGIC (Local Relative Paths)
-            // ==========================================
-            const properties = [
-                {
-                    id: "front-1",
-                    type: "standard",
-                    name: "Front Exterior",
-                    thumbnail: "images/Front_real.jpg",
-                    images: { real: ["images/Front_real.jpg"] }
-                },
-                {
-                    id: "front-2",
-                    type: "standard",
-                    name: "Front Exterior 2",
-                    thumbnail: "images/Front_2_real.jpg",
-                    images: { real: ["images/Front_2_real.jpg"] }
-                },
-                {
-                    id: "living-room-1",
-                    type: "interactive",
-                    name: "Living Room",
-                    thumbnail: "images/Living_Room__real.jpg",
-                    images: {
-                        real: ["images/Living_Room__real.jpg"],
-                        staged: ["images/Living_Room__staged.jpg"],
-                        empty: ["images/Living_Room__empty.jpg"]
-                    }
-                },
-                {
-                    id: "living-room-2",
-                    type: "interactive",
-                    name: "Living Room 2",
-                    thumbnail: "images/Living_Room2_real.jpg",
-                    images: {
-                        real: ["images/Living_Room2_real.jpg"],
-                        staged: ["images/Living_Room2_staged.jpg"],
-                        empty: ["images/Living_Room2_empty.jpg"]
-                    }
-                },
-                {
-                    id: "living-room-3",
-                    type: "interactive",
-                    name: "Living Room 3",
-                    thumbnail: "images/Living_Room3_real.jpg",
-                    images: {
-                        real: ["images/Living_Room3_real.jpg"],
-                        staged: ["images/Living_Room3_staged.jpg"],
-                        empty: ["images/Living_Room3_empty.jpg"]
-                    }
-                },
-                {
-                    id: "kitchen-1",
-                    type: "interactive",
-                    name: "Kitchen",
-                    thumbnail: "images/Kitchen_real.jpg",
-                    images: {
-                        real: ["images/Kitchen_real.jpg"],
-                        staged: ["images/Kitchen_staged.jpg"],
-                        empty: ["images/Kitchen_empty.jpg"]
-                    }
-                },
-                {
-                    id: "kitchen-2",
-                    type: "interactive",
-                    name: "Kitchen 2",
-                    thumbnail: "images/Kitchen2_real.jpg",
-                    images: {
-                        real: ["images/Kitchen2_real.jpg"],
-                        staged: ["images/Kitchen2_staged.jpg"],
-                        empty: ["images/Kitchen2_empty.jpg"]
-                    }
-                },
-                {
-                    id: "entrance-2",
-                    type: "interactive",
-                    name: "Entrance",
-                    thumbnail: "images/Entrance_2_real.jpg",
-                    images: {
-                        real: ["images/Entrance_2_real.jpg"],
-                        staged: ["images/Entrance_2_staged.jpg"],
-                        empty: ["images/Entrance_2_empty.jpg"]
-                    }
-                },
-                {
-                    id: "powder-room",
-                    type: "standard",
-                    name: "Powder Room",
-                    thumbnail: "images/Powder_Room_real.jpg",
-                    images: { real: ["images/Powder_Room_real.jpg"] }
-                },
-                {
-                    id: "main-bedroom",
-                    type: "interactive",
-                    name: "Primary Bedroom",
-                    thumbnail: "images/Main_Bedroom_real.jpg",
-                    images: {
-                        real: ["images/Main_Bedroom_real.jpg"],
-                        staged: ["images/Main_Bedroom_staged.jpg"],
-                        empty: ["images/Main_Bedroom_empty.jpg"]
-                    }
-                },
-                {
-                    id: "main-bedroom-1",
-                    type: "interactive",
-                    name: "Primary Bedroom 2",
-                    thumbnail: "images/Main_Bedroom1_real.jpg",
-                    images: {
-                        real: ["images/Main_Bedroom1_real.jpg"],
-                        staged: ["images/Main_Bedroom1_staged.jpg"],
-                        empty: ["images/Main_Bedroom1_empty.jpg"]
-                    }
-                },
-                {
-                    id: "ensuite-bath",
-                    type: "standard",
-                    name: "Ensuite Bathroom",
-                    thumbnail: "images/Ensuite_Bath_real.jpg",
-                    images: { real: ["images/Ensuite_Bath_real.jpg"] }
-                },
-                {
-                    id: "ensuite-bath-1",
-                    type: "standard",
-                    name: "Ensuite Bathroom 2",
-                    thumbnail: "images/Ensuite_Bath1_real.jpg",
-                    images: { real: ["images/Ensuite_Bath1_real.jpg"] }
-                },
-                {
-                    id: "bedroom-2",
-                    type: "interactive",
-                    name: "Bedroom 2",
-                    thumbnail: "images/Bedroom_2_real.jpg",
-                    images: {
-                        real: ["images/Bedroom_2_real.jpg"],
-                        staged: ["images/Bedroom_2_staged.jpg"],
-                        empty: ["images/Bedroom_2_empty.jpg"]
-                    }
-                },
-                {
-                    id: "bedroom-3",
-                    type: "interactive",
-                    name: "Bedroom 3",
-                    thumbnail: "images/Bedroom_3_real.jpg",
-                    images: {
-                        real: ["images/Bedroom_3_real.jpg"],
-                        staged: ["images/Bedroom_3_staged.jpg"],
-                        empty: ["images/Bedroom_3_empty.jpg"]
-                    }
-                },
-                {
-                    id: "main-bathroom",
-                    type: "standard",
-                    name: "Main Bathroom",
-                    thumbnail: "images/Main_Bathroom_real.jpg",
-                    images: { real: ["images/Main_Bathroom_real.jpg"] }
-                },
-                {
-                    id: "office",
-                    type: "interactive",
-                    name: "Upper-Level Office",
-                    thumbnail: "images/Office_real.jpg",
-                    images: {
-                        real: ["images/Office_real.jpg"],
-                        staged: ["images/Office_staged.jpg"],
-                        empty: ["images/Office_empty.jpg"]
-                    }
-                },
-                {
-                    id: "laundry",
-                    type: "standard",
-                    name: "Laundry",
-                    thumbnail: "images/Laundry_real.jpg",
-                    images: { real: ["images/Laundry_real.jpg"] }
-                },
-                {
-                    id: "backyard-1",
-                    type: "interactive",
-                    name: "Backyard",
-                    thumbnail: "images/Backyard_real.jpg",
-                    images: {
-                        real: ["images/Backyard_real.jpg"],
-                        staged: ["images/Backyard_staged.jpg"],
-                        empty: ["images/Backyard_empty.jpg"]
-                    }
-                },
-                {
-                    id: "backyard-2",
-                    type: "interactive",
-                    name: "Backyard 2",
-                    thumbnail: "images/Backyard_2_real.jpg",
-                    images: {
-                        real: ["images/Backyard_2_real.jpg"],
-                        staged: ["images/Backyard_2_staged.jpg"],
-                        empty: ["images/Backyard_2_empty.jpg"]
-                    }
-                },
-                {
-                    id: "backyard-3",
-                    type: "interactive",
-                    name: "Backyard 3",
-                    thumbnail: "images/Backyard_3_real.jpg",
-                    images: {
-                        real: ["images/Backyard_3_real.jpg"],
-                        staged: ["images/Backyard_3_staged.jpg"],
-                        empty: ["images/Backyard_3_empty.jpg"]
-                    }
-                },
-                {
-                    id: "backyard-4",
-                    type: "interactive",
-                    name: "Backyard 4",
-                    thumbnail: "images/Backyard_4_real.jpg",
-                    images: {
-                        real: ["images/Backyard_4_real.jpg"],
-                        staged: ["images/Backyard_4_staged.jpg"],
-                        empty: ["images/Backyard_4_empty.jpg"]
-                    }
-                },
-                {
-                    id: "floor-plan",
-                    type: "standard",
-                    name: "Floor Plan",
-                    thumbnail: "images/floorplan.jpg",
-                    images: { real: ["images/floorplan.jpg"] }
-                }
-            ];
-
-            const galleryContainer = document.getElementById('gallery-grid');
-            const modal = document.getElementById('modal');
-            const modalImage = document.getElementById('modal-image');
-            const modalButtonsContainer = document.getElementById('modal-buttons');
-            const closeModalBtn = document.getElementById('modal-close');
-            const modalPrevPropBtn = document.getElementById('modal-prev-prop');
-            const modalNextPropBtn = document.getElementById('modal-next-prop');
-
-            let currentProperty = null;
-            let currentPropertyIndex = 0;
-            let currentView = 'real';
+            const galleryGrid = document.getElementById('gallery-grid');
 
             function renderGallery() {
-                if (!galleryContainer) return;
-                galleryContainer.innerHTML = '';
-                properties.forEach(prop => {
-                    const div = document.createElement('div');
-                    div.className = 'gallery-item relative group cursor-pointer overflow-hidden bg-stone-100';
-
-                    let buttonsHtml = '';
-                    if (prop.type === 'interactive' && prop.images) {
-                        const hasReal = prop.images.real && prop.images.real[0];
-                        const hasStaged = prop.images.staged && prop.images.staged[0];
-                        const hasEmpty = prop.images.empty && prop.images.empty[0];
-
-                        let btns = '';
-                        if (hasReal) {
-                            btns += '<button type="button" class="view-btn bg-white text-brand-navy text-[10px] font-bold py-2 px-4 shadow transition-colors uppercase tracking-[0.15em]" data-view="real">Real</button>';
-                        }
-                        if (hasStaged) {
-                            btns += '<button type="button" class="view-btn bg-white/50 hover:bg-white text-white hover:text-brand-navy backdrop-blur-md text-[10px] font-bold py-2 px-4 shadow transition-colors uppercase tracking-[0.15em]" data-view="staged">Staged</button>';
-                        }
-                        if (hasEmpty) {
-                            btns += '<button type="button" class="view-btn bg-white/50 hover:bg-white text-white hover:text-brand-navy backdrop-blur-md text-[10px] font-bold py-2 px-4 shadow transition-colors uppercase tracking-[0.15em]" data-view="empty">Empty</button>';
-                        }
-
-                        if (btns) {
-                            buttonsHtml = `
-                            <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                <div class="flex justify-center space-x-1" data-prop-id="${prop.id}">
-                                    ${btns}
+                galleryGrid.innerHTML = '';
+                properties.forEach((prop) => {
+                    const card = document.createElement('article');
+                    if (prop.type === 'interactive') {
+                        card.className = 'rounded-2xl overflow-hidden bg-white border border-stone-200 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col';
+                        card.innerHTML = `
+                            ${buildTripleSlider(prop, 33, 66)}
+                            <div class="px-5 py-4 flex items-center justify-between gap-3">
+                                <div>
+                                    <h3 class="font-serif text-xl font-normal text-brand-navy">${prop.name}</h3>
+                                    <p class="text-[11px] text-stone-400 font-light">Drag either lime divider: Empty &middot; Staged &middot; Real</p>
                                 </div>
-                            </div>`;
-                        }
+                                <button type="button" data-expand-id="${prop.id}" class="rounded-full border border-stone-200 hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer shrink-0">
+                                    Expand &nearr;
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        card.className = 'rounded-2xl overflow-hidden bg-white border border-stone-200 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col';
+                        card.innerHTML = `
+                            <button type="button" data-expand-id="${prop.id}" class="relative block w-full aspect-[16/10] bg-stone-100 overflow-hidden cursor-pointer group">
+                                <img src="${prop.thumbnail}" alt="${prop.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <span class="absolute top-3 left-3 rounded-full bg-brand-navyDeep/80 text-white text-[9px] font-semibold uppercase tracking-[0.18em] px-2.5 py-1 backdrop-blur-sm">Original Photo</span>
+                            </button>
+                            <div class="px-5 py-4 flex items-center justify-between gap-3">
+                                <h3 class="font-serif text-xl font-normal text-brand-navy">${prop.name}</h3>
+                                <button type="button" data-expand-id="${prop.id}" class="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400 hover:text-brand-navy cursor-pointer">View &rarr;</button>
+                            </div>
+                        `;
                     }
-
-                    const initialThumb = prop.thumbnail || (prop.images && prop.images.real && prop.images.real[0]) || '';
-                    div.innerHTML = `
-                        <div class="gallery-image-container w-full aspect-[4/3] bg-stone-100 overflow-hidden">
-                            <img id="img-${prop.id}" src="${initialThumb}" alt="${prop.name || 'Property Image'}" class="w-full h-full object-cover opacity-90 group-hover:opacity-100" loading="lazy">
-                        </div>
-                        ${buttonsHtml}
-                    `;
-                    galleryContainer.appendChild(div);
+                    galleryGrid.appendChild(card);
                 });
+                galleryGrid.querySelectorAll('.triple-stage').forEach(bindTripleSlider);
             }
 
-            function openModal(prop) {
-                if (!prop) return;
-                currentProperty = prop;
-                currentPropertyIndex = properties.findIndex(p => p.id === prop.id);
-                currentView = 'real';
+            // Global preset buttons
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const [a, b] = btn.dataset.preset.split(',').map(Number);
+                    document.querySelectorAll('.preset-btn').forEach(other => {
+                        const active = other === btn;
+                        other.className = 'preset-btn rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ' + (active ? 'bg-brand-navy text-white' : 'text-stone-600 hover:text-brand-navy');
+                    });
+                    galleryGrid.querySelectorAll('.triple-stage').forEach(stage => setTripleSplits(stage, a, b));
+                });
+            });
 
+            galleryGrid.addEventListener('click', (e) => {
+                const exp = e.target.closest('[data-expand-id]');
+                if (exp) openModalById(exp.dataset.expandId);
+            });
+
+            // Modal lightbox
+            const modal = document.getElementById('modal');
+            const modalHost = document.getElementById('modal-stage-host');
+            const modalTitle = document.getElementById('modal-room-title');
+            const modalCounter = document.getElementById('modal-room-counter');
+            let currentIdx = 0;
+
+            function renderModal() {
+                const prop = properties[currentIdx];
+                modalTitle.textContent = prop.name;
+                modalCounter.textContent = `Room ${currentIdx + 1} of ${properties.length}`;
+                if (prop.type === 'interactive') {
+                    modalHost.innerHTML = buildTripleSlider(prop, 33, 66, { contain: true, aspectClass: 'h-full min-h-[360px] max-h-[68vh]' });
+                    bindTripleSlider(modalHost.querySelector('.triple-stage'));
+                } else {
+                    modalHost.innerHTML = `<div class="w-full h-full min-h-[360px] max-h-[68vh] flex items-center justify-center bg-brand-navyDeep"><img src="${prop.thumbnail}" alt="${prop.name}" class="max-w-full max-h-[68vh] object-contain"></div>`;
+                }
+            }
+
+            function openModalById(id) {
+                const idx = properties.findIndex(p => p.id === id);
+                if (idx === -1) return;
+                currentIdx = idx;
                 modal.classList.remove('opacity-0', 'pointer-events-none');
                 document.body.style.overflow = 'hidden';
-
-                updateModalContent();
+                renderModal();
             }
 
             function closeModal() {
@@ -978,130 +1078,29 @@
                 document.body.style.overflow = '';
             }
 
-            function updateModalContent() {
-                if (!currentProperty) return;
-                modalImage.style.opacity = '0';
-                let imageUrl = '';
-
-                if (currentProperty.type === 'interactive' && currentProperty.images) {
-                    if (!currentProperty.images[currentView] || !currentProperty.images[currentView][0]) {
-                        if (currentProperty.images.real && currentProperty.images.real[0]) currentView = 'real';
-                        else if (currentProperty.images.staged && currentProperty.images.staged[0]) currentView = 'staged';
-                        else if (currentProperty.images.empty && currentProperty.images.empty[0]) currentView = 'empty';
-                    }
-                    imageUrl = currentProperty.images[currentView] ? currentProperty.images[currentView][0] : '';
-                    modalButtonsContainer.style.display = 'flex';
-                } else {
-                    imageUrl = (currentProperty.images && currentProperty.images.real && currentProperty.images.real[0])
-                        ? currentProperty.images.real[0]
-                        : (currentProperty.thumbnail || '');
-                    modalButtonsContainer.style.display = 'none';
-                }
-
-                setTimeout(() => {
-                    modalImage.src = imageUrl;
-                    modalImage.alt = currentProperty.name || 'Property View';
-                    modalImage.style.opacity = '1';
-                }, 150);
-
-                modalButtonsContainer.innerHTML = '';
-
-                if (currentProperty.type === 'interactive' && currentProperty.images) {
-                    const availableViews = ['real', 'staged', 'empty'].filter(v => currentProperty.images[v] && currentProperty.images[v][0]);
-
-                    if (availableViews.length > 1) {
-                        availableViews.forEach(view => {
-                            const button = document.createElement('button');
-                            button.type = 'button';
-                            button.textContent = view.charAt(0).toUpperCase() + view.slice(1);
-
-                            const isActive = currentView === view;
-                            const baseClasses = "px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 border";
-                            const activeClasses = "bg-brand-navy text-white border-brand-navy shadow-xl scale-105";
-                            const inactiveClasses = "bg-white text-stone-500 hover:text-brand-navy border-stone-200 hover:border-brand-navy";
-
-                            button.className = `${baseClasses} ${isActive ? activeClasses : inactiveClasses}`;
-                            button.onclick = (e) => {
-                                e.stopPropagation();
-                                currentView = view;
-                                updateModalContent();
-                            };
-                            modalButtonsContainer.appendChild(button);
-                        });
-                    }
-                }
-            }
-
-            if (galleryContainer) {
-                galleryContainer.addEventListener('click', (e) => {
-                    const viewBtn = e.target.closest('.view-btn');
-                    const buttonGroup = e.target.closest('[data-prop-id]');
-                    const galleryItem = e.target.closest('.gallery-item');
-
-                    if (viewBtn && buttonGroup) {
-                        e.stopPropagation();
-                        const view = viewBtn.dataset.view;
-                        const propId = buttonGroup.dataset.propId;
-                        const prop = properties.find(p => p.id === propId);
-                        const mainImage = document.getElementById(`img-${propId}`);
-
-                        if (prop && prop.images && prop.images[view] && prop.images[view][0]) {
-                            const allButtonsInGroup = buttonGroup.querySelectorAll('.view-btn');
-                            allButtonsInGroup.forEach(btn => {
-                                btn.className = "view-btn bg-white/50 hover:bg-white text-white hover:text-brand-navy backdrop-blur-md text-[10px] font-bold py-2 px-4 shadow transition-colors uppercase tracking-[0.15em]";
-                            });
-                            viewBtn.className = "view-btn bg-white text-brand-navy text-[10px] font-bold py-2 px-4 shadow transition-colors uppercase tracking-[0.15em]";
-
-                            mainImage.style.opacity = '0.5';
-                            mainImage.style.transform = 'scale(1.02)';
-                            setTimeout(() => {
-                                mainImage.src = prop.images[view][0];
-                                mainImage.style.opacity = '1';
-                                mainImage.style.transform = 'scale(1.05)';
-                            }, 150);
-                        }
-                    } else if (galleryItem) {
-                        const img = galleryItem.querySelector('img');
-                        if (!img) return;
-                        const id = img.id.replace('img-', '');
-                        const prop = properties.find(p => p.id === id);
-                        if (prop) openModal(prop);
-                    }
+            document.querySelectorAll('[data-modal-preset]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const stage = modalHost.querySelector('.triple-stage');
+                    if (!stage) return;
+                    const [a, b] = btn.dataset.modalPreset.split(',').map(Number);
+                    setTripleSplits(stage, a, b);
                 });
-            }
-
-            function navigateModal(direction) {
-                if (!properties.length) return;
-                currentPropertyIndex = (currentPropertyIndex + direction + properties.length) % properties.length;
-                openModal(properties[currentPropertyIndex]);
-            }
-
-            if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
-            if (modal) {
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) closeModal();
-                });
-            }
-
-            if (modalNextPropBtn) modalNextPropBtn.addEventListener('click', () => navigateModal(1));
-            if (modalPrevPropBtn) modalPrevPropBtn.addEventListener('click', () => navigateModal(-1));
-
-            // Keyboard support for modals & lightbox navigation
-            document.addEventListener('keydown', (e) => {
-                const videoOpen = videoModal && !videoModal.classList.contains('pointer-events-none');
-                const imageOpen = modal && !modal.classList.contains('pointer-events-none');
-
-                if (e.key === 'Escape') {
-                    if (videoOpen) closeCinematicVideo();
-                    if (imageOpen) closeModal();
-                } else if (imageOpen && e.key === 'ArrowRight') {
-                    navigateModal(1);
-                } else if (imageOpen && e.key === 'ArrowLeft') {
-                    navigateModal(-1);
-                }
             });
 
-            if (properties.length > 0) { renderGallery(); }
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('modal-prev-prop').addEventListener('click', () => { currentIdx = (currentIdx - 1 + properties.length) % properties.length; renderModal(); });
+            document.getElementById('modal-next-prop').addEventListener('click', () => { currentIdx = (currentIdx + 1) % properties.length; renderModal(); });
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+            document.addEventListener('keydown', (e) => {
+                const videoOpen = videoModal && !videoModal.classList.contains('pointer-events-none');
+                const modalOpen = modal && !modal.classList.contains('pointer-events-none');
+                if (e.key === 'Escape') { if (videoOpen) closeCinematicVideo(); if (modalOpen) closeModal(); }
+                else if (modalOpen && e.key === 'ArrowRight') { currentIdx = (currentIdx + 1) % properties.length; renderModal(); }
+                else if (modalOpen && e.key === 'ArrowLeft') { currentIdx = (currentIdx - 1 + properties.length) % properties.length; renderModal(); }
+            });
+
+            renderGallery();
         });
     </script>
 </body>
