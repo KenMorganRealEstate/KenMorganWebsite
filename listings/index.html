@@ -112,7 +112,7 @@
     <script src="../assets/js/site.js" defer></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
-    <script src="../assets/js/listings.js?v=20261223c" defer></script>
+    <script src="../assets/js/listings.js?v=20261223d" defer></script>
 </head>
 <body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
 
@@ -139,6 +139,7 @@
                 <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
                     <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-90 object-contain" />
                     <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
+                    <a href="../listings/" aria-label="Search live MLS® listings" title="Search Live MLS® Listings" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-[#A4C214]/15 transition-colors flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
                     <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-[#002A5C] hover:bg-[#A4C214] text-white hover:text-[#002A5C] border border-[#002A5C] hover:border-[#A4C214] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 whitespace-nowrap">
                         <span>Contact</span>
                     </a>
@@ -160,7 +161,7 @@
                 <a href="../guides/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Guides</a>
                 <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Testimonials</a>
                 <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">About</a>
-                <a href="../contact/" class="mt-2 inline-flex items-center justify-center bg-[#002A5C] text-white hover:bg-[#A4C214] hover:text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+                <a href="../contact/" class="mt-2 inline-flex items-center justify-center bg-[#002A5C] text-white hover:bg-[#A4C214] hover:text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Me</a>
             </nav>
         </div>
     </header>
@@ -369,7 +370,7 @@
                             <div class="w-12 h-12 border border-brand-lime/60 bg-white flex items-center justify-center text-brand-navy mb-6">
                                 <i data-lucide="sparkles" class="w-5 h-5 text-brand-lime"></i>
                             </div>
-                            <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Preparing Our Next Launches</h3>
+                            <h3 class="font-serif text-2xl font-light text-brand-navy mb-3">Preparing My Next Launches</h3>
                             <p class="text-stone-500 text-sm font-light leading-relaxed mb-6">
                                 New featured listings are published here with dedicated single-property websites, video tours, and interactive galleries. In the meantime, I can send you tailored MLS matches, price drops, and coming-soon opportunities directly to your inbox.
                             </p>
@@ -557,7 +558,7 @@
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                             <a href="../sellers/" class="inline-flex items-center gap-2 border border-stone-300 hover:border-brand-navy text-brand-navy px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
-                                Sell With Us
+                                Sell With Me
                             </a>
                         </div>
                     </div>
@@ -625,7 +626,7 @@
                     <div class="pr-8 mb-5">
                         <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.24em] mb-1">Direct to Ken</span>
                         <h3 id="mls-inquiry-heading" class="font-serif text-2xl sm:text-3xl font-light text-brand-navy leading-tight mb-1.5">Request Info / Book a Showing</h3>
-                        <p class="text-stone-500 text-xs sm:text-sm font-light">Send your note directly to Ken&mdash;you&rsquo;ll stay right here on the site when done.</p>
+                        <p class="text-stone-500 text-xs sm:text-sm font-light">Send your note directly to me&mdash;you&rsquo;ll stay right here on the site when done.</p>
                     </div>
 
                     <form id="mls-inquiry-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
@@ -693,9 +694,9 @@
                         </div>
                         <div>
                             <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.24em] mb-1.5">Request Received</span>
-                            <h4 class="font-serif text-3xl font-light text-brand-navy mb-2">Your Note Is On Its Way to Ken!</h4>
+                            <h4 class="font-serif text-3xl font-light text-brand-navy mb-2">Your Note Is On Its Way!</h4>
                             <p class="text-sm text-stone-500 font-light max-w-md mx-auto leading-relaxed">
-                                Thank you for reaching out. Ken will follow up personally using your preferred contact method.
+                                Thank you for reaching out. I'll follow up personally using your preferred contact method.
                             </p>
                         </div>
                         <button id="mls-inquiry-continue" type="button" class="rounded-lg inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer">
@@ -820,7 +821,7 @@
                         });
                         const data = await response.json();
                         if (response.ok && data.success) {
-                            showStatus('Thank you! Your custom property alert request has been received and Ken will follow up personally.', 'success');
+                            showStatus('Thank you! Your custom property alert request has been received and I'll follow up personally.', 'success');
                             form.reset();
                         } else {
                             showStatus(data.message || 'Unable to send right now. Please call 905-630-1225.', 'error');

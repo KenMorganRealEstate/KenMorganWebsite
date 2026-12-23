@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Ken Morgan, REALTOR&reg; | Burlington Real Estate</title>
+    <title>Contact Me Morgan, REALTOR&reg; | Burlington Real Estate</title>
     <!-- Favicons & App Icons -->
     <link rel="icon" type="image/png" href="../favicon-96x96.png" sizes="96x96">
     <link rel="shortcut icon" href="../favicon.ico">
@@ -52,6 +52,7 @@
                 <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
                     <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-90 object-contain" />
                     <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
+                    <a href="../listings/" aria-label="Search live MLS® listings" title="Search Live MLS® Listings" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-[#A4C214]/15 transition-colors flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
                     <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-[#A4C214] text-[#002A5C] border border-[#A4C214] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap">
                         <span>Contact</span>
                     </a>
@@ -73,7 +74,7 @@
                 <a href="../guides/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Guides</a>
                 <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Testimonials</a>
                 <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">About</a>
-                <a href="../contact/" class="mt-2 inline-flex items-center justify-center bg-[#A4C214] text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em]">Contact Ken</a>
+                <a href="../contact/" class="mt-2 inline-flex items-center justify-center bg-[#A4C214] text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em]">Contact Me</a>
             </nav>
         </div>
     </header>
@@ -92,7 +93,7 @@
                     Let's Start the <i class="font-serif text-brand-lime">Conversation.</i>
                 </h1>
                 <p class="text-stone-300 text-lg font-light max-w-2xl mx-auto">
-                    Call, text, email, or send a private note below. No pressure, no automated call centres&mdash;just direct guidance from Ken Morgan.
+                    Call, text, email, or send a private note below. No pressure, no automated call centres&mdash;just direct guidance from me.
                 </p>
             </div>
         </section>
@@ -178,7 +179,7 @@
                     <div class="lg:col-span-7 bg-white p-8 md:p-12 border-t-4 lg:border-t-0 lg:border-l-4 border-brand-lime">
                         <h2 class="font-serif text-3xl font-light text-brand-navy mb-2">Send a Private Inquiry</h2>
                         <p class="text-stone-500 text-sm font-light mb-8">
-                            Share your plans below and Ken will respond personally using your preferred contact method.
+                            Share your plans below and I'll respond personally using your preferred contact method.
                         </p>
 
                         <form id="contact-page-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
@@ -431,7 +432,7 @@
                         });
                         const data = await response.json();
                         if (response.ok && data.success) {
-                            showStatus('Thank you for reaching out! Your message has been sent and Ken will follow up personally.', 'success');
+                            showStatus('Thank you for reaching out! Your message has been sent and I'll follow up personally.', 'success');
                             form.reset();
                         } else {
                             showStatus(data.message || 'Unable to send right now. Please call 905-630-1225 or email sales@kenmorgan.ca.', 'error');

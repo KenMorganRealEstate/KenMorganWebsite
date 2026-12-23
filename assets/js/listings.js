@@ -369,6 +369,10 @@
 
     function applyQueryPreselection() {
         const params = new URLSearchParams(window.location.search);
+        const queryKeyword = (params.get('keyword') || params.get('q') || '').trim();
+        if (queryKeyword && el.searchInput) {
+            el.searchInput.value = queryKeyword;
+        }
         const queryCity = (params.get('city') || params.get('area') || '').trim();
         if (queryCity && el.citySelect) {
             const target = Array.from(el.citySelect.options).find(

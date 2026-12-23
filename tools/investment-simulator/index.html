@@ -1335,6 +1335,22 @@
             padding: 4px 0 4px 12px;
         }
         .km-mob-menu a.km-active { color: #002A5C; border-left: 2px solid #A4C214; }
+        .km-search {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            border: 1px solid #e7e5e4;
+            color: #002A5C;
+            flex-shrink: 0;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .km-search:hover {
+            border-color: #A4C214;
+            background: rgba(164, 194, 20, 0.15);
+        }
         @media (max-width: 1279px) {
             .km-nav { display: none; }
             .km-mob-btn { display: inline-flex; align-items: center; justify-content: center; }
@@ -1367,6 +1383,7 @@
             <div class="km-right">
                 <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="km-casora">
                 <span class="km-divider" aria-hidden="true"></span>
+                <a href="../../listings/" class="km-search" aria-label="Search live MLS® listings" title="Search Live MLS® Listings"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
                 <a href="../../contact/" class="km-cta">Contact</a>
                 <button type="button" id="km-sim-toggle" aria-expanded="false" aria-label="Toggle navigation menu" class="km-mob-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
@@ -1383,7 +1400,7 @@
             <a href="../../guides/">Guides</a>
             <a href="../../testimonials/">Testimonials</a>
             <a href="../../about/">About</a>
-            <a href="../../contact/" style="margin-top:8px; background:#002A5C; color:#fff; text-align:center; padding:12px 16px;">Contact Ken</a>
+            <a href="../../contact/" style="margin-top:8px; background:#002A5C; color:#fff; text-align:center; padding:12px 16px;">Contact Me</a>
         </div>
     </header>
 
@@ -1404,8 +1421,8 @@
             <button class="tool-btn" onclick="window.print()" title="Print report">
                 <span>🖨️</span> Print
             </button>
-            <button class="tool-btn cta" onclick="location.href='mailto:sales@kenmorgan.ca?subject=Real Estate Simulator Results&body=Hi Ken, I used your simulator and wanted to discuss the results.'" title="Contact Ken for personalized advice">
-                <span>✉️</span> Contact Ken
+            <button class="tool-btn cta" onclick="location.href='mailto:sales@kenmorgan.ca?subject=Real Estate Simulator Results&body=Hi Ken, I used your simulator and wanted to discuss the results.'" title="Contact Me for personalized advice">
+                <span>✉️</span> Contact Me
             </button>
         </div>
     </div>

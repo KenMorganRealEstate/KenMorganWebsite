@@ -52,6 +52,7 @@
                 <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
                     <img src="assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-90 object-contain" />
                     <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
+                    <a href="listings/" aria-label="Search live MLS® listings" title="Search Live MLS® Listings" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-[#A4C214]/15 transition-colors flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
                     <a href="contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-[#002A5C] hover:bg-[#A4C214] text-white hover:text-[#002A5C] border border-[#002A5C] hover:border-[#A4C214] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 whitespace-nowrap">
                         <span>Contact</span>
                     </a>
@@ -73,7 +74,7 @@
                 <a href="guides/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Guides</a>
                 <a href="testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Testimonials</a>
                 <a href="about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">About</a>
-                <a href="contact/" class="mt-2 inline-flex items-center justify-center bg-[#002A5C] text-white hover:bg-[#A4C214] hover:text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Ken</a>
+                <a href="contact/" class="mt-2 inline-flex items-center justify-center bg-[#002A5C] text-white hover:bg-[#A4C214] hover:text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Me</a>
             </nav>
         </div>
     </header>
@@ -113,14 +114,31 @@
                             Dedicated, personal service paired with cinematic property marketing, interactive virtual staging, and data-driven intelligence&mdash;designed to give you a decisive edge in every move.
                         </p>
 
+                        <!-- Quick Live MLS® Search Bar -->
+                        <form action="listings/" method="GET" class="max-w-xl mb-7 rounded-full bg-white p-1.5 shadow-2xl flex items-center gap-2 border border-white/20">
+                            <span class="pl-4 text-stone-400 shrink-0" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            </span>
+                            <input
+                                type="search"
+                                name="keyword"
+                                placeholder="Search city, street, or MLS&reg; #..."
+                                aria-label="Search active MLS® listings"
+                                class="flex-1 min-w-0 bg-transparent text-slate-800 placeholder-stone-400 text-sm font-light py-2.5 focus:outline-none"
+                            />
+                            <button type="submit" class="rounded-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer shrink-0">
+                                Search MLS&reg;
+                            </button>
+                        </form>
+
                         <!-- Dual Action Buttons -->
                         <div class="flex flex-col sm:flex-row gap-4 mb-12">
-                            <a href="#consultation" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
-                                <span>Book a Private Consultation</span>
+                            <a href="sellers/#valuation" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                                <span>Free Home Evaluation</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                             <a href="#marketing-showcase" class="inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/15 text-white border border-white/30 hover:border-brand-lime px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 backdrop-blur-sm">
-                                <span>See Our Marketing Standard</span>
+                                <span>See My Marketing Standard</span>
                                 <i data-lucide="sparkles" class="w-4 h-4 text-brand-lime"></i>
                             </a>
                         </div>
@@ -665,7 +683,7 @@
                     <div class="lg:col-span-7 bg-white text-slate-800 p-8 md:p-12 shadow-2xl border-t-4 border-brand-lime">
                         <h3 class="font-serif text-3xl font-light text-brand-navy mb-2">Send a Private Inquiry</h3>
                         <p class="text-stone-500 text-sm font-light mb-8">
-                            Share a few details below and Ken will respond personally.
+                            Share a few details below and I'll respond personally.
                         </p>
 
                         <form id="consultation-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
