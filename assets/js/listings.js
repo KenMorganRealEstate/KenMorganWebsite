@@ -383,6 +383,11 @@
         if ((params.get('view') || '').trim().toLowerCase() === 'map') {
             setView('map', false);
         }
+        if ((queryKeyword || queryCity) && !params.get('listing')) {
+            setTimeout(() => {
+                document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
     }
 
     function updateLastUpdatedLabel() {
