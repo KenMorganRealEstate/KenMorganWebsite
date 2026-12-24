@@ -769,12 +769,32 @@
         `;
     }
 
+    function syncAlertFormLocation(cityName) {
+        const clean = String(cityName || '').trim();
+        if (!clean) return;
+        const boxes = Array.from(document.querySelectorAll('input[name="markets[]"]'));
+        const otherInput = document.getElementById('alert-other-city');
+        const match = boxes.find((b) => b.value.toLowerCase() === clean.toLowerCase());
+        boxes.forEach((b) => { b.checked = false; });
+        if (match) {
+            match.checked = true;
+            if (otherInput) {
+                otherInput.value = '';
+                otherInput.classList.remove('border-brand-lime', 'ring-1', 'ring-brand-lime');
+            }
+        } else if (otherInput) {
+            otherInput.value = clean;
+            otherInput.classList.add('border-brand-lime', 'ring-1', 'ring-brand-lime');
+        }
+    }
+
     async function fetchCanadaByCenter(lat, lng, label, zoom = 12) {
         state.mode = 'canada';
         state.canadaListings = [];
         state.canadaLastBboxKey = '';
         state.canadaPendingCenter = [lat, lng, zoom];
         el.canadaJumpBar?.classList.remove('hidden');
+        syncAlertFormLocation(label);
         setView('grid', false);
 
         const latPad = 0.12;
@@ -2330,22 +2350,7 @@
                 event.preventDefault();
                 const cityName = (target.getAttribute('data-city') || '').trim();
                 closeDetailView(false);
-                if (cityName) {
-                    const boxes = Array.from(document.querySelectorAll('input[name="markets[]"]'));
-                    const otherInput = document.getElementById('alert-other-city');
-                    const match = boxes.find((b) => b.value.toLowerCase() === cityName.toLowerCase());
-                    boxes.forEach((b) => { b.checked = false; });
-                    if (match) {
-                        match.checked = true;
-                        if (otherInput) {
-                            otherInput.value = '';
-                            otherInput.classList.remove('border-brand-lime', 'ring-1', 'ring-brand-lime');
-                        }
-                    } else if (otherInput) {
-                        otherInput.value = cityName;
-                        otherInput.classList.add('border-brand-lime', 'ring-1', 'ring-brand-lime');
-                    }
-                }
+                if (cityName) syncAlertFormLocation(cityName);
                 setTimeout(() => {
                     document.getElementById('buyer-alerts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }, 140);
