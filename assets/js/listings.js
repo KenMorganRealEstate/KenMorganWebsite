@@ -1597,6 +1597,12 @@
                                         Request Information
                                     </a>
                                 </div>
+                                <div class="mt-4 pt-4 border-t border-white/15">
+                                    <p class="text-[11px] text-stone-300 font-light leading-relaxed">
+                                        <span class="text-brand-lime font-semibold uppercase tracking-[0.14em] text-[10px] block mb-1">On Your Side of the Table</span>
+                                        When you contact a listing agent directly, their primary legal duty is to protect the seller&rsquo;s price and terms. Booking through me puts an independent advocate in your corner for objective comps, honest advice, and strong negotiation.
+                                    </p>
+                                </div>
                             </div>
                         </div>
 
