@@ -438,7 +438,11 @@
         } else if ((queryKeyword || queryCity) && !params.get('listing')) {
             setTimeout(() => {
                 document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 120);
+                // If keyword/city yields 0 matches in the 11 local markets, automatically search all of Canada live!
+                if (queryKeyword && state.filteredListings.length === 0 && !/^[A-Z]?\d{6,}$/i.test(queryKeyword)) {
+                    searchAnywhereInCanada(queryKeyword);
+                }
+            }, 220);
         }
     }
 
@@ -748,17 +752,71 @@
         `;
     }
 
+    async function searchAnywhereInCanada(rawQuery) {
+        const query = String(rawQuery || '').trim();
+        if (!query || query.length < 2) return;
+
+        // Clear local city dropdown so it doesn't fight Canada-wide search
+        if (el.citySelect) el.citySelect.value = '';
+        if (el.statusBar) el.statusBar.textContent = `Searching Canada for "${query}"...`;
+        if (el.mapBanner) el.mapBanner.textContent = `Locating "${query}" across Canada...`;
+
+        try {
+            const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ca&limit=1&q=${encodeURIComponent(query)}`;
+            const resp = await fetch(geoUrl, { headers: { Accept: 'application/json' } });
+            if (!resp.ok) throw new Error(`Geocoder HTTP ${resp.status}`);
+            const results = await resp.json();
+            if (!Array.isArray(results) || results.length === 0) {
+                if (el.statusBar) el.statusBar.textContent = `Could not locate "${query}" in Canada. Try adding the province (e.g., "Tweed, ON").`;
+                if (el.mapBanner) el.mapBanner.textContent = `No Canadian location found for "${query}". Try "City, ON" or zoom the map manually.`;
+                return;
+            }
+            const place = results[0];
+            const lat = Number(place.lat);
+            const lng = Number(place.lon);
+            const label = String(place.display_name || query).split(',').slice(0, 2).join(',').trim();
+            if (!Number.isFinite(lat) || !Number.isFinite(lng)) throw new Error('Invalid coordinates');
+
+            // Clear keyword so the live viewport results aren't filtered out by "Tweed Ontario" vs "Tweed"
+            if (el.searchInput) el.searchInput.value = '';
+            setView('map', true);
+            if (state.mode !== 'canada') {
+                setMode('canada');
+            }
+            setTimeout(() => {
+                if (state.map) {
+                    state.map.invalidateSize();
+                    state.map.setView([lat, lng], 12);
+                }
+                fetchCanadaViewportListings(true);
+                if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${label} (via CREA DDF®)`;
+            }, 180);
+        } catch (err) {
+            console.error('[searchAnywhereInCanada]', err);
+            if (el.statusBar) el.statusBar.textContent = `Unable to search "${query}" right now — try switching to All of Canada (Live) map.`;
+        }
+    }
+
     function renderNoMatchesState() {
+        const currentQuery = (el.searchInput?.value || '').trim();
+        const canadaBtn = currentQuery.length >= 2
+            ? `<button type="button" data-action="search-canada-live" data-query="${escapeHtml(currentQuery)}" class="rounded-lg inline-flex items-center gap-2 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer">
+                    Search All of Canada Live for &ldquo;${escapeHtml(currentQuery)}&rdquo; &rarr;
+                </button>`
+            : '';
         return `
             <div class="col-span-full rounded-xl bg-white border border-stone-200 p-10 md:p-14 text-center">
-                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">No Matches</p>
-                <h3 class="font-serif text-3xl font-light text-brand-navy mb-3">No Properties Match Those Filters</h3>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">Outside 11 Core Markets?</p>
+                <h3 class="font-serif text-3xl font-light text-brand-navy mb-3">No Matches in the Local Feed</h3>
                 <p class="text-stone-500 text-sm font-light max-w-lg mx-auto mb-7">
-                    Try widening your price range, lowering the minimum bedrooms, or clearing filters to view all active listings in Halton &amp; Hamilton.
+                    ${currentQuery ? `We didn&rsquo;t find &ldquo;${escapeHtml(currentQuery)}&rdquo; in the 11 core Halton &amp; Hamilton markets—search live across all of Canada instead!` : 'Try widening your price range, lowering the minimum bedrooms, or clearing filters to view all active listings.'}
                 </p>
-                <button type="button" data-action="reset-filters" class="rounded-lg inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer">
-                    Reset All Filters
-                </button>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    ${canadaBtn}
+                    <button type="button" data-action="reset-filters" class="rounded-lg inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer">
+                        Reset All Filters
+                    </button>
+                </div>
             </div>
         `;
     }
@@ -1926,13 +1984,24 @@
             clearTimeout(searchTimer);
             searchTimer = setTimeout(() => applyFilters(true), 160);
         });
+        const runSmartSearch = () => {
+            const q = (el.searchInput?.value || '').trim();
+            if (state.mode === 'canada' && q.length >= 2 && !/^[A-Z]?\d{6,}$/i.test(q)) {
+                searchAnywhereInCanada(q);
+                return;
+            }
+            applyFilters(true);
+            if (q.length >= 2 && state.mode === 'local' && state.filteredListings.length === 0 && !/^[A-Z]?\d{6,}$/i.test(q)) {
+                searchAnywhereInCanada(q);
+            }
+        };
         el.searchInput?.addEventListener('keydown', (event) => {
             if (event.key === 'Enter') {
                 event.preventDefault();
-                applyFilters(true);
+                runSmartSearch();
             }
         });
-        el.applyBtn?.addEventListener('click', () => applyFilters(true));
+        el.applyBtn?.addEventListener('click', runSmartSearch);
 
         el.citySelect?.addEventListener('change', () => {
             const chosen = (el.citySelect.value || '').trim();
@@ -2083,6 +2152,9 @@
             } else if (action === 'open-inquiry') {
                 event.preventDefault();
                 openInquiryByKey(target.getAttribute('data-listing-key'));
+            } else if (action === 'search-canada-live') {
+                event.preventDefault();
+                searchAnywhereInCanada(target.getAttribute('data-query') || '');
             } else if (action === 'reset-filters') {
                 event.preventDefault();
                 resetFilters();
