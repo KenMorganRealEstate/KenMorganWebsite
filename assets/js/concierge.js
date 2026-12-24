@@ -582,19 +582,75 @@
     // -------------------------------------------------------------------------
     // Free-text Smart Router (With Transparent Honest Fallback — NEVER Stalls!)
     // -------------------------------------------------------------------------
+    function parseBuyerIntent(text) {
+        const low = text.toLowerCase();
+        const localCities = ['Burlington', 'Oakville', 'Hamilton', 'Ancaster', 'Waterdown', 'Stoney Creek', 'Dundas', 'Grimsby', 'Flamborough', 'Carlisle', 'Milton'];
+        const extendedCities = ['Mississauga', 'Toronto', 'Niagara-on-the-Lake', 'St. Catharines', 'Niagara Falls'];
+
+        const matchedLocal = localCities.find((c) => low.includes(c.toLowerCase()));
+        const matchedExt = !matchedLocal ? extendedCities.find((c) => low.includes(c.toLowerCase())) : null;
+
+        let type = 'Any';
+        if (/\b(townhouse|townhome|town|row)\b/.test(low)) type = 'Town';
+        else if (/\b(condo|apartment|loft)\b/.test(low)) type = 'Condo';
+        else if (/\b(detached|single family|bungalow|house)\b/.test(low)) type = 'Single Family';
+
+        let priceMax = Infinity;
+        let priceLabel = 'Any Price';
+        const mMil = low.match(/(?:under|below|max|up to|<)?\s*\$?\s*(\d+(?:\.\d+)?)\s*(?:m|mil|million)\b/);
+        const mK = low.match(/(?:under|below|max|up to|<)?\s*\$?\s*(\d{3,4})\s*k\b/);
+        const mRaw = low.match(/(?:under|below|max|up to|<)\s*\$?\s*(\d{1,3}(?:,\d{3})+|\d{6,7})\b/);
+        if (mMil) {
+            priceMax = Math.round(Number(mMil[1]) * 1000000);
+            priceLabel = `Under $${mMil[1]}M`;
+        } else if (mK) {
+            priceMax = Math.round(Number(mK[1]) * 1000);
+            priceLabel = `Under $${mK[1]}K`;
+        } else if (mRaw) {
+            priceMax = Number(mRaw[1].replace(/,/g, ''));
+            priceLabel = `Under ${fmtPrice(priceMax)}`;
+        }
+
+        const mBed = low.match(/\b(\d)\s*\+?\s*(?:bed|beds|bedroom|bedrooms|br|bd)\b/);
+        const minBeds = mBed ? Number(mBed[1]) : 0;
+
+        return { area: matchedLocal || '', extendedArea: matchedExt || '', type, priceMin: 0, priceMax, priceLabel, minBeds };
+    }
+
     function handleFreeText(raw) {
         const q = raw.trim();
         if (!q) return;
         addUserMsg(q);
         const low = q.toLowerCase();
 
+        // Check for rich natural-language listing queries FIRST (e.g., "townhouse under 750k in Waterdown")
+        const parsed = parseBuyerIntent(q);
+        if (parsed.extendedArea) {
+            botReplyWithDots(() => {
+                addBotMsg(`I can jump you straight to live <strong>${esc(parsed.extendedArea)}</strong> listings right now!`);
+                addChips([
+                    { label: `Browse ${parsed.extendedArea} Listings`, onClick: () => { window.location.href = `${ROOT_PREFIX}listings/?keyword=${encodeURIComponent(parsed.extendedArea)}#mls-search`; } },
+                    { label: `Get ${parsed.extendedArea} Alerts`, onClick: () => { window.location.href = `${ROOT_PREFIX}listings/?area=${encodeURIComponent(parsed.extendedArea)}#buyer-alerts`; } },
+                ]);
+            }, 520);
+            return;
+        }
+        if (parsed.area && (parsed.type !== 'Any' || parsed.priceMax < Infinity || parsed.minBeds > 0 || /\b(buy|looking|search|find|show|listing|mls|home|house)\b/.test(low))) {
+            showMatches(parsed);
+            return;
+        }
+
         botReplyWithDots(() => {
             if (/\b(worth|value|valuation|evaluation|estimate|cma)\b/.test(low)) {
                 startValuationFlow();
             } else if (/\b(sell|selling|list my|listing plan|commission)\b/.test(low)) {
                 startSellerFlow();
-            } else if (/\b(buy|buying|search|house|home|condo|listing|mls)\b/.test(low)) {
-                addBotMsg("Let's narrow it down so I can pull live MLS&reg; listings for you right here!");
+            } else if (parsed.area) {
+                startAreaInfo(parsed.area);
+            } else if (/\b(note|message|question|ask ken|talk|speak)\b/.test(low)) {
+                startQuickNoteFlow();
+            } else if (/\b(buy|buying|search|house|home|condo|townhouse|townhome|listing|mls)\b/.test(low)) {
+                addBotMsg("Let's narrow it down so I can pull live MLS&reg; listings for you right here! (You can also type something like <em>\"townhouse under 750k in Waterdown\"</em>.)");
                 showHomeChips();
             } else if (/\b(closing|tax|ltt|rebate|mortgage|afford|stress test|fhsa)\b/.test(low)) {
                 addBotMsg("In Ontario (outside Toronto), closing costs typically run <strong>1.5%–2%</strong> above your down payment, with up to a <strong>$4,000</strong> first-time buyer provincial rebate.");
@@ -606,7 +662,7 @@
                 addBotMsg("You can reach me directly anytime:<br><strong>Direct:</strong> <a href='tel:9056301225' style='color:#A4C214;'>905-630-1225</a><br><strong>Email:</strong> <a href='mailto:sales@kenmorgan.ca' style='color:#A4C214;'>sales@kenmorgan.ca</a>");
             } else {
                 // Transparent, honest fallback (never stalls!)
-                addBotMsg("Just to be transparent—I'm a <strong>guided real estate concierge</strong> rather than an open-ended chatbot, so I stick to buying, selling, valuations, and local listings. Pick an option below, or reach me directly at <strong>905-630-1225</strong>!");
+                addBotMsg("Just to be transparent—I'm a <strong>guided real estate concierge</strong> rather than an open-ended chatbot, so I stick to buying, selling, valuations, and local listings. Try typing something like <em>\"townhouse under 750k in Waterdown\"</em> or pick an option below!");
                 showHomeChips();
             }
         }, 560);
