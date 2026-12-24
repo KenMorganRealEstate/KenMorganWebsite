@@ -402,20 +402,14 @@
                 name.toLowerCase() === queryCity.toLowerCase()
         );
         if (liveMatchName && !params.get('listing') && window.location.hash !== '#buyer-alerts') {
-            if (el.citySelect) el.citySelect.value = liveMatchName;
             if (el.searchInput) el.searchInput.value = '';
             const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[liveMatchName];
-            setView('map', true);
-            setTimeout(() => {
-                document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                if (state.mode !== 'canada') {
-                    el.modeCanadaBtn?.click();
-                }
-                setTimeout(() => {
-                    if (state.map) state.map.setView([lat, lng], zoom);
-                    fetchCanadaViewportListings(true);
-                }, 220);
-            }, 140);
+            const matchingPill = document.querySelector(`.mls-area-pill[data-quick-area="${liveMatchName}"]`);
+            if (matchingPill) {
+                matchingPill.classList.add('bg-brand-navy', 'text-white', 'border-brand-lime');
+                matchingPill.classList.remove('bg-white', 'text-brand-navy', 'border-stone-200');
+            }
+            fetchCanadaByCenter(lat, lng, `${liveMatchName}, Ontario`, zoom);
             return;
         }
 
