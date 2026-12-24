@@ -847,19 +847,23 @@
         if (el.mapBanner) el.mapBanner.textContent = `Locating "${query}" across Canada...`;
 
         try {
-            const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ca&limit=1&q=${encodeURIComponent(query)}`;
+            // Silently default to Ontario unless user specified another Canadian province/territory
+            const hasProvince = /(?:^|[\s,])(?:on|ontario|bc|british columbia|ab|alberta|sk|saskatchewan|mb|manitoba|qc|quebec|québec|nb|new brunswick|ns|nova scotia|pe|pei|prince edward island|nl|newfoundland|labrador|yt|yukon|nt|nwt|northwest territories|nu|nunavut)\.?(?:$|[\s,])/i.test(query);
+            const geoQuery = hasProvince ? query : `${query}, Ontario`;
+            const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ca&limit=1&q=${encodeURIComponent(geoQuery)}`;
             const resp = await fetch(geoUrl, { headers: { Accept: 'application/json' } });
             if (!resp.ok) throw new Error(`Geocoder HTTP ${resp.status}`);
             const results = await resp.json();
             if (!Array.isArray(results) || results.length === 0) {
-                if (el.statusBar) el.statusBar.textContent = `Could not locate "${query}" in Canada. Try adding the province (e.g., "Tweed, ON").`;
+                if (el.statusBar) el.statusBar.textContent = `Could not locate "${query}" in Canada. Try adding the province (e.g., "Kamloops, BC" or "Tweed, ON").`;
                 if (el.mapBanner) el.mapBanner.textContent = `No Canadian location found for "${query}". Try "City, ON" or zoom the map manually.`;
                 return;
             }
             const place = results[0];
             const lat = Number(place.lat);
             const lng = Number(place.lon);
-            const label = String(place.display_name || query).split(',').slice(0, 2).join(',').trim();
+            const parts = String(place.display_name || query).split(',').map((s) => s.trim()).filter(Boolean);
+            const label = parts.length >= 2 ? `${parts[0]}, ${parts[parts.length - 2] === 'Canada' ? parts[parts.length - 3] || parts[1] : parts[1]}` : (parts[0] || query);
             if (!Number.isFinite(lat) || !Number.isFinite(lng)) throw new Error('Invalid coordinates');
 
             if (el.searchInput) el.searchInput.value = '';
