@@ -769,6 +769,53 @@
         `;
     }
 
+    async function fetchCanadaByCenter(lat, lng, label, zoom = 12) {
+        state.mode = 'canada';
+        state.canadaListings = [];
+        state.canadaLastBboxKey = '';
+        state.canadaPendingCenter = [lat, lng, zoom];
+        el.canadaJumpBar?.classList.remove('hidden');
+        setView('grid', false);
+
+        const latPad = 0.12;
+        const lngPad = 0.18;
+        const s = (lat - latPad).toFixed(4);
+        const n = (lat + latPad).toFixed(4);
+        const w = (lng - lngPad).toFixed(4);
+        const e = (lng + lngPad).toFixed(4);
+        const params = new URLSearchParams({ south: s, west: w, north: n, east: e, limit: '150' });
+        const priceRange = (el.priceSelect?.value || '').trim();
+        const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
+        if (priceRange) {
+            const [lo, hi] = priceRange.split('-');
+            if (lo) params.set('minPrice', lo);
+            if (hi) params.set('maxPrice', hi);
+        }
+        if (minBeds > 0) params.set('minBeds', String(minBeds));
+
+        if (el.statusBar) el.statusBar.textContent = `Searching live MLS® listings near ${label}...`;
+        if (el.gridContainer) {
+            el.gridContainer.innerHTML = `<div class="col-span-full rounded-xl bg-white border border-stone-200 p-12 text-center text-stone-500 text-sm font-light">Loading live MLS&reg; listings near <strong class="text-brand-navy font-medium">${escapeHtml(label)}</strong>&hellip;</div>`;
+        }
+
+        try {
+            const resp = await fetch(`${CANADA_WORKER_URL}/listings?${params.toString()}`, {
+                headers: { Accept: 'application/json' },
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            state.canadaListings = Array.isArray(data.listings) ? data.listings : [];
+            if (state.map) state.map.setView([lat, lng], zoom);
+            applyCanadaFiltersAndRender(true);
+            if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${label} (via CREA DDF®)`;
+            document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (err) {
+            console.error('[fetchCanadaByCenter]', err);
+            if (el.statusBar) el.statusBar.textContent = `Unable to load live listings near ${label} right now.`;
+            if (el.gridContainer) el.gridContainer.innerHTML = renderNoMatchesState();
+        }
+    }
+
     async function searchAnywhereInCanada(rawQuery) {
         const query = String(rawQuery || '').trim();
         if (!query || query.length < 2) return;
@@ -794,18 +841,11 @@
             const label = String(place.display_name || query).split(',').slice(0, 2).join(',').trim();
             if (!Number.isFinite(lat) || !Number.isFinite(lng)) throw new Error('Invalid coordinates');
 
-            // Clear keyword & stale listings so Toronto/local properties never flash in Grid View
             if (el.searchInput) el.searchInput.value = '';
-            state.canadaListings = [];
-            state.canadaLastBboxKey = '';
-            setMode('canada', [lat, lng, 12]);
-            setTimeout(() => {
-                document.getElementById('mls-map-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${label} (via CREA DDF®)`;
-            }, 220);
+            fetchCanadaByCenter(lat, lng, label, 12);
         } catch (err) {
             console.error('[searchAnywhereInCanada]', err);
-            if (el.statusBar) el.statusBar.textContent = `Unable to search "${query}" right now — try switching to All of Canada (Live) map.`;
+            if (el.statusBar) el.statusBar.textContent = `Unable to search "${query}" right now — try switching to Interactive Map View.`;
         }
     }
 
@@ -2092,13 +2132,8 @@
                 if (Object.prototype.hasOwnProperty.call(EXTENDED_LIVE_CITIES, area)) {
                     const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[area];
                     if (el.searchInput) el.searchInput.value = '';
-                    state.canadaListings = [];
-                    state.canadaLastBboxKey = '';
-                    setMode('canada', [lat, lng, zoom]);
-                    setTimeout(() => {
-                        document.getElementById('mls-map-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${area} (via CREA DDF®)`;
-                    }, 220);
+                    state.activeCityFilter = '';
+                    fetchCanadaByCenter(lat, lng, area, zoom);
                 } else {
                     state.activeCityFilter = area;
                     if (el.searchInput) el.searchInput.value = '';
@@ -2129,6 +2164,13 @@
         floatingToggle?.addEventListener('click', () => {
             const nextView = state.view === 'map' ? 'grid' : 'map';
             setView(nextView);
+            if (nextView === 'map' && state.mode === 'canada' && Array.isArray(state.canadaPendingCenter) && state.map) {
+                const [pLat, pLng, pZoom] = state.canadaPendingCenter;
+                setTimeout(() => {
+                    state.map.invalidateSize();
+                    state.map.setView([pLat, pLng], pZoom || 12);
+                }, 80);
+            }
             syncFloatingPill();
             if (nextView === 'map') {
                 document.getElementById('mls-map-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2137,7 +2179,17 @@
             }
         });
         el.viewGridBtn?.addEventListener('click', () => { setView('grid'); syncFloatingPill(); });
-        el.viewMapBtn?.addEventListener('click', () => { setView('map'); syncFloatingPill(); });
+        el.viewMapBtn?.addEventListener('click', () => {
+            setView('map');
+            if (state.mode === 'canada' && Array.isArray(state.canadaPendingCenter) && state.map) {
+                const [pLat, pLng, pZoom] = state.canadaPendingCenter;
+                setTimeout(() => {
+                    state.map.invalidateSize();
+                    state.map.setView([pLat, pLng], pZoom || 12);
+                }, 80);
+            }
+            syncFloatingPill();
+        });
         el.modeLocalBtn?.addEventListener('click', () => setMode('local'));
         el.modeCanadaBtn?.addEventListener('click', () => setMode('canada'));
         el.canadaRefreshBtn?.addEventListener('click', () => fetchCanadaViewportListings(true));
