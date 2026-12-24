@@ -383,7 +383,11 @@
         if ((params.get('view') || '').trim().toLowerCase() === 'map') {
             setView('map', false);
         }
-        if ((queryKeyword || queryCity) && !params.get('listing')) {
+        if (window.location.hash === '#buyer-alerts' && !params.get('listing')) {
+            setTimeout(() => {
+                document.getElementById('buyer-alerts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 150);
+        } else if ((queryKeyword || queryCity) && !params.get('listing')) {
             setTimeout(() => {
                 document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 120);
@@ -1501,7 +1505,11 @@
                         <span class="rounded-full bg-brand-lime/25 text-brand-navy text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">For Sale</span>
                         ${listing.id ? `<span class="text-xs text-stone-500 font-medium">MLS&reg; #${escapeHtml(listing.id)}</span>` : ''}
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" data-action="goto-area-alerts" data-city="${escapeHtml(listing.city || '')}" class="rounded-lg inline-flex items-center gap-1.5 bg-white border border-stone-300 hover:border-brand-lime hover:bg-brand-lime/15 text-brand-navy px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors cursor-pointer">
+                            <span aria-hidden="true">&#128276;</span>
+                            <span>Alerts${listing.city ? `: ${escapeHtml(listing.city)}` : ''}</span>
+                        </button>
                         <button type="button" data-action="share-listing" class="rounded-lg inline-flex items-center gap-1.5 bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
                             <span id="mls-share-label">Share</span>
@@ -2045,6 +2053,21 @@
                     fadeEl?.classList.toggle('hidden', !expanded);
                     target.innerHTML = expanded ? 'Read More &darr;' : 'Show Less &uarr;';
                 }
+            } else if (action === 'goto-area-alerts') {
+                event.preventDefault();
+                const cityName = (target.getAttribute('data-city') || '').trim();
+                closeDetailView(false);
+                if (cityName) {
+                    const boxes = Array.from(document.querySelectorAll('input[name="markets[]"]'));
+                    const match = boxes.find((b) => b.value.toLowerCase() === cityName.toLowerCase());
+                    if (match) {
+                        boxes.forEach((b) => { b.checked = false; });
+                        match.checked = true;
+                    }
+                }
+                setTimeout(() => {
+                    document.getElementById('buyer-alerts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 140);
             } else if (action === 'share-listing') {
                 const menu = document.getElementById('mls-share-menu');
                 if (menu) menu.classList.toggle('hidden');

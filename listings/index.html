@@ -112,7 +112,7 @@
     <script src="../assets/js/site.js" defer></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
-    <script src="../assets/js/listings.js?v=20261224d" defer></script>
+    <script src="../assets/js/listings.js?v=20261224e" defer></script>
 </head>
 <body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
 
@@ -302,6 +302,10 @@
                         <button id="mls-filter-reset" type="button" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500 hover:text-brand-navy underline cursor-pointer">
                             Reset
                         </button>
+                        <a href="#buyer-alerts" class="rounded-full inline-flex items-center gap-1.5 bg-[#f4f7ec] hover:bg-brand-lime border border-brand-lime/60 text-brand-navy px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] transition-colors whitespace-nowrap">
+                            <span>Set Up Alerts</span>
+                            <span aria-hidden="true">&darr;</span>
+                        </a>
                     </div>
 
                     <div class="inline-flex items-center gap-2" role="group" aria-label="Switch listing display view">
@@ -359,7 +363,7 @@
         </section>
 
         <!-- FEATURED & UPCOMING LISTINGS + PRIVATE ALERT FORM -->
-        <section id="buyer-alerts" class="bg-white py-24 md:py-28">
+        <section id="buyer-alerts" class="bg-white py-24 md:py-28 scroll-mt-24">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal-element">
                     <!-- Left Active Inventory Status -->
