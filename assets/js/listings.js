@@ -327,6 +327,19 @@
         }
     }
 
+    // Ordered to match communities/ and #buyer-alerts cohesively
+    const CORE_CITY_ORDER = [
+        'Burlington', 'Oakville', 'Hamilton', 'Ancaster', 'Waterdown',
+        'Stoney Creek', 'Dundas', 'Grimsby', 'Flamborough', 'Carlisle', 'Milton'
+    ];
+    const EXTENDED_LIVE_CITIES = {
+        'Mississauga': [43.5890, -79.6441, 12],
+        'Toronto': [43.6532, -79.3832, 12],
+        'Niagara-on-the-Lake': [43.2557, -79.0717, 12],
+        'St. Catharines': [43.1594, -79.2469, 12],
+        'Niagara Falls': [43.0896, -79.0849, 12],
+    };
+
     function populateCityDropdown() {
         if (!el.citySelect) return;
         const counts = new Map();
@@ -335,13 +348,23 @@
             const c = String(item.city || '').trim();
             if (c) counts.set(c, (counts.get(c) || 0) + 1);
         });
-        const sortedCities = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b));
-        const options = ['<option value="">All 11 Markets</option>'];
-        sortedCities.forEach((city) => {
+        const orderedCore = [
+            ...CORE_CITY_ORDER.filter((c) => counts.has(c)),
+            ...Array.from(counts.keys()).filter((c) => !CORE_CITY_ORDER.includes(c)).sort((a, b) => a.localeCompare(b)),
+        ];
+        const options = ['<option value="">All 11 Core Markets</option>'];
+        options.push('<optgroup label="Halton &amp; Hamilton (Instant Local Feed)" class="text-slate-900 bg-white">');
+        orderedCore.forEach((city) => {
             const cnt = counts.get(city) || 0;
             const label = state.allListings.length > 0 ? `${city} (${cnt})` : city;
             options.push(`<option value="${escapeHtml(city)}" class="text-slate-900 bg-white">${escapeHtml(label)}</option>`);
         });
+        options.push('</optgroup>');
+        options.push('<optgroup label="Extended Communities (Live Map Search)" class="text-slate-900 bg-white">');
+        Object.keys(EXTENDED_LIVE_CITIES).forEach((city) => {
+            options.push(`<option value="${escapeHtml(city)}" class="text-slate-900 bg-white">${escapeHtml(city)} (Live)</option>`);
+        });
+        options.push('</optgroup>');
         el.citySelect.innerHTML = options.join('');
     }
 
@@ -1887,6 +1910,22 @@
         el.applyBtn?.addEventListener('click', () => applyFilters(true));
 
         el.citySelect?.addEventListener('change', () => {
+            const chosen = (el.citySelect.value || '').trim();
+            if (chosen && Object.prototype.hasOwnProperty.call(EXTENDED_LIVE_CITIES, chosen)) {
+                // Seamlessly switch to live Canada proxy & zoom straight to the chosen extended community
+                const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[chosen];
+                setView('map', true);
+                setTimeout(() => {
+                    if (state.mode !== 'canada') {
+                        el.modeCanadaBtn?.click();
+                    }
+                    setTimeout(() => {
+                        if (state.map) state.map.setView([lat, lng], zoom);
+                        fetchCanadaViewportListings(true);
+                    }, 180);
+                }, 80);
+                return;
+            }
             if (state.mode === 'canada') {
                 // Switch seamlessly back to Halton & Hamilton and show the chosen city on the map
                 state.mode = 'local';
