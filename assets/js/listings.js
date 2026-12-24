@@ -405,13 +405,17 @@
             if (el.citySelect) el.citySelect.value = liveMatchName;
             if (el.searchInput) el.searchInput.value = '';
             const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[liveMatchName];
-            state.canadaListings = [];
-            state.canadaLastBboxKey = '';
-            setMode('canada', [lat, lng, zoom], 'grid');
+            setView('map', true);
             setTimeout(() => {
                 document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${liveMatchName} (via CREA DDF®)`;
-            }, 180);
+                if (state.mode !== 'canada') {
+                    el.modeCanadaBtn?.click();
+                }
+                setTimeout(() => {
+                    if (state.map) state.map.setView([lat, lng], zoom);
+                    fetchCanadaViewportListings(true);
+                }, 220);
+            }, 140);
             return;
         }
 
@@ -541,7 +545,7 @@
         applyFilters(true);
     }
 
-    function setMode(nextMode, initialView = null, preferView = 'map') {
+    function setMode(nextMode, initialView = null) {
         const target = nextMode === 'canada' ? 'canada' : 'local';
         const modeChanged = state.mode !== target;
         if (!modeChanged && !initialView) return;
@@ -561,16 +565,16 @@
 
         if (target === 'canada') {
             el.canadaJumpBar?.classList.remove('hidden');
+            setView('map', false);
             ensureMapInitialized();
             if (state.map) {
                 const [vLat, vLng, vZoom] = Array.isArray(initialView) ? initialView : [43.6532, -79.3832, 10];
                 state.map.setView([vLat, vLng], vZoom);
                 setTimeout(() => {
-                    if (state.view === 'map') state.map.invalidateSize();
+                    state.map.invalidateSize();
                     fetchCanadaViewportListings(true);
                 }, 120);
             }
-            setView(preferView === 'grid' ? 'grid' : 'map', false);
             if (el.statusBar) el.statusBar.textContent = 'Live Mode: All of Canada (via CREA DDF® Cloudflare Worker)';
         } else {
             el.canadaJumpBar?.classList.add('hidden');
@@ -780,11 +784,11 @@
             if (el.searchInput) el.searchInput.value = '';
             state.canadaListings = [];
             state.canadaLastBboxKey = '';
-            setMode('canada', [lat, lng, 12], 'grid');
+            setMode('canada', [lat, lng, 12]);
             setTimeout(() => {
-                document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById('mls-map-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${label} (via CREA DDF®)`;
-            }, 200);
+            }, 220);
         } catch (err) {
             console.error('[searchAnywhereInCanada]', err);
             if (el.statusBar) el.statusBar.textContent = `Unable to search "${query}" right now — try switching to All of Canada (Live) map.`;
@@ -2000,12 +2004,18 @@
         el.citySelect?.addEventListener('change', () => {
             const chosen = (el.citySelect.value || '').trim();
             if (chosen && Object.prototype.hasOwnProperty.call(EXTENDED_LIVE_CITIES, chosen)) {
-                // Seamlessly switch to live Canada proxy, default to Grid View photos & position map silently
+                // Seamlessly switch to live Canada proxy & zoom straight to the chosen extended community
                 const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[chosen];
-                state.canadaListings = [];
-                state.canadaLastBboxKey = '';
-                setMode('canada', [lat, lng, zoom], 'grid');
-                if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${chosen} (via CREA DDF®)`;
+                setView('map', true);
+                setTimeout(() => {
+                    if (state.mode !== 'canada') {
+                        el.modeCanadaBtn?.click();
+                    }
+                    setTimeout(() => {
+                        if (state.map) state.map.setView([lat, lng], zoom);
+                        fetchCanadaViewportListings(true);
+                    }, 180);
+                }, 80);
                 return;
             }
             if (state.mode === 'canada') {
