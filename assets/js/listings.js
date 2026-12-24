@@ -2127,9 +2127,14 @@
         };
         window.addEventListener('scroll', syncFloatingPill, { passive: true });
         floatingToggle?.addEventListener('click', () => {
-            setView(state.view === 'map' ? 'grid' : 'map');
+            const nextView = state.view === 'map' ? 'grid' : 'map';
+            setView(nextView);
             syncFloatingPill();
-            document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (nextView === 'map') {
+                document.getElementById('mls-map-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                document.getElementById('mls-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
         el.viewGridBtn?.addEventListener('click', () => { setView('grid'); syncFloatingPill(); });
         el.viewMapBtn?.addEventListener('click', () => { setView('map'); syncFloatingPill(); });
