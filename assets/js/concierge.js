@@ -405,10 +405,11 @@
 
         botReplyWithDots(() => {
             if (!matches.length) {
-                addBotMsg(`I didn't find exact matches right now in <strong>${esc(answers.area)}</strong> under those filters. Want to browse all ${esc(answers.area)} listings or get instant alerts?`);
+                addBotMsg(`I didn't find exact matches right now in <strong>${esc(answers.area)}</strong> under those filters. Want to browse all ${esc(answers.area)} listings, get instant alerts, or try another search?`);
                 addChips([
                     { label: `Browse ${answers.area}`, onClick: () => { window.location.href = `${ROOT_PREFIX}listings/?city=${encodeURIComponent(answers.area)}#mls-search`; } },
                     { label: `Get ${answers.area} Alerts`, onClick: () => { window.location.href = `${ROOT_PREFIX}listings/?area=${encodeURIComponent(answers.area)}#buyer-alerts`; } },
+                    { label: 'Start over', onClick: () => { addUserMsg('Start over'); botReplyWithDots(() => { addBotMsg("No problem—what would you like to explore next?"); showHomeChips(); }, 420); } },
                 ]);
                 return;
             }
@@ -445,6 +446,7 @@
                 { label: 'Show 3+ bedrooms', onClick: () => { answers.minBeds = 3; addUserMsg('Show 3+ bedroom options'); showMatches(answers); } },
                 { label: `All ${answers.area} Listings`, onClick: () => { window.location.href = `${ROOT_PREFIX}listings/?city=${encodeURIComponent(answers.area)}#mls-search`; } },
                 { label: `Get ${answers.area} Alerts`, onClick: () => { window.location.href = `${ROOT_PREFIX}listings/?area=${encodeURIComponent(answers.area)}#buyer-alerts`; } },
+                { label: 'Start over', onClick: () => { addUserMsg('Start over'); botReplyWithDots(() => { addBotMsg("Sure thing—what would you like to explore next?"); showHomeChips(); }, 420); } },
             ]);
         }, 620);
     }
