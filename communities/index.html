@@ -661,7 +661,7 @@
                 const modalCtaListings = document.querySelector('#modal-cta-listings span');
                 const modalCtaListingsLink = document.getElementById('modal-cta-listings');
                 if (modalCtaListings) modalCtaListings.textContent = `Search ${c.name} Listings`;
-                if (modalCtaListingsLink) modalCtaListingsLink.href = '../listings/?keyword=' + encodeURIComponent(c.name) + '#mls-search';
+                if (modalCtaListingsLink) modalCtaListingsLink.href = '../listings/?city=' + encodeURIComponent(c.name) + '#mls-search';
                 if (modalCtaAsk) modalCtaAsk.textContent = `Ask Me About ${c.name}`;
                 const modalCtaAskLink = document.getElementById('modal-cta-ask');
                 if (modalCtaAskLink) modalCtaAskLink.href = '../contact/?community=' + encodeURIComponent(c.name);

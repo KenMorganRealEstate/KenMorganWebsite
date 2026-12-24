@@ -422,6 +422,15 @@
         if (queryKeyword && el.searchInput) {
             el.searchInput.value = queryKeyword;
         }
+        if (queryCity) {
+            state.activeCityFilter = queryCity;
+            if (el.searchInput) el.searchInput.value = '';
+            const matchingPill = document.querySelector(`.mls-area-pill[data-quick-area="${queryCity}"]`);
+            if (matchingPill) {
+                matchingPill.classList.add('bg-brand-navy', 'text-white', 'border-brand-lime');
+                matchingPill.classList.remove('bg-white', 'text-brand-navy', 'border-stone-200');
+            }
+        }
         if (queryCity && el.citySelect) {
             const target = Array.from(el.citySelect.options).find(
                 (opt) => opt.value.toLowerCase() === queryCity.toLowerCase()
@@ -466,7 +475,7 @@
         }
 
         const keyword = (el.searchInput?.value || '').trim().toLowerCase();
-        const city = (el.citySelect?.value || '').trim().toLowerCase();
+        const city = ((state.activeCityFilter || '') || (el.citySelect?.value || '')).trim().toLowerCase();
         const priceRange = (el.priceSelect?.value || '').trim();
         const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
         const propType = (el.typeSelect?.value || '').trim().toLowerCase();
@@ -536,6 +545,7 @@
     }
 
     function resetFilters() {
+        state.activeCityFilter = '';
         if (el.searchInput) el.searchInput.value = '';
         if (el.citySelect) el.citySelect.value = '';
         if (el.priceSelect) el.priceSelect.value = '';
@@ -1983,6 +1993,13 @@
     function bindEvents() {
         let searchTimer = null;
         el.searchInput?.addEventListener('input', () => {
+            if ((el.searchInput.value || '').trim()) {
+                state.activeCityFilter = '';
+                document.querySelectorAll('.mls-area-pill').forEach((p) => {
+                    p.classList.remove('bg-brand-navy', 'text-white', 'border-brand-lime');
+                    p.classList.add('bg-white', 'text-brand-navy', 'border-stone-200');
+                });
+            }
             clearTimeout(searchTimer);
             searchTimer = setTimeout(() => applyFilters(true), 160);
         });
@@ -2083,7 +2100,8 @@
                         if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${area} (via CREA DDF®)`;
                     }, 220);
                 } else {
-                    if (el.searchInput) el.searchInput.value = area;
+                    state.activeCityFilter = area;
+                    if (el.searchInput) el.searchInput.value = '';
                     if (state.mode === 'canada') setMode('local');
                     applyFilters(true);
                     document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
