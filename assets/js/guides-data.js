@@ -319,12 +319,12 @@ window.KM_GUIDES = [
             "You always have a choice: full Client representation (fiduciary duties and confidential strategy) or Self-Represented Assistance (very limited help—no advice or negotiation).",
             "Sellers now have the option to authorize open sharing of competing offer details, though blind bidding remains allowed."
         ],
-        ctaText: "Book a No-Pressure Buyer Call",
-        ctaHref: "../contact/",
+        ctaText: "Read Official RECO Guide ↗",
+        ctaHref: "https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/",
         sections: [
             {
-                heading: "1. The RECO Information Guide",
-                body: "Early in our conversation, I'll share the official Real Estate Council of Ontario (RECO) Information Guide. It isn't a contract—it's a clear summary explaining your rights, how representation works, what duties an agent owes you, and how to handle complaints if anything ever goes wrong."
+                heading: "1. The RECO Information Guide (Mandatory First Step)",
+                body: "Before real estate services can begin in Ontario, the law requires reviewing and signing acknowledgement of the official Real Estate Council of Ontario (RECO) Information Guide. It isn't a binding contract—it's a clear summary explaining your rights, representation choices, duties owed to you, and how consumer protection works. You can preview it anytime at https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/."
             },
             {
                 heading: "2. Client vs. Self-Represented Party (SRP)",
