@@ -542,6 +542,10 @@
         if (el.bedsSelect) el.bedsSelect.value = '';
         if (el.typeSelect) el.typeSelect.value = '';
         if (el.sortSelect) el.sortSelect.value = 'newest';
+        if (state.mode === 'canada') {
+            setMode('local');
+            return;
+        }
         applyFilters(true);
     }
 
