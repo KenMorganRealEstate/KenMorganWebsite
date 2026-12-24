@@ -237,8 +237,25 @@
 
             <!-- Modal Body Content -->
             <div class="px-6 sm:px-10 py-8 space-y-7 max-h-[65vh] overflow-y-auto">
-                <!-- Quick Highlight Pills -->
-                <div id="modal-highlights" class="flex flex-wrap gap-2"></div>
+                <!-- Top Action CTAs (Immediately Visible Without Scrolling) -->
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 pb-5 border-b border-white/10">
+                    <a id="modal-cta-listings" href="../listings/#mls-search" class="inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] transition-colors">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Browse Area Listings</span>
+                    </a>
+                    <a id="modal-cta-alerts" href="../listings/#buyer-alerts" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                        <i data-lucide="bell" class="w-4 h-4 text-brand-lime"></i>
+                        <span>Get Area Listing Alerts</span>
+                    </a>
+                    <a id="modal-cta-ask" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                        <span>Ask Me About This Area</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="tel:9056301225" class="inline-flex items-center justify-center gap-2 bg-transparent hover:border-brand-lime text-stone-300 hover:text-white border border-white/20 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:ml-auto">
+                        <i data-lucide="phone" class="w-4 h-4 text-brand-lime"></i>
+                        <span>905-630-1225</span>
+                    </a>
+                </div>
 
                 <!-- Overview -->
                 <p id="modal-overview" class="text-stone-200 font-light text-base leading-relaxed"></p>
@@ -271,24 +288,9 @@
                     </div>
                 </div>
 
-                <!-- Bottom Action CTAs -->
-                <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-4 border-t border-white/10">
-                    <a id="modal-cta-listings" href="../listings/#mls-search" class="inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] transition-colors">
-                        <i data-lucide="search" class="w-4 h-4"></i>
-                        <span>Browse Area Listings</span>
-                    </a>
-                    <a id="modal-cta-alerts" href="../listings/#buyer-alerts" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
-                        <i data-lucide="bell" class="w-4 h-4 text-brand-lime"></i>
-                        <span>Get Area Listing Alerts</span>
-                    </a>
-                    <a id="modal-cta-ask" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
-                        <span>Ask Me About This Area</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
-                    <a href="tel:9056301225" class="inline-flex items-center justify-center gap-2 bg-transparent hover:border-brand-lime text-stone-300 hover:text-white border border-white/20 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:ml-auto">
-                        <i data-lucide="phone" class="w-4 h-4 text-brand-lime"></i>
-                        <span>905-630-1225</span>
-                    </a>
+                <!-- Quick Highlight Pills (Bottom) -->
+                <div class="pt-4 border-t border-white/10">
+                    <div id="modal-highlights" class="flex flex-wrap gap-2"></div>
                 </div>
             </div>
         </div>
