@@ -61,6 +61,47 @@
         return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(num);
     }
 
+    // CREA DDF groups detached, townhouses, and condos together as "Single Family",
+    // so infer the true residential style from remarks & address clues.
+    const NON_RESIDENTIAL_TYPES = ['vacant land', 'business', 'industrial', 'office', 'retail', 'agriculture', 'institutional'];
+
+    function isResidentialListing(item) {
+        const pt = String(item.property_type || '').toLowerCase();
+        if (!pt) return true;
+        return !NON_RESIDENTIAL_TYPES.some((bad) => pt.includes(bad));
+    }
+
+    function classifyListingType(item) {
+        const pt = String(item.property_type || '').toLowerCase();
+        const rm = String(item.remarks || '').toLowerCase();
+        const addr = String(item.address || '').toLowerCase();
+
+        if (!isResidentialListing(item)) return 'NonResidential';
+        if (pt.includes('multi')) return 'Multi-family';
+        if (pt.includes('condo')) return 'Condo';
+        if (pt.includes('town') || pt.includes('row')) return 'Town';
+
+        if (/\b(townhomes?|townhouses?|town\s*homes?|row\s*\/?\s*townhouse|freehold\s+town|condo\s+town|stacked\s+town|end[- ]unit\s+town)\b/.test(rm)) {
+            return 'Town';
+        }
+        if (/\b(condos?|condominiums?|apartments?|penthouses?|high[- ]?rise|condo\s+suite|loft)\b/.test(rm)) {
+            return 'Condo';
+        }
+        if (/unit\s*#?\s*\d+/.test(addr) && /\b(maintenance\s+fee|condo\s+fee|monthly\s+fee|underground|elevator|locker|amenities|balcony|building)\b/.test(rm)) {
+            return 'Condo';
+        }
+        if (pt.includes('single') || pt.includes('detached')) return 'Single Family';
+        return 'Other';
+    }
+
+    function displayListingType(item) {
+        const c = classifyListingType(item);
+        if (c === 'Town') return 'Townhouse';
+        if (c === 'Condo') return 'Condo';
+        if (c === 'Single Family') return 'Detached';
+        return item.property_type || 'Residential';
+    }
+
     // -------------------------------------------------------------------------
     // Styles (Scoped to #km-concierge-root)
     // -------------------------------------------------------------------------
@@ -387,34 +428,61 @@
 
     async function showMatches(answers) {
         const list = await loadListingsOnce();
-        const matches = list
+        const allMatches = list
             .filter((item) => {
                 if (answers.area && String(item.city || '').toLowerCase() !== answers.area.toLowerCase()) return false;
+                if (!isResidentialListing(item)) return false;
                 const p = Number(item.price) || 0;
+                const hasMin = Number(answers.priceMin) > 0;
+                const hasMax = Number.isFinite(answers.priceMax) && answers.priceMax < Infinity;
+                if ((hasMin || hasMax) && p <= 0) return false;
                 if (p < (answers.priceMin || 0) || p > (answers.priceMax || Infinity)) return false;
                 if (answers.type && answers.type !== 'Any') {
-                    const t = String(item.property_type || '').toLowerCase();
-                    if (answers.type === 'Condo' && !t.includes('condo')) return false;
-                    if (answers.type === 'Town' && !t.includes('town') && !t.includes('row')) return false;
-                    if (answers.type === 'Single Family' && !t.includes('single') && !t.includes('detached')) return false;
+                    const inferred = classifyListingType(item);
+                    if (answers.type === 'Condo' && inferred !== 'Condo') return false;
+                    if (answers.type === 'Town' && inferred !== 'Town') return false;
+                    if (answers.type === 'Single Family' && inferred !== 'Single Family') return false;
                 }
                 if (answers.minBeds > 0 && !(Number(item.beds) >= answers.minBeds)) return false;
                 return true;
             })
-            .slice(0, 6);
+            .sort((a, b) => {
+                const da = String(a.modified || a.listed_date || '');
+                const db = String(b.modified || b.listed_date || '');
+                if (da && db && da !== db) return db.localeCompare(da);
+                return (Number(a.price) || 0) - (Number(b.price) || 0);
+            });
+
+        const totalCount = allMatches.length;
+        const matches = allMatches.slice(0, 6);
 
         botReplyWithDots(() => {
             if (!matches.length) {
                 addBotMsg(`I didn't find exact matches right now in <strong>${esc(answers.area)}</strong> under those filters. Want to browse all ${esc(answers.area)} listings, get instant alerts, or try another search?`);
-                addChips([
+                const chips = [];
+                if (answers.type && answers.type !== 'Any') {
+                    chips.push({
+                        label: `All types (${answers.priceLabel})`,
+                        onClick: () => {
+                            const relaxed = { ...answers, type: 'Any' };
+                            addUserMsg(`Show all types in ${answers.area} · ${answers.priceLabel}`);
+                            showMatches(relaxed);
+                        }
+                    });
+                }
+                chips.push(
                     { label: `Browse ${answers.area}`, onClick: () => { window.location.href = `${ROOT_PREFIX}listings/?city=${encodeURIComponent(answers.area)}#mls-search`; } },
                     { label: `Get ${answers.area} Alerts`, onClick: () => { window.location.href = `${ROOT_PREFIX}listings/?area=${encodeURIComponent(answers.area)}#buyer-alerts`; } },
-                    { label: 'Start over', onClick: () => { addUserMsg('Start over'); botReplyWithDots(() => { addBotMsg("No problem—what would you like to explore next?"); showHomeChips(); }, 420); } },
-                ]);
+                    { label: 'Start over', onClick: () => { addUserMsg('Start over'); botReplyWithDots(() => { addBotMsg("No problem—what would you like to explore next?"); showHomeChips(); }, 420); } }
+                );
+                addChips(chips);
                 return;
             }
 
-            addBotMsg(`I found <strong>${matches.length}${matches.length === 6 ? '+' : ''}</strong> live listing${matches.length > 1 ? 's' : ''} in <strong>${esc(answers.area)}</strong> (${esc(answers.priceLabel)}):`);
+            const typeNote = answers.type && answers.type !== 'Any'
+                ? ` (${esc(answers.type === 'Single Family' ? 'Detached' : answers.type === 'Town' ? 'Townhouse' : answers.type)})`
+                : '';
+            addBotMsg(`I found <strong>${totalCount}</strong> live listing${totalCount > 1 ? 's' : ''} in <strong>${esc(answers.area)}</strong>${typeNote} &middot; ${esc(answers.priceLabel)}${totalCount > 6 ? ' — showing the 6 newest:' : ':'}`);
             const carousel = document.createElement('div');
             carousel.className = 'km-cg-carousel';
             matches.forEach((m) => {
@@ -422,6 +490,7 @@
                 card.className = 'km-cg-lcard';
                 const imgSrc = m.photo || `${ROOT_PREFIX}assets/images/shared/showcase-living-staged.jpg`;
                 const fullUrl = `${ROOT_PREFIX}listings/?listing=${encodeURIComponent(m.id || m.key || '')}`;
+                const typeLbl = displayListingType(m);
                 card.innerHTML = `
                     <a href="${esc(fullUrl)}" style="display:block;text-decoration:none;">
                         <img src="${esc(imgSrc)}" alt="${esc(m.address || '')}" loading="lazy" />
@@ -429,7 +498,7 @@
                     <div style="padding:10px;display:flex;flex-direction:column;flex:1;">
                         <div style="font-family:'Playfair Display',Georgia,serif;font-size:17px;color:#002A5C;font-weight:600;">${esc(fmtPrice(m.price))}</div>
                         <a href="${esc(fullUrl)}" style="font-size:11px;font-weight:600;color:#1e293b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;">${esc(m.address || '')}</a>
-                        <div style="font-size:10px;color:#64748b;margin-top:2px;">${m.beds != null ? `${m.beds} Bd` : ''}${m.baths != null ? ` · ${m.baths} Ba` : ''} · ${esc(m.city || '')}</div>
+                        <div style="font-size:10px;color:#64748b;margin-top:2px;">${m.beds != null ? `${m.beds} Bd` : ''}${m.baths != null ? ` · ${m.baths} Ba` : ''} · ${esc(typeLbl)}</div>
                         <div style="display:flex;gap:6px;margin-top:8px;">
                             <a href="${esc(fullUrl)}" style="flex:1;text-align:center;background:#002A5C;color:#fff;border-radius:7px;padding:7px 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;text-decoration:none;">Full Listing &rarr;</a>
                             <button type="button" data-ask-listing="1" style="background:#f4f7ec;color:#002A5C;border:1px solid #A4C214;border-radius:7px;padding:7px 8px;font-size:10px;font-weight:700;cursor:pointer;">Ask</button>
@@ -466,7 +535,7 @@
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
                 <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:8px 10px;border-radius:9px;"><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">Bedrooms</div><div style="font-size:14px;font-weight:700;">${m.beds != null ? esc(m.beds) : '—'}</div></div>
                 <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:8px 10px;border-radius:9px;"><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">Bathrooms</div><div style="font-size:14px;font-weight:700;">${m.baths != null ? esc(m.baths) : '—'}</div></div>
-                <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:8px 10px;border-radius:9px;"><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">Type</div><div style="font-size:12px;font-weight:600;">${esc(m.property_type || 'Residential')}</div></div>
+                <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:8px 10px;border-radius:9px;"><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">Type</div><div style="font-size:12px;font-weight:600;">${esc(displayListingType(m))}</div></div>
                 <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:8px 10px;border-radius:9px;"><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">Brokerage</div><div style="font-size:10px;font-weight:500;">${esc(m.office || 'MLS®')}</div></div>
             </div>
             <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:14px;">${esc((m.remarks || '').slice(0, 220))}${m.remarks && m.remarks.length > 220 ? '…' : ''}</p>
@@ -593,16 +662,35 @@
         const matchedExt = !matchedLocal ? extendedCities.find((c) => low.includes(c.toLowerCase())) : null;
 
         let type = 'Any';
-        if (/\b(townhouse|townhome|town|row)\b/.test(low)) type = 'Town';
-        else if (/\b(condo|apartment|loft)\b/.test(low)) type = 'Condo';
-        else if (/\b(detached|single family|bungalow|house)\b/.test(low)) type = 'Single Family';
+        if (/\b(townhouses?|townhomes?|town\s*homes?|town|row)\b/.test(low)) type = 'Town';
+        else if (/\b(condos?|condominiums?|apartments?|lofts?)\b/.test(low)) type = 'Condo';
+        else if (/\b(detached|single\s*family|bungalows?|houses?)\b/.test(low)) type = 'Single Family';
 
+        let priceMin = 0;
         let priceMax = Infinity;
         let priceLabel = 'Any Price';
+        const parseAmount = (numStr, unit) => {
+            const clean = Number(String(numStr).replace(/,/g, ''));
+            if (!Number.isFinite(clean)) return null;
+            if (unit === 'm') return Math.round(clean * 1000000);
+            if (unit === 'k') return Math.round(clean * 1000);
+            return Math.round(clean);
+        };
+        const mRange = low.match(/\$?\s*(\d+(?:\.\d+)?)\s*(k|m|mil|million)?\s*(?:to|–|-)\s*\$?\s*(\d+(?:\.\d+)?)\s*(k|m|mil|million)\b/);
         const mMil = low.match(/(?:under|below|max|up to|<)?\s*\$?\s*(\d+(?:\.\d+)?)\s*(?:m|mil|million)\b/);
         const mK = low.match(/(?:under|below|max|up to|<)?\s*\$?\s*(\d{3,4})\s*k\b/);
-        const mRaw = low.match(/(?:under|below|max|up to|<)\s*\$?\s*(\d{1,3}(?:,\d{3})+|\d{6,7})\b/);
-        if (mMil) {
+        const mRaw = low.match(/(?:under|below|max|up to|<)?\s*\$?\s*(\d{1,3}(?:,\d{3})+|\d{6,7})\b/);
+        if (mRange) {
+            const u2 = mRange[4].startsWith('m') ? 'm' : 'k';
+            const u1 = mRange[2] ? (mRange[2].startsWith('m') ? 'm' : 'k') : u2;
+            const lo = parseAmount(mRange[1], u1);
+            const hi = parseAmount(mRange[3], u2);
+            if (lo != null && hi != null && hi > lo) {
+                priceMin = lo;
+                priceMax = hi;
+                priceLabel = `${fmtPrice(lo)} – ${fmtPrice(hi)}`;
+            }
+        } else if (mMil) {
             priceMax = Math.round(Number(mMil[1]) * 1000000);
             priceLabel = `Under $${mMil[1]}M`;
         } else if (mK) {
@@ -616,7 +704,7 @@
         const mBed = low.match(/\b(\d)\s*\+?\s*(?:bed|beds|bedroom|bedrooms|br|bd)\b/);
         const minBeds = mBed ? Number(mBed[1]) : 0;
 
-        return { area: matchedLocal || '', extendedArea: matchedExt || '', type, priceMin: 0, priceMax, priceLabel, minBeds };
+        return { area: matchedLocal || '', extendedArea: matchedExt || '', type, priceMin, priceMax, priceLabel, minBeds };
     }
 
     function handleFreeText(raw) {
