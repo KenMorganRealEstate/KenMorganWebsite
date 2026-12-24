@@ -2193,10 +2193,18 @@
                 closeDetailView(false);
                 if (cityName) {
                     const boxes = Array.from(document.querySelectorAll('input[name="markets[]"]'));
+                    const otherInput = document.getElementById('alert-other-city');
                     const match = boxes.find((b) => b.value.toLowerCase() === cityName.toLowerCase());
+                    boxes.forEach((b) => { b.checked = false; });
                     if (match) {
-                        boxes.forEach((b) => { b.checked = false; });
                         match.checked = true;
+                        if (otherInput) {
+                            otherInput.value = '';
+                            otherInput.classList.remove('border-brand-lime', 'ring-1', 'ring-brand-lime');
+                        }
+                    } else if (otherInput) {
+                        otherInput.value = cityName;
+                        otherInput.classList.add('border-brand-lime', 'ring-1', 'ring-brand-lime');
                     }
                 }
                 setTimeout(() => {
