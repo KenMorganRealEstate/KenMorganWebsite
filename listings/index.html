@@ -112,7 +112,7 @@
     <script src="../assets/js/site.js" defer></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
-    <script src="../assets/js/listings.js?v=20261224l" defer></script>
+    <script src="../assets/js/listings.js?v=20261224m" defer></script>
 </head>
 <body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
 
@@ -268,6 +268,27 @@
                             </button>
                         </div>
                     </div>
+                </div>
+
+                <!-- 16-Area Quick-Jump Pills -->
+                <div id="mls-quick-areas" class="flex flex-wrap items-center gap-1.5 mb-5" role="group" aria-label="Quick jump to community">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-stone-400 mr-1.5">Quick Jump:</span>
+                    <button type="button" data-quick-area="Burlington" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Burlington</button>
+                    <button type="button" data-quick-area="Oakville" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Oakville</button>
+                    <button type="button" data-quick-area="Hamilton" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Hamilton</button>
+                    <button type="button" data-quick-area="Ancaster" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Ancaster</button>
+                    <button type="button" data-quick-area="Waterdown" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Waterdown</button>
+                    <button type="button" data-quick-area="Stoney Creek" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Stoney Creek</button>
+                    <button type="button" data-quick-area="Dundas" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Dundas</button>
+                    <button type="button" data-quick-area="Grimsby" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Grimsby</button>
+                    <button type="button" data-quick-area="Flamborough" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Flamborough</button>
+                    <button type="button" data-quick-area="Carlisle" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Carlisle</button>
+                    <button type="button" data-quick-area="Milton" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Milton</button>
+                    <button type="button" data-quick-area="Mississauga" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Mississauga</button>
+                    <button type="button" data-quick-area="Toronto" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Toronto</button>
+                    <button type="button" data-quick-area="Niagara-on-the-Lake" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Niagara-on-the-Lake</button>
+                    <button type="button" data-quick-area="St. Catharines" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">St. Catharines</button>
+                    <button type="button" data-quick-area="Niagara Falls" class="mls-area-pill rounded-full px-3 py-1 text-[11px] font-medium bg-white border border-stone-200 text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Niagara Falls</button>
                 </div>
 
                 <!-- Results, Sort & View Switcher Strip -->
@@ -788,6 +809,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- FLOATING SHOW MAP / SHOW GRID PILL (Appears while scrolling inside listings grid) -->
+    <button id="mls-floating-view-toggle" type="button" aria-label="Switch between Grid View and Interactive Map View" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-40 rounded-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy border border-brand-lime/70 shadow-2xl px-6 py-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] opacity-0 pointer-events-none transition-all duration-300 cursor-pointer">
+        <span id="mls-floating-view-icon" aria-hidden="true">&#128506;</span>
+        <span id="mls-floating-view-label">Show Map</span>
+    </button>
 
     <!-- SCROLL TO TOP BUTTON -->
     <button id="scrollToTopBtn" type="button" aria-label="Scroll back to top" class="fixed bottom-24 md:bottom-10 right-6 md:right-10 bg-white/90 backdrop-blur-md border border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy p-4 rounded-none shadow-2xl z-40 opacity-0 pointer-events-none transition-all duration-500 hover:-translate-y-1 focus:outline-none">

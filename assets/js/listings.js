@@ -2053,8 +2053,68 @@
         });
 
         el.resetBtn?.addEventListener('click', resetFilters);
-        el.viewGridBtn?.addEventListener('click', () => setView('grid'));
-        el.viewMapBtn?.addEventListener('click', () => setView('map'));
+
+        // 16-Area Quick-Jump Pills
+        const areaPills = Array.from(document.querySelectorAll('.mls-area-pill'));
+        const setActiveAreaPill = (areaName) => {
+            areaPills.forEach((p) => {
+                const isActive = areaName && (p.getAttribute('data-quick-area') || '').toLowerCase() === areaName.toLowerCase();
+                p.classList.toggle('bg-brand-navy', isActive);
+                p.classList.toggle('text-white', isActive);
+                p.classList.toggle('border-brand-lime', isActive);
+                p.classList.toggle('bg-white', !isActive);
+                p.classList.toggle('text-brand-navy', !isActive);
+                p.classList.toggle('border-stone-200', !isActive);
+            });
+        };
+        areaPills.forEach((pill) => {
+            pill.addEventListener('click', () => {
+                const area = (pill.getAttribute('data-quick-area') || '').trim();
+                if (!area) return;
+                setActiveAreaPill(area);
+                if (Object.prototype.hasOwnProperty.call(EXTENDED_LIVE_CITIES, area)) {
+                    const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[area];
+                    if (el.searchInput) el.searchInput.value = '';
+                    state.canadaListings = [];
+                    state.canadaLastBboxKey = '';
+                    setMode('canada', [lat, lng, zoom]);
+                    setTimeout(() => {
+                        document.getElementById('mls-map-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${area} (via CREA DDF®)`;
+                    }, 220);
+                } else {
+                    if (el.searchInput) el.searchInput.value = area;
+                    if (state.mode === 'canada') setMode('local');
+                    applyFilters(true);
+                    document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        el.resetBtn?.addEventListener('click', () => setActiveAreaPill(''));
+
+        // Floating Show Map / Show Grid Pill (Airbnb-style while scrolling inside #mls-search)
+        const floatingToggle = document.getElementById('mls-floating-view-toggle');
+        const floatingLabel = document.getElementById('mls-floating-view-label');
+        const floatingIcon = document.getElementById('mls-floating-view-icon');
+        const searchSection = document.getElementById('mls-search');
+        const syncFloatingPill = () => {
+            if (!floatingToggle || !searchSection) return;
+            const inDetail = Boolean(state.activeListing);
+            const rect = searchSection.getBoundingClientRect();
+            const show = !inDetail && rect.top < -240 && rect.bottom > 220;
+            floatingToggle.classList.toggle('opacity-0', !show);
+            floatingToggle.classList.toggle('pointer-events-none', !show);
+            if (floatingLabel) floatingLabel.textContent = state.view === 'map' ? 'Show Grid' : 'Show Map';
+            if (floatingIcon) floatingIcon.innerHTML = state.view === 'map' ? '&#8862;' : '&#128506;';
+        };
+        window.addEventListener('scroll', syncFloatingPill, { passive: true });
+        floatingToggle?.addEventListener('click', () => {
+            setView(state.view === 'map' ? 'grid' : 'map');
+            syncFloatingPill();
+            document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        el.viewGridBtn?.addEventListener('click', () => { setView('grid'); syncFloatingPill(); });
+        el.viewMapBtn?.addEventListener('click', () => { setView('map'); syncFloatingPill(); });
         el.modeLocalBtn?.addEventListener('click', () => setMode('local'));
         el.modeCanadaBtn?.addEventListener('click', () => setMode('canada'));
         el.canadaRefreshBtn?.addEventListener('click', () => fetchCanadaViewportListings(true));
