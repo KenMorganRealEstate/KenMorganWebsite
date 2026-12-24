@@ -984,7 +984,7 @@
         const popupHtml = `
             <div style="min-width:210px;font-family:Inter,system-ui,sans-serif;">
                 ${popupThumb}
-                <div style="font-family:'Playfair Display',Georgia,serif;font-size:18px;color:#002A5C;font-weight:500;">${escapeHtml(formatPrice(listing.price))}</div>
+                <div style="font-family:'Playfair Display',Georgia,serif;font-size:18px;color:#002A5C;font-weight:500;">${escapeHtml(formatCurrency(listing.price))}</div>
                 <div style="font-size:12px;color:#1e293b;font-weight:600;margin-top:2px;">${escapeHtml(listing.address || fullAddrText)}</div>
                 <div style="font-size:11px;color:#64748b;margin-top:2px;">${escapeHtml([listing.city, listing.province || 'ON'].filter(Boolean).join(', '))}</div>
                 <a href="${escapeHtml(mapSearchUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#002A5C;text-decoration:underline;">Open in Google Maps &#8599;</a>
@@ -1553,11 +1553,11 @@
                         <a href="#mls-sidebar-inquiry-card" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">Request Info</a>
                         <div class="relative inline-flex">
                             <button type="button" data-action="share-listing" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer inline-flex items-center gap-1.5">
-                                <span id="mls-share-label">Share Link</span>
+                                <span id="mls-share-label-bar">Share Link</span>
                             </button>
                             <div id="mls-share-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl bg-white border border-stone-200 shadow-xl p-2 z-50">
                                 <button type="button" data-action="copy-listing-url" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Copy Shareable Link</button>
-                                <a id="mls-share-email" href="mailto:?subject=${encodeURIComponent(`Take a look at ${fullAddr} (${formatPrice(listing.price)})`)}&amp;body=${encodeURIComponent(`I found this listing on KenMorgan.ca and wanted to share it with you:\n\n${fullAddr}\n${formatPrice(listing.price)}\n${window.location.href}`)}" class="block px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors">Email to a Friend &rarr;</a>
+                                <a id="mls-share-email" href="mailto:?subject=${encodeURIComponent(`Take a look at ${fullAddr} (${formatCurrency(listing.price)})`)}&amp;body=${encodeURIComponent(`I found this listing on KenMorgan.ca and wanted to share it with you:\n\n${fullAddr}\n${formatCurrency(listing.price)}\n${window.location.href}`)}" class="block px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors">Email to a Friend &rarr;</a>
                                 <button type="button" data-action="native-share-listing" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Share via Text / App&hellip;</button>
                             </div>
                         </div>
@@ -2049,7 +2049,7 @@
                 const menu = document.getElementById('mls-share-menu');
                 if (menu) menu.classList.toggle('hidden');
             } else if (action === 'copy-listing-url') {
-                const labelEl = document.getElementById('mls-share-label');
+                const labelEl = document.getElementById('mls-share-label-bar') || document.getElementById('mls-share-label');
                 const menu = document.getElementById('mls-share-menu');
                 const showCopied = () => {
                     if (menu) menu.classList.add('hidden');
@@ -2087,7 +2087,7 @@
                         url: window.location.href,
                     }).catch(() => {});
                 } else {
-                    const labelEl = document.getElementById('mls-share-label');
+                    const labelEl = document.getElementById('mls-share-label-bar') || document.getElementById('mls-share-label');
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         navigator.clipboard.writeText(window.location.href).then(() => {
                             if (labelEl) {
