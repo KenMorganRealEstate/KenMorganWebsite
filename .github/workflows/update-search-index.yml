@@ -1,0 +1,45 @@
+name: Update Concierge Search Index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - 'assets/js/guides-data.js'
+      - 'scripts/build_search_index.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-search-index
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Rebuild site-search.json
+        run: python scripts/build_search_index.py
+
+      - name: Commit updated site-search.json if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/data/site-search.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/data/site-search.json
+            git commit -m "chore: auto-update concierge site search index"
+            git push origin HEAD:main
+          else
+            echo "No changes in assets/data/site-search.json."
+          fi

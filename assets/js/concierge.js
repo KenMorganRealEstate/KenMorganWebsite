@@ -26,10 +26,13 @@
     }
 
     const LISTINGS_URL = `${ROOT_PREFIX}assets/data/listings.json`;
+    const SITE_INDEX_URL = `${ROOT_PREFIX}assets/data/site-search.json`;
     const AVATAR_URL = `${ROOT_PREFIX}assets/images/shared/ken-morgan-suit-headshot.png`;
 
     let cachedListings = null;
     let listingsPromise = null;
+    let cachedSiteIndex = null;
+    let siteIndexPromise = null;
 
     function loadListingsOnce() {
         if (cachedListings) return Promise.resolve(cachedListings);
@@ -45,6 +48,112 @@
                 return cachedListings;
             });
         return listingsPromise;
+    }
+
+    function loadSiteIndexOnce() {
+        if (cachedSiteIndex) return Promise.resolve(cachedSiteIndex);
+        if (siteIndexPromise) return siteIndexPromise;
+        siteIndexPromise = fetch(SITE_INDEX_URL)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => {
+                cachedSiteIndex = Array.isArray(d?.entries) ? d.entries : [];
+                return cachedSiteIndex;
+            })
+            .catch(() => {
+                cachedSiteIndex = [];
+                return cachedSiteIndex;
+            });
+        return siteIndexPromise;
+    }
+
+    const SEARCH_STOP_WORDS = new Set([
+        'the', 'a', 'an', 'in', 'on', 'of', 'to', 'for', 'is', 'are', 'was', 'be',
+        'what', 'whats', 'how', 'when', 'where', 'which', 'who', 'why', 'about',
+        'with', 'involved', 'my', 'me', 'i', 'im', 'can', 'could', 'you', 'your',
+        'show', 'find', 'look', 'looking', 'do', 'does', 'need', 'there', 'some',
+        'like', 'tell', 'and', 'or', 'at', 'by', 'from', 'it', 'this', 'that', 'any',
+        'info', 'information', 'page', 'pages', 'site', 'website', 'link', 'links'
+    ]);
+
+    function searchSiteEntries(entries, rawQuery) {
+        const low = String(rawQuery || '').toLowerCase().trim();
+        if (!low || !entries.length) return [];
+        const rawTokens = low.split(/[^a-z0-9]+/).filter((t) => t.length >= 2);
+        const tokens = rawTokens.filter((t) => !SEARCH_STOP_WORDS.has(t));
+        const activeTokens = tokens.length ? tokens : rawTokens;
+        if (!activeTokens.length) return [];
+
+        const phraseClean = activeTokens.join(' ');
+        const scored = [];
+        entries.forEach((entry) => {
+            const title = String(entry.title || '').toLowerCase();
+            const section = String(entry.section || '').toLowerCase();
+            const snippet = String(entry.snippet || '').toLowerCase();
+            const text = String(entry.text || '').toLowerCase();
+            let score = 0;
+
+            if (phraseClean.length >= 4 && (title.includes(phraseClean) || text.includes(phraseClean))) {
+                score += title.includes(phraseClean) ? 14 : 6;
+            }
+            let matchedCount = 0;
+            activeTokens.forEach((tok) => {
+                let hit = false;
+                if (title.includes(tok)) { score += 7; hit = true; }
+                if (section.includes(tok)) { score += 4; hit = true; }
+                if (snippet.includes(tok)) { score += 3; hit = true; }
+                if (text.includes(tok)) { score += 1.5; hit = true; }
+                if (hit) matchedCount += 1;
+            });
+
+            if (matchedCount === 0) return;
+            // Require strong relevance for multi-word queries
+            if (activeTokens.length >= 2 && matchedCount < Math.min(2, activeTokens.length)) {
+                score -= 2;
+            }
+            // Slight boost for deep-linked guides & resource tabs over generic page wrappers
+            if (String(entry.url || '').includes('#')) score += 1.5;
+
+            if (score >= 4) {
+                scored.push({ entry, score });
+            }
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        const seen = new Set();
+        const top = [];
+        for (const row of scored) {
+            if (seen.has(row.entry.url)) continue;
+            seen.add(row.entry.url);
+            top.push(row.entry);
+            if (top.length >= 3) break;
+        }
+        return top;
+    }
+
+    function renderSiteResultsCard(results, queryText) {
+        addBotMsg(`Here ${results.length === 1 ? 'is the best match' : `are the top ${results.length} matches`} on my site for <strong>&ldquo;${esc(queryText)}&rdquo;</strong>:`);
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;margin-left:32px;';
+        results.forEach((r) => {
+            const href = `${ROOT_PREFIX}${r.url}`;
+            const a = document.createElement('a');
+            a.href = href;
+            a.style.cssText = 'display:block;text-decoration:none;background:rgba(255,255,255,0.08);border:1px solid rgba(164,194,20,0.42);border-radius:11px;padding:10px 12px;transition:all 0.2s;';
+            a.innerHTML = `
+                <div style="font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#A4C214;margin-bottom:3px;">${esc(r.section || 'Page')}</div>
+                <div style="font-size:13px;font-weight:600;color:#fff;line-height:1.3;">${esc(r.title)} <span style="color:#A4C214;">&rarr;</span></div>
+                <div style="font-size:11px;color:#cbd5e1;line-height:1.4;margin-top:4px;">${esc(r.snippet || '')}</div>
+            `;
+            a.addEventListener('mouseenter', () => { a.style.background = 'rgba(164,194,20,0.16)'; a.style.borderColor = '#A4C214'; });
+            a.addEventListener('mouseleave', () => { a.style.background = 'rgba(255,255,255,0.08)'; a.style.borderColor = 'rgba(164,194,20,0.42)'; });
+            wrap.appendChild(a);
+        });
+        msgsEl.appendChild(wrap);
+        scrollBottom();
+        addChips([
+            { label: 'Send a quick note', onClick: () => startQuickNoteFlow(`Question about: ${queryText}`) },
+            { label: 'Start over', onClick: () => { addUserMsg('Start over'); botReplyWithDots(() => { addBotMsg("No problem—what would you like to explore next?"); showHomeChips(); }, 420); } },
+        ]);
     }
 
     function esc(str) {
@@ -730,32 +839,34 @@
             return;
         }
 
-        botReplyWithDots(() => {
-            if (/\b(worth|value|valuation|evaluation|estimate|cma)\b/.test(low)) {
-                startValuationFlow();
-            } else if (/\b(sell|selling|list my|listing plan|commission)\b/.test(low)) {
-                startSellerFlow();
-            } else if (parsed.area) {
-                startAreaInfo(parsed.area);
-            } else if (/\b(note|message|question|ask ken|talk|speak)\b/.test(low)) {
-                startQuickNoteFlow();
-            } else if (/\b(buy|buying|search|house|home|condo|townhouse|townhome|listing|mls)\b/.test(low)) {
-                addBotMsg("Let's narrow it down so I can pull live MLS&reg; listings for you right here! (You can also type something like <em>\"townhouse under 750k in Waterdown\"</em>.)");
-                showHomeChips();
-            } else if (/\b(closing|tax|ltt|rebate|mortgage|afford|stress test|fhsa)\b/.test(low)) {
-                addBotMsg("In Ontario (outside Toronto), closing costs typically run <strong>1.5%–2%</strong> above your down payment, with up to a <strong>$4,000</strong> first-time buyer provincial rebate.");
-                addChips([
-                    { label: 'Open Financing Toolkit', onClick: () => { window.location.href = `${ROOT_PREFIX}tools/home-financing-toolkit/#affordability`; } },
-                    { label: 'Read Closing Costs Guide', onClick: () => { window.location.href = `${ROOT_PREFIX}guides/#ontario-closing-costs`; } },
-                ]);
-            } else if (/\b(phone|call|text|email|contact|number|ken)\b/.test(low)) {
-                addBotMsg("You can reach me directly anytime:<br><strong>Direct:</strong> <a href='tel:9056301225' style='color:#A4C214;'>905-630-1225</a><br><strong>Email:</strong> <a href='mailto:sales@kenmorgan.ca' style='color:#A4C214;'>sales@kenmorgan.ca</a>");
-            } else {
-                // Transparent, honest fallback (never stalls!)
-                addBotMsg("Just to be transparent—I'm a <strong>guided real estate concierge</strong> rather than an open-ended chatbot, so I stick to buying, selling, valuations, and local listings. Try typing something like <em>\"townhouse under 750k in Waterdown\"</em> or pick an option below!");
-                showHomeChips();
-            }
-        }, 560);
+        // Kick off site search lookup in parallel for non-listing queries
+        loadSiteIndexOnce().then((siteEntries) => {
+            botReplyWithDots(() => {
+                const siteMatches = searchSiteEntries(siteEntries, q);
+                if (/\b(worth|value|valuation|evaluation|estimate|cma)\b/.test(low)) {
+                    startValuationFlow();
+                } else if (/\b(sell my|list my|listing plan|commission)\b/.test(low)) {
+                    startSellerFlow();
+                } else if (parsed.area) {
+                    startAreaInfo(parsed.area);
+                } else if (/\b(note|message|ask ken|talk|speak)\b/.test(low)) {
+                    startQuickNoteFlow();
+                } else if (/\b(phone|call|text|email|contact|number)\b/.test(low) && !siteMatches.length) {
+                    addBotMsg("You can reach me directly anytime:<br><strong>Direct:</strong> <a href='tel:9056301225' style='color:#A4C214;'>905-630-1225</a><br><strong>Email:</strong> <a href='mailto:sales@kenmorgan.ca' style='color:#A4C214;'>sales@kenmorgan.ca</a>");
+                } else if (siteMatches.length) {
+                    renderSiteResultsCard(siteMatches, q);
+                } else if (/\b(buy|buying|search|house|home|condo|townhouse|townhome|listing|mls)\b/.test(low)) {
+                    addBotMsg("Let's narrow it down so I can pull live MLS&reg; listings for you right here! (You can also type something like <em>\"townhouse under 750k in Waterdown\"</em>.)");
+                    showHomeChips();
+                } else if (/\b(phone|call|text|email|contact|number|ken)\b/.test(low)) {
+                    addBotMsg("You can reach me directly anytime:<br><strong>Direct:</strong> <a href='tel:9056301225' style='color:#A4C214;'>905-630-1225</a><br><strong>Email:</strong> <a href='mailto:sales@kenmorgan.ca' style='color:#A4C214;'>sales@kenmorgan.ca</a>");
+                } else {
+                    // Transparent, honest fallback (never stalls!)
+                    addBotMsg("Just to be transparent—I'm a <strong>guided real estate concierge</strong> rather than an open-ended chatbot, so I stick to buying, selling, valuations, site resources, and local listings. Try typing something like <em>\"paperwork involved in buying\"</em> or <em>\"townhouse under 750k in Waterdown\"</em>!");
+                    showHomeChips();
+                }
+            }, 520);
+        });
     }
 
     // -------------------------------------------------------------------------
@@ -800,6 +911,7 @@
         launcher.style.display = 'none';
         if (!msgsEl.children.length) startWelcome();
         loadListingsOnce();
+        loadSiteIndexOnce();
     });
     document.getElementById('km-cg-min-btn').addEventListener('click', () => {
         panel.classList.remove('open');
