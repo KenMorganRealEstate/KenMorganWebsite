@@ -273,15 +273,19 @@
 
                 <!-- Bottom Action CTAs -->
                 <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-4 border-t border-white/10">
-                    <a id="modal-cta-ask" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
-                        <span>Ask Me About This Area</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <a id="modal-cta-listings" href="../listings/#mls-search" class="inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] transition-colors">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Browse Area Listings</span>
                     </a>
                     <a id="modal-cta-alerts" href="../listings/#buyer-alerts" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
                         <i data-lucide="bell" class="w-4 h-4 text-brand-lime"></i>
                         <span>Get Area Listing Alerts</span>
                     </a>
-                    <a href="tel:9056301225" class="inline-flex items-center justify-center gap-2 bg-transparent hover:border-brand-lime text-stone-300 hover:text-white border border-white/20 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:ml-auto">
+                    <a id="modal-cta-ask" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                        <span>Ask Me About This Area</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="tel:9056301225" class="inline-flex items-center justify-center gap-2 bg-transparent hover:border-brand-lime text-stone-300 hover:text-white border border-white/20 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:ml-auto">
                         <i data-lucide="phone" class="w-4 h-4 text-brand-lime"></i>
                         <span>905-630-1225</span>
                     </a>
@@ -652,6 +656,10 @@
                 modalNature.textContent = c.nature;
                 modalLifestyle.textContent = c.lifestyle;
                 modalHousing.textContent = c.housing;
+                const modalCtaListings = document.querySelector('#modal-cta-listings span');
+                const modalCtaListingsLink = document.getElementById('modal-cta-listings');
+                if (modalCtaListings) modalCtaListings.textContent = `Search ${c.name} Listings`;
+                if (modalCtaListingsLink) modalCtaListingsLink.href = '../listings/?keyword=' + encodeURIComponent(c.name) + '#mls-search';
                 if (modalCtaAsk) modalCtaAsk.textContent = `Ask Me About ${c.name}`;
                 const modalCtaAskLink = document.getElementById('modal-cta-ask');
                 if (modalCtaAskLink) modalCtaAskLink.href = '../contact/?community=' + encodeURIComponent(c.name);
