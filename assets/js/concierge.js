@@ -294,8 +294,11 @@
             { label: "I'm looking to buy", onClick: () => startBuyerFlow() },
             { label: "What's my home worth?", onClick: () => startValuationFlow() },
             { label: 'I want to sell my home', onClick: () => startSellerFlow() },
+            { label: 'Send a quick note', onClick: () => startQuickNoteFlow() },
             { label: 'Set up area alerts', onClick: () => { addUserMsg('Set up area alerts'); window.location.href = `${ROOT_PREFIX}listings/#buyer-alerts`; } },
-            { label: 'Tell me about Burlington', onClick: () => startAreaInfo('Burlington') },
+            { label: 'Affordability calculator', onClick: () => { addUserMsg('Affordability calculator'); window.location.href = `${ROOT_PREFIX}tools/home-financing-toolkit/#affordability`; } },
+            { label: 'Explore 16 communities', onClick: () => { addUserMsg('Explore 16 communities'); window.location.href = `${ROOT_PREFIX}communities/`; } },
+            { label: 'Closing costs & guides', onClick: () => { addUserMsg('Closing costs & guides'); window.location.href = `${ROOT_PREFIX}guides/`; } },
         ]);
     }
 
@@ -341,7 +344,7 @@
             if (step === 1) {
                 card.innerHTML = `${header}<div style="font-size:13px;font-weight:600;color:#fff;">Which area are you most interested in?</div>`;
                 renderOpts(
-                    ['Burlington', 'Oakville', 'Hamilton', 'Ancaster', 'Waterdown', 'Milton'].map((c) => ({ label: c, value: c })),
+                    ['Burlington', 'Oakville', 'Hamilton', 'Ancaster', 'Waterdown', 'Stoney Creek', 'Dundas', 'Grimsby', 'Milton'].map((c) => ({ label: c, value: c })),
                     (o) => { answers.area = o.value; showStep(2); }
                 );
             } else if (step === 2) {
@@ -417,16 +420,22 @@
                 const card = document.createElement('div');
                 card.className = 'km-cg-lcard';
                 const imgSrc = m.photo || `${ROOT_PREFIX}assets/images/shared/showcase-living-staged.jpg`;
+                const fullUrl = `${ROOT_PREFIX}listings/?listing=${encodeURIComponent(m.id || m.key || '')}`;
                 card.innerHTML = `
-                    <img src="${esc(imgSrc)}" alt="${esc(m.address || '')}" loading="lazy" />
+                    <a href="${esc(fullUrl)}" style="display:block;text-decoration:none;">
+                        <img src="${esc(imgSrc)}" alt="${esc(m.address || '')}" loading="lazy" />
+                    </a>
                     <div style="padding:10px;display:flex;flex-direction:column;flex:1;">
                         <div style="font-family:'Playfair Display',Georgia,serif;font-size:17px;color:#002A5C;font-weight:600;">${esc(fmtPrice(m.price))}</div>
-                        <div style="font-size:11px;font-weight:600;color:#1e293b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.address || '')}</div>
+                        <a href="${esc(fullUrl)}" style="font-size:11px;font-weight:600;color:#1e293b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;">${esc(m.address || '')}</a>
                         <div style="font-size:10px;color:#64748b;margin-top:2px;">${m.beds != null ? `${m.beds} Bd` : ''}${m.baths != null ? ` · ${m.baths} Ba` : ''} · ${esc(m.city || '')}</div>
-                        <button type="button" style="margin-top:8px;width:100%;background:#002A5C;color:#fff;border:none;border-radius:7px;padding:7px;font-size:11px;font-weight:600;cursor:pointer;">Quick Look</button>
+                        <div style="display:flex;gap:6px;margin-top:8px;">
+                            <a href="${esc(fullUrl)}" style="flex:1;text-align:center;background:#002A5C;color:#fff;border-radius:7px;padding:7px 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;text-decoration:none;">Full Listing &rarr;</a>
+                            <button type="button" data-ask-listing="1" style="background:#f4f7ec;color:#002A5C;border:1px solid #A4C214;border-radius:7px;padding:7px 8px;font-size:10px;font-weight:700;cursor:pointer;">Ask</button>
+                        </div>
                     </div>
                 `;
-                card.querySelector('button').addEventListener('click', () => openQuickLook(m));
+                card.querySelector('[data-ask-listing]')?.addEventListener('click', () => startQuickNoteFlow(`Question about ${m.address || 'this listing'} (MLS® #${m.id || ''})`));
                 carousel.appendChild(card);
             });
             msgsEl.appendChild(carousel);
@@ -498,6 +507,45 @@
                         addBotMsg("Thank you! Your evaluation request went straight to my inbox and I'll follow up personally with a tailored market report.");
                     } else {
                         addBotMsg("Something went sideways — feel free to call or text me directly at <strong>905-630-1225</strong>.");
+                    }
+                } catch (_) {
+                    addBotMsg("Connection issue — please call or text <strong>905-630-1225</strong>.");
+                }
+            });
+            msgsEl.appendChild(card);
+            scrollBottom();
+        });
+    }
+
+    function startQuickNoteFlow(prefillText = '') {
+        addUserMsg(prefillText || 'Send a quick note');
+        botReplyWithDots(() => {
+            addBotMsg("Send me a quick note below—it goes straight to my inbox at <strong>sales@kenmorgan.ca</strong> and I'll reply personally.");
+            const card = document.createElement('form');
+            card.className = 'km-cg-card';
+            card.style.cssText += 'display:flex;flex-direction:column;gap:8px;';
+            card.innerHTML = `
+                <input type="hidden" name="access_key" value="${WEB3FORMS_KEY}" />
+                <input type="hidden" name="subject" value="Concierge Quick Note — KenMorgan.ca" />
+                <input type="hidden" name="from_name" value="KenMorgan.ca Concierge" />
+                <input type="text" name="name" required placeholder="Your name *" class="km-cg-input" />
+                <input type="email" name="email" required placeholder="Email address *" class="km-cg-input" />
+                <textarea name="message" rows="3" required placeholder="How can I help? *" class="km-cg-input" style="resize:vertical;">${esc(prefillText)}</textarea>
+                <button type="submit" style="background:#A4C214;color:#002A5C;border:none;border-radius:9px;padding:10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;cursor:pointer;">Send Straight to Ken</button>
+                <div style="font-size:10px;color:#94a3b8;text-align:center;">100% private &mdash; straight to Ken&rsquo;s inbox only.</div>
+            `;
+            card.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = card.querySelector('button[type="submit"]');
+                btn.disabled = true; btn.textContent = 'Sending...';
+                try {
+                    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(card), headers: { Accept: 'application/json' } });
+                    const d = await r.json();
+                    card.remove();
+                    if (r.ok && d.success) {
+                        addBotMsg("Got it! Your note went straight to my inbox and I'll follow up personally.");
+                    } else {
+                        addBotMsg("Something went sideways — please call or text me directly at <strong>905-630-1225</strong>.");
                     }
                 } catch (_) {
                     addBotMsg("Connection issue — please call or text <strong>905-630-1225</strong>.");
