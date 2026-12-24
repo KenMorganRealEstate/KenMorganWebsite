@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Master Listing Presentation | Ken Morgan, REALTOR&reg;</title>
+    <!-- Favicons & App Icons -->
+    <link rel="icon" type="image/png" href="../../favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+
+    <!-- Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#002A5C',
+                        navyDeep: '#001B3B',
+                        lime: '#A4C214',
+                        limeHover: '#B5D41B',
+                        stoneBg: '#FAFAF9'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            background: #00152e;
+            color: #1e293b;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow: hidden;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            animation: slideFade 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow-y: auto;
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(10px) scale(0.995); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .image-slot {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+        .slot-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 27, 59, 0.72);
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 9px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border: 1px solid rgba(164, 194, 20, 0.45);
+            backdrop-filter: blur(6px);
+        }
+        body.hide-slot-hints .slot-badge { display: none; }
+        /* Notes Drawer */
+        #notes-drawer {
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #notes-drawer.open { transform: translateY(0); }
+        /* Subtle thin scrollbar inside slides */
+        .slide::-webkit-scrollbar { width: 6px; }
+        .slide::-webkit-scrollbar-thumb { background: rgba(164, 194, 20, 0.4); border-radius: 3px; }
+        /* Print: one clean landscape page per slide */
+        @media print {
+            @page { size: landscape; margin: 0; }
+            html, body { height: auto; overflow: visible; background: #fff; }
+            #deck-chrome, #notes-drawer, #overview-modal, #personalize-modal, .slot-badge { display: none !important; }
+            #slides-viewport { position: static !important; height: auto !important; padding: 0 !important; }
+            .slide {
+                display: flex !important;
+                page-break-after: always;
+                break-after: page;
+                min-height: 100vh;
+                height: 100vh;
+                overflow: hidden !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="hide-slot-hints">
+
+    <!-- PERSISTENT TOP BRAND CHROME (Minimal, Presentation-Focused — NOT site nav menu) -->
+    <header id="deck-chrome" class="fixed top-0 left-0 right-0 z-40 h-14 bg-white/95 backdrop-blur-md border-b border-stone-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-9 w-auto object-contain shrink-0">
+            <span class="hidden sm:block h-5 w-px bg-stone-200"></span>
+            <span id="chrome-title" class="hidden md:block text-[10px] font-semibold uppercase tracking-[0.22em] text-navy truncate">Master Listing Presentation</span>
+        </div>
+
+        <!-- Quick Presenter Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" id="btn-personalize" title="Personalize Client Name & Address" class="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-navy border border-stone-200 hover:border-lime hover:bg-lime/10 transition-colors cursor-pointer">
+                <span class="hidden sm:inline">Personalize</span>
+                <span class="sm:hidden">Client</span>
+            </button>
+            <button type="button" id="btn-notes" title="Toggle Spoken Script (N)" class="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-navy border border-stone-200 hover:border-lime hover:bg-lime/10 transition-colors cursor-pointer">Script (N)</button>
+            <button type="button" id="btn-overview" title="All Slides Overview (G)" class="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-navy border border-stone-200 hover:border-lime hover:bg-lime/10 transition-colors cursor-pointer">Slides (G)</button>
+            <button type="button" id="btn-slots" title="Show/Hide Image Replacement Labels" class="hidden lg:inline-flex px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-stone-500 border border-stone-200 hover:border-navy hover:text-navy transition-colors cursor-pointer">Img Slots</button>
+            <button type="button" id="btn-fullscreen" title="Fullscreen (F)" class="hidden sm:inline-flex items-center justify-center w-8 h-8 border border-stone-200 text-navy hover:border-lime hover:bg-lime/10 transition-colors cursor-pointer" aria-label="Toggle fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+            <button type="button" onclick="window.print()" title="Print / Save as PDF" class="hidden md:inline-flex items-center justify-center w-8 h-8 border border-stone-200 text-navy hover:border-lime hover:bg-lime/10 transition-colors cursor-pointer" aria-label="Print presentation">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            </button>
+            <span class="hidden sm:block h-5 w-px bg-stone-200 mx-0.5"></span>
+            <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-6 w-auto object-contain hidden sm:block shrink-0">
+        </div>
+    </header>
+
+    <!-- PROGRESS LINE -->
+    <div class="fixed top-14 left-0 right-0 z-40 h-1 bg-navyDeep/20">
+        <div id="progress-bar" class="h-full bg-lime transition-all duration-300" style="width:5%;"></div>
+    </div>
+
+    <!-- MAIN SLIDE VIEWPORT -->
+    <main id="slides-viewport" class="fixed top-[60px] bottom-14 left-0 right-0 bg-stoneBg">
+
+        <!-- SLIDE 1: TITLE SLIDE -->
+        <section class="slide active relative bg-navy text-white items-center" data-title="Title — Professionally Marketing Your Home"
+                 data-script="Good evening, and thank you so much for welcoming me into your home. Before we look at numbers and strategy, I want to acknowledge what this decision really represents. This isn't just four walls and a roof—it's where your family's memories live, and financially it's likely the single largest asset on your balance sheet. Many agents walk in with a generic folder and a quick guess on price. My purpose tonight is different: to share a calm, proven, data-driven plan designed to protect your equity, attract qualified buyer competition, and deliver a smooth closing on your timeline. Let's walk through exactly how we do that together.">
+            <img src="../../assets/images/shared/showcase-living-staged.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-r from-navyDeep/95 via-navy/85 to-navy/50"></div>
+            <span class="slot-badge">Image Slot 01 — Hero Twilight Exterior</span>
+            <div class="relative z-10 max-w-6xl mx-auto px-8 sm:px-14 lg:px-20 w-full py-10">
+                <span class="inline-block text-lime text-[11px] font-semibold uppercase tracking-[0.3em] border-b border-lime/60 pb-2 mb-7">
+                    Prepared Exclusively For <span data-client-address>Your Residence</span>
+                </span>
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.06] mb-6 max-w-4xl">
+                    Professionally Marketing<br><i class="text-lime">Your Home.</i>
+                </h1>
+                <p class="text-stone-200 text-lg sm:text-xl font-light max-w-2xl leading-relaxed mb-8">
+                    Sell for More Money. In Less Time. With Zero Guesswork.<br>
+                    A proactive, data-driven marketing plan designed to create real competition—not just exposure.
+                </p>
+                <div class="flex flex-wrap items-center gap-6 pt-6 border-t border-white/20 text-xs uppercase tracking-[0.2em] text-stone-300">
+                    <span>Presented by <strong class="text-white">Ken Morgan</strong></span>
+                    <span class="text-lime">&bull;</span>
+                    <span>Sales Representative</span>
+                    <span class="text-lime">&bull;</span>
+                    <span>Casora! Realty Inc., Brokerage</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: WHY CASORA! REALTY -->
+        <section class="slide bg-white items-center" data-title="Why Casora! Realty"
+                 data-script="Let's talk briefly about the brokerage behind the sign. For nearly 25 years, our core team built an independent reputation under the Apex brand across Southern Ontario. As the industry evolved, we didn't just refresh the logo—we rebuilt the engine as Casora! Realty. Large legacy franchises carry layers of bureaucracy, desk fees, and outdated playbooks. At Casora!, every resource, marketing dollar, and modern analytics tool goes straight where it belongs: putting qualified buyers in front of your property. My goal is simple: to sell your home in the shortest reasonable timeframe, with no surprises, and to net you the most money possible.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-8">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Doing More From For Sale to Sold</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy leading-tight">Why Casora! Realty</h2>
+                    <p class="text-stone-600 text-base sm:text-lg font-light leading-relaxed">
+                        Boutique agility backed by modern enterprise innovation. Nearly 25 years of independent Southern Ontario roots—without the bureaucracy or slow playbooks of legacy franchise chains.
+                    </p>
+                    <blockquote class="border-l-4 border-lime bg-stoneBg p-5 text-sm text-navy/90 font-light italic leading-relaxed">
+                        &ldquo;No one ever attains very eminent success by simply doing what is required of him; it is the amount and excellence of what is over and above the required that determines the greatness of ultimate distinction.&rdquo;
+                        <footer class="not-italic font-semibold text-[10px] uppercase tracking-[0.2em] text-stone-500 mt-2">&mdash; Charles Kendall Adams</footer>
+                    </blockquote>
+                </div>
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="image-slot h-56 sm:h-64 bg-navy border border-stone-200" style="background-image:url('../../assets/images/communities/burlington.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/70 to-transparent"></div>
+                        <span class="slot-badge">Image Slot 02 — Executive Office / Casora Brand</span>
+                    </div>
+                    <div class="bg-navy text-white p-7 border-t-4 border-lime">
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-lime mb-2">My Promise to You</p>
+                        <p class="font-serif text-xl sm:text-2xl font-light leading-snug">
+                            To sell your home smoothly, in the best timeframe possible, and to net you the maximum value the market will bear.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: 25+ YEARS OF PROTECTING SELLERS -->
+        <section class="slide bg-navy text-white items-center" data-title="25+ Years of Protecting Sellers"
+                 data-script="Anyone can look brilliant when homes sell in twelve hours during a frenzy. When the market shifts, interest rates move, and buyers grow careful—that is when experience truly protects your equity. I have been licensed across Hamilton, Burlington, Waterdown, and Halton for over 25 years. Alongside that, I spent 35 years at Canada Post—where rain, snow, or minus twenty doesn't change the commitment to deliver every single day. I bring that exact same steady work ethic into marketing your home. I've guided sellers through the 2008 downturn, the 2017 policy shifts, the pandemic surge, and today's balanced market. Experience isn't an extra fee—it's your margin of safety.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-8">
+                <div class="lg:col-span-5">
+                    <div class="image-slot aspect-[4/5] max-h-[68vh] mx-auto border-2 border-lime/60 bg-navyDeep" style="background-image:url('../../assets/images/shared/ken-morgan-suit-headshot.png'); background-position: top center;">
+                        <span class="slot-badge">Ken Morgan Portrait</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">The Bedrock of Trust</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl leading-tight">25+ Years of Protecting Sellers From Costly Mistakes</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-white/5 border border-white/15 p-5">
+                            <p class="font-serif text-3xl text-lime mb-1">25+ Years</p>
+                            <p class="text-xs text-stone-300 font-light leading-relaxed">Representing buyers &amp; sellers across every market cycle since 2000.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/15 p-5">
+                            <p class="font-serif text-3xl text-lime mb-1">35 Years</p>
+                            <p class="text-xs text-stone-300 font-light leading-relaxed">Canada Post career discipline—showing up and delivering, rain or shine.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/15 p-5">
+                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-lime mb-1.5">Hyper-Local Knowledge</p>
+                            <p class="text-xs text-stone-300 font-light leading-relaxed">Every street, school boundary, commuter link, and micro-market shift across Halton &amp; Hamilton.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/15 p-5">
+                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-lime mb-1.5">Composed Negotiation</p>
+                            <p class="text-xs text-stone-300 font-light leading-relaxed">Steady, data-backed advocacy focused on your net proceeds and cleanest closing terms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: THE PHILOSOPHY — PROACTIVE VS. PASSIVE -->
+        <section class="slide bg-stoneBg items-center" data-title="The Philosophy — Proactive Representation"
+                 data-script="Let's be honest about how most agents operate. I call it the 3 P's of Passive Real Estate: Put it on MLS, Put a sign on the lawn, and Pray that someone else brings a buyer. In a calmer market, passive waiting quietly costs sellers weeks of momentum and tens of thousands in equity. My philosophy is proactive: we don't wait for buyers—we go find them. I treat your launch like a tailored executive showcase, combining proven traditional outreach with precision digital marketing so no qualified buyer is missed.">
+            <div class="max-w-6xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-10">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">The Philosophy</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-2">The Difference Is Proactive Action</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white border border-stone-200 p-8 sm:p-10">
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.24em] text-stone-400">The Traditional Passive Approach</span>
+                        <h3 class="font-serif text-3xl text-stone-600 mt-2 mb-6">The &ldquo;3 P&rsquo;s&rdquo; of Waiting</h3>
+                        <ul class="space-y-4 text-stone-500 text-base font-light">
+                            <li class="flex items-start gap-3"><span class="text-stone-300 font-serif text-xl leading-none">1.</span><span><strong class="text-stone-700 font-medium">Put</strong> it on the MLS&reg; system</span></li>
+                            <li class="flex items-start gap-3"><span class="text-stone-300 font-serif text-xl leading-none">2.</span><span><strong class="text-stone-700 font-medium">Put</strong> a sign on the front lawn</span></li>
+                            <li class="flex items-start gap-3"><span class="text-stone-300 font-serif text-xl leading-none">3.</span><span><strong class="text-stone-700 font-medium">Pray</strong> that another agent brings a buyer</span></li>
+                        </ul>
+                        <p class="mt-8 pt-5 border-t border-stone-100 text-xs text-stone-500 leading-relaxed">Waiting for the market to come to you silently drains momentum and forces preventable price reductions.</p>
+                    </div>
+                    <div class="bg-navy text-white border-t-4 border-lime p-8 sm:p-10 shadow-xl">
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.24em] text-lime">My Proactive Standard</span>
+                        <h3 class="font-serif text-3xl text-white mt-2 mb-6">We Don&rsquo;t Wait—We Reach Out</h3>
+                        <ul class="space-y-4 text-stone-200 text-base font-light">
+                            <li class="flex items-start gap-3"><span class="text-lime font-serif text-xl leading-none">1.</span><span><strong class="text-white font-medium">Prepare</strong> the home to command peak perceived value</span></li>
+                            <li class="flex items-start gap-3"><span class="text-lime font-serif text-xl leading-none">2.</span><span><strong class="text-white font-medium">Position</strong> it accurately across dual MLS&reg; boards &amp; digital channels</span></li>
+                            <li class="flex items-start gap-3"><span class="text-lime font-serif text-xl leading-none">3.</span><span><strong class="text-white font-medium">Prospect</strong> directly to the most active buyer agents</span></li>
+                        </ul>
+                        <p class="mt-8 pt-5 border-t border-white/15 text-xs text-stone-300 leading-relaxed">Every home is treated as a bespoke, high-profile launch—leaving nothing to guesswork.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: THE 4 PILLARS FORMULA -->
+        <section class="slide bg-white items-center" data-title="The Formula — 4 Pillars of a Top-Dollar Sale"
+                 data-script="Every top-dollar sale rests on four pillars working together: How It Is Priced, How It Shows, How It Is Marketed, and Communication. Think of them like the four legs of a table—if even one leg is weak, your final sale price suffers. Great photos can't rescue an overpriced listing, and great pricing can't rescue poor presentation or slow follow-up. My entire system is engineered to keep all four pillars equally strong from day one.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-12">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">The Formula</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-2">What Determines a Top-Dollar Sale?</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-stoneBg border border-stone-200 border-t-4 border-t-navy p-7">
+                        <span class="font-serif text-4xl text-lime block mb-4">01</span>
+                        <h3 class="font-serif text-2xl text-navy mb-2">How It Is Priced</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">Strategic, objective, market-proven valuation anchored in real comparable data.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 border-t-4 border-t-navy p-7">
+                        <span class="font-serif text-4xl text-lime block mb-4">02</span>
+                        <h3 class="font-serif text-2xl text-navy mb-2">How It Shows</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">An irresistible first impression online and in person that removes buyer hesitation.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 border-t-4 border-t-navy p-7">
+                        <span class="font-serif text-4xl text-lime block mb-4">03</span>
+                        <h3 class="font-serif text-2xl text-navy mb-2">How It Is Marketed</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">Dual-board syndication, luxury media, paid digital reach, and direct agent outreach.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 border-t-4 border-t-navy p-7">
+                        <span class="font-serif text-4xl text-lime block mb-4">04</span>
+                        <h3 class="font-serif text-2xl text-navy mb-2">Communication</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">Transparent Tuesday briefings, honest showing feedback, and steady negotiation defense.</p>
+                    </div>
+                </div>
+                <div class="mt-10 bg-navy text-white text-center py-4 px-6">
+                    <p class="font-serif text-lg sm:text-xl font-light">If even <i class="text-lime">one</i> pillar is weak, your final sale price suffers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: SCIENCE OF PRICING (5-5-5 METHOD) -->
+        <section class="slide bg-navy text-white items-center" data-title="The Science of Pricing — 5-5-5 Method"
+                 data-script="Buyers never judge value in a vacuum—they comparison shop. If two similar cars sit on neighbouring lots and one is priced fairly with better presentation, which one sells first? To pinpoint your true market value with discipline instead of wishful thinking, I use the 5-5-5 Method: 5 Active listings we are competing against right now, 5 Pending sales showing what the market is absorbing this very week, and 5 Sold properties that bank appraisers rely on as proven value. Together, those three pillars triangulate the exact price range that invites serious competition.">
+            <div class="max-w-6xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-10">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">The Valuation</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl mt-2">The Science of Pricing: 5-5-5</h2>
+                    <p class="text-stone-300 font-light mt-3 max-w-2xl mx-auto">True market value is triangulated through three live data sets—never guesswork.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white/5 border border-white/15 border-t-4 border-t-lime p-8 text-center">
+                        <span class="font-serif text-6xl text-lime leading-none block mb-3">5</span>
+                        <h3 class="text-xs font-bold uppercase tracking-[0.24em] text-white mb-3">Active Listings</h3>
+                        <p class="text-sm text-stone-300 font-light leading-relaxed">Your direct competition today. Every buyer touring your home compares it directly against these five options.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/15 border-t-4 border-t-lime p-8 text-center">
+                        <span class="font-serif text-6xl text-lime leading-none block mb-3">5</span>
+                        <h3 class="text-xs font-bold uppercase tracking-[0.24em] text-white mb-3">Pending Sales</h3>
+                        <p class="text-sm text-stone-300 font-light leading-relaxed">The live pulse of the market—showing what buyers are actively committing to right now, not six months ago.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/15 border-t-4 border-t-lime p-8 text-center">
+                        <span class="font-serif text-6xl text-lime leading-none block mb-3">5</span>
+                        <h3 class="text-xs font-bold uppercase tracking-[0.24em] text-white mb-3">Sold Properties</h3>
+                        <p class="text-sm text-stone-300 font-light leading-relaxed">The proven facts that buyers actually paid—and that bank appraisers use to approve financing.</p>
+                    </div>
+                </div>
+                <div class="mt-8 border border-lime/50 bg-lime/10 px-6 py-4 text-center">
+                    <p class="text-sm sm:text-base font-light text-white">Overpricing doesn&rsquo;t &ldquo;leave room to negotiate.&rdquo; <strong class="text-lime font-semibold">It eliminates qualified buyers before they ever book a showing.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: PYRAMID OF DEMAND & THE GOLDEN WINDOW (CUSTOM SVG INFOGRAPHICS) -->
+        <section class="slide bg-white items-center" data-title="Pricing & Momentum — Pyramid of Demand & Golden Window"
+                 data-script="Here is why Day-One pricing matters so much. On the left is the Pyramid of Demand: pricing accurately at market value attracts roughly 60% or more of active buyers. Pricing just 10% to 15% high shrinks your buyer pool dramatically—leaving most serious buyers scrolling right past you. On the right is the Golden Window: buyer excitement peaks during your first 10 to 14 days on market. After week three, traffic cools and lingering listings invite discount offers. Launching accurately maximizes momentum while attention is highest.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full py-6">
+                <div class="text-center mb-7">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Market Analytics</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-navy mt-1">Pricing &amp; Launch Momentum</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Pyramid of Demand SVG -->
+                    <div class="bg-stoneBg border border-stone-200 p-6 sm:p-7">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-navy mb-1">Pyramid of Demand</p>
+                        <p class="text-xs text-stone-500 mb-4">Asking Price vs. Percentage of Buyer Pool Attracted</p>
+                        <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="Pyramid of Demand showing pricing vs buyer pool">
+                            <polygon points="210,12 166,52 254,52" fill="#94a3b8"/>
+                            <text x="210" y="42" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">+15% &rarr; 10%</text>
+                            <polygon points="163,56 126,94 294,94 257,56" fill="#64748b"/>
+                            <text x="210" y="79" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">+10% &rarr; 30% Buyers</text>
+                            <polygon points="123,98 84,136 336,136 297,98" fill="#002A5C"/>
+                            <text x="210" y="121" text-anchor="middle" fill="#A4C214" font-size="12" font-weight="700">MARKET VALUE &rarr; 60%+ BUYERS</text>
+                            <polygon points="81,140 44,176 376,176 339,140" fill="#1e4976"/>
+                            <text x="210" y="162" text-anchor="middle" fill="#fff" font-size="11" font-weight="500">-10% &rarr; 75% Buyers</text>
+                            <polygon points="41,180 12,212 408,212 379,180" fill="#A4C214"/>
+                            <text x="210" y="200" text-anchor="middle" fill="#002A5C" font-size="11" font-weight="700">-15% &rarr; 90% Buyers</text>
+                        </svg>
+                    </div>
+                    <!-- Golden Window Curve SVG -->
+                    <div class="bg-stoneBg border border-stone-200 p-6 sm:p-7">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-navy mb-1">The Golden Window</p>
+                        <p class="text-xs text-stone-500 mb-4">Buyer Interest Peaks in Your Opening 10–14 Days</p>
+                        <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="Golden Window curve showing peak buyer interest in weeks 1 to 2">
+                            <rect x="64" y="18" width="128" height="162" fill="#A4C214" fill-opacity="0.16"/>
+                            <text x="128" y="34" text-anchor="middle" fill="#002A5C" font-size="9" font-weight="700">PEAK WINDOW (WKS 1–2)</text>
+                            <line x1="56" y1="180" x2="395" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+                            <line x1="56" y1="20" x2="56" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+                            <text x="46" y="34" text-anchor="end" fill="#64748b" font-size="9">High</text>
+                            <text x="46" y="106" text-anchor="end" fill="#64748b" font-size="9">Med</text>
+                            <text x="46" y="178" text-anchor="end" fill="#64748b" font-size="9">Low</text>
+                            <path d="M56,158 C88,150 100,44 132,44 C172,44 185,115 245,142 C295,163 345,168 390,170" fill="none" stroke="#002A5C" stroke-width="3.5" stroke-linecap="round"/>
+                            <circle cx="132" cy="44" r="6" fill="#A4C214" stroke="#002A5C" stroke-width="2"/>
+                            <text x="95" y="198" text-anchor="middle" fill="#475569" font-size="10">Wk 1</text>
+                            <text x="165" y="198" text-anchor="middle" fill="#475569" font-size="10">Wk 2</text>
+                            <text x="235" y="198" text-anchor="middle" fill="#475569" font-size="10">Wk 3</text>
+                            <text x="305" y="198" text-anchor="middle" fill="#475569" font-size="10">Wk 4</text>
+                            <text x="372" y="198" text-anchor="middle" fill="#475569" font-size="10">Wk 5+</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: TURNKEY PREP & VISUAL PRODUCTION -->
+        <section class="slide bg-stoneBg items-center" data-title="Turnkey Prep & Luxury Visual Production"
+                 data-script="Online, your home has roughly three seconds to stop a buyer's thumb from scrolling. Buyers also suffer from the 'Imagination Gap'—a tiny scuff or dated bulb mentally turns into a five-thousand-dollar deduction. Before the cameras ever click, we follow our Turnkey Prep Protocol: high-ROI cosmetic refreshes (never wasteful major renovations), decluttering, deep cleaning, and securing valuables. Then we capture your home with twilight architectural photography, 4K aerial drone, cinema video, Matterport 3D tours, and honest virtual staging where helpful.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-7">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">The Preparation Phase</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-navy leading-tight">Stop the Scroll Before the Camera Clicks</h2>
+                    <p class="text-sm text-stone-600 font-light leading-relaxed">
+                        We focus strictly on high-ROI cosmetic needle-movers—fresh neutrals, warm lighting, curb appeal, and smart decluttering—while advising you <em>against</em> costly renovations you won&rsquo;t recoup.
+                    </p>
+                    <div class="image-slot h-44 bg-navy border border-stone-200" style="background-image:url('../../assets/images/shared/showcase-kitchen-staged.jpg')">
+                        <span class="slot-badge">Image Slot 03 — Twilight / Staged Hero</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white border border-stone-200 p-5">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-lime mb-1">01 &middot; Staging &amp; Prep</p>
+                        <h3 class="font-serif text-lg text-navy mb-1">Declutter &amp; Polish</h3>
+                        <p class="text-xs text-stone-500 font-light">Neutralize spaces so buyers picture their own family living there—not visiting yours.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 p-5">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-lime mb-1">02 &middot; Photography</p>
+                        <h3 class="font-serif text-lg text-navy mb-1">HDR &amp; Twilight Shoots</h3>
+                        <p class="text-xs text-stone-500 font-light">Magazine-calibre architectural lighting showcasing your home&rsquo;s strongest angles.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 p-5">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-lime mb-1">03 &middot; Aerial &amp; Cinema</p>
+                        <h3 class="font-serif text-lg text-navy mb-1">4K Drone &amp; Video Tours</h3>
+                        <p class="text-xs text-stone-500 font-light">Smooth storytelling highlighting lot size, parks, streetscapes, and effortless flow.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 p-5">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-lime mb-1">04 &middot; Interactive Tech</p>
+                        <h3 class="font-serif text-lg text-navy mb-1">3D Tours &amp; Virtual Staging</h3>
+                        <p class="text-xs text-stone-500 font-light">Matterport dollhouse tours + transparent Empty / Staged / Real visual sliders.</p>
+                    </div>
+                    <div class="sm:col-span-2 bg-navy text-white px-5 py-3.5 text-xs font-light">
+                        <strong class="text-lime uppercase tracking-[0.14em] mr-2">Safety Protocol:</strong>
+                        Before any media shoot or showing, we remind sellers to secure all valuables, jewelry, firearms, and prescription medications.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: THE DUAL-BOARD ADVANTAGE -->
+        <section class="slide bg-navy text-white items-center" data-title="The Dual-Board Advantage"
+                 data-script="Here is a major competitive edge most local agents skip. Standard local agents list solely on our regional board—Hamilton-Burlington / Cornerstone. That reaches local buyers, yet roughly 35% to 45% of buyers moving west into Burlington, Waterdown, or Hamilton are relocating from Toronto and Mississauga—represented by agents searching exclusively on TRREB. I maintain active membership on BOTH boards, launching your home simultaneously across local MLS and Toronto's 70,000+ agents so you capture both pools on day one.">
+            <div class="max-w-6xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-10">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Maximum Buyer Reach</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl mt-2">The Dual-Board Advantage</h2>
+                    <p class="text-stone-300 font-light mt-3 max-w-2xl mx-auto">Simultaneous launch across our Regional Board <em>and</em> TRREB (Toronto)—capturing local buyers and GTA equity moving west.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6">
+                    <div class="bg-white/5 border border-white/20 p-7 text-center">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-lime mb-2">Local Regional Board</p>
+                        <h3 class="font-serif text-2xl mb-2">Hamilton &amp; Burlington</h3>
+                        <p class="text-xs text-stone-300 font-light leading-relaxed">Full visibility across Cornerstone / RAHB agents actively serving Halton, Hamilton, Flamborough &amp; Niagara.</p>
+                    </div>
+                    <div class="text-center py-4">
+                        <div class="inline-flex items-center justify-center w-full max-w-[220px] gap-2">
+                            <span class="h-0.5 flex-1 bg-lime"></span>
+                            <span class="px-3 py-1.5 bg-lime text-navy text-[10px] font-bold uppercase tracking-[0.18em]">QEW &middot; 403 &middot; GO</span>
+                            <span class="h-0.5 flex-1 bg-lime"></span>
+                        </div>
+                        <p class="text-xs text-stone-300 font-light mt-3">35%–45% of buyers moving into Halton &amp; Hamilton bring GTA equity west.</p>
+                    </div>
+                    <div class="bg-white/5 border border-lime p-7 text-center shadow-lg">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-lime mb-2">Toronto Regional Board</p>
+                        <h3 class="font-serif text-2xl mb-2">TRREB &middot; 70,000+ Agents</h3>
+                        <p class="text-xs text-stone-300 font-light leading-relaxed">Direct native MLS&reg; exposure to Toronto, Etobicoke, Mississauga &amp; Oakville agents every single morning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: SELLING THE LOCAL LIFESTYLE -->
+        <section class="slide bg-white items-center" data-title="Selling the Local Lifestyle"
+                 data-script="Buyers rarely purchase a house just for its bedroom dimensions. They're asking what Saturday morning feels like: where they'll walk the dog, which school boundary fits their kids, and how smooth their GO train commute really is. Generic listings sell brick and mortar; we sell the lifestyle—highlighting Escarpment trails, lakefront parks, village cafes, and commuter convenience so out-of-town buyers fall in love with the neighbourhood before they even tour the house.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-10">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Emotional Storytelling</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-2">Buyers Don&rsquo;t Just Buy Walls—They Buy the Community</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-stoneBg border border-stone-200 overflow-hidden">
+                        <div class="image-slot h-44 bg-navy" style="background-image:url('../../assets/images/communities/burlington.jpg')"><span class="slot-badge">Image Slot 04 — Waterfront</span></div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-xl text-navy mb-2">Lakefront &amp; Parks</h3>
+                            <p class="text-xs text-stone-600 font-light leading-relaxed">Waterfront promenades, family beaches, vibrant downtown patios, and year-round festivals.</p>
+                        </div>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 overflow-hidden">
+                        <div class="image-slot h-44 bg-navy" style="background-image:url('../../assets/images/communities/waterdown.jpg')"><span class="slot-badge">Image Slot 05 — Village / Escarpment</span></div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-xl text-navy mb-2">Escarpment &amp; Trails</h3>
+                            <p class="text-xs text-stone-600 font-light leading-relaxed">Bruce Trail access, waterfalls, charming heritage main streets, and tight-knit family pockets.</p>
+                        </div>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 overflow-hidden">
+                        <div class="image-slot h-44 bg-navy" style="background-image:url('../../assets/images/communities/oakville.jpg')"><span class="slot-badge">Image Slot 06 — Transit &amp; Schools</span></div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-xl text-navy mb-2">Schools &amp; Transit</h3>
+                            <p class="text-xs text-stone-600 font-light leading-relaxed">Clear commuter mapping for Lakeshore West GO, QEW/403, and top local school catchments.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: OMNIPRESENT DIGITAL STRATEGY -->
+        <section class="slide bg-stoneBg items-center" data-title="Omnipresent Digital Strategy"
+                 data-script="Roughly 95% of buyers begin their search on a screen. Posting photos on Realtor.ca alone is the bare minimum. We surround qualified buyers online: a dedicated single-property web showcase with zero distracting competitor ads, targeted geo-fenced social ads matched to life-stage and neighbourhood, retargeting so your home stays top-of-mind for days after a click, and broad syndication across major portals including HouseSigma, Zillow, and partner brokerage sites.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-8">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Digital Reach</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy leading-tight">Everywhere Serious Buyers Are Looking</h2>
+                    <p class="text-stone-600 text-sm font-light leading-relaxed">
+                        95% of buyers start online. We pair bespoke presentation with intelligent digital visibility—keeping your home front and centre without distracting competing listings.
+                    </p>
+                    <div class="image-slot h-48 bg-navy border border-stone-200" style="background-image:url('../../assets/images/shared/market-intelligence-network.png')">
+                        <span class="slot-badge">Image Slot 07 — Devices Mockup</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white border border-stone-200 border-l-4 border-l-lime p-6">
+                        <h3 class="font-serif text-xl text-navy mb-1">01 &middot; Dedicated Single-Property Showcase (.COM)</h3>
+                        <p class="text-sm text-stone-600 font-light">Your own ad-free property website showcasing interactive galleries, floor plans, staging sliders, and neighbourhood story.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 border-l-4 border-l-lime p-6">
+                        <h3 class="font-serif text-xl text-navy mb-1">02 &middot; Precision Social Ads &amp; Geo-Fencing</h3>
+                        <p class="text-sm text-stone-600 font-light">Targeted Instagram, Facebook, and display campaigns reaching qualified buyers—plus smart retargeting after they view your home.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 border-l-4 border-l-lime p-6">
+                        <h3 class="font-serif text-xl text-navy mb-1">03 &middot; Broad Portal Syndication</h3>
+                        <p class="text-sm text-stone-600 font-light">Active distribution beyond MLS&reg; across REALTOR.ca&reg;, HouseSigma, Zillow, and partner brokerage websites across North America.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 12: DIRECT-TO-AGENT OUTREACH -->
+        <section class="slide bg-navy text-white items-center" data-title="Direct-to-Agent Outreach"
+                 data-script="Roughly 31% of buyers find their home directly through their real estate agent, and the busiest producing agents handle a huge share of local sales. I don't just post your home and hope those agents spot it. Using reverse-prospecting tools inside both MLS boards, I identify agents who already have active buyers matching your criteria—and I pick up the phone personally to give them a VIP advance look before the open house rush.">
+            <div class="max-w-6xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-10">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">The VIP Preview</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl mt-2">Direct-to-Agent Outreach</h2>
+                    <p class="text-stone-300 font-light mt-3 max-w-2xl mx-auto">Creating informed buyer interest behind the scenes before the general market even tours.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white/5 border border-white/15 p-8 sm:p-10">
+                        <span class="font-serif text-5xl text-lime block mb-4">01</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">MLS&reg; Reverse Prospecting</h3>
+                        <p class="text-sm text-stone-300 font-light leading-relaxed">Using both MLS&reg; backends, I systematically identify agents who already represent active, pre-approved buyers searching specifically for a home like yours.</p>
+                    </div>
+                    <div class="bg-white/5 border border-lime p-8 sm:p-10">
+                        <span class="font-serif text-5xl text-lime block mb-4">02</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">Personal Phone &amp; Preview Calls</h3>
+                        <p class="text-sm text-stone-300 font-light leading-relaxed">Not a lazy mass email blast—direct calls, office pitches, and curated digital dossiers inviting top producing agents and their clients for an advance preview.</p>
+                    </div>
+                </div>
+                <p class="text-center text-xs uppercase tracking-[0.2em] text-stone-400 mt-8">Statistically, roughly <strong class="text-lime">31% of buyers</strong> discover their home directly through their agent.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: ESSENTIAL PHYSICAL MEDIA ASSETS -->
+        <section class="slide bg-white items-center" data-title="Essential Physical Media Assets"
+                 data-script="Digital reaches the world, yet real estate remains deeply local. Many agents have cut corners with flimsy printer paper on your kitchen counter. When buyers tour five homes on a Saturday, cheap flyers vanish—while a heavy-stock, professionally bound dossier stays right on their kitchen table Sunday night. Our physical presence anchors the whole neighbourhood: Coming Soon riders, premium For Sale signage, directional signs, oversized Just Listed postcards, and tactile feature books.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-10">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Integrated Local Presence</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-2">Essential Physical Media Assets</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-stoneBg border border-stone-200 p-6">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-lime block mb-2">01 &middot; Directional</span>
+                        <h3 class="font-serif text-xl text-navy mb-2">Neighbourhood Signs</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Clean directional signage guiding local and open-house traffic from main arteries straight to your door.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 p-6">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-lime block mb-2">02 &middot; Signage System</span>
+                        <h3 class="font-serif text-xl text-navy mb-2">Full Rider Suite</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed"><em>Coming Soon &rarr; For Sale &rarr; Open House &rarr; Sold!</em> riders creating steady anticipation around the block.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 p-6">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-lime block mb-2">03 &middot; Direct Mail</span>
+                        <h3 class="font-serif text-xl text-navy mb-2">Oversized Postcards</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Premium &ldquo;Just Listed&rdquo; mailers delivered to target streets—sparking neighbour word-of-mouth (where great buyers often live).</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 p-6">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-lime block mb-2">04 &middot; Print Collateral</span>
+                        <h3 class="font-serif text-xl text-navy mb-2">Luxury Feature Books</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Heavy-stock soft-touch dossiers detailing upgrades, floor plans, and community highlights buyers take home.</p>
+                    </div>
+                </div>
+                <div class="image-slot mt-8 h-36 bg-navy border border-stone-200" style="background-image:url('../../assets/images/shared/valuation-blueprint.png')">
+                    <span class="slot-badge">Image Slot 08 — Signage &amp; Print Collateral Flat-Lay</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 14: PRE-LISTING DUE DILIGENCE & COMPLIANCE -->
+        <section class="slide bg-stoneBg items-center" data-title="Pre-Listing Due Diligence & Preparation"
+                 data-script="A smooth closing is won long before the sign goes in the lawn. Amateur listings rush live and uncover nasty surprises during the conditional week—missing permits, measurement discrepancies, or overlooked leaks that derail deals. Up front, I run a GeoWarehouse title check, walk through a property health audit to catch small red flags early, coordinate staging sightlines, and produce accurate laser floor plans so your listing hits the market completely buttoned-up.">
+            <div class="max-w-6xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-12">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Zero Surprises</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-2">Exhaustive Preparation Up Front</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+                    <div class="bg-white border border-stone-200 p-6">
+                        <span class="font-serif text-3xl text-lime block mb-3">01</span>
+                        <h3 class="font-serif text-lg text-navy mb-2">Title Verification</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">GeoWarehouse check confirming legal names, easements, lot dimensions, and property identifiers.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 p-6">
+                        <span class="font-serif text-3xl text-lime block mb-3">02</span>
+                        <h3 class="font-serif text-lg text-navy mb-2">Health Walkthrough</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Catching small maintenance items before buyers can turn them into disproportionate offer deductions.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 p-6">
+                        <span class="font-serif text-3xl text-lime block mb-3">03</span>
+                        <h3 class="font-serif text-lg text-navy mb-2">Staging &amp; Sightlines</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Optimizing furniture scale, natural light, and focal points for photography and live tours.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 p-6">
+                        <span class="font-serif text-3xl text-lime block mb-3">04</span>
+                        <h3 class="font-serif text-lg text-navy mb-2">Laser Floor Plans</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Accurate room dimensions and layouts so buyers know their furniture fits right away.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 15: DATA-DRIVEN NEGOTIATION -->
+        <section class="slide bg-navy text-white items-center" data-title="Data-Driven Negotiation"
+                 data-script="Marketing brings qualified buyers to the door; calm, disciplined negotiation protects your equity once offers arrive. I look far beyond the headline price—vetting deposit size, lender strength, closing dates, and conditions carefully so deals actually close cleanly. For every serious offer, I prepare a clear Offer Strategy Memo covering data defense and buyer motivation. And under Ontario's TRESA rules, I walk you clearly through your choice between traditional confidential offers or open offer sharing.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-8">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Defending Your Equity</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl leading-tight">Calm, Data-Driven Negotiation</h2>
+                    <p class="text-stone-300 text-sm font-light leading-relaxed">
+                        We never negotiate from emotion—we negotiate from verified comps, strong leverage, and 25+ years of steady composure at the table.
+                    </p>
+                    <div class="image-slot h-44 bg-navyDeep border border-white/15" style="background-image:url('../../assets/images/shared/roi-investment-matrix.png')">
+                        <span class="slot-badge">Image Slot 09 — Executive Boardroom</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white/5 border border-white/15 p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime mb-2">Contract Architecture Vetting</h3>
+                        <p class="text-sm text-stone-200 font-light">Evaluating deposit strength, lender pre-approval quality, inspection language, chattels, and closing alignment—not just headline price.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/15 p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime mb-2">Offer Strategy Memo</h3>
+                        <p class="text-sm text-stone-200 font-light">A clear written comparison of every offer paired with feedback insights on buyer motivation and upgrade-value defense.</p>
+                    </div>
+                    <div class="bg-white/5 border border-lime p-6">
+                        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-lime mb-2">TRESA Multiple-Offer Options</h3>
+                        <p class="text-sm text-stone-200 font-light">Full guidance on Ontario&rsquo;s updated choices—traditional confidential offers or authorized open sharing of offer details—so you remain in control.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 16: CLIENT EXPERIENCE & COMMUNICATION -->
+        <section class="slide bg-white items-center" data-title="Client Experience & Tuesday Briefing"
+                 data-script="The number one complaint homeowners have about real estate agents is silence after the sign goes up. With me, you are never left wondering what happened last weekend. You approve showings on your schedule with secure, trackable smart-lock access. Within 24 hours of every showing, I follow up for honest buyer-agent feedback. And every single Tuesday morning at 10:00 AM, you receive my written Executive Briefing covering clicks, showings, feedback, and competing neighbourhood activity.">
+            <div class="max-w-6xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-12">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">White-Glove Support</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-2">You Focus on Your Move. I Handle Everything Else.</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <div class="bg-stoneBg border border-stone-200 p-8">
+                        <span class="font-serif text-4xl text-lime block mb-4">01</span>
+                        <h3 class="font-serif text-2xl text-navy mb-3">Smart Access Control</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">Approve every showing request right from your phone, backed by verified, trackable licensed-agent access.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 p-8">
+                        <span class="font-serif text-4xl text-lime block mb-4">02</span>
+                        <h3 class="font-serif text-2xl text-navy mb-3">24-Hour Feedback</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">Prompt follow-up with every touring agent to gather candid impressions on price, presentation, and interest level.</p>
+                    </div>
+                    <div class="bg-navy text-white border-t-4 border-lime p-8">
+                        <span class="font-serif text-4xl text-lime block mb-4">03</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">Tuesday 10 AM Briefing</h3>
+                        <p class="text-sm text-stone-300 font-light leading-relaxed">A written weekly summary of online traffic, showing totals, agent feedback, and shifting neighbourhood competition.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 17: YOUR FIDUCIARY ADVOCATE (TRESA) -->
+        <section class="slide bg-stoneBg items-center" data-title="Your Fiduciary Advocate (TRESA)"
+                 data-script="Under Ontario's Trust in Real Estate Services Act (TRESA) and RECO oversight, I am legally bound to protect your interests first. Through Designated Representation, my undivided loyalty, strict confidentiality, and full disclosure belong to you—never diluted—ensuring every contract detail, deposit, and disclosure meets the highest Ontario standard.">
+            <div class="max-w-6xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-10">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">The Legal Promise</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-2">Your Fiduciary Advocate Under TRESA</h2>
+                    <p class="text-stone-500 font-light mt-3 max-w-2xl mx-auto">Designated Representation means your interests are protected with clarity, ethics, and full Ontario regulatory compliance.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-stone-200 border-t-4 border-t-navy p-8 text-center">
+                        <h3 class="font-serif text-2xl text-navy mb-3">Undivided Loyalty</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">Your financial outcome and goals come first in every recommendation and negotiation—zero divided allegiances.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 border-t-4 border-t-lime p-8 text-center">
+                        <h3 class="font-serif text-2xl text-navy mb-3">Strict Confidentiality</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">Your bottom-line price, motivations, and timelines are safeguarded strictly—even after the transaction closes.</p>
+                    </div>
+                    <div class="bg-white border border-stone-200 border-t-4 border-t-navy p-8 text-center">
+                        <h3 class="font-serif text-2xl text-navy mb-3">Full Disclosure</h3>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">Complete transparency on every material fact, market signal, or piece of feedback impacting your decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 18: MY PARTNERSHIP GUARANTEES -->
+        <section class="slide bg-navy text-white items-center" data-title="My Partnership Guarantees"
+                 data-script="Homeowners often quietly wonder: 'What if I sign a listing agreement and feel let down two weeks later?' With me, you're never locked in against your will. My Easy-Exit Listing Agreement removes the performance risk: if you're ever dissatisfied with our execution or communication, give me 24 hours to make it right—and if you're still not satisfied, I release you with zero cancellation fees. Paired with my written Tuesday Communication Guarantee, I carry the risk so you can move forward with complete confidence.">
+            <div class="max-w-6xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-10">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Zero Performance Risk</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl mt-2">My Partnership Guarantees</h2>
+                    <p class="font-serif italic text-xl text-lime mt-3">&ldquo;I take the risk so you can have all the confidence.&rdquo;</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white/5 border-2 border-lime p-8 sm:p-10">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-lime block mb-2">Written Commitment 01</span>
+                        <h3 class="font-serif text-3xl text-white mb-4">Easy-Exit Listing Agreement</h3>
+                        <p class="text-sm text-stone-200 font-light leading-relaxed">If you ever feel I am not delivering on our agreed plan, tell me. Give me 24 hours to address it—and if you remain unsatisfied, I will release you immediately with <strong class="text-white">zero penalties or cancellation fees</strong>.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/25 p-8 sm:p-10">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-lime block mb-2">Written Commitment 02</span>
+                        <h3 class="font-serif text-3xl text-white mb-4">Communication Guarantee</h3>
+                        <p class="text-sm text-stone-200 font-light leading-relaxed">You will never be left in the dark. You receive prompt 24-hour showing follow-up and a comprehensive written <strong class="text-white">Tuesday 10:00 AM Executive Briefing</strong> every single week.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 19: THE 14-DAY LAUNCH SEQUENCE -->
+        <section class="slide bg-white items-center" data-title="The 14-Day Launch Sequence"
+                 data-script="When we decide to partner together, there is zero guessing about what happens next. We follow a crisp 14-day schedule: Days 1–3 for agreement, title checks, and compliance docs. Days 4–7 for Turnkey Prep, staging, and detailing. Days 8–10 for twilight photos, 4K drone, cinema video, floor plans, and printed feature books. Days 11–12 for private VIP outreach to active buyer agents. And Days 13–14 for our simultaneous Dual-Board launch, digital advertising, and premier weekend showcase.">
+            <div class="max-w-7xl mx-auto px-8 sm:px-14 w-full py-8">
+                <div class="text-center mb-12">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">Clear Chronology</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-navy mt-2">The 14-Day Launch Sequence</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="bg-stoneBg border border-stone-200 p-5 border-t-4 border-t-navy">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-lime block mb-1">Days 1–3</span>
+                        <h3 class="font-serif text-lg text-navy mb-2">Authorize &amp; Verify</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Final CMA, agreement, GeoWarehouse title audit &amp; compliance paperwork.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 p-5 border-t-4 border-t-navy">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-lime block mb-1">Days 4–7</span>
+                        <h3 class="font-serif text-lg text-navy mb-2">Turnkey Prep</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Light touch-ups, professional staging, sightline styling &amp; deep clean.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 p-5 border-t-4 border-t-navy">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-lime block mb-1">Days 8–10</span>
+                        <h3 class="font-serif text-lg text-navy mb-2">Media Studio</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Twilight HDR, 4K drone, cinema tour, 3D scan, floor plans &amp; print books.</p>
+                    </div>
+                    <div class="bg-stoneBg border border-stone-200 p-5 border-t-4 border-t-navy">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-lime block mb-1">Days 11–12</span>
+                        <h3 class="font-serif text-lg text-navy mb-2">VIP Agent Preview</h3>
+                        <p class="text-xs text-stone-600 font-light leading-relaxed">Reverse prospecting &amp; personal calls to top active buyer agents.</p>
+                    </div>
+                    <div class="bg-navy text-white p-5 border-t-4 border-t-lime shadow-lg">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-lime block mb-1">Days 13–14</span>
+                        <h3 class="font-serif text-lg text-white mb-2">Coordinated Launch</h3>
+                        <p class="text-xs text-stone-300 font-light leading-relaxed">Dual-Board MLS&reg; debut, digital ads, postcards &amp; opening showcase.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 20: BEYOND CLOSING & NEXT STEP -->
+        <section class="slide relative bg-navy text-white items-center" data-title="Beyond Closing & Ready to Make Your Move"
+                 data-script="My job doesn't end when the offer goes firm—that's only halfway. I coordinate directly with your lawyer, oversee pre-closing walkthroughs, share our Moving Concierge checklist, and even send over a moving-day dinner so you can exhale. Years down the road, if you need a trusted tradesperson or an updated equity check, I'm a phone call away. So, [Client Name], the plan is clear and the process is proven. When you're ready, let's review the pricing sheet together, lock in our 14-day launch schedule, and get you smoothly to your next chapter.">
+            <img src="../../assets/images/shared/showcase-bedroom-staged.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-navyDeep via-navy/90 to-navy/80"></div>
+            <span class="slot-badge">Image Slot 10 — Sunlit Open Front Door</span>
+            <div class="relative z-10 max-w-6xl mx-auto px-8 sm:px-14 w-full py-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-lime text-[11px] font-semibold uppercase tracking-[0.28em]">A Client for Life &middot; The Next Step</span>
+                    <h2 class="font-serif text-4xl sm:text-6xl leading-tight">Ready to Make<br><i class="text-lime">Your Move?</i></h2>
+                    <p class="text-stone-200 text-base sm:text-lg font-light leading-relaxed max-w-xl">
+                        Prepared for <strong class="text-white" data-client-name>you and your family</strong> at <strong class="text-white" data-client-address>your home</strong>. Let&rsquo;s put this proven, proactive system to work—all the way past closing day.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 text-xs text-stone-300 font-light">
+                        <div class="border-l-2 border-lime pl-3"><strong class="text-white block">Closing Care</strong>Lawyer coordination &amp; walkthrough management</div>
+                        <div class="border-l-2 border-lime pl-3"><strong class="text-white block">Moving Day Support</strong>Concierge checklist &amp; moving-day dinner on me</div>
+                        <div class="border-l-2 border-lime pl-3"><strong class="text-white block">Advisor for Life</strong>Trusted referrals &amp; annual equity reviews</div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 bg-white text-navy p-8 border-t-4 border-lime shadow-2xl space-y-4">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-stone-400">Your Next Chapter Starts Here</p>
+                    <h3 class="font-serif text-2xl">Ken Morgan, REALTOR&reg;</h3>
+                    <p class="text-xs uppercase tracking-[0.16em] text-stone-500">Sales Representative &middot; Casora! Realty Inc., Brokerage</p>
+                    <div class="pt-4 border-t border-stone-200 space-y-2 text-sm">
+                        <p><strong>Direct:</strong> <a href="tel:9056301225" class="hover:text-lime">905-630-1225</a></p>
+                        <p><strong>Office:</strong> 905-332-4111</p>
+                        <p><strong>Email:</strong> <a href="mailto:sales@kenmorgan.ca" class="hover:text-lime">sales@kenmorgan.ca</a></p>
+                        <p><strong>Web:</strong> <a href="https://kenmorgan.ca" class="hover:text-lime">kenmorgan.ca</a></p>
+                    </div>
+                    <p class="text-[10px] text-stone-400 pt-2">2465 Walkers Line, Burlington, ON L7M 4K4</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <footer id="deck-footer" class="fixed bottom-0 left-0 right-0 z-40 h-14 bg-navyDeep text-white border-t border-white/10 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <button type="button" id="btn-prev" class="inline-flex items-center gap-2 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] bg-white/10 hover:bg-lime hover:text-navy disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer">
+            <span>&larr;</span><span class="hidden sm:inline">Previous</span>
+        </button>
+
+        <div class="flex items-center gap-3 min-w-0">
+            <span id="slide-counter" class="text-xs font-semibold tracking-[0.18em] text-lime shrink-0">01 / 20</span>
+            <span id="footer-slide-title" class="hidden md:block text-xs text-stone-300 font-light truncate max-w-md">Title — Professionally Marketing Your Home</span>
+        </div>
+
+        <button type="button" id="btn-next" class="inline-flex items-center gap-2 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.18em] bg-lime text-navy hover:bg-limeHover disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer">
+            <span class="hidden sm:inline">Next Slide</span><span>&rarr;</span>
+        </button>
+    </footer>
+
+    <!-- PRESENTER SCRIPT DRAWER (Toggle with 'N' or Script button — hidden by default) -->
+    <aside id="notes-drawer" class="fixed bottom-14 left-0 right-0 z-50 bg-white border-t-4 border-lime shadow-2xl max-h-[38vh] flex flex-col">
+        <div class="flex items-center justify-between px-6 py-3 bg-stoneBg border-b border-stone-200">
+            <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-navy">Presenter Spoken Script (Private — Press N to Hide)</span>
+            <button type="button" id="btn-notes-close" class="text-xs font-semibold text-stone-500 hover:text-navy cursor-pointer">Close &times;</button>
+        </div>
+        <p id="notes-text" class="px-6 py-5 text-sm sm:text-base text-slate-700 font-light leading-relaxed overflow-y-auto"></p>
+    </aside>
+
+    <!-- SLIDE OVERVIEW MODAL (Toggle with 'G') -->
+    <div id="overview-modal" class="fixed inset-0 z-50 hidden bg-navyDeep/95 backdrop-blur-md p-6 sm:p-10 overflow-y-auto">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between mb-6 text-white">
+                <h2 class="font-serif text-2xl sm:text-3xl">Jump to Any Slide</h2>
+                <button type="button" id="btn-overview-close" class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] border border-white/30 hover:border-lime hover:text-lime cursor-pointer">Close (Esc)</button>
+            </div>
+            <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+    </div>
+
+    <!-- CLIENT PERSONALIZATION MODAL -->
+    <div id="personalize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navyDeep/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-md p-7 border-t-4 border-lime shadow-2xl">
+            <h2 class="font-serif text-2xl text-navy mb-2">Personalize This Presentation</h2>
+            <p class="text-xs text-stone-500 font-light mb-5">Updates Slides 1 and 20 instantly during your meeting (saved locally in your URL only).</p>
+            <div class="space-y-4">
+                <div>
+                    <label for="inp-client-name" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-navy mb-1">Client Name(s)</label>
+                    <input id="inp-client-name" type="text" placeholder="e.g., Sarah & Michael" class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:border-navy focus:outline-none">
+                </div>
+                <div>
+                    <label for="inp-client-addr" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-navy mb-1">Property Address</label>
+                    <input id="inp-client-addr" type="text" placeholder="e.g., 123 Maple Ave, Burlington" class="w-full border border-stone-300 px-3.5 py-2.5 text-sm focus:border-navy focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" id="btn-pers-cancel" class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 hover:text-navy cursor-pointer">Cancel</button>
+                    <button type="button" id="btn-pers-apply" class="px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] bg-navy text-white hover:bg-lime hover:text-navy transition-colors cursor-pointer">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const slides = Array.from(document.querySelectorAll('.slide'));
+            const total = slides.length;
+            let idx = 0;
+
+            const counter = document.getElementById('slide-counter');
+            const progress = document.getElementById('progress-bar');
+            const footerTitle = document.getElementById('footer-slide-title');
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const notesDrawer = document.getElementById('notes-drawer');
+            const notesText = document.getElementById('notes-text');
+            const overviewModal = document.getElementById('overview-modal');
+            const overviewGrid = document.getElementById('overview-grid');
+            const persModal = document.getElementById('personalize-modal');
+
+            // Populate Overview Grid
+            slides.forEach((s, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'text-left bg-white/5 hover:bg-lime/20 border border-white/15 hover:border-lime p-4 transition-colors cursor-pointer';
+                b.innerHTML = `<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-lime block mb-1">Slide ${String(i + 1).padStart(2, '0')}</span><span class="text-sm text-white font-light leading-snug block">${s.dataset.title || ''}</span>`;
+                b.addEventListener('click', () => { goTo(i); overviewModal.classList.add('hidden'); });
+                overviewGrid.appendChild(b);
+            });
+
+            function update() {
+                slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+                const active = slides[idx];
+                active.scrollTop = 0;
+                counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+                progress.style.width = `${((idx + 1) / total) * 100}%`;
+                footerTitle.textContent = active.dataset.title || '';
+                notesText.textContent = active.dataset.script || '';
+                btnPrev.disabled = idx === 0;
+                btnNext.disabled = idx === total - 1;
+            }
+
+            function goTo(n) {
+                idx = Math.max(0, Math.min(total - 1, n));
+                update();
+            }
+
+            btnPrev.addEventListener('click', () => goTo(idx - 1));
+            btnNext.addEventListener('click', () => goTo(idx + 1));
+
+            document.getElementById('btn-notes').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+            document.getElementById('btn-notes-close').addEventListener('click', () => notesDrawer.classList.remove('open'));
+            document.getElementById('btn-overview').addEventListener('click', () => overviewModal.classList.toggle('hidden'));
+            document.getElementById('btn-overview-close').addEventListener('click', () => overviewModal.classList.add('hidden'));
+            document.getElementById('btn-slots').addEventListener('click', () => document.body.classList.toggle('hide-slot-hints'));
+            document.getElementById('btn-fullscreen').addEventListener('click', () => {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+                else document.exitFullscreen?.();
+            });
+
+            // Personalization
+            const applyPersonalization = (name, addr) => {
+                document.querySelectorAll('[data-client-name]').forEach((el) => { el.textContent = name || 'you and your family'; });
+                document.querySelectorAll('[data-client-address]').forEach((el) => { el.textContent = addr || 'Your Residence'; });
+            };
+            const params = new URLSearchParams(window.location.search);
+            const initName = params.get('client') || '';
+            const initAddr = params.get('address') || '';
+            if (initName || initAddr) applyPersonalization(initName, initAddr);
+
+            document.getElementById('btn-personalize').addEventListener('click', () => {
+                document.getElementById('inp-client-name').value = initName;
+                document.getElementById('inp-client-addr').value = initAddr;
+                persModal.classList.remove('hidden');
+                persModal.classList.add('flex');
+            });
+            document.getElementById('btn-pers-cancel').addEventListener('click', () => { persModal.classList.add('hidden'); persModal.classList.remove('flex'); });
+            document.getElementById('btn-pers-apply').addEventListener('click', () => {
+                applyPersonalization(
+                    document.getElementById('inp-client-name').value.trim(),
+                    document.getElementById('inp-client-addr').value.trim()
+                );
+                persModal.classList.add('hidden');
+                persModal.classList.remove('flex');
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+                if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(idx + 1); }
+                else if (e.key === 'ArrowLeft') goTo(idx - 1);
+                else if (e.key.toLowerCase() === 'n') notesDrawer.classList.toggle('open');
+                else if (e.key.toLowerCase() === 'g') overviewModal.classList.toggle('hidden');
+                else if (e.key.toLowerCase() === 'f') {
+                    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+                    else document.exitFullscreen?.();
+                } else if (e.key === 'Escape') {
+                    overviewModal.classList.add('hidden');
+                    persModal.classList.add('hidden');
+                    persModal.classList.remove('flex');
+                    notesDrawer.classList.remove('open');
+                }
+            });
+
+            // Touch swipe support for iPad / tablets
+            let touchX = null;
+            document.getElementById('slides-viewport').addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+            document.getElementById('slides-viewport').addEventListener('touchend', (e) => {
+                if (touchX === null) return;
+                const dx = e.changedTouches[0].clientX - touchX;
+                if (Math.abs(dx) > 60) goTo(dx < 0 ? idx + 1 : idx - 1);
+                touchX = null;
+            }, { passive: true });
+
+            update();
+        })();
+    </script>
+</body>
+</html>

@@ -25,32 +25,43 @@
     <style>
         :root {
             --brand-blue: #002A5C; /* Casora Primary Blue */
-            --brand-blue-hover: #001E42;
+            --brand-blue-deep: #001E42;
             --brand-lime: #A4C214;
             --brand-blue-light: #f4f7ec;
         }
         body { font-family: 'Inter', sans-serif; background-color: #FAFAF9; color: #1E293B; }
-        .card { background-color: white; border-radius: 0.75rem; border: 1px solid #E7E5E4; box-shadow: 0 10px 25px -5px rgba(0, 42, 92, .05), 0 8px 10px -6px rgba(0, 42, 92, .02); transition: transform .3s ease, box-shadow .3s ease; }
-        .card:hover { box-shadow: 0 20px 30px -8px rgba(0, 42, 92, .09), 0 10px 10px -5px rgba(0, 42, 92, .03); }
-        .input-label { font-weight: 600; color: #002A5C; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; display: block; }
-        .input-field { width: 100%; padding: .7rem .9rem; border-radius: .5rem; border: 1px solid #D6D3D1; transition: border-color .2s, box-shadow .2s; font-size: 0.92rem; }
-        .input-field:focus { outline: none; border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(164, 194, 20, .25); }
-        .slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 9999px; background: #E7E5E4; outline: none; transition: opacity .2s; }
-        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-blue); border: 2px solid var(--brand-lime); cursor: pointer; box-shadow: 0 2px 6px rgba(0,30,66,0.28); transition: transform 0.15s, background-color 0.15s; }
-        .slider::-webkit-slider-thumb:hover { background: var(--brand-lime); transform: scale(1.08); }
-        .slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--brand-blue); border: 2px solid var(--brand-lime); cursor: pointer; box-shadow: 0 2px 6px rgba(0,30,66,0.28); }
-        .summary-value { font-family: 'Playfair Display', Georgia, serif; font-size: 2.5rem; font-weight: 400; color: var(--brand-blue); letter-spacing: -0.02em; }
-        .summary-label { font-weight: 600; color: #78716C; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.2em; }
-        .btn-primary { background-color: var(--brand-blue); color: white; font-weight: 600; padding: .9rem 1.5rem; border-radius: .5rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.16em; transition: background-color .25s, color .25s, transform .15s; box-shadow: 0 4px 12px rgba(0, 42, 92, 0.2); }
+        .card { background-color: #FFFFFF; border-radius: 0.75rem; border: 1px solid #E7E5E4; box-shadow: 0 12px 30px -12px rgba(0, 42, 92, 0.08); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+        .card:hover { box-shadow: 0 22px 40px -14px rgba(0, 42, 92, 0.14); border-color: #D6D3D1; }
+        .input-label { font-weight: 600; color: #002A5C; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.18em; display: block; }
+        .input-field { width: 100%; padding: .72rem .95rem; border-radius: .375rem; border: 1px solid #D6D3D1; background-color: #FAFAF9; color: #002A5C; transition: border-color .2s, box-shadow .2s, background-color .2s; font-size: 0.92rem; }
+        .input-field:focus { outline: none; background-color: #FFFFFF; border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(164, 194, 20, .28); }
+        .slider { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 9999px; background: linear-gradient(to right, #002A5C 0%, #E7E5E4 100%); outline: none; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-blue); border: 2px solid var(--brand-lime); cursor: pointer; box-shadow: 0 3px 10px rgba(0,30,66,0.3); transition: transform 0.15s, background-color 0.15s; }
+        .slider::-webkit-slider-thumb:hover { background: var(--brand-lime); transform: scale(1.1); }
+        .slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--brand-blue); border: 2px solid var(--brand-lime); cursor: pointer; box-shadow: 0 3px 10px rgba(0,30,66,0.3); }
+        .summary-value { font-family: 'Playfair Display', Georgia, serif; font-size: 2.75rem; font-weight: 400; color: var(--brand-blue); letter-spacing: -0.02em; line-height: 1.05; }
+        .summary-label { font-weight: 600; color: #78716C; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.24em; }
+        .btn-primary { background-color: var(--brand-blue); color: #FFFFFF; font-weight: 700; padding: .95rem 1.5rem; border-radius: .375rem; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.18em; transition: background-color .25s, color .25s, transform .15s; box-shadow: 0 8px 20px -6px rgba(0, 42, 92, 0.35); cursor: pointer; }
         .btn-primary:hover { background-color: var(--brand-lime); color: var(--brand-blue); transform: translateY(-1px); }
         .btn-primary:active { transform: translateY(0); }
-        .tab { padding: .85rem 1.35rem; cursor: pointer; border-radius: 9999px; transition: all .25s; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: #57534E; border: 1px solid transparent; }
+        .tab { padding: .8rem 1.4rem; cursor: pointer; border-radius: 9999px; transition: all .25s; font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.18em; color: #57534E; border: 1px solid transparent; }
         .tab:hover { color: var(--brand-blue); background-color: #F5F5F4; }
-        .tab.active { color: #FFFFFF; background-color: var(--brand-blue); border-color: var(--brand-blue); box-shadow: 0 6px 16px rgba(0, 42, 92, 0.18); }
+        .tab.active { color: #FFFFFF; background-color: var(--brand-blue); border-color: var(--brand-blue); box-shadow: 0 6px 18px -4px rgba(0, 42, 92, 0.28); }
         .tab-content { display: none; animation: fadeIn 0.35s ease-in-out; }
         .tab-content.active { display: block; }
-        .explanation-box { background-color: var(--brand-blue-light); border-left: 4px solid #A4C214; padding: 1rem; margin-top: 0.75rem; font-size: 0.875rem; color: #2d3748; border-radius: 0 0.5rem 0.5rem 0; line-height: 1.5; }
-        #payment-calculator h2, #affordability-calculator h2, #closing-costs h2, #amortization-schedule h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; color: #002A5C; }
+        .explanation-box { background-color: var(--brand-blue-light); border-left: 3px solid #A4C214; padding: 0.9rem 1rem; margin-top: 0.75rem; font-size: 0.82rem; color: #334155; border-radius: 0 0.375rem 0.375rem 0; line-height: 1.55; }
+        #payment-calculator h2, #affordability-calculator h2, #closing-costs h2, #amortization-schedule h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; color: #002A5C; letter-spacing: -0.01em; }
+        #tab-content-container h3 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.01em; }
+        #tab-content-container .bg-blue-50 { background-color: #f4f7ec !important; }
+        #tab-content-container .border-blue-100 { border-color: rgba(164, 194, 20, 0.45) !important; }
+        #tab-content-container .bg-gray-50 { background-color: #FAFAF9 !important; }
+        #tab-content-container .border-gray-100, #tab-content-container .border-gray-200 { border-color: #E7E5E4 !important; }
+        #tab-content-container input[type="checkbox"] { accent-color: #002A5C; }
+        #tab-content-container table thead th { background-color: #002A5C; color: #FFFFFF; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; }
+        #tab-content-container table tbody tr:hover { background-color: #f4f7ec; }
+        .kpi-navy { background: linear-gradient(145deg, #002A5C 0%, #001B3B 100%); border: 1px solid #002A5C; border-top: 4px solid #A4C214; color: #FFFFFF; box-shadow: 0 18px 38px -12px rgba(0, 27, 59, 0.38); }
+        .kpi-navy .summary-label { color: #A4C214; }
+        .kpi-navy .summary-value { color: #FFFFFF; }
         
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(5px); }
@@ -111,21 +122,23 @@
             </nav>
         </div>
     </header>
-    <!-- FLAGSHIP LUXURY HERO BAND (Matches rest of kenmorgan.ca; no duplicate logos) -->
+    <!-- FLAGSHIP LUXURY HERO BAND (Matches rest of kenmorgan.ca; photographic editorial depth) -->
     <section class="relative bg-brand-navy text-white overflow-hidden">
+        <img src="../../assets/images/shared/roi-investment-matrix.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-lighten pointer-events-none" />
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-navyDeep/95 via-brand-navy/85 to-brand-navyDeep/95 pointer-events-none"></div>
         <div class="ambient-glow w-[38rem] h-[38rem] top-[-14rem] right-[-10rem]"></div>
-        <div class="ambient-glow ambient-glow-white w-[26rem] h-[26rem] bottom-[-10rem] left-[-8rem]"></div>
-        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 md:py-20 text-center">
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 md:py-24 text-center">
             <a href="../" class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-300 hover:text-brand-lime transition-colors mb-5">
                 <span aria-hidden="true">&larr;</span><span>Back to Client Tools</span>
             </a>
             <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">Client Tools &middot; Ontario Financing &amp; PDF Report</span>
-            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.1] mb-4">
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-[1.08] mb-5">
                 Home Financing <i class="font-serif text-brand-lime">Toolkit.</i>
             </h1>
-            <p class="text-stone-300 text-base md:text-lg font-light max-w-2xl mx-auto">
+            <p class="text-stone-300 text-base md:text-lg font-light max-w-2xl mx-auto leading-relaxed">
                 Plan your Ontario mortgage payments, stress-test affordability, closing costs, long-term wealth, and Rent vs. Buy scenarios&mdash;with a one-click branded PDF report.
             </p>
+            <div class="editorial-line-light w-24 mx-auto mt-8"></div>
         </div>
     </section>
 
@@ -241,15 +254,27 @@
 
                     <div class="lg:col-span-3 space-y-6">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="card p-8 text-center flex flex-col justify-center items-center border-t-4 border-[#002A5C]">
+                            <div class="kpi-navy rounded-xl p-8 text-center flex flex-col justify-center items-center">
                                 <h3 class="summary-label mb-2">Total Monthly Payment</h3>
                                 <p id="pc_totalMonthlyPayment" class="summary-value">$0</p>
+                                <p class="text-[11px] text-stone-300 mt-2 font-light tracking-wide">Principal, interest, tax &amp; condo fees</p>
                             </div>
-                            <div class="card p-8 text-center flex flex-col justify-center items-center border-t-4 border-gray-300">
+                            <div class="card p-8 text-center flex flex-col justify-center items-center border-t-4 border-[#A4C214]">
                                 <h3 class="summary-label mb-2">Required Annual Income</h3>
-                                <p id="pc_requiredIncome" class="summary-value text-gray-700">$0</p>
-                                <p class="text-xs text-gray-500 mt-2 font-medium">Based on federal stress test rules</p>
+                                <p id="pc_requiredIncome" class="summary-value">$0</p>
+                                <p class="text-[11px] text-stone-500 mt-2 font-light tracking-wide">Based on federal stress test rules</p>
                             </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a href="../../listings/" class="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-[#002A5C] text-[#002A5C] hover:text-white border border-stone-200 hover:border-[#002A5C] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 rounded-lg shadow-sm">
+                                <span>Browse Live MLS&reg; Listings</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                            <a href="../../listings/#buyer-alerts" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#f4f7ec] hover:bg-[#A4C214] text-[#002A5C] border border-[#A4C214]/60 px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 rounded-lg shadow-sm">
+                                <span>Set Up New Listing &amp; Sales Alerts</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
                         </div>
 
                         <div class="card p-8">
@@ -367,7 +392,7 @@
                                 </div>
                             </div>
                             
-                            <div class="mt-8 p-5 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100">
+                            <div class="mt-8 p-5 rounded-lg bg-[#f4f7ec] border border-[#A4C214]/45">
                                 <h4 class="font-bold text-[#002A5C] flex items-center mb-2">
                                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                     The Principal Residence Advantage
@@ -397,16 +422,22 @@
                                 <label for="ac_monthlyDebts" class="input-label">Total Monthly Debts (Car, Credit Cards, Loans)</label>
                                 <input type="number" id="ac_monthlyDebts" class="input-field mt-1 text-lg" value="500">
                             </div>
-                            <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 mt-6">
-                                <p class="text-sm text-blue-800 font-medium">Your available down payment percentage is synchronized with the <strong>Payment Calculator</strong> tab.</p>
+                            <div class="explanation-box mt-6">
+                                <p class="text-sm text-[#002A5C] font-light">Your available down payment percentage is synchronized with the <strong>Payment Calculator</strong> tab.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="card p-8 text-center flex flex-col justify-center items-center bg-gradient-to-b from-white to-gray-50 border-t-4 border-green-500">
-                        <svg class="w-16 h-16 text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        <h3 class="summary-label text-lg">Estimated Maximum Purchase Price</h3>
-                        <p id="ac_maxPurchasePrice" class="text-5xl font-black text-green-600 mt-3 mb-4 tracking-tight">$0</p>
-                        <p id="ac_stressTestText" class="text-sm text-gray-500 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100"></p>
+                    <div class="kpi-navy rounded-xl p-10 text-center flex flex-col justify-center items-center">
+                        <div class="w-12 h-12 rounded-full border border-[#A4C214]/60 bg-white/5 flex items-center justify-center text-[#A4C214] mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="summary-label mb-3">Estimated Maximum Purchase Price</h3>
+                        <p id="ac_maxPurchasePrice" class="font-serif text-5xl sm:text-6xl font-light text-white tracking-tight mb-5">$0</p>
+                        <p id="ac_stressTestText" class="text-xs text-stone-200 bg-white/10 px-4 py-2 rounded-full border border-white/15 mb-6"></p>
+                        <a href="../../listings/" class="inline-flex items-center gap-2 bg-[#A4C214] hover:bg-[#B5D41B] text-[#002A5C] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors rounded">
+                            <span>Search Homes in This Budget</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
                     </div>
                 </div>
             </div>
