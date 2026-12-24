@@ -973,14 +973,26 @@
             maxZoom: 19,
             attribution: '&copy; OpenStreetMap contributors',
         }).addTo(map);
+        const fullAddrText = [listing.address, listing.city, listing.province || 'ON', listing.postal_code].filter(Boolean).join(', ');
+        const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddrText || `${listing.city || ''}, ON`)}`;
+        const popupThumb = listing.photo ? `<img src="${escapeHtml(listing.photo)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px;" />` : '';
+        const popupHtml = `
+            <div style="min-width:210px;font-family:Inter,system-ui,sans-serif;">
+                ${popupThumb}
+                <div style="font-family:'Playfair Display',Georgia,serif;font-size:18px;color:#002A5C;font-weight:500;">${escapeHtml(formatPrice(listing.price))}</div>
+                <div style="font-size:12px;color:#1e293b;font-weight:600;margin-top:2px;">${escapeHtml(listing.address || fullAddrText)}</div>
+                <div style="font-size:11px;color:#64748b;margin-top:2px;">${escapeHtml([listing.city, listing.province || 'ON'].filter(Boolean).join(', '))}</div>
+                <a href="${escapeHtml(mapSearchUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#002A5C;text-decoration:underline;">Open in Google Maps &#8599;</a>
+            </div>
+        `;
         window.L.marker([lat, lng], {
             icon: window.L.divIcon({
                 className: 'mls-price-pin-wrapper',
-                html: `<div class="mls-price-pin">${escapeHtml(formatShortPrice(listing.price))}</div>`,
+                html: `<div class="mls-price-pin" style="cursor:pointer;" title="Click for property details">${escapeHtml(formatShortPrice(listing.price))}</div>`,
                 iconSize: [null, null],
                 iconAnchor: [32, 16],
             }),
-        }).addTo(map);
+        }).addTo(map).bindPopup(popupHtml, { maxWidth: 260, closeButton: true });
         state.detailMap = map;
         setTimeout(() => map.invalidateSize(), 150);
     }
@@ -1400,11 +1412,11 @@
             </section>
         `;
 
-        // Single-Property Location Map
+        // Single-Property Location Map (Address-based Google Maps links for exact front-door accuracy)
         const hasCoords = Number.isFinite(Number(listing.lat)) && Number.isFinite(Number(listing.lng)) && Number(listing.lat) > 40 && Number(listing.lat) < 85;
-        const mapQuery = hasCoords ? `${listing.lat},${listing.lng}` : encodeURIComponent(`${cleanAddr}, ${listing.city || ''}, ON`);
-        const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-        const streetViewUrl = hasCoords ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${listing.lat},${listing.lng}` : googleMapsUrl;
+        const mapAddressQuery = encodeURIComponent([cleanAddr, listing.city || '', listing.province || 'ON', listing.postal_code || '', 'Canada'].filter(Boolean).join(', '));
+        const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapAddressQuery}`;
+        const streetViewUrl = `https://www.google.com/maps/place/${mapAddressQuery}`;
 
         const locationSectionHtml = `
             <section class="bg-stone-100 border-t border-b border-stone-200 py-14 sm:py-16">
@@ -1413,15 +1425,16 @@
                         <div>
                             <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Location</span>
                             <h2 class="font-serif text-3xl font-light text-brand-navy">Neighbourhood &amp; Map</h2>
-                            <p class="text-xs text-stone-500 font-light mt-1">${escapeHtml(locationLine)}</p>
+                            <p class="text-sm text-brand-navy font-medium mt-1.5">${escapeHtml(fullAddr)}</p>
+                            <p class="text-xs text-stone-500 font-light mt-0.5">${escapeHtml(locationLine)}</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <span class="rounded-lg bg-brand-navy text-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em]">Area Map</span>
-                            ${hasCoords ? `<a href="${escapeHtml(streetViewUrl)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Street View &#8599;</a>` : ''}
+                            <a href="${escapeHtml(streetViewUrl)}" target="_blank" rel="noopener noreferrer" title="Opens exact address in Google Maps for Street View" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Street View &#8599;</a>
                             <a href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Open in Google Maps &#8599;</a>
                         </div>
                     </div>
-                    ${hasCoords ? '<div id="mls-detail-map" class="w-full h-[380px] rounded-xl overflow-hidden border border-stone-200 bg-white shadow-sm"></div>' : '<p class="rounded-xl text-sm text-stone-500 font-light bg-white border border-stone-200 p-6">Exact map pin is not provided by the local board for this listing. Use Google Maps above to explore the surrounding neighbourhood.</p>'}
+                    ${hasCoords ? '<div id="mls-detail-map" class="w-full h-[380px] rounded-xl overflow-hidden border border-stone-200 bg-white shadow-sm"></div><p class="text-[11px] text-stone-400 font-light mt-2">Tip: Click the price pin above for quick property info, or open Google Maps to launch exact address Street View.</p>' : '<p class="rounded-xl text-sm text-stone-500 font-light bg-white border border-stone-200 p-6">Exact map pin is not provided by the local board for this listing. Use Google Maps above to explore the exact street address.</p>'}
                 </div>
             </section>
         `;
@@ -1532,8 +1545,17 @@
                     </div>
                     <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-stone-100">
                         <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">Book Viewing</a>
-                        <a href="#mls-sidebar-inquiry-form" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">Request Info</a>
-                        <button type="button" data-action="share-listing" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">Share Link</button>
+                        <a href="#mls-sidebar-inquiry-card" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">Request Info</a>
+                        <div class="relative inline-flex">
+                            <button type="button" data-action="share-listing" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer inline-flex items-center gap-1.5">
+                                <span id="mls-share-label">Share Link</span>
+                            </button>
+                            <div id="mls-share-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl bg-white border border-stone-200 shadow-xl p-2 z-50">
+                                <button type="button" data-action="copy-listing-url" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Copy Shareable Link</button>
+                                <a id="mls-share-email" href="mailto:?subject=${encodeURIComponent(`Take a look at ${fullAddr} (${formatPrice(listing.price)})`)}&amp;body=${encodeURIComponent(`I found this listing on KenMorgan.ca and wanted to share it with you:\n\n${fullAddr}\n${formatPrice(listing.price)}\n${window.location.href}`)}" class="block px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors">Email to a Friend &rarr;</a>
+                                <button type="button" data-action="native-share-listing" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Share via Text / App&hellip;</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1593,7 +1615,7 @@
                                     <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="rounded-lg w-full inline-flex items-center justify-center bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] transition-colors">
                                         Book a Showing
                                     </a>
-                                    <a href="#mls-sidebar-inquiry-form" class="rounded-lg w-full inline-flex items-center justify-center border border-white/25 hover:border-brand-lime text-white hover:text-brand-lime px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
+                                    <a href="#mls-sidebar-inquiry-card" class="rounded-lg w-full inline-flex items-center justify-center border border-white/25 hover:border-brand-lime text-white hover:text-brand-lime px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
                                         Request Information
                                     </a>
                                 </div>
@@ -1653,7 +1675,7 @@
                         }
 
                         <!-- 3. Inline "Ask About This Property" Quick Form -->
-                        <div class="rounded-xl bg-stone-100 border border-stone-200 p-6 shadow-sm">
+                        <div id="mls-sidebar-inquiry-card" class="scroll-mt-32 rounded-xl bg-stone-100 border border-stone-200 p-6 shadow-sm">
                             <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.24em] mb-1">Quick Question</span>
                             <h3 class="font-serif text-2xl font-light text-brand-navy mb-4">Ask About This Property</h3>
                             <form id="mls-sidebar-inquiry-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
@@ -2019,19 +2041,56 @@
                     target.innerHTML = expanded ? 'Read More &darr;' : 'Show Less &uarr;';
                 }
             } else if (action === 'share-listing') {
+                const menu = document.getElementById('mls-share-menu');
+                if (menu) menu.classList.toggle('hidden');
+            } else if (action === 'copy-listing-url') {
                 const labelEl = document.getElementById('mls-share-label');
+                const menu = document.getElementById('mls-share-menu');
+                const showCopied = () => {
+                    if (menu) menu.classList.add('hidden');
+                    if (labelEl) {
+                        labelEl.textContent = '✓ Link Copied!';
+                        setTimeout(() => { labelEl.textContent = 'Share Link'; }, 2400);
+                    }
+                };
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard
-                        .writeText(window.location.href)
-                        .then(() => {
+                    navigator.clipboard.writeText(window.location.href).then(showCopied).catch(() => {
+                        const tmp = document.createElement('textarea');
+                        tmp.value = window.location.href;
+                        document.body.appendChild(tmp);
+                        tmp.select();
+                        document.execCommand('copy');
+                        tmp.remove();
+                        showCopied();
+                    });
+                } else {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = window.location.href;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    tmp.remove();
+                    showCopied();
+                }
+            } else if (action === 'native-share-listing') {
+                const menu = document.getElementById('mls-share-menu');
+                if (menu) menu.classList.add('hidden');
+                if (navigator.share) {
+                    navigator.share({
+                        title: state.activeListing ? `${state.activeListing.address || 'Property Listing'} — KenMorgan.ca` : 'Property Listing — KenMorgan.ca',
+                        text: 'Take a look at this home I found on KenMorgan.ca:',
+                        url: window.location.href,
+                    }).catch(() => {});
+                } else {
+                    const labelEl = document.getElementById('mls-share-label');
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(window.location.href).then(() => {
                             if (labelEl) {
-                                labelEl.textContent = 'Copied!';
-                                setTimeout(() => {
-                                    labelEl.textContent = 'Share';
-                                }, 2000);
+                                labelEl.textContent = '✓ Link Copied!';
+                                setTimeout(() => { labelEl.textContent = 'Share Link'; }, 2400);
                             }
-                        })
-                        .catch(() => {});
+                        }).catch(() => {});
+                    }
                 }
             }
         });
