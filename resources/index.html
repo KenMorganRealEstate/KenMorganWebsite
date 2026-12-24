@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Resource Centre | Ken Morgan, REALTOR&reg;</title>
+    <!-- Favicons & App Icons -->
+    <link rel="icon" type="image/png" href="../favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Ken Morgan">
+    <link rel="manifest" href="../site.webmanifest">
+
+    <meta name="description" content="A curated hub of official Ontario real estate resources: Cornerstone &amp; TRREB market statistics, all 16 municipal city sites, home improvement costs &amp; ROI, plain-English Ontario paperwork guides, and moving essentials.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS & Shared Brand Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../assets/css/brand.css">
+
+    <!-- Lucide Icons & Shared Site Scripts -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="../assets/js/site.js" defer></script>
+    <style>
+        .res-tab.active { background-color: #002A5C; color: #FFFFFF; border-color: #002A5C; }
+        .res-panel { display: none; animation: resFade 0.3s ease; }
+        .res-panel.active { display: block; }
+        @keyframes resFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+    <!-- UNIFIED FLAGSHIP HEADER -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 md:h-24 gap-4">
+                <a href="../index.html" class="flex-shrink-0 flex items-center" aria-label="Ken Morgan Real Estate Home">
+                    <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-14 md:h-[72px] w-auto object-contain transition-transform duration-500 hover:scale-105" />
+                </a>
+
+                <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-5 2xl:gap-7">
+                    <a href="../index.html" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Home</a>
+                    <a href="../listings/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Listings</a>
+                    <a href="../sellers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Sellers</a>
+                    <a href="../buyers/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Buyers</a>
+                    <a href="../communities/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Communities</a>
+                    <a href="../tools/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Tools</a>
+                    <a href="../guides/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#002A5C] border-b-2 border-[#A4C214] pb-1 whitespace-nowrap">Guides</a>
+                    <a href="../testimonials/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">Testimonials</a>
+                    <a href="../about/" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 hover:text-[#002A5C] transition-colors pb-1 border-b-2 border-transparent hover:border-[#A4C214]/60 whitespace-nowrap">About</a>
+                </nav>
+
+                <div class="flex items-center gap-3 md:gap-4 flex-shrink-0">
+                    <a href="../index.html" aria-label="Ken Morgan Real Estate Home" class="hidden sm:flex items-center flex-shrink-0"><img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 md:h-9 w-auto hidden sm:block opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300 object-contain" /></a>
+                    <span class="hidden sm:block h-7 w-px bg-stone-200" aria-hidden="true"></span>
+                    <a href="../listings/" aria-label="Search live MLS® listings" title="Search Live MLS® Listings" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-[#A4C214]/15 transition-colors flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
+                    <a href="../listings/#buyer-alerts" aria-label="Set up market alerts" title="Market Alerts — New Listings &amp; Recent Sales (Buyers &amp; Sellers)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-[#A4C214]/15 transition-colors flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#A4C214] ring-2 ring-white km-bell-dot" aria-hidden="true"></span></a>
+                    <a href="../sellers/#valuation" class="hidden sm:inline-flex items-center justify-center bg-[#A4C214] hover:bg-[#B5D41B] text-[#002A5C] border border-[#A4C214] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.15em] transition-all duration-300 whitespace-nowrap km-eval-glow">Free Evaluation</a>
+                    <a href="../contact/" class="hidden sm:inline-flex items-center justify-center gap-2 bg-[#002A5C] hover:bg-[#A4C214] text-white hover:text-[#002A5C] border border-[#002A5C] hover:border-[#A4C214] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 whitespace-nowrap">
+                        <span>Contact</span>
+                    </a>
+                    <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu" class="xl:hidden inline-flex items-center justify-center p-2.5 border border-stone-200 text-[#002A5C] hover:border-[#A4C214] hover:bg-stone-50 transition-colors cursor-pointer">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-mobile-menu class="hidden xl:hidden bg-white border-t border-stone-200 shadow-lg">
+            <nav aria-label="Mobile navigation" class="px-6 py-6 flex flex-col gap-3">
+                <a href="../index.html" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Home</a>
+                <a href="../listings/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Listings</a>
+                <a href="../sellers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Sellers</a>
+                <a href="../buyers/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Buyers</a>
+                <a href="../communities/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Communities</a>
+                <a href="../tools/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Tools</a>
+                <a href="../guides/" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#002A5C] border-l-2 border-[#A4C214] pl-3 py-1.5">Guides</a>
+                <a href="../testimonials/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">Testimonials</a>
+                <a href="../about/" class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-600 hover:text-[#002A5C] pl-3 py-1.5">About</a>
+                <a href="../sellers/#valuation" class="mt-3 inline-flex items-center justify-center bg-[#A4C214] text-[#002A5C] hover:bg-[#B5D41B] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-colors km-eval-glow">Free Home Evaluation</a>
+                <a href="../contact/" class="mt-2 inline-flex items-center justify-center bg-[#002A5C] text-white hover:bg-[#A4C214] hover:text-[#002A5C] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">Contact Me</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="relative bg-brand-navy text-white py-20 md:py-24 overflow-hidden">
+            <img src="../assets/images/shared/market-intelligence-network.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-lighten pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-navyDeep/95 via-brand-navy/85 to-brand-navyDeep/95 pointer-events-none"></div>
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                <a href="../guides/" class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-300 hover:text-brand-lime transition-colors mb-5">
+                    <span aria-hidden="true">&larr;</span><span>Back to Guides</span>
+                </a>
+                <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-4">Official Links &middot; Stats &middot; Renovation ROI &middot; Paperwork</span>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-white leading-[1.08] mb-5">
+                    Client Resource <i class="font-serif text-brand-lime">Centre.</i>
+                </h1>
+                <p class="text-stone-300 text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
+                    Everything I recommend bookmarking in one place&mdash;official municipal websites, live Ontario market statistics, realistic renovation costs &amp; resale ROI, plain-English paperwork guides, and moving essentials.
+                </p>
+                <div class="editorial-line-light w-24 mx-auto mt-8"></div>
+            </div>
+        </section>
+
+        <!-- TAB SWITCHER -->
+        <section class="bg-white border-b border-stone-200 sticky top-20 md:top-24 z-30">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap justify-center gap-2">
+                <button type="button" data-res-tab="stats" class="res-tab active px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Market Stats &amp; News</button>
+                <button type="button" data-res-tab="cities" class="res-tab px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">16 City &amp; Transit Sites</button>
+                <button type="button" data-res-tab="roi" class="res-tab px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Renovation Costs &amp; ROI</button>
+                <button type="button" data-res-tab="forms" class="res-tab px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Ontario Paperwork</button>
+                <button type="button" data-res-tab="moving" class="res-tab px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] border border-stone-300 bg-white text-brand-navy hover:border-brand-navy transition-colors cursor-pointer">Utilities &amp; Moving</button>
+            </div>
+        </section>
+
+        <!-- TAB CONTENT -->
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 md:py-20">
+
+            <!-- 1. MARKET STATS & NEWS -->
+            <div id="tab-stats" class="res-panel active space-y-10">
+                <div class="max-w-3xl">
+                    <span class="text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] block mb-2">Live Data &amp; Official Releases</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light text-brand-navy mb-3">Market Statistics, Rates &amp; Real Estate News</h2>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">Straight from official Canadian real estate boards, central bank releases, and trusted public sources&mdash;no clickbait headlines.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="https://cornerstone.inc/hamilton-burlington-haldimand-niagara-north-housing-statistics" target="_blank" rel="noopener noreferrer" class="group bg-brand-navy text-white border-t-4 border-brand-lime p-7 shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-2">Featured Local Board</span>
+                        <h3 class="font-serif text-2xl font-light mb-2">Cornerstone Regional Statistics</h3>
+                        <p class="text-xs text-stone-300 font-light leading-relaxed mb-5">Official Hamilton, Burlington, Haldimand &amp; Niagara North housing statistics updated directly by Cornerstone Association of REALTORS&reg;.</p>
+                        <span class="mt-auto text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-lime">Visit Cornerstone &#8599;</span>
+                    </a>
+
+                    <a href="https://trreb.ca/market-data/market-watch/" target="_blank" rel="noopener noreferrer" class="group bg-white border border-stone-200 hover:border-brand-lime p-7 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-2">Greater Toronto Area</span>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">TRREB Market Watch</h3>
+                        <p class="text-xs text-stone-500 font-light leading-relaxed mb-5">Monthly Greater Toronto Area sales, average prices, and days-on-market trends across Halton, Peel, and Toronto.</p>
+                        <span class="mt-auto text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy group-hover:text-brand-lime">View Reports &#8599;</span>
+                    </a>
+
+                    <a href="https://stats.crea.ca/en-CA/" target="_blank" rel="noopener noreferrer" class="group bg-white border border-stone-200 hover:border-brand-lime p-7 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-2">National Data</span>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">CREA National Statistics</h3>
+                        <p class="text-xs text-stone-500 font-light leading-relaxed mb-5">Canadian Real Estate Association monthly national sales, MLS&reg; Home Price Index, and national housing forecasts.</p>
+                        <span class="mt-auto text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy group-hover:text-brand-lime">Explore CREA Stats &#8599;</span>
+                    </a>
+
+                    <a href="https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/" target="_blank" rel="noopener noreferrer" class="group bg-white border border-stone-200 hover:border-brand-lime p-7 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-2">Interest Rates</span>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">Bank of Canada Policy Rate</h3>
+                        <p class="text-xs text-stone-500 font-light leading-relaxed mb-5">Official overnight policy rate announcements and scheduled decision dates impacting variable mortgages.</p>
+                        <span class="mt-auto text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy group-hover:text-brand-lime">Check Current Rate &#8599;</span>
+                    </a>
+
+                    <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research" target="_blank" rel="noopener noreferrer" class="group bg-white border border-stone-200 hover:border-brand-lime p-7 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-2">Housing Research</span>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">CMHC Market Portal</h3>
+                        <p class="text-xs text-stone-500 font-light leading-relaxed mb-5">Canada Mortgage and Housing Corporation research, starts data, rental reports, and mortgage insurance rules.</p>
+                        <span class="mt-auto text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy group-hover:text-brand-lime">Visit CMHC &#8599;</span>
+                    </a>
+
+                    <a href="https://www.mpac.ca/" target="_blank" rel="noopener noreferrer" class="group bg-white border border-stone-200 hover:border-brand-lime p-7 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-2">Property Assessments</span>
+                        <h3 class="font-serif text-2xl font-light text-brand-navy mb-2">MPAC Ontario</h3>
+                        <p class="text-xs text-stone-500 font-light leading-relaxed mb-5">Municipal Property Assessment Corporation portal for understanding Ontario property tax assessments and AboutMyProperty.</p>
+                        <span class="mt-auto text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy group-hover:text-brand-lime">Visit MPAC &#8599;</span>
+                    </a>
+                </div>
+
+                <div class="bg-white border border-stone-200 p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-1">Trusted Real Estate News</p>
+                        <p class="text-sm text-stone-600 font-light">Follow balanced Canadian housing coverage directly from <a href="https://www.creacafe.ca/" target="_blank" rel="noopener noreferrer" class="text-brand-navy underline font-medium hover:text-brand-lime">CREA Caf&eacute;</a>, <a href="https://storeys.com/" target="_blank" rel="noopener noreferrer" class="text-brand-navy underline font-medium hover:text-brand-lime">STOREYS</a>, and <a href="https://www.theglobeandmail.com/real-estate/" target="_blank" rel="noopener noreferrer" class="text-brand-navy underline font-medium hover:text-brand-lime">The Globe and Mail Real Estate</a>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 16 CITY & TRANSIT SITES -->
+            <div id="tab-cities" class="res-panel space-y-10">
+                <div class="max-w-3xl">
+                    <span class="text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] block mb-2">Official Municipal Portals</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light text-brand-navy mb-3">All 16 Communities &amp; Transit Links</h2>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">Direct links for property taxes, building permits, waste pickup schedules, parks, recreation programs, and local transit.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="https://www.burlington.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Burlington</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.oakville.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Oakville</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.hamilton.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Hamilton</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.hamilton.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><div><span class="font-serif text-lg text-brand-navy block">Ancaster</span><span class="text-[10px] text-stone-400 uppercase tracking-wider">City of Hamilton</span></div><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.hamilton.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><div><span class="font-serif text-lg text-brand-navy block">Waterdown</span><span class="text-[10px] text-stone-400 uppercase tracking-wider">City of Hamilton</span></div><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.hamilton.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><div><span class="font-serif text-lg text-brand-navy block">Stoney Creek</span><span class="text-[10px] text-stone-400 uppercase tracking-wider">City of Hamilton</span></div><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.hamilton.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><div><span class="font-serif text-lg text-brand-navy block">Dundas</span><span class="text-[10px] text-stone-400 uppercase tracking-wider">City of Hamilton</span></div><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.grimsby.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Grimsby</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.hamilton.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><div><span class="font-serif text-lg text-brand-navy block">Flamborough</span><span class="text-[10px] text-stone-400 uppercase tracking-wider">City of Hamilton</span></div><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.hamilton.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><div><span class="font-serif text-lg text-brand-navy block">Carlisle</span><span class="text-[10px] text-stone-400 uppercase tracking-wider">City of Hamilton</span></div><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.milton.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Milton</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.mississauga.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Mississauga</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.toronto.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Toronto</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.notl.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Niagara-on-the-Lake</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://www.stcatharines.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">St. Catharines</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                    <a href="https://niagarafalls.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-5 transition-colors flex items-center justify-between"><span class="font-serif text-lg text-brand-navy">Niagara Falls</span><span class="text-xs text-stone-400">&#8599;</span></a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
+                    <a href="https://www.gotransit.com/en" target="_blank" rel="noopener noreferrer" class="bg-brand-navy text-white p-6 border-t-4 border-brand-lime"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Commuting</p><p class="font-serif text-xl mb-1">GO Transit Schedules &#8599;</p><p class="text-xs text-stone-300 font-light">Lakeshore West, Milton &amp; Niagara GO rail/bus times.</p></a>
+                    <a href="https://www.hdsb.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 p-6 hover:border-brand-navy transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Halton Schools</p><p class="font-serif text-xl text-brand-navy mb-1">HDSB &amp; Boundary Lookup &#8599;</p><p class="text-xs text-stone-500 font-light">Burlington, Oakville &amp; Milton public school catchments.</p></a>
+                    <a href="https://www.hwdsb.on.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 p-6 hover:border-brand-navy transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Hamilton Schools</p><p class="font-serif text-xl text-brand-navy mb-1">HWDSB School Finder &#8599;</p><p class="text-xs text-stone-500 font-light">Hamilton, Ancaster, Dundas, Waterdown &amp; Stoney Creek.</p></a>
+                </div>
+            </div>
+
+            <!-- 3. HOME IMPROVEMENT COSTS & RESALE ROI -->
+            <div id="tab-roi" class="res-panel space-y-8">
+                <div class="max-w-3xl">
+                    <span class="text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] block mb-2">Smart Pre-Sale Planning</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light text-brand-navy mb-3">Approximate Ontario Home Improvement Costs &amp; Resale ROI</h2>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">Ballpark Southern Ontario planning ranges&mdash;actual quotes vary by home size, finishes, and contractor. Always check before spending major capital right before listing.</p>
+                </div>
+
+                <div class="overflow-x-auto bg-white border border-stone-200 shadow-sm">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-brand-navy text-white text-[10px] uppercase tracking-[0.18em]">
+                                <th class="px-5 py-4 font-semibold">Project</th>
+                                <th class="px-5 py-4 font-semibold">Approx. Cost Range (CAD)</th>
+                                <th class="px-5 py-4 font-semibold">Est. Resale ROI</th>
+                                <th class="px-5 py-4 font-semibold">Pre-Sale Verdict</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100 text-slate-700 font-light">
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Fresh Neutral Interior Paint</td><td class="px-5 py-4">$2,500 &ndash; $6,500</td><td class="px-5 py-4 font-semibold text-brand-navy">100% &ndash; 150%+</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-brand-lime/25 text-brand-navy">Do It</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Lighting, Hardware &amp; Faucets</td><td class="px-5 py-4">$800 &ndash; $3,000</td><td class="px-5 py-4 font-semibold text-brand-navy">90% &ndash; 130%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-brand-lime/25 text-brand-navy">Do It</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Curb Appeal, Mulch &amp; Front Door</td><td class="px-5 py-4">$750 &ndash; $3,500</td><td class="px-5 py-4 font-semibold text-brand-navy">90% &ndash; 125%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-brand-lime/25 text-brand-navy">Do It</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Minor Kitchen Refresh (Paint/Counters/Hardware)</td><td class="px-5 py-4">$6,000 &ndash; $18,000</td><td class="px-5 py-4 font-semibold text-brand-navy">75% &ndash; 105%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-brand-lime/25 text-brand-navy">High Impact</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Bathroom Cosmetic Refresh</td><td class="px-5 py-4">$3,500 &ndash; $10,000</td><td class="px-5 py-4 font-semibold text-brand-navy">70% &ndash; 95%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-brand-navy">Situational</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Hardwood Refinishing / New Flooring</td><td class="px-5 py-4">$4,500 &ndash; $15,000</td><td class="px-5 py-4 font-semibold text-brand-navy">70% &ndash; 90%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-brand-navy">Situational</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Garage Door Replacement</td><td class="px-5 py-4">$2,200 &ndash; $5,500</td><td class="px-5 py-4 font-semibold text-brand-navy">80% &ndash; 100%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-brand-lime/25 text-brand-navy">Strong Value</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Roof Shingles / Furnace &amp; AC</td><td class="px-5 py-4">$7,500 &ndash; $18,000</td><td class="px-5 py-4 font-semibold text-brand-navy">50% &ndash; 70%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-stone-600">Maintenance</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Full Structural Kitchen Gut</td><td class="px-5 py-4">$45,000 &ndash; $95,000+</td><td class="px-5 py-4 font-semibold text-brand-navy">55% &ndash; 75%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-900">Usually Skip to Sell</span></td></tr>
+                            <tr class="hover:bg-[#f4f7ec]"><td class="px-5 py-4 font-medium text-brand-navy">Swimming Pool Installation</td><td class="px-5 py-4">$55,000 &ndash; $110,000+</td><td class="px-5 py-4 font-semibold text-brand-navy">30% &ndash; 55%</td><td class="px-5 py-4"><span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-900">Lifestyle Only</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-stone-400 font-light">Note: Estimates are general Ontario planning ranges for educational purposes only. Before hiring contractors prior to selling, <a href="../contact/" class="text-brand-navy underline font-medium">reach out for a quick walkthrough</a> so you never over-spend.</p>
+            </div>
+
+            <!-- 4. ONTARIO PAPERWORK EXPLAINED -->
+            <div id="tab-forms" class="res-panel space-y-8">
+                <div class="max-w-3xl">
+                    <span class="text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] block mb-2">Plain-English Paperwork Guide</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light text-brand-navy mb-3">Taking the Fear Out of Ontario Real Estate Documents</h2>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">Standard Ontario forms are copyrighted by OREA, so I don&rsquo;t host blank copies publicly&mdash;instead, here is a clear plain-English overview of every key document alongside Ontario&rsquo;s official public RECO consumer guide.</p>
+                </div>
+
+                <a href="https://www.reco.on.ca/about/plans-publications/reco-information-guide" target="_blank" rel="noopener noreferrer" class="block bg-brand-navy text-white border-t-4 border-brand-lime p-7 shadow-lg hover:bg-brand-navyDeep transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime block mb-1">Official Public Document (Free PDF)</span>
+                            <h3 class="font-serif text-2xl font-light">RECO Information Guide (TRESA Consumer Rights)</h3>
+                            <p class="text-xs text-stone-300 font-light mt-1">Read Ontario&rsquo;s official guide explaining representation options, fiduciary duties, and consumer protection.</p>
+                        </div>
+                        <span class="bg-brand-lime text-brand-navy px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] shrink-0">Read Official Guide &#8599;</span>
+                    </div>
+                </a>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white border border-stone-200 p-6"><h3 class="font-serif text-xl text-brand-navy mb-1">Agreement of Purchase and Sale (APS)</h3><p class="text-xs text-stone-500 font-light leading-relaxed">The binding offer contract setting out price, deposit, closing date, chattels/fixtures, and protective conditions (financing, inspection, status certificate).</p></div>
+                    <div class="bg-white border border-stone-200 p-6"><h3 class="font-serif text-xl text-brand-navy mb-1">Listing Agreement (Seller Representation)</h3><p class="text-xs text-stone-500 font-light leading-relaxed">Outlines the listing period, marketing plan, compensation structure, and your brokerage&rsquo;s legal duties to represent you.</p></div>
+                    <div class="bg-white border border-stone-200 p-6"><h3 class="font-serif text-xl text-brand-navy mb-1">Buyer Representation Agreement (BRA)</h3><p class="text-xs text-stone-500 font-light leading-relaxed">Formalizes our buyer-agent partnership—covering target areas, timeframe, fiduciary loyalty, and transparent compensation terms.</p></div>
+                    <div class="bg-white border border-stone-200 p-6"><h3 class="font-serif text-xl text-brand-navy mb-1">Seller&rsquo;s Direction re: Property / Offers</h3><p class="text-xs text-stone-500 font-light leading-relaxed">Written instructions telling your agent when offers will be reviewed (e.g., holdback date vs. review as received) and whether competing offer details may be shared under TRESA.</p></div>
+                    <div class="bg-white border border-stone-200 p-6"><h3 class="font-serif text-xl text-brand-navy mb-1">Confirmation of Co-operation &amp; Representation</h3><p class="text-xs text-stone-500 font-light leading-relaxed">Clearly documents which brokerage represents the buyer and which represents the seller before an offer is presented.</p></div>
+                    <div class="bg-white border border-stone-200 p-6"><h3 class="font-serif text-xl text-brand-navy mb-1">Condo Status Certificate</h3><p class="text-xs text-stone-500 font-light leading-relaxed">The financial &amp; legal health package for condo apartments/townhomes—covering Reserve Fund balance, bylaws, pending repairs, and insurance.</p></div>
+                </div>
+            </div>
+
+            <!-- 5. UTILITIES & MOVING ESSENTIALS -->
+            <div id="tab-moving" class="res-panel space-y-8">
+                <div class="max-w-3xl">
+                    <span class="text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] block mb-2">Closing Day &amp; Beyond</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light text-brand-navy mb-3">Utilities, Rebates &amp; Moving Essentials</h2>
+                    <p class="text-stone-500 font-light text-sm leading-relaxed">Official government and utility links to keep your move smooth from accepted offer through unpacking day.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <a href="https://www.ontario.ca/page/land-transfer-tax" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Ontario.ca</p><h3 class="font-serif text-xl text-brand-navy mb-1">Land Transfer Tax &amp; Rebates &#8599;</h3><p class="text-xs text-stone-500 font-light">Official brackets and up-to-$4,000 first-time buyer refund eligibility.</p></a>
+                    <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Canada.ca (CRA)</p><h3 class="font-serif text-xl text-brand-navy mb-1">First Home Savings Account (FHSA) &#8599;</h3><p class="text-xs text-stone-500 font-light">Contribution limits, tax deductions, and qualifying withdrawals.</p></a>
+                    <a href="https://www.tarion.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">New Builds</p><h3 class="font-serif text-xl text-brand-navy mb-1">Tarion Warranty Ontario &#8599;</h3><p class="text-xs text-stone-500 font-light">Official new-home warranty coverage and builder licensing checks.</p></a>
+                    <a href="https://www.ontarioonecall.ca/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Safety</p><h3 class="font-serif text-xl text-brand-navy mb-1">Ontario One Call (Locates) &#8599;</h3><p class="text-xs text-stone-500 font-light">Free underground utility locates before digging a fence or deck.</p></a>
+                    <a href="https://www.enbridgegas.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Natural Gas</p><h3 class="font-serif text-xl text-brand-navy mb-1">Enbridge Gas &#8599;</h3><p class="text-xs text-stone-500 font-light">Open, transfer, or close your residential natural gas service.</p></a>
+                    <a href="https://www.alectrautilities.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Electricity</p><h3 class="font-serif text-xl text-brand-navy mb-1">Alectra Utilities &#8599;</h3><p class="text-xs text-stone-500 font-light">Residential hydro account setup for Hamilton, Mississauga &amp; area.</p></a>
+                    <a href="https://www.burlingtonhydro.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Electricity</p><h3 class="font-serif text-xl text-brand-navy mb-1">Burlington Hydro &#8599;</h3><p class="text-xs text-stone-500 font-light">Moving notices and account setup for Burlington residents.</p></a>
+                    <a href="https://www.oakvillehydro.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Electricity</p><h3 class="font-serif text-xl text-brand-navy mb-1">Oakville Hydro &#8599;</h3><p class="text-xs text-stone-500 font-light">Service transfers and rates for Oakville homeowners.</p></a>
+                    <a href="https://www.ontario.ca/page/change-your-address-ontario-services" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 hover:border-brand-lime p-6 transition-colors"><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Moving Checklist</p><h3 class="font-serif text-xl text-brand-navy mb-1">ServiceOntario Address Change &#8599;</h3><p class="text-xs text-stone-500 font-light">Update driver&rsquo;s licence, health card, and vehicle permits online.</p></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLOBAL OBSIDIAN FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-12 overflow-hidden border-t-4 border-brand-lime">
+        <div class="ambient-glow w-[48rem] h-[48rem] top-[-24rem] left-1/2 -translate-x-1/2"></div>
+        <video src="../assets/video/ambient-bg.mp4" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" autoplay loop muted playsinline aria-hidden="true"></video>
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center border-b border-white/10 pb-8 mb-6">
+                <div class="flex justify-center md:justify-start">
+                    <a href="../index.html"><img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-24 md:h-28 w-auto opacity-100 hover:brightness-110 hover:scale-105 transition-all duration-300" /></a>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-2 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-5">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+                    <div class="flex flex-col gap-2.5 text-xs font-medium tracking-[0.15em] uppercase mb-6">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:sales@kenmorgan.ca" class="hover:text-white transition-colors">sales@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <a href="../index.html" aria-label="Ken Morgan Real Estate Home" class="inline-block"><img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-14 md:h-16 w-auto opacity-100 hover:brightness-110 hover:scale-105 transition-all duration-300 mb-3 object-contain" /></a>
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc.<br>Independently Owned &amp; Operated</p>
+                </div>
+            </div>
+            <div class="text-xs text-center max-w-3xl mx-auto text-stone-500 tracking-wider font-light space-y-2">
+                <p class="uppercase">&copy; <span data-current-year>2026</span> Ken Morgan Real Estate. All rights reserved.</p>
+                <p>Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. Details deemed reliable but not guaranteed.</p>
+                <p class="text-[11px] text-stone-400/90 font-light tracking-wide pt-2">Custom-designed and built by Ken Morgan for clarity, speed, and privacy. No cookie-cutter portals, no third-party ad networks &mdash; every inquiry comes straight to me, and your information never gets shared.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = Array.from(document.querySelectorAll('.res-tab'));
+            const panels = Array.from(document.querySelectorAll('.res-panel'));
+            const activate = (key) => {
+                tabs.forEach((t) => t.classList.toggle('active', t.getAttribute('data-res-tab') === key));
+                panels.forEach((p) => p.classList.toggle('active', p.id === `tab-${key}`));
+            };
+            tabs.forEach((t) => t.addEventListener('click', () => activate(t.getAttribute('data-res-tab'))));
+            const h = (window.location.hash || '').slice(1);
+            if (['stats', 'cities', 'roi', 'forms', 'moving'].includes(h)) activate(h);
+        });
+    </script>
+    <script src="../assets/js/concierge.js?v=20261224d" defer></script>
+</body>
+</html>
