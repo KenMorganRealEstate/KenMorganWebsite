@@ -545,10 +545,12 @@
         applyFilters(true);
     }
 
-    function setMode(nextMode) {
+    function setMode(nextMode, initialView = null) {
         const target = nextMode === 'canada' ? 'canada' : 'local';
-        if (state.mode === target) return;
+        const modeChanged = state.mode !== target;
+        if (!modeChanged && !initialView) return;
         state.mode = target;
+        state.canadaLastBboxKey = '';
 
         const activeCls = ['bg-brand-navy', 'text-white'];
         const inactiveCls = ['text-brand-navy', 'hover:text-brand-lime'];
@@ -566,11 +568,12 @@
             setView('map', false);
             ensureMapInitialized();
             if (state.map) {
-                state.map.setView([43.6532, -79.3832], 10);
+                const [vLat, vLng, vZoom] = Array.isArray(initialView) ? initialView : [43.6532, -79.3832, 10];
+                state.map.setView([vLat, vLng], vZoom);
                 setTimeout(() => {
                     state.map.invalidateSize();
                     fetchCanadaViewportListings(true);
-                }, 80);
+                }, 120);
             }
             if (el.statusBar) el.statusBar.textContent = 'Live Mode: All of Canada (via CREA DDF® Cloudflare Worker)';
         } else {
@@ -777,20 +780,15 @@
             const label = String(place.display_name || query).split(',').slice(0, 2).join(',').trim();
             if (!Number.isFinite(lat) || !Number.isFinite(lng)) throw new Error('Invalid coordinates');
 
-            // Clear keyword so the live viewport results aren't filtered out by "Tweed Ontario" vs "Tweed"
+            // Clear keyword & stale listings so Toronto/local properties never flash in Grid View
             if (el.searchInput) el.searchInput.value = '';
-            setView('map', true);
-            if (state.mode !== 'canada') {
-                setMode('canada');
-            }
+            state.canadaListings = [];
+            state.canadaLastBboxKey = '';
+            setMode('canada', [lat, lng, 12]);
             setTimeout(() => {
-                if (state.map) {
-                    state.map.invalidateSize();
-                    state.map.setView([lat, lng], 12);
-                }
-                fetchCanadaViewportListings(true);
+                document.getElementById('mls-map-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 if (el.statusBar) el.statusBar.textContent = `Live Mode: Active MLS® listings near ${label} (via CREA DDF®)`;
-            }, 180);
+            }, 220);
         } catch (err) {
             console.error('[searchAnywhereInCanada]', err);
             if (el.statusBar) el.statusBar.textContent = `Unable to search "${query}" right now — try switching to All of Canada (Live) map.`;
