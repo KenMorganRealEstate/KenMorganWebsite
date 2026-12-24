@@ -748,7 +748,7 @@
                         });
                         const data = await response.json();
                         if (response.ok && data.success) {
-                            showStatus('Thank you! Your home valuation request has been sent and I'll follow up personally.', 'success');
+                            showStatus("Thank you! Your home valuation request has been sent and I'll follow up personally.", 'success');
                             form.reset();
                         } else {
                             showStatus(data.message || 'Unable to send right now. Please call 905-630-1225 or email sales@kenmorgan.ca.', 'error');

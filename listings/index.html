@@ -557,7 +557,7 @@
                                         <span>Activate Alerts</span>
                                         <i data-lucide="send" class="w-4 h-4"></i>
                                     </button>
-                                    <p class="text-[11px] text-stone-400 font-light">No spam &middot; Cancel anytime</p>
+                                    <p class="text-[11px] text-stone-300 font-light max-w-sm leading-relaxed sm:text-right">100% private. Your details come directly to my inbox&mdash;never shared with portals, ad networks, or external services. Cancel anytime.</p>
                                 </div>
 
                                 <div id="alert-status" class="hidden text-sm font-light px-4 py-3 border" role="status" aria-live="polite"></div>
@@ -863,7 +863,7 @@
                         });
                         const data = await response.json();
                         if (response.ok && data.success) {
-                            showStatus('Thank you! Your custom property alert request has been received and I'll follow up personally.', 'success');
+                            showStatus("Thank you! Your custom property alert request has been received and I'll follow up personally.", 'success');
                             form.reset();
                         } else {
                             showStatus(data.message || 'Unable to send right now. Please call 905-630-1225.', 'error');
