@@ -425,6 +425,7 @@
         if (queryCity) {
             state.activeCityFilter = queryCity;
             if (el.searchInput) el.searchInput.value = '';
+            syncAlertFormLocation(queryCity);
             const matchingPill = document.querySelector(`.mls-area-pill[data-quick-area="${queryCity}"]`);
             if (matchingPill) {
                 matchingPill.classList.add('bg-brand-navy', 'text-white', 'border-brand-lime');
@@ -2157,6 +2158,7 @@
                 } else {
                     state.activeCityFilter = area;
                     if (el.searchInput) el.searchInput.value = '';
+                    syncAlertFormLocation(area);
                     if (state.mode === 'canada') setMode('local');
                     applyFilters(true);
                     document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
