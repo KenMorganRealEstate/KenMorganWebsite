@@ -179,7 +179,7 @@
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center gap-4">
                     <a href="../contact/" class="inline-flex items-center justify-center gap-3 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-9 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
-                        <span>Ask Ken About Any Area</span>
+                        <span>Ask Me About Any Area</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                     <a href="../listings/#buyer-alerts" class="inline-flex items-center justify-center gap-3 bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-brand-lime px-9 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
@@ -274,7 +274,7 @@
                 <!-- Bottom Action CTAs -->
                 <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-4 border-t border-white/10">
                     <a id="modal-cta-ask" href="../contact/" class="inline-flex items-center justify-center gap-2 bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
-                        <span>Ask Ken About This Area</span>
+                        <span>Ask Me About This Area</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                     <a id="modal-cta-alerts" href="../listings/#buyer-alerts" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">
@@ -652,7 +652,9 @@
                 modalNature.textContent = c.nature;
                 modalLifestyle.textContent = c.lifestyle;
                 modalHousing.textContent = c.housing;
-                if (modalCtaAsk) modalCtaAsk.textContent = `Ask Ken About ${c.name}`;
+                if (modalCtaAsk) modalCtaAsk.textContent = `Ask Me About ${c.name}`;
+                const modalCtaAskLink = document.getElementById('modal-cta-ask');
+                if (modalCtaAskLink) modalCtaAskLink.href = '../contact/?community=' + encodeURIComponent(c.name);
                 if (modalCtaAlerts) modalCtaAlerts.textContent = `Get ${c.name} Alerts`;
                 const modalCtaAlertsLink = document.getElementById('modal-cta-alerts');
                 if (modalCtaAlertsLink) modalCtaAlertsLink.href = '../listings/?area=' + encodeURIComponent(c.name) + '#buyer-alerts';

@@ -402,6 +402,32 @@
                 }
             }
 
+            // Pre-fill community inquiry when coming from Communities popup ("Ask Me About [Area]")
+            const communityParam = (params.get('community') || params.get('area') || '').trim();
+            if (!mlsParam && !addressParam && communityParam) {
+                const subjectInput = form?.querySelector('input[name="subject"]');
+                if (subjectInput) subjectInput.value = `Community Inquiry — ${communityParam} | KenMorgan.ca`;
+
+                const msgInput = document.getElementById('contact-message');
+                if (msgInput && !msgInput.value.trim()) {
+                    msgInput.value = `Hi Ken, I have a question about real estate in ${communityParam}. Could you share a bit more about local neighbourhoods, current market conditions, or upcoming opportunities?`;
+                }
+
+                const banner = document.getElementById('listing-inquiry-banner');
+                if (banner) {
+                    banner.textContent = '';
+                    const textWrap = document.createElement('span');
+                    textWrap.textContent = `Inquiring about: ${communityParam}`;
+                    const backLink = document.createElement('a');
+                    backLink.href = '../communities/';
+                    backLink.className = 'block mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-navy underline hover:text-brand-lime';
+                    backLink.textContent = '← Back to Communities';
+                    banner.appendChild(textWrap);
+                    banner.appendChild(backLink);
+                    banner.classList.remove('hidden');
+                }
+            }
+
             const showStatus = (message, tone) => {
                 if (!statusBox) return;
                 statusBox.textContent = message;
