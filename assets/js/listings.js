@@ -393,10 +393,35 @@
     function applyQueryPreselection() {
         const params = new URLSearchParams(window.location.search);
         const queryKeyword = (params.get('keyword') || params.get('q') || '').trim();
+        const queryCity = (params.get('city') || params.get('area') || '').trim();
+
+        // Check if keyword or city matches one of the 5 extended live communities (e.g., Niagara Falls, Toronto)
+        const liveMatchName = Object.keys(EXTENDED_LIVE_CITIES).find(
+            (name) =>
+                name.toLowerCase() === queryKeyword.toLowerCase() ||
+                name.toLowerCase() === queryCity.toLowerCase()
+        );
+        if (liveMatchName && !params.get('listing') && window.location.hash !== '#buyer-alerts') {
+            if (el.citySelect) el.citySelect.value = liveMatchName;
+            if (el.searchInput) el.searchInput.value = '';
+            const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[liveMatchName];
+            setView('map', true);
+            setTimeout(() => {
+                document.getElementById('mls-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (state.mode !== 'canada') {
+                    el.modeCanadaBtn?.click();
+                }
+                setTimeout(() => {
+                    if (state.map) state.map.setView([lat, lng], zoom);
+                    fetchCanadaViewportListings(true);
+                }, 220);
+            }, 140);
+            return;
+        }
+
         if (queryKeyword && el.searchInput) {
             el.searchInput.value = queryKeyword;
         }
-        const queryCity = (params.get('city') || params.get('area') || '').trim();
         if (queryCity && el.citySelect) {
             const target = Array.from(el.citySelect.options).find(
                 (opt) => opt.value.toLowerCase() === queryCity.toLowerCase()
