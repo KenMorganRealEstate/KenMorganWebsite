@@ -292,3 +292,54 @@ body {
         transition: none;
     }
 }
+
+/* ==========================================================================
+   Luxury Parallax Bands & Smoked Glass Panels (Option B Test)
+   ========================================================================== */
+.km-parallax-band {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .km-parallax-band {
+        background-attachment: scroll;
+    }
+}
+
+.km-parallax-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 27, 59, 0.82) 0%, rgba(0, 27, 59, 0.68) 55%, rgba(5, 16, 32, 0.84) 100%);
+    pointer-events: none;
+}
+
+.km-smoked-glass {
+    background: rgba(0, 27, 59, 0.56);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 54px rgba(0, 12, 28, 0.35);
+}
+
+.km-aerial-band {
+    position: relative;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #001B3B;
+}
+
+.km-aerial-band video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
