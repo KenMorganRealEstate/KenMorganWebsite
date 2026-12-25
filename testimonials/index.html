@@ -155,42 +155,199 @@
                 </div>
 
                 <!-- Published Client Stories Container -->
-                <div class="max-w-4xl mx-auto text-center reveal-element">
-                    <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-3">Verified Feedback</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-light text-brand-navy mb-10">Published Client Stories</h2>
+                <div class="max-w-[1440px] mx-auto text-center reveal-element">
+                    <span class="block text-brand-lime text-xs font-semibold uppercase tracking-[0.28em] mb-3">Client Feedback</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light text-brand-navy mb-12">Client Stories</h2>
 
-                    <div id="published-testimonials" class="grid grid-cols-1 gap-6 text-left">
-                        <!-- Empty State Until Real Client Reviews Are Added -->
-                        <div class="bg-stone-50 border border-stone-200 p-10 md:p-14 text-center">
-                            <i data-lucide="quote" class="w-10 h-10 text-brand-lime mx-auto mb-6"></i>
-                            <h3 class="font-serif text-2xl md:text-3xl font-light text-brand-navy mb-4">New Client Stories Are Being Curated</h3>
-                            <p class="text-stone-500 text-base font-light max-w-xl mx-auto leading-relaxed mb-8">
-                                We only publish genuine feedback from real clients. If you have bought or sold a home with Ken, we would be honored to feature your experience below.
-                            </p>
-                            <a href="#submit-testimonial" class="inline-flex items-center justify-center gap-3 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
-                                <span>Share Your Experience</span>
-                                <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-
-                        <!--
-                        ADD REAL CLIENT TESTIMONIAL CARD HERE:
-                        <blockquote class="bg-white border border-stone-200 p-8 md:p-10 shadow-sm">
-                            <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
-                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <div id="published-testimonials" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Ken made everything easy and straightforward from start to finish. We always felt like we were in good hands.&rdquo;
+                                </p>
                             </div>
-                            <p class="font-serif text-xl font-light text-brand-navy leading-relaxed mb-6">
-                                "Client quote goes here..."
-                            </p>
-                            <footer class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">
-                                Client Name &middot; <span class="text-brand-lime">Home Seller, Burlington</span>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Brent &amp; Roberta
                             </footer>
                         </blockquote>
-                        -->
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Responsive, honest, and easy to work with. We wouldn&rsquo;t hesitate to recommend Ken to anyone.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Ryan &amp; Jennifer
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Ken knows the market well and kept the whole process smooth and stress-free.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Shawn &amp; Theresa
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Ken was great to deal with and got the job done. Couldn&rsquo;t be happier with how everything turned out.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Irene
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Patient, helpful, and always quick to answer my questions. Thank you, Ken.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Dorris
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Great advice and zero pressure. Ken really looked out for our best interests.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Scott &amp; Laura
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Professional, organized, and on top of every detail. A really positive experience overall.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Victor &amp; Laurelle
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Straightforward and reliable. Ken delivered exactly what he promised.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Peter
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Ken was a pleasure to work with and made the move much less stressful than I expected.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Angela
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Clear communication the whole way through. We&rsquo;d gladly work with Ken again.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Tabitha &amp; Steve
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Ken is trustworthy, knowledgeable, and genuinely cares about getting a good result.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Brian &amp; Angela
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Smooth process, honest guidance, and a great outcome. Highly recommend.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Barb &amp; Paul
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="bg-white border border-stone-200 border-t-2 border-t-brand-lime p-7 md:p-8 shadow-sm flex flex-col justify-between lg:col-start-2">
+                            <div>
+                                <div class="flex items-center gap-1 text-brand-lime mb-4" aria-label="5 out of 5 stars">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="font-serif text-lg font-light text-brand-navy leading-relaxed mb-6">
+                                    &ldquo;Always friendly, prepared, and easy to reach. Thanks again for all your help, Ken.&rdquo;
+                                </p>
+                            </div>
+                            <footer class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500 border-t border-stone-100 pt-4">
+                                Debbie
+                            </footer>
+                        </blockquote>
+                    </div>
+
+                    <div class="mt-12">
+                        <a href="#submit-testimonial" class="inline-flex items-center justify-center gap-3 bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300">
+                            <span>Share Your Experience</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
                     </div>
                 </div>
             </div>
