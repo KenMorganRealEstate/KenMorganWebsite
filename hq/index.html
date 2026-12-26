@@ -384,7 +384,7 @@
             </ol>
 
             <pre id="gas-code" class="bg-brand-navyDeep text-stone-100 text-[11px] leading-relaxed p-5 overflow-x-auto rounded border border-brand-navy max-h-[360px]">/**
- * Ken Morgan Real Estate — $0 Gmail -> Google Sheet CRM + Auto-Draft Reply
+ * Ken Morgan Real Estate — $0 Gmail -&gt; Google Sheet CRM + Auto-Draft Reply
  * Runs inside your own Google account every 15 minutes (zero Zapier fees!).
  */
 const CRM_SPREADSHEET_ID = '1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo';
@@ -404,14 +404,14 @@ function processKenMorganLeads() {
   if (!label) label = GmailApp.createLabel(PROCESSED_LABEL);
 
   const threads = GmailApp.search(SEARCH_QUERY, 0, 25);
-  threads.forEach((thread) => {
+  threads.forEach((thread) =&gt; {
     const msg = thread.getMessages()[0];
     const subject = msg.getSubject() || '';
     const body = msg.getPlainBody() || '';
     const tz = ss.getSpreadsheetTimeZone() || 'America/Toronto';
     const dateStr = Utilities.formatDate(msg.getDate(), tz, 'yyyy-MM-dd HH:mm');
 
-    const pick = (regex) => {
+    const pick = (regex) =&gt; {
       const m = body.match(regex);
       return m ? m[1].trim() : '';
     };
@@ -465,39 +465,39 @@ function buildDraftReply(source, firstName, prop) {
 }
 
 function buildHtmlDraftReply(source, firstName, prop) {
-  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const esc = (s) =&gt; String(s || '').replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
   const safeName = esc(firstName);
-  const areaText = prop ? ' regarding <strong>' + esc(prop) + '</strong>' : '';
+  const areaText = prop ? ' regarding &lt;strong&gt;' + esc(prop) + '&lt;/strong&gt;' : '';
   let bodyHtml = '';
   if (source === 'Open House') {
-    bodyHtml = `<p style="margin:0 0 14px;">Hi ${safeName},</p><p style="margin:0 0 14px;">Thanks so much for stopping by the open house today${areaText}! It was great meeting you.</p><p style="margin:0 0 18px;">If any questions came up after you left&mdash;or if you'd like recent comparable sales for the area or updates on similar homes&mdash;just reply here anytime.</p>`;
+    bodyHtml = `&lt;p style="margin:0 0 14px;"&gt;Hi ${safeName},&lt;/p&gt;&lt;p style="margin:0 0 14px;"&gt;Thanks so much for stopping by the open house today${areaText}! It was great meeting you.&lt;/p&gt;&lt;p style="margin:0 0 18px;"&gt;If any questions came up after you left&amp;mdash;or if you'd like recent comparable sales for the area or updates on similar homes&amp;mdash;just reply here anytime.&lt;/p&gt;`;
   } else if (source === 'Home Evaluation' || source === 'Door Knock / Flyer') {
-    bodyHtml = `<p style="margin:0 0 14px;">Hi ${safeName},</p><p style="margin:0 0 14px;">Thanks for reaching out${areaText}. I'm pulling together a real, street-level snapshot based on active competition and recent comparable sales (no automated guesses!).</p><p style="margin:0 0 18px;">I'll follow up shortly with the numbers. Feel free to reply with any recent updates or questions about your home.</p>`;
+    bodyHtml = `&lt;p style="margin:0 0 14px;"&gt;Hi ${safeName},&lt;/p&gt;&lt;p style="margin:0 0 14px;"&gt;Thanks for reaching out${areaText}. I'm pulling together a real, street-level snapshot based on active competition and recent comparable sales (no automated guesses!).&lt;/p&gt;&lt;p style="margin:0 0 18px;"&gt;I'll follow up shortly with the numbers. Feel free to reply with any recent updates or questions about your home.&lt;/p&gt;`;
   } else {
-    bodyHtml = `<p style="margin:0 0 14px;">Hi ${safeName},</p><p style="margin:0 0 14px;">Thank you for reaching out via <a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;">kenmorgan.ca</a>${areaText}. I received your note directly&mdash;no third-party portals or hand-offs&mdash;and I'm happy to help.</p><p style="margin:0 0 18px;">Let me know the best time to connect, or just reply right here with any questions.</p>`;
+    bodyHtml = `&lt;p style="margin:0 0 14px;"&gt;Hi ${safeName},&lt;/p&gt;&lt;p style="margin:0 0 14px;"&gt;Thank you for reaching out via &lt;a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;"&gt;kenmorgan.ca&lt;/a&gt;${areaText}. I received your note directly&amp;mdash;no third-party portals or hand-offs&amp;mdash;and I'm happy to help.&lt;/p&gt;&lt;p style="margin:0 0 18px;"&gt;Let me know the best time to connect, or just reply right here with any questions.&lt;/p&gt;`;
   }
-  return `<div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#1e293b;max-width:600px;">
+  return `&lt;div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#1e293b;max-width:600px;"&gt;
   ${bodyHtml}
-  <p style="margin:0 0 8px;">Best regards,</p>
-  <img src="https://kenmorgan.ca/assets/images/logos/ken-signature.png" alt="Ken Morgan Signature" width="120" style="display:block;border:0;height:auto;margin:0 0 12px;" />
-  <table cellpadding="0" cellspacing="0" border="0" style="border-top:3px solid #A4C214;padding-top:14px;margin-top:4px;width:100%;max-width:520px;">
-    <tr>
-      <td style="vertical-align:top;padding-right:16px;width:84px;">
-        <img src="https://kenmorgan.ca/assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" width="76" style="display:block;border:0;height:auto;" />
-      </td>
-      <td style="vertical-align:top;font-family:Inter,Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.5;color:#334155;">
-        <div style="font-family:Georgia,serif;font-size:17px;font-weight:600;color:#002A5C;">Ken Morgan, REALTOR&reg;</div>
-        <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Sales Representative &middot; Casora Realty Inc.</div>
-        <div><strong>Direct:</strong> <a href="tel:9056301225" style="color:#002A5C;text-decoration:none;">905-630-1225</a> &nbsp;|&nbsp; <strong>Office:</strong> 905-332-4111</div>
-        <div><a href="mailto:sales@kenmorgan.ca" style="color:#002A5C;text-decoration:none;">sales@kenmorgan.ca</a> &nbsp;|&nbsp; <a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;">kenmorgan.ca</a></div>
-        <div style="margin-top:8px;">
-          <img src="https://kenmorgan.ca/assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." width="96" style="display:block;border:0;height:auto;" />
-        </div>
-        <div style="font-size:10.5px;color:#94a3b8;margin-top:4px;">2465 Walkers Line, Burlington, ON L7M 4K4 &middot; Independently Owned &amp; Operated</div>
-      </td>
-    </tr>
-  </table>
-</div>`;
+  &lt;p style="margin:0 0 8px;"&gt;Best regards,&lt;/p&gt;
+  &lt;img src="https://kenmorgan.ca/assets/images/logos/ken-signature.png" alt="Ken Morgan Signature" width="120" style="display:block;border:0;height:auto;margin:0 0 12px;" /&gt;
+  &lt;table cellpadding="0" cellspacing="0" border="0" style="border-top:3px solid #A4C214;padding-top:14px;margin-top:4px;width:100%;max-width:520px;"&gt;
+    &lt;tr&gt;
+      &lt;td style="vertical-align:top;padding-right:16px;width:84px;"&gt;
+        &lt;img src="https://kenmorgan.ca/assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" width="76" style="display:block;border:0;height:auto;" /&gt;
+      &lt;/td&gt;
+      &lt;td style="vertical-align:top;font-family:Inter,Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.5;color:#334155;"&gt;
+        &lt;div style="font-family:Georgia,serif;font-size:17px;font-weight:600;color:#002A5C;"&gt;Ken Morgan, REALTOR&amp;reg;&lt;/div&gt;
+        &lt;div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#64748b;margin-bottom:6px;"&gt;Sales Representative &amp;middot; Casora Realty Inc.&lt;/div&gt;
+        &lt;div&gt;&lt;strong&gt;Direct:&lt;/strong&gt; &lt;a href="tel:9056301225" style="color:#002A5C;text-decoration:none;"&gt;905-630-1225&lt;/a&gt; &amp;nbsp;|&amp;nbsp; &lt;strong&gt;Office:&lt;/strong&gt; 905-332-4111&lt;/div&gt;
+        &lt;div&gt;&lt;a href="mailto:sales@kenmorgan.ca" style="color:#002A5C;text-decoration:none;"&gt;sales@kenmorgan.ca&lt;/a&gt; &amp;nbsp;|&amp;nbsp; &lt;a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;"&gt;kenmorgan.ca&lt;/a&gt;&lt;/div&gt;
+        &lt;div style="margin-top:8px;"&gt;
+          &lt;img src="https://kenmorgan.ca/assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." width="96" style="display:block;border:0;height:auto;" /&gt;
+        &lt;/div&gt;
+        &lt;div style="font-size:10.5px;color:#94a3b8;margin-top:4px;"&gt;2465 Walkers Line, Burlington, ON L7M 4K4 &amp;middot; Independently Owned &amp;amp; Operated&lt;/div&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/div&gt;`;
 }</pre>
         </section>
 
