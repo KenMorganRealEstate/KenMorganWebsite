@@ -359,9 +359,14 @@
                     <h2 class="font-serif text-2xl sm:text-3xl text-brand-navy">Gmail &rarr; Google Sheet CRM &amp; Auto-Draft Script</h2>
                     <p class="text-xs sm:text-sm text-slate-600 font-light mt-1">Automatically logs every incoming lead email from <strong>kenmorgan.ca</strong> (Website, Evaluations, Market Alerts, Open Houses, Door-Knock Flyers, Concierge) into a Google Sheet <strong>and</strong> creates a personalized Gmail Draft reply ready for you to review &amp; hit Send.</p>
                 </div>
-                <button id="copy-gas-btn" type="button" class="bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] transition-colors shrink-0 cursor-pointer">
-                    Copy Apps Script
-                </button>
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                    <a href="https://sheets.new" target="_blank" rel="noopener" class="bg-brand-lime hover:bg-brand-navy text-brand-navy hover:text-white px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center">
+                        New Google Sheet &#8599;
+                    </a>
+                    <button id="copy-gas-btn" type="button" class="bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer">
+                        Copy Apps Script
+                    </button>
+                </div>
             </div>
 
             <div class="bg-amber-50 border-l-4 border-brand-lime text-slate-800 px-4 py-3 text-xs leading-relaxed mb-5">
@@ -369,8 +374,8 @@
             </div>
 
             <ol class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs mb-5">
-                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">1. New Google Sheet</strong>Signed into <code>sales@kenmorgan.ca</code>, create <code>KM Real Estate CRM</code> (tabs: <code>Leads</code>, <code>Active Deals</code>, <code>Past Clients</code>).</li>
-                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">2. Open Apps Script</strong>Inside the Sheet click <strong>Extensions &rarr; Apps Script</strong>.</li>
+                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">1. New Google Sheet</strong>Signed into <code>sales@kenmorgan.ca</code>, open <a href="https://sheets.new" target="_blank" rel="noopener" class="text-brand-navy underline font-semibold">sheets.new &#8599;</a> &amp; name it <code>KM Real Estate CRM</code> (tabs: <code>Leads</code>, <code>Active Deals</code>, <code>Past Clients</code>).</li>
+                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">2. Open Apps Script</strong>Inside the Sheet click <strong>Extensions &rarr; Apps Script</strong> (or view all at <a href="https://script.google.com/home" target="_blank" rel="noopener" class="text-brand-navy underline font-semibold">script.google.com &#8599;</a>).</li>
                 <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">3. Paste &amp; Save</strong>Replace the blank code with the script below and click <strong>Save</strong> (Run once to approve permissions).</li>
                 <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">4. Add Time Trigger</strong>Click <strong>Triggers (clock icon)</strong> &rarr; run <code>processKenMorganLeads</code> every <strong>15 minutes</strong>.</li>
             </ol>
