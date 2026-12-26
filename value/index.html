@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EJR44R93Q4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-EJR44R93Q4');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Neighbourhood Equity Snapshot | Ken Morgan, REALTOR&reg;</title>
+    <link rel="icon" type="image/png" href="../favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <meta name="theme-color" content="#002A5C">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#002A5C',
+                            navyDeep: '#001B3B',
+                            lime: '#A4C214',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .v-tab.active { background: #002A5C; color: #fff; border-color: #002A5C; }
+        .v-panel { display: none; }
+        .v-panel.active { display: block; }
+    </style>
+</head>
+<body class="bg-stone-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- SLIM HEADER -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="../index.html"><img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-11 w-auto object-contain" /></a>
+            <div class="flex items-center gap-4">
+                <a href="tel:9056301225" class="hidden sm:inline-block text-xs font-semibold uppercase tracking-[0.16em] text-brand-navy hover:text-brand-lime">905-630-1225</a>
+                <a href="../index.html"><img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 w-auto object-contain" /></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- HERO -->
+        <section class="relative bg-brand-navy text-white overflow-hidden">
+            <img src="../assets/images/luxury/luxury-streetscape-twilight.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center opacity-45 pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/95 via-brand-navy/75 to-brand-navyDeep/65 pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16 text-center">
+                <span class="inline-block text-brand-lime text-[10px] font-bold uppercase tracking-[0.28em] border border-brand-lime/50 px-3 py-1 mb-4">
+                    Local Equity Snapshot &middot; No Obligation
+                </span>
+                <h1 id="val-headline" class="font-serif text-3xl sm:text-5xl font-light text-white leading-tight mb-3">
+                    Curious What Homes in Your Area Are Selling For?
+                </h1>
+                <p class="text-stone-200 text-sm sm:text-base font-light max-w-xl mx-auto">
+                    Online estimates guess. Get a real, street-level snapshot built from active competition and recent comparable sales &mdash; straight from me.
+                </p>
+
+                <!-- Live Local Snapshot Strip -->
+                <div id="val-stats-strip" class="hidden grid-cols-3 gap-2.5 max-w-lg mx-auto mt-7">
+                    <div class="bg-white/10 backdrop-blur border border-white/15 py-2.5 px-2">
+                        <div id="vs-count" class="font-serif text-xl sm:text-2xl text-brand-lime leading-none">—</div>
+                        <div class="text-[9px] uppercase tracking-[0.16em] text-stone-300 mt-1">Active Now</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur border border-white/15 py-2.5 px-2">
+                        <div id="vs-avg" class="font-serif text-xl sm:text-2xl text-white leading-none">—</div>
+                        <div class="text-[9px] uppercase tracking-[0.16em] text-stone-300 mt-1">Avg List Price</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur border border-white/15 py-2.5 px-2">
+                        <div id="vs-dom" class="font-serif text-xl sm:text-2xl text-white leading-none">—</div>
+                        <div class="text-[9px] uppercase tracking-[0.16em] text-stone-300 mt-1">Avg Days Active</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TWO-TAB CAPTURE CARD -->
+        <section class="max-w-xl mx-auto px-4 sm:px-6 -mt-6 pb-16 relative z-20">
+            <div class="bg-white shadow-xl border-t-4 border-brand-lime p-6 sm:p-8">
+                <div class="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
+                    <img src="../assets/images/shared/ken-morgan-suit-headshot.png" alt="Ken Morgan" class="w-12 h-12 rounded-full object-cover object-top border-2 border-brand-lime shrink-0" />
+                    <div>
+                        <div class="font-serif text-lg text-brand-navy leading-tight">Ken Morgan, REALTOR&reg;</div>
+                        <div class="text-xs text-stone-500 font-light">Direct &amp; confidential &mdash; no spam portals, no hand-offs.</div>
+                    </div>
+                </div>
+
+                <!-- Tab Switcher -->
+                <div class="grid grid-cols-2 gap-2 mb-6">
+                    <button type="button" data-vtab="eval" class="v-tab active border border-stone-300 px-3 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer">
+                        Free Home Value
+                    </button>
+                    <button type="button" data-vtab="alerts" class="v-tab border border-stone-300 px-3 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer">
+                        Area Sales Alerts
+                    </button>
+                </div>
+
+                <!-- TAB 1: FREE HOME EVALUATION -->
+                <div id="panel-eval" class="v-panel active">
+                    <form id="form-eval" action="https://api.web3forms.com/submit" method="POST" class="space-y-3.5">
+                        <input type="hidden" name="access_key" value="603499e7-1839-4fb6-b948-7654608b8ef1">
+                        <input id="eval-subject" type="hidden" name="subject" value="[Door Knock / Flyer] Free Home Value Request">
+                        <input type="hidden" name="from_name" value="KenMorgan.ca Door-Knock Flyer">
+                        <input id="eval-area-hidden" type="hidden" name="area" value="">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off">
+
+                        <div>
+                            <label for="ev-address" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Property Address *</label>
+                            <input id="ev-address" name="property_address" type="text" required placeholder="e.g. 123 Maple Ave" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm bg-stone-50" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="ev-name" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Your Name *</label>
+                                <input id="ev-name" name="name" type="text" required placeholder="Full name" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm bg-stone-50" />
+                            </div>
+                            <div>
+                                <label for="ev-email" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Email *</label>
+                                <input id="ev-email" name="email" type="email" required placeholder="you@email.com" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm bg-stone-50" />
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="ev-phone" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Phone (Optional)</label>
+                                <input id="ev-phone" name="phone" type="tel" placeholder="905-555-0123" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm bg-stone-50" />
+                            </div>
+                            <div>
+                                <label for="ev-time" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Timeline</label>
+                                <select id="ev-time" name="timeline" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-3 py-2.5 text-sm bg-stone-50">
+                                    <option value="Just tracking my equity">Just tracking my equity</option>
+                                    <option value="Considering within 6-12 months">Within 6–12 months</option>
+                                    <option value="Planning within 3-6 months">Within 3–6 months</option>
+                                    <option value="Ready soon">Ready soon</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer">
+                            Request My Equity Snapshot
+                        </button>
+                        <div id="status-eval" class="hidden text-xs px-3.5 py-2.5 border text-center"></div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: PASSIVE MARKET WATCH ALERTS -->
+                <div id="panel-alerts" class="v-panel">
+                    <form id="form-alerts" action="https://api.web3forms.com/submit" method="POST" class="space-y-3.5">
+                        <input type="hidden" name="access_key" value="603499e7-1839-4fb6-b948-7654608b8ef1">
+                        <input id="al-subject" type="hidden" name="subject" value="[Door Knock / Flyer] Area Sales Alert Signup">
+                        <input type="hidden" name="from_name" value="KenMorgan.ca Door-Knock Alerts">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off">
+
+                        <div>
+                            <label for="al-area" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Neighbourhood / City *</label>
+                            <input id="al-area" name="alert_area" type="text" required placeholder="e.g. Burlington, Waterdown, Roseland" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm bg-stone-50" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="al-name" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Your Name *</label>
+                                <input id="al-name" name="name" type="text" required placeholder="Full name" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm bg-stone-50" />
+                            </div>
+                            <div>
+                                <label for="al-email" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Email *</label>
+                                <input id="al-email" name="email" type="email" required placeholder="you@email.com" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm bg-stone-50" />
+                            </div>
+                        </div>
+                        <div class="space-y-1.5 text-xs text-slate-700 pt-1">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="alert_type[]" value="Recent Area Sales" checked class="accent-[#002A5C]" /><span>Recent sold prices near my street</span></label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="alert_type[]" value="New Listings" checked class="accent-[#002A5C]" /><span>New listings as soon as they hit MLS&reg;</span></label>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer">
+                            Start Market Watch Alerts
+                        </button>
+                        <div id="status-alerts" class="hidden text-xs px-3.5 py-2.5 border text-center"></div>
+                    </form>
+                </div>
+
+                <p class="text-[10.5px] text-stone-500 text-center mt-4 leading-relaxed">
+                    100% private &mdash; every request comes straight to my inbox only, never shared with third-party ad networks.
+                </p>
+
+                <div class="mt-5 pt-4 border-t border-stone-200 flex flex-wrap justify-center gap-4 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand-navy">
+                    <a id="val-browse-link" href="../listings/" class="hover:text-brand-lime underline">Browse Live Listings</a>
+                    <a href="../guides/" class="hover:text-brand-lime underline">Free Guides</a>
+                    <a href="../tools/home-financing-toolkit/" class="hover:text-brand-lime underline">Calculators</a>
+                </div>
+            </div>
+
+            <div class="mt-7 text-center text-[10.5px] text-stone-500 leading-relaxed space-y-1.5">
+                <p class="font-medium text-stone-600">Ken Morgan, REALTOR&reg;, Sales Representative &middot; Casora Realty Inc., Independently Owned &amp; Operated</p>
+                <p>Not intended to solicit buyers or sellers currently under contract with a brokerage. Review the official <a href="https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-navy">RECO Information Guide &#8599;</a> before services begin.</p>
+                <p>MLS&reg;, Multiple Listing Service&reg;, and REALTOR&reg; are trademarks owned or licensed by CREA. <a href="../terms/" class="underline hover:text-brand-navy">Terms &amp; Privacy</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+            const params = new URLSearchParams(window.location.search);
+            const area = (params.get('area') || '').trim();
+            const street = (params.get('street') || '').trim();
+            const label = street ? (area ? `${street}, ${area}` : street) : area;
+
+            if (label) {
+                document.getElementById('val-headline').innerHTML = `Curious What Homes Near <span class="text-brand-lime">${label.replace(/</g, '&lt;')}</span> Are Selling For?`;
+                document.getElementById('eval-subject').value = `[Door Knock / Flyer] Free Home Value — ${label}`;
+                document.getElementById('al-subject').value = `[Door Knock / Flyer] Market Watch Alerts — ${label}`;
+                document.getElementById('eval-area-hidden').value = label;
+                document.getElementById('al-area').value = label;
+            }
+            if (area) {
+                document.getElementById('val-browse-link').href = `../listings/?city=${encodeURIComponent(area)}#mls-search`;
+            }
+
+            // Tabs
+            document.querySelectorAll('.v-tab').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-vtab');
+                    document.querySelectorAll('.v-tab').forEach((b) => b.classList.toggle('active', b === btn));
+                    document.querySelectorAll('.v-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${key}`));
+                });
+            });
+            if (params.get('tab') === 'alerts') {
+                document.querySelector('[data-vtab="alerts"]')?.click();
+            }
+
+            // Live MLS® snapshot pills for the area
+            const fmt = (n) => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(n);
+            const nonRes = ['vacant land', 'business', 'industrial', 'office', 'retail', 'agriculture', 'institutional'];
+            if (area) {
+                fetch(`../assets/data/listings.json?v=${Math.floor(Date.now() / 3600000)}`)
+                    .then((r) => (r.ok ? r.json() : null))
+                    .then((d) => {
+                        const rows = (Array.isArray(d?.listings) ? d.listings : []).filter((it) => {
+                            if (String(it.city || '').toLowerCase() !== area.toLowerCase()) return false;
+                            const pt = String(it.property_type || '').toLowerCase();
+                            if (nonRes.some((b) => pt.includes(b))) return false;
+                            return Number(it.price) > 0;
+                        });
+                        if (!rows.length) return;
+                        const avg = rows.reduce((s, r) => s + Number(r.price), 0) / rows.length;
+                        const doms = rows.map((r) => {
+                            if (!r.listed_date) return null;
+                            const dt = new Date(r.listed_date);
+                            return Number.isNaN(dt.getTime()) ? null : Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+                        }).filter((v) => v !== null);
+                        const avgDom = doms.length ? Math.round(doms.reduce((a, b) => a + b, 0) / doms.length) : null;
+                        document.getElementById('vs-count').textContent = rows.length;
+                        document.getElementById('vs-avg').textContent = fmt(avg);
+                        document.getElementById('vs-dom').textContent = avgDom !== null ? `${avgDom}d` : '—';
+                        const strip = document.getElementById('val-stats-strip');
+                        strip.classList.remove('hidden');
+                        strip.classList.add('grid');
+                    })
+                    .catch(() => {});
+            }
+
+            // AJAX form handler
+            function bindForm(formId, statusId, okMsg) {
+                const form = document.getElementById(formId);
+                const status = document.getElementById(statusId);
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button[type="submit"]');
+                    const oldTxt = btn.textContent;
+                    btn.disabled = true; btn.textContent = 'Sending…';
+                    try {
+                        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+                        const d = await r.json();
+                        if (r.ok && d.success) {
+                            status.textContent = okMsg;
+                            status.className = 'text-xs px-3.5 py-2.5 border text-center bg-green-50 text-green-800 border-green-200';
+                            form.reset();
+                        } else {
+                            status.textContent = 'Something went wrong — please call or text 905-630-1225.';
+                            status.className = 'text-xs px-3.5 py-2.5 border text-center bg-red-50 text-red-700 border-red-200';
+                        }
+                    } catch (_) {
+                        status.textContent = 'Connection error — please call or text 905-630-1225.';
+                        status.className = 'text-xs px-3.5 py-2.5 border text-center bg-red-50 text-red-700 border-red-200';
+                    } finally {
+                        btn.disabled = false; btn.textContent = oldTxt;
+                    }
+                });
+            }
+            bindForm('form-eval', 'status-eval', 'Got it! Your request went straight to my inbox — I will follow up personally with your snapshot.');
+            bindForm('form-alerts', 'status-alerts', 'You are all set! I will keep you updated on new listings and recent area sales.');
+        })();
+    </script>
+</body>
+</html>

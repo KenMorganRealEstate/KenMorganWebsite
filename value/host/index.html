@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Private Host Tool — Door-Knocking Command Kit | Ken Morgan</title>
+    <link rel="icon" type="image/png" href="../../favicon-96x96.png" sizes="96x96">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#002A5C',
+                            navyDeep: '#001B3B',
+                            lime: '#A4C214',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .dk-tab.active { background: #002A5C; color: #fff; border-color: #002A5C; }
+        .dk-panel { display: none; }
+        .dk-panel.active { display: block; }
+        .print-flyer-full, .print-flyer-2up { display: none; }
+        @media print {
+            @page { size: letter portrait; margin: 0.35in; }
+            body { background: #fff !important; margin: 0 !important; }
+            .no-print { display: none !important; }
+            body[data-print-mode="full"] .print-flyer-full { display: flex !important; }
+            body[data-print-mode="2up"] .print-flyer-2up { display: flex !important; }
+        }
+    </style>
+</head>
+<body data-print-mode="full" class="bg-stone-100 text-slate-800 min-h-screen">
+
+    <div class="no-print max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <!-- HEADER -->
+        <div class="bg-brand-navyDeep text-white border-t-4 border-brand-lime p-6 sm:p-8 shadow-xl mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.26em] text-brand-lime block mb-1">Private Command Tool &middot; Never Linked Publicly</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-light text-white">Door-Knocking Command Kit</h1>
+                    <p class="text-sm text-stone-300 font-light mt-1">Live MLS&reg; area breakdown, printable QR flyers, field-kit checklist, your perfected scripts &amp; quick porch logger.</p>
+                </div>
+                <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" class="h-14 w-auto object-contain self-start" />
+            </div>
+
+            <!-- 1-CLICK AREA / LISTING SELECTOR -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-6 pt-6 border-t border-white/15">
+                <div class="md:col-span-4">
+                    <label for="dk-city" class="block text-[9.5px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Select Area (Live MLS&reg;)</label>
+                    <select id="dk-city" class="w-full bg-white text-brand-navy px-3 py-2.5 text-sm outline-none font-medium">
+                        <option value="Burlington">Burlington</option>
+                        <option value="Oakville">Oakville</option>
+                        <option value="Waterdown">Waterdown</option>
+                        <option value="Hamilton">Hamilton</option>
+                        <option value="Ancaster">Ancaster</option>
+                        <option value="Dundas">Dundas</option>
+                        <option value="Stoney Creek">Stoney Creek</option>
+                        <option value="Grimsby">Grimsby</option>
+                        <option value="Flamborough">Flamborough</option>
+                        <option value="Carlisle">Carlisle</option>
+                        <option value="Milton">Milton</option>
+                    </select>
+                </div>
+                <div class="md:col-span-4">
+                    <label for="dk-street" class="block text-[9.5px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Pocket / Street Name (Optional)</label>
+                    <input id="dk-street" type="text" placeholder="e.g. Roseland, Meadowlands, Tyandaga" class="w-full bg-white text-brand-navy px-3 py-2.5 text-sm outline-none" />
+                </div>
+                <div class="md:col-span-4">
+                    <label for="dk-mls" class="block text-[9.5px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Anchor MLS&reg; # (Optional)</label>
+                    <div class="flex gap-2">
+                        <input id="dk-mls" type="text" placeholder="e.g. 40884121" class="flex-1 bg-white text-brand-navy px-3 py-2.5 text-sm outline-none" />
+                        <button id="dk-load-btn" type="button" class="bg-brand-lime text-brand-navy hover:bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">
+                            Load
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <p id="dk-status" class="text-xs text-stone-300 mt-2.5 min-h-[16px]">Loading live MLS&reg; data…</p>
+        </div>
+
+        <!-- TABS -->
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button type="button" data-dktab="intel" class="dk-tab active border border-stone-300 bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] cursor-pointer">1. Live Area Intel</button>
+            <button type="button" data-dktab="flyer" class="dk-tab border border-stone-300 bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] cursor-pointer">2. Branded Flyer &amp; QR</button>
+            <button type="button" data-dktab="checklist" class="dk-tab border border-stone-300 bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] cursor-pointer">3. Field Kit &amp; Prep</button>
+            <button type="button" data-dktab="scripts" class="dk-tab border border-stone-300 bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] cursor-pointer">4. Your Scripts</button>
+            <button type="button" data-dktab="logger" class="dk-tab border border-stone-300 bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] cursor-pointer">5. Porch Lead Log</button>
+        </div>
+
+        <!-- TAB 1: LIVE AREA INTEL -->
+        <section id="panel-intel" class="dk-panel active space-y-6">
+            <!-- Top KPI Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <div class="bg-brand-navy text-white p-4 border-t-2 border-brand-lime"><div class="text-[9.5px] uppercase tracking-[0.18em] text-brand-lime font-bold">Active Homes</div><div id="kpi-count" class="font-serif text-3xl mt-1">—</div></div>
+                <div class="bg-white border border-stone-200 p-4 border-t-2 border-brand-navy"><div class="text-[9.5px] uppercase tracking-[0.18em] text-stone-500 font-bold">Avg Price</div><div id="kpi-avg" class="font-serif text-2xl text-brand-navy mt-1">—</div></div>
+                <div class="bg-white border border-stone-200 p-4 border-t-2 border-brand-navy"><div class="text-[9.5px] uppercase tracking-[0.18em] text-stone-500 font-bold">Median Price</div><div id="kpi-med" class="font-serif text-2xl text-brand-navy mt-1">—</div></div>
+                <div class="bg-white border border-stone-200 p-4 border-t-2 border-brand-navy"><div class="text-[9.5px] uppercase tracking-[0.18em] text-stone-500 font-bold">Avg $/Sq Ft</div><div id="kpi-ppsf" class="font-serif text-2xl text-brand-navy mt-1">—</div></div>
+                <div class="bg-white border border-stone-200 p-4 border-t-2 border-brand-navy"><div class="text-[9.5px] uppercase tracking-[0.18em] text-stone-500 font-bold">Avg Days Active</div><div id="kpi-dom" class="font-serif text-2xl text-brand-navy mt-1">—</div></div>
+                <div class="bg-white border border-stone-200 p-4 border-t-2 border-brand-navy"><div class="text-[9.5px] uppercase tracking-[0.18em] text-stone-500 font-bold">Price Range</div><div id="kpi-range" class="text-sm font-semibold text-brand-navy mt-2 leading-tight">—</div></div>
+            </div>
+
+            <!-- By Home Type + By Bedrooms -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-white border border-stone-200 p-6 shadow-sm">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime block mb-1">Drill Down</span>
+                    <h2 class="font-serif text-2xl text-brand-navy mb-4">Active Market by Home Type</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead><tr class="border-b-2 border-brand-navy text-[10px] uppercase tracking-[0.14em] text-stone-500">
+                                <th class="py-2 pr-3">Type</th><th class="py-2 px-2">Active</th><th class="py-2 px-2">Avg Price</th><th class="py-2 px-2">Avg $/SqFt</th><th class="py-2 pl-2">Avg DOM</th>
+                            </tr></thead>
+                            <tbody id="tbl-types" class="divide-y divide-stone-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 bg-white border border-stone-200 p-6 shadow-sm">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime block mb-1">Drill Down</span>
+                    <h2 class="font-serif text-2xl text-brand-navy mb-4">Average Price by Bedrooms</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead><tr class="border-b-2 border-brand-navy text-[10px] uppercase tracking-[0.14em] text-stone-500">
+                                <th class="py-2 pr-3">Bedrooms</th><th class="py-2 px-2">Active</th><th class="py-2 px-2">Avg Price</th><th class="py-2 pl-2">Avg $/SqFt</th>
+                            </tr></thead>
+                            <tbody id="tbl-beds" class="divide-y divide-stone-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Nearby Comps Table -->
+            <div class="bg-white border border-stone-200 p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime block">Know Your Street</span>
+                        <h2 class="font-serif text-2xl text-brand-navy">Top Active Properties to Reference at the Door</h2>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-[0.16em] text-stone-400">Pair with ITSO Matrix for recent SOLD printouts</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead><tr class="border-b-2 border-brand-navy text-[10px] uppercase tracking-[0.14em] text-stone-500">
+                            <th class="py-2 pr-3">Address</th><th class="py-2 px-2">Type</th><th class="py-2 px-2">Price</th><th class="py-2 px-2">Bd/Ba</th><th class="py-2 px-2">Sq Ft</th><th class="py-2 px-2">DOM</th><th class="py-2 pl-2">MLS&reg;</th>
+                        </tr></thead>
+                        <tbody id="tbl-comps" class="divide-y divide-stone-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BRANDED FLYER & QR -->
+        <section id="panel-flyer" class="dk-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 bg-white border border-stone-200 p-6 shadow-sm space-y-4">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime block">One-Click Print Kit</span>
+                    <h2 class="font-serif text-2xl text-brand-navy">Print Branded Neighbourhood Flyers</h2>
+                    <p class="text-sm text-stone-600 font-light">Automatically injects live active MLS&reg; averages for your selected area plus a scannable QR code straight to your hidden <code class="bg-stone-100 px-1.5 py-0.5 text-xs">kenmorgan.ca/value/</code> capture page.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <button id="btn-print-full" type="button" class="border-2 border-brand-navy bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy hover:border-brand-lime p-4 text-left transition-colors cursor-pointer">
+                            <div class="text-xs font-bold uppercase tracking-[0.16em] mb-1">Full 8.5 &times; 11 Flyer</div>
+                            <div class="text-[11px] opacity-85 font-light">Sharp full-page market update sheet for porches &amp; mailers.</div>
+                        </button>
+                        <button id="btn-print-2up" type="button" class="border-2 border-brand-navy bg-white text-brand-navy hover:bg-brand-lime hover:border-brand-lime p-4 text-left transition-colors cursor-pointer">
+                            <div class="text-xs font-bold uppercase tracking-[0.16em] mb-1">2-Up Leave-Behind Cards</div>
+                            <div class="text-[11px] text-stone-600 font-light">Prints 2 half-page handouts per sheet (cut along dashed line!).</div>
+                        </button>
+                    </div>
+
+                    <div class="border-t border-stone-200 pt-4 space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy">Homeowner QR Destination Link</label>
+                        <input id="dk-qr-url" type="text" readonly class="w-full text-[11px] bg-stone-50 border border-stone-200 px-3 py-2 text-slate-600" />
+                        <div class="flex gap-2">
+                            <button id="dk-copy-qr" type="button" class="flex-1 bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] cursor-pointer">Copy Link</button>
+                            <a id="dk-preview-qr" href="../" target="_blank" rel="noopener" class="flex-1 border border-brand-navy text-brand-navy hover:bg-stone-100 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center">Preview Landing Page &#8599;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-6 bg-white border-t-4 border-brand-lime border border-stone-200 p-6 shadow-md text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 block mb-2">Live QR Code Preview</span>
+                    <div id="fp-title" class="font-serif text-2xl text-brand-navy">Burlington Market Snapshot</div>
+                    <div id="fp-sub" class="text-xs text-stone-500 uppercase tracking-[0.16em] mt-1 mb-4"></div>
+                    <img id="dk-qr-img" src="" alt="QR Code" class="w-48 h-48 mx-auto border border-stone-200 p-2 bg-white mb-4" />
+                    <div id="fp-stats" class="grid grid-cols-3 gap-2 text-xs bg-stone-50 border border-stone-200 p-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: FIELD KIT CHECKLIST & DRESS/APPROACH -->
+        <section id="panel-checklist" class="dk-panel space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-white border border-stone-200 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime block">Auto-Saved Checklist</span>
+                            <h2 class="font-serif text-2xl text-brand-navy">Pre-Knock Sales Package &amp; Kit</h2>
+                        </div>
+                        <button id="dk-clear-checks" type="button" class="text-[10px] uppercase tracking-[0.16em] text-stone-400 hover:text-brand-navy underline cursor-pointer">Reset</button>
+                    </div>
+                    <div id="dk-checklist-items" class="space-y-2.5 text-sm"></div>
+                </div>
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-brand-navy text-white p-6 border-t-4 border-brand-lime">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime block mb-1">First Impression</span>
+                        <h3 class="font-serif text-2xl font-light mb-3">What to Wear &amp; Timing</h3>
+                        <ul class="space-y-2 text-xs text-stone-200 font-light leading-relaxed">
+                            <li>&bull; <strong class="text-white">Smart-Casual Executive:</strong> Crisp collared shirt or quarter-zip/blazer, dark tailored pants, clean comfortable shoes. Zero loud logos.</li>
+                            <li>&bull; <strong class="text-white">Subtle Badge Only:</strong> Clipboard or sleek portfolio folder in hand signals *working professional*, not random salesperson.</li>
+                            <li>&bull; <strong class="text-white">Best Hours:</strong> Tue&ndash;Thu <strong>4:30&ndash;7:00 PM</strong> &amp; Sat <strong>10:00 AM&ndash;1:00 PM</strong>. Skip dinner rush after 7:15 PM and Sunday mornings.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-stone-200 p-6">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime block mb-1">Porch Body Language</span>
+                        <h3 class="font-serif text-xl text-brand-navy mb-2">The 2-Step Rule</h3>
+                        <ul class="space-y-1.5 text-xs text-slate-600 leading-relaxed">
+                            <li>&bull; Knock lightly (never pound!) and immediately <strong>step back 2 paces</strong>.</li>
+                            <li>&bull; Stand angled <strong>45&deg;</strong> to the door &mdash; feels relaxed and non-confrontational.</li>
+                            <li>&bull; Smile <strong>before</strong> the door finishes opening. Keep hands visible and open.</li>
+                            <li>&bull; Don't lead with tech buzzwords &mdash; lead with the <strong>result</strong> (accurate equity &amp; recent sales).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: YOUR PERFECTED SCRIPTS (FROM GOOGLE DRIVE) -->
+        <section id="panel-scripts" class="dk-panel space-y-4">
+            <div class="bg-white border border-stone-200 border-l-4 border-l-brand-lime p-6 shadow-sm">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime block mb-1">Master Opener &middot; Open House Invite</span>
+                <p class="text-sm text-slate-700 leading-relaxed italic">&ldquo;Hi, I can see you&rsquo;re busy and I&rsquo;ve got a lot of ground to cover myself, so I&rsquo;ll be quick. I&rsquo;m stopping by to let the neighbours know about an open house I&rsquo;m hosting down the street. Feel free to stop by yourself just to get an idea of what homes are going for in the area right now. But while I&rsquo;ve got you at the door&hellip; <strong>when do you folks plan on moving?</strong>&rdquo;</p>
+            </div>
+            <div class="bg-white border border-stone-200 border-l-4 border-l-brand-navy p-6 shadow-sm">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-navy block mb-1">The Qualifying Loop (Build Rhythm)</span>
+                <p class="text-sm text-slate-700 leading-relaxed"><strong>1.</strong> &ldquo;How long have you lived in this home?&rdquo; &rarr; <strong>2.</strong> &ldquo;Where did you move from?&rdquo; &rarr; <strong>3.</strong> &ldquo;If you could move, where would that be?&rdquo; &rarr; <strong>4.</strong> &ldquo;And when would that be?&rdquo;</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white border border-stone-200 p-5 border-t-2 border-t-red-500">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-red-600 block mb-1">Hot Lead (Moving Soon)</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">&ldquo;Since you&rsquo;re thinking within the year, you need real numbers to budget with, not guesses. I&rsquo;m evaluating the street anyway &mdash; let me pop by for 10 minutes next week. Tuesday at 4:00 or Wednesday at 5:00?&rdquo;</p>
+                </div>
+                <div class="bg-white border border-stone-200 p-5 border-t-2 border-t-amber-500">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-600 block mb-1">Warm Lead (3&ndash;5 Years)</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">&ldquo;That sale sets the new benchmark for your equity. I&rsquo;m putting together a <strong>Deep Data Snapshot</strong> for the street, or I can set up a passive Market Watch that alerts you when homes sell. Which do you prefer?&rdquo;</p>
+                </div>
+                <div class="bg-white border border-stone-200 p-5 border-t-2 border-t-stone-400">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500 block mb-1">Cold Lead (Staying Forever)</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">&ldquo;Honestly, that&rsquo;s the best answer &mdash; it&rsquo;s a fantastic street! Here&rsquo;s my card, enjoy the open house if you make it.&rdquo; <em>(Smile, turn, leave cleanly.)</em></p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white border border-stone-200 p-5">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy block mb-1">Cold Door-Knock (No Listing Hook)</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">&ldquo;I&rsquo;m updating the property value files for this street because online estimates have been way off lately. I&rsquo;m offering a quick Deep Data Snapshot &mdash; not a sales pitch, just a clean baseline of your equity. Would you like me to drop one off or send it digitally?&rdquo;</p>
+                </div>
+                <div class="bg-white border border-stone-200 p-5">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy block mb-1">De-Escalation / &ldquo;No Soliciting&rdquo;</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">Step back, open palms: &ldquo;I apologize, I didn&rsquo;t mean to intrude. I&rsquo;m not selling magazines &mdash; just the agent working to get your neighbour&rsquo;s home sold down the street. I&rsquo;ll get right out of your hair.&rdquo;</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: PORCH LEAD LOG (LOCALSTORAGE + CSV COPY) -->
+        <section id="panel-logger" class="dk-panel space-y-5">
+            <div class="bg-white border border-stone-200 p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime block">Saved on This Device</span>
+                        <h2 class="font-serif text-2xl text-brand-navy">Quick Porch Lead Log</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="log-copy-csv" type="button" class="bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] cursor-pointer">Copy CSV for CRM</button>
+                        <button id="log-clear" type="button" class="border border-stone-300 text-stone-500 hover:text-red-600 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] cursor-pointer">Clear</button>
+                    </div>
+                </div>
+                <form id="log-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5">
+                    <input id="log-addr" type="text" required placeholder="House # &amp; Street" class="sm:col-span-3 border border-stone-300 px-3 py-2 text-sm bg-stone-50" />
+                    <input id="log-name" type="text" placeholder="Name" class="sm:col-span-2 border border-stone-300 px-3 py-2 text-sm bg-stone-50" />
+                    <input id="log-contact" type="text" placeholder="Email or Phone" class="sm:col-span-3 border border-stone-300 px-3 py-2 text-sm bg-stone-50" />
+                    <select id="log-temp" class="sm:col-span-2 border border-stone-300 px-2.5 py-2 text-sm bg-stone-50">
+                        <option value="Warm">Warm</option>
+                        <option value="Hot">Hot</option>
+                        <option value="Cold">Cold</option>
+                        <option value="Flyer Drop">Flyer Drop</option>
+                    </select>
+                    <button type="submit" class="sm:col-span-2 bg-brand-lime text-brand-navy hover:bg-brand-navy hover:text-white py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">Add</button>
+                    <input id="log-notes" type="text" placeholder="Quick note (e.g. moving to Niagara in 2 yrs, loves kitchen)" class="sm:col-span-12 border border-stone-300 px-3 py-2 text-xs bg-stone-50" />
+                </form>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead><tr class="border-b-2 border-brand-navy text-[10px] uppercase tracking-[0.14em] text-stone-500">
+                            <th class="py-2 pr-2">Date</th><th class="py-2 px-2">Address</th><th class="py-2 px-2">Name</th><th class="py-2 px-2">Contact</th><th class="py-2 px-2">Temp</th><th class="py-2 pl-2">Notes</th>
+                        </tr></thead>
+                        <tbody id="log-tbody" class="divide-y divide-stone-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRINT LAYOUT A: FULL 8.5 x 11 MARKET UPDATE FLYER -->
+    <section class="print-flyer-full flex-col justify-between min-h-[10.1in] p-7 border-4 border-brand-navy bg-white text-brand-navy">
+        <div class="flex items-center justify-between border-b-4 border-brand-lime pb-4">
+            <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" class="h-14 w-auto object-contain" />
+            <div class="text-right">
+                <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-brand-lime">Neighbourhood Market Update</div>
+                <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-8 w-auto object-contain ml-auto mt-1" />
+            </div>
+        </div>
+
+        <div class="text-center my-3">
+            <h1 id="pf-headline" class="font-serif text-4xl text-brand-navy leading-tight mb-1">What Are Homes Selling For in Burlington?</h1>
+            <p class="text-xs uppercase tracking-[0.22em] text-stone-500 font-semibold">Live Active MLS&reg; Snapshot &middot; Updated Automatically</p>
+        </div>
+
+        <div class="w-full h-[2.5in] overflow-hidden border border-stone-200 my-1">
+            <img src="../../assets/images/luxury/twilight-estate-exterior.jpg" alt="" class="w-full h-full object-cover" />
+        </div>
+
+        <div id="pf-stats-grid" class="grid grid-cols-4 gap-3 my-3 text-center"></div>
+
+        <div class="bg-brand-navy text-white p-5 flex items-center justify-between gap-6 my-2">
+            <div class="flex-1 text-left">
+                <div class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime mb-1">Complimentary &middot; No Obligation</div>
+                <div class="font-serif text-2xl leading-tight mb-1">Get Your Street-Level Equity Snapshot</div>
+                <p class="text-xs text-stone-200 font-light">Scan with your phone camera for a personalized report comparing your home to active competition &amp; recent area sales &mdash; 100% private.</p>
+            </div>
+            <div class="bg-white p-2 shrink-0">
+                <img id="pf-qr" src="" alt="" class="w-32 h-32 object-contain" />
+            </div>
+        </div>
+
+        <div class="border-t border-stone-200 pt-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="Ken Morgan" class="w-16 h-16 rounded-full object-cover object-top border-2 border-brand-lime" />
+                <div>
+                    <div class="font-serif text-xl text-brand-navy">Ken Morgan, REALTOR&reg;</div>
+                    <div class="text-[10px] uppercase tracking-[0.18em] text-stone-500 font-semibold">Sales Representative &middot; Casora Realty Inc.</div>
+                    <div class="text-xs text-brand-navy font-medium mt-0.5">Direct: 905-630-1225 &middot; sales@kenmorgan.ca &middot; kenmorgan.ca</div>
+                </div>
+            </div>
+            <div class="text-right text-[8.5px] text-stone-400 max-w-[2.4in] leading-snug">
+                Casora Realty Inc., Independently Owned &amp; Operated. Not intended to solicit buyers or sellers currently under contract with a brokerage. MLS&reg; &amp; REALTOR&reg; trademarks owned/licensed by CREA.
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINT LAYOUT B: 2-UP HALF-PAGE LEAVE-BEHIND CARDS -->
+    <section class="print-flyer-2up flex-col justify-between min-h-[10.1in] bg-white">
+        <div class="h-[4.85in] border-4 border-brand-navy p-5 flex flex-col justify-between text-brand-navy">
+            <div class="flex items-center justify-between border-b-2 border-brand-lime pb-2">
+                <img src="../../assets/images/logos/ken-morgan-logo.png" alt="" class="h-10 w-auto" />
+                <img src="../../assets/images/logos/casora-primary-blue.png" alt="" class="h-7 w-auto" />
+            </div>
+            <div class="flex items-center gap-5 my-2">
+                <div class="flex-1">
+                    <div class="text-[9px] font-bold uppercase tracking-[0.24em] text-brand-lime mb-1">Local Market Update</div>
+                    <h2 id="p2-head-1" class="font-serif text-2xl leading-tight mb-2">What Are Homes Worth in Burlington?</h2>
+                    <p id="p2-stats-1" class="text-[11px] text-slate-600 leading-relaxed mb-2"></p>
+                    <p class="text-[10.5px] font-medium text-brand-navy">Scan for a free, private Equity Snapshot or recent area sales alerts.</p>
+                </div>
+                <div class="p-2 border-2 border-brand-navy bg-white shrink-0 text-center">
+                    <img id="p2-qr-1" src="" alt="" class="w-32 h-32 object-contain" />
+                    <span class="text-[8px] font-bold uppercase tracking-[0.16em] text-brand-navy block mt-1">Scan With Phone</span>
+                </div>
+            </div>
+            <div class="border-t border-stone-200 pt-2 flex items-center justify-between text-[10px]">
+                <div class="flex items-center gap-2">
+                    <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="" class="w-10 h-10 rounded-full object-cover object-top border border-brand-lime" />
+                    <div><strong class="font-serif text-sm text-brand-navy">Ken Morgan, REALTOR&reg;</strong><br><span class="text-stone-500">905-630-1225 &middot; sales@kenmorgan.ca</span></div>
+                </div>
+                <span class="text-[8px] text-stone-400 text-right max-w-[2in]">Not intended to solicit clients under contract. Casora Realty Inc.</span>
+            </div>
+        </div>
+
+        <div class="w-full border-t-2 border-dashed border-stone-400 text-center relative my-1">
+            <span class="bg-white px-3 text-[9px] uppercase tracking-[0.25em] text-stone-400 relative -top-2">Cut Along Dashed Line</span>
+        </div>
+
+        <div class="h-[4.85in] border-4 border-brand-navy p-5 flex flex-col justify-between text-brand-navy">
+            <div class="flex items-center justify-between border-b-2 border-brand-lime pb-2">
+                <img src="../../assets/images/logos/ken-morgan-logo.png" alt="" class="h-10 w-auto" />
+                <img src="../../assets/images/logos/casora-primary-blue.png" alt="" class="h-7 w-auto" />
+            </div>
+            <div class="flex items-center gap-5 my-2">
+                <div class="flex-1">
+                    <div class="text-[9px] font-bold uppercase tracking-[0.24em] text-brand-lime mb-1">Local Market Update</div>
+                    <h2 id="p2-head-2" class="font-serif text-2xl leading-tight mb-2">What Are Homes Worth in Burlington?</h2>
+                    <p id="p2-stats-2" class="text-[11px] text-slate-600 leading-relaxed mb-2"></p>
+                    <p class="text-[10.5px] font-medium text-brand-navy">Scan for a free, private Equity Snapshot or recent area sales alerts.</p>
+                </div>
+                <div class="p-2 border-2 border-brand-navy bg-white shrink-0 text-center">
+                    <img id="p2-qr-2" src="" alt="" class="w-32 h-32 object-contain" />
+                    <span class="text-[8px] font-bold uppercase tracking-[0.16em] text-brand-navy block mt-1">Scan With Phone</span>
+                </div>
+            </div>
+            <div class="border-t border-stone-200 pt-2 flex items-center justify-between text-[10px]">
+                <div class="flex items-center gap-2">
+                    <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="" class="w-10 h-10 rounded-full object-cover object-top border border-brand-lime" />
+                    <div><strong class="font-serif text-sm text-brand-navy">Ken Morgan, REALTOR&reg;</strong><br><span class="text-stone-500">905-630-1225 &middot; sales@kenmorgan.ca</span></div>
+                </div>
+                <span class="text-[8px] text-stone-400 text-right max-w-[2in]">Not intended to solicit clients under contract. Casora Realty Inc.</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const NON_RES = ['vacant land', 'business', 'industrial', 'office', 'retail', 'agriculture', 'institutional'];
+            const fmt = (n) => Number.isFinite(n) && n > 0
+                ? new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(Math.round(n))
+                : '—';
+
+            function classifyType(item) {
+                const pt = String(item.property_type || '').toLowerCase();
+                const rm = String(item.remarks || '').toLowerCase();
+                const addr = String(item.address || '').toLowerCase();
+                if (NON_RES.some((b) => pt.includes(b))) return 'NonRes';
+                if (/\b(townhomes?|townhouses?|town\s*homes?|row\s*\/?\s*townhouse|freehold\s+town|condo\s+town|stacked\s+town|end[- ]unit\s+town)\b/.test(rm)) return 'Townhouse';
+                if (/\b(condos?|condominiums?|apartments?|penthouses?|high[- ]?rise|condo\s+suite|loft)\b/.test(rm)) return 'Condo';
+                if (/unit\s*#?\s*\d+/.test(addr) && /\b(maintenance\s+fee|condo\s+fee|monthly\s+fee|underground|elevator|locker|amenities|balcony|building)\b/.test(rm)) return 'Condo';
+                return 'Detached';
+            }
+
+            function getDom(item) {
+                if (!item.listed_date) return null;
+                const dt = new Date(item.listed_date);
+                return Number.isNaN(dt.getTime()) ? null : Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+            }
+
+            function median(arr) {
+                if (!arr.length) return 0;
+                const s = arr.slice().sort((a, b) => a - b);
+                const m = Math.floor(s.length / 2);
+                return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+            }
+
+            function avgPpsf(list) {
+                const vals = list.map((it) => {
+                    const p = Number(it.price) || 0;
+                    const sq = Number(it.sqft) || 0;
+                    return p > 0 && sq > 100 ? p / sq : null;
+                }).filter((v) => v !== null);
+                return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+            }
+
+            function avgDom(list) {
+                const vals = list.map(getDom).filter((v) => v !== null);
+                return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+            }
+
+            // Tabs
+            document.querySelectorAll('.dk-tab').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const k = btn.getAttribute('data-dktab');
+                    document.querySelectorAll('.dk-tab').forEach((b) => b.classList.toggle('active', b === btn));
+                    document.querySelectorAll('.dk-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${k}`));
+                });
+            });
+
+            // Field Kit Checklist (persisted in localStorage)
+            const CHECK_KEY = 'km_dk_checklist_v1';
+            const CHECK_ITEMS = [
+                'Printed 25–40 branded neighbourhood flyers / 2-up leave-behind cards',
+                'ITSO Matrix printout of 3–5 recent SOLD comparables (for your clipboard)',
+                '2–3 active nearby MLS® listing sheets printed (for quick porch reference)',
+                'Stack of clean business cards + Open House invite cards (if hosting)',
+                'Phone charged to 100% + mobile hotspot / iPad ready',
+                'Sleek clipboard, working pen & small notepad (or Porch Lead Log open)',
+                'RECO Information Guide handy digitally in case someone asks to proceed',
+                'Water bottle, mints & weather-appropriate outerwear / clean shoes',
+            ];
+            let checkedMap = {};
+            try { checkedMap = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}') || {}; } catch (_) {}
+            function renderChecklist() {
+                const wrap = document.getElementById('dk-checklist-items');
+                wrap.innerHTML = CHECK_ITEMS.map((txt, i) => `
+                    <label class="flex items-start gap-3 p-2.5 border border-stone-200 bg-stone-50 hover:border-brand-lime cursor-pointer">
+                        <input type="checkbox" data-chk="${i}" ${checkedMap[i] ? 'checked' : ''} class="mt-0.5 accent-[#002A5C] w-4 h-4 shrink-0" />
+                        <span class="${checkedMap[i] ? 'line-through text-stone-400' : 'text-slate-700'}">${txt}</span>
+                    </label>
+                `).join('');
+                wrap.querySelectorAll('[data-chk]').forEach((el) => {
+                    el.addEventListener('change', () => {
+                        checkedMap[el.getAttribute('data-chk')] = el.checked;
+                        try { localStorage.setItem(CHECK_KEY, JSON.stringify(checkedMap)); } catch (_) {}
+                        renderChecklist();
+                    });
+                });
+            }
+            document.getElementById('dk-clear-checks').addEventListener('click', () => {
+                checkedMap = {};
+                try { localStorage.setItem(CHECK_KEY, '{}'); } catch (_) {}
+                renderChecklist();
+            });
+            renderChecklist();
+
+            // Porch Lead Logger (localStorage + CSV copy)
+            const LOG_KEY = 'km_dk_porch_log_v1';
+            let logs = [];
+            try { logs = JSON.parse(localStorage.getItem(LOG_KEY) || '[]') || []; } catch (_) {}
+            function renderLogs() {
+                const tb = document.getElementById('log-tbody');
+                if (!logs.length) {
+                    tb.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-stone-400">No doors logged yet — add your first knock above!</td></tr>';
+                    return;
+                }
+                tb.innerHTML = logs.map((r) => `
+                    <tr>
+                        <td class="py-2 pr-2 text-stone-400 whitespace-nowrap">${r.date}</td>
+                        <td class="py-2 px-2 font-medium text-brand-navy">${r.addr}</td>
+                        <td class="py-2 px-2">${r.name || '—'}</td>
+                        <td class="py-2 px-2">${r.contact || '—'}</td>
+                        <td class="py-2 px-2"><span class="px-2 py-0.5 text-[10px] font-bold uppercase ${r.temp === 'Hot' ? 'bg-red-100 text-red-700' : r.temp === 'Warm' ? 'bg-amber-100 text-amber-800' : 'bg-stone-100 text-stone-600'}">${r.temp}</span></td>
+                        <td class="py-2 pl-2 text-stone-600">${r.notes || ''}</td>
+                    </tr>
+                `).join('');
+            }
+            document.getElementById('log-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                logs.unshift({
+                    date: new Date().toLocaleDateString('en-CA'),
+                    addr: document.getElementById('log-addr').value.trim(),
+                    name: document.getElementById('log-name').value.trim(),
+                    contact: document.getElementById('log-contact').value.trim(),
+                    temp: document.getElementById('log-temp').value,
+                    notes: document.getElementById('log-notes').value.trim(),
+                });
+                try { localStorage.setItem(LOG_KEY, JSON.stringify(logs)); } catch (_) {}
+                e.target.reset();
+                renderLogs();
+            });
+            document.getElementById('log-copy-csv').addEventListener('click', () => {
+                const header = 'Date,Address,Name,Contact,Temperature,Notes';
+                const rows = logs.map((r) => [r.date, r.addr, r.name, r.contact, r.temp, r.notes].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+                const csv = [header, ...rows].join('\n');
+                navigator.clipboard?.writeText(csv).catch(() => {});
+                const btn = document.getElementById('log-copy-csv');
+                btn.textContent = '✓ CSV Copied!';
+                setTimeout(() => { btn.textContent = 'Copy CSV for CRM'; }, 1800);
+            });
+            document.getElementById('log-clear').addEventListener('click', () => {
+                if (!confirm('Clear all saved porch log entries on this device?')) return;
+                logs = [];
+                try { localStorage.setItem(LOG_KEY, '[]'); } catch (_) {}
+                renderLogs();
+            });
+            renderLogs();
+
+            // Live MLS® Data Engine
+            let allListings = [];
+            function computeAreaReport() {
+                const city = document.getElementById('dk-city').value;
+                const street = document.getElementById('dk-street').value.trim();
+                const displayLabel = street ? `${street}, ${city}` : city;
+
+                const areaRows = allListings.filter((it) => {
+                    if (String(it.city || '').toLowerCase() !== city.toLowerCase()) return false;
+                    if (classifyType(it) === 'NonRes') return false;
+                    return Number(it.price) > 0;
+                });
+
+                const prices = areaRows.map((r) => Number(r.price));
+                const avg = prices.length ? prices.reduce((a, b) => a + b, 0) / prices.length : 0;
+                const med = median(prices);
+                const ppsf = avgPpsf(areaRows);
+                const dom = avgDom(areaRows);
+                const minP = prices.length ? Math.min(...prices) : 0;
+                const maxP = prices.length ? Math.max(...prices) : 0;
+
+                document.getElementById('kpi-count').textContent = areaRows.length;
+                document.getElementById('kpi-avg').textContent = fmt(avg);
+                document.getElementById('kpi-med').textContent = fmt(med);
+                document.getElementById('kpi-ppsf').textContent = ppsf ? `${fmt(ppsf)}/sf` : '—';
+                document.getElementById('kpi-dom').textContent = dom !== null ? `${dom}d` : '—';
+                document.getElementById('kpi-range').textContent = prices.length ? `${fmt(minP)} – ${fmt(maxP)}` : '—';
+
+                // By Home Type
+                const byType = ['Detached', 'Townhouse', 'Condo'].map((t) => {
+                    const sub = areaRows.filter((r) => classifyType(r) === t);
+                    const subAvg = sub.length ? sub.reduce((a, b) => a + Number(b.price), 0) / sub.length : 0;
+                    const subPpsf = avgPpsf(sub);
+                    const subDom = avgDom(sub);
+                    return `<tr><td class="py-2.5 pr-3 font-semibold text-brand-navy">${t}</td><td class="py-2.5 px-2">${sub.length}</td><td class="py-2.5 px-2 font-medium">${fmt(subAvg)}</td><td class="py-2.5 px-2">${subPpsf ? fmt(subPpsf) : '—'}</td><td class="py-2.5 pl-2">${subDom !== null ? `${subDom}d` : '—'}</td></tr>`;
+                }).join('');
+                document.getElementById('tbl-types').innerHTML = byType;
+
+                // By Bedrooms
+                const bedGroups = [
+                    { label: '1–2 Beds', fn: (b) => b >= 1 && b <= 2 },
+                    { label: '3 Beds', fn: (b) => b === 3 },
+                    { label: '4+ Beds', fn: (b) => b >= 4 },
+                ];
+                document.getElementById('tbl-beds').innerHTML = bedGroups.map((g) => {
+                    const sub = areaRows.filter((r) => g.fn(Number(r.beds) || 0));
+                    const subAvg = sub.length ? sub.reduce((a, b) => a + Number(b.price), 0) / sub.length : 0;
+                    const subPpsf = avgPpsf(sub);
+                    return `<tr><td class="py-2.5 pr-3 font-semibold text-brand-navy">${g.label}</td><td class="py-2.5 px-2">${sub.length}</td><td class="py-2.5 px-2 font-medium">${fmt(subAvg)}</td><td class="py-2.5 pl-2">${subPpsf ? fmt(subPpsf) : '—'}</td></tr>`;
+                }).join('');
+
+                // Active comps (prioritize street match if entered!)
+                const sortedComps = areaRows.slice().sort((a, b) => {
+                    if (street) {
+                        const aHit = String(a.address || '').toLowerCase().includes(street.toLowerCase()) ? 0 : 1;
+                        const bHit = String(b.address || '').toLowerCase().includes(street.toLowerCase()) ? 0 : 1;
+                        if (aHit !== bHit) return aHit - bHit;
+                    }
+                    return (getDom(a) ?? 999) - (getDom(b) ?? 999);
+                }).slice(0, 6);
+
+                document.getElementById('tbl-comps').innerHTML = sortedComps.map((r) => {
+                    const d = getDom(r);
+                    return `<tr>
+                        <td class="py-2 pr-3 font-medium text-brand-navy">${r.address || '—'}</td>
+                        <td class="py-2 px-2">${classifyType(r)}</td>
+                        <td class="py-2 px-2 font-semibold">${fmt(Number(r.price))}</td>
+                        <td class="py-2 px-2">${r.beds ?? '—'} / ${r.baths ?? '—'}</td>
+                        <td class="py-2 px-2">${r.sqft ? Number(r.sqft).toLocaleString('en-CA') : '—'}</td>
+                        <td class="py-2 px-2">${d !== null ? `${d}d` : '—'}</td>
+                        <td class="py-2 pl-2 text-stone-500">${r.id || '—'}</td>
+                    </tr>`;
+                }).join('');
+
+                // Flyer & QR Update
+                const base = window.location.protocol === 'file:' ? 'https://kenmorgan.ca/value/' : new URL('../', window.location.href).toString();
+                const u = new URL(base);
+                u.searchParams.set('area', city);
+                if (street) u.searchParams.set('street', street);
+                const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&color=002A5C&bgcolor=FFFFFF&data=' + encodeURIComponent(u.toString());
+
+                document.getElementById('dk-qr-url').value = u.toString();
+                document.getElementById('dk-preview-qr').href = u.toString();
+                document.getElementById('dk-qr-img').src = qrSrc;
+                document.getElementById('pf-qr').src = qrSrc;
+                document.getElementById('p2-qr-1').src = qrSrc;
+                document.getElementById('p2-qr-2').src = qrSrc;
+
+                document.getElementById('fp-title').textContent = `${displayLabel} Market Snapshot`;
+                document.getElementById('fp-sub').textContent = `${areaRows.length} Active Residential Listings`;
+                document.getElementById('fp-stats').innerHTML = `
+                    <div><strong class="block font-serif text-lg text-brand-navy">${areaRows.length}</strong><span class="text-[9px] uppercase text-stone-500">Active</span></div>
+                    <div><strong class="block font-serif text-lg text-brand-navy">${fmt(avg)}</strong><span class="text-[9px] uppercase text-stone-500">Avg Price</span></div>
+                    <div><strong class="block font-serif text-lg text-brand-navy">${dom !== null ? `${dom}d` : '—'}</strong><span class="text-[9px] uppercase text-stone-500">Avg DOM</span></div>
+                `;
+
+                document.getElementById('pf-headline').textContent = `What Are Homes Selling For in ${displayLabel}?`;
+                const detAvg = (() => { const s = areaRows.filter((r) => classifyType(r) === 'Detached'); return s.length ? s.reduce((a, b) => a + Number(b.price), 0) / s.length : 0; })();
+                const townAvg = (() => { const s = areaRows.filter((r) => classifyType(r) === 'Townhouse'); return s.length ? s.reduce((a, b) => a + Number(b.price), 0) / s.length : 0; })();
+                const condoAvg = (() => { const s = areaRows.filter((r) => classifyType(r) === 'Condo'); return s.length ? s.reduce((a, b) => a + Number(b.price), 0) / s.length : 0; })();
+
+                document.getElementById('pf-stats-grid').innerHTML = `
+                    <div class="bg-stone-100 border border-stone-200 p-3"><div class="text-[9px] uppercase tracking-[0.16em] text-stone-500 font-bold">Active Homes</div><div class="font-serif text-2xl text-brand-navy mt-0.5">${areaRows.length}</div></div>
+                    <div class="bg-stone-100 border border-stone-200 p-3"><div class="text-[9px] uppercase tracking-[0.16em] text-stone-500 font-bold">Avg Detached</div><div class="font-serif text-xl text-brand-navy mt-1">${fmt(detAvg)}</div></div>
+                    <div class="bg-stone-100 border border-stone-200 p-3"><div class="text-[9px] uppercase tracking-[0.16em] text-stone-500 font-bold">Avg Townhouse</div><div class="font-serif text-xl text-brand-navy mt-1">${fmt(townAvg)}</div></div>
+                    <div class="bg-stone-100 border border-stone-200 p-3"><div class="text-[9px] uppercase tracking-[0.16em] text-stone-500 font-bold">Avg Condo</div><div class="font-serif text-xl text-brand-navy mt-1">${fmt(condoAvg)}</div></div>
+                `;
+
+                const shortStats = `<strong>${areaRows.length}</strong> active homes &middot; Avg Detached: <strong>${fmt(detAvg)}</strong> &middot; Townhouse: <strong>${fmt(townAvg)}</strong> &middot; Condo: <strong>${fmt(condoAvg)}</strong>`;
+                document.getElementById('p2-head-1').textContent = `What Are Homes Worth in ${displayLabel}?`;
+                document.getElementById('p2-head-2').textContent = `What Are Homes Worth in ${displayLabel}?`;
+                document.getElementById('p2-stats-1').innerHTML = shortStats;
+                document.getElementById('p2-stats-2').innerHTML = shortStats;
+
+                document.getElementById('dk-status').textContent = `✓ Loaded live stats for ${displayLabel} (${areaRows.length} active residential listings).`;
+            }
+
+            async function init() {
+                try {
+                    const r = await fetch(`../../assets/data/listings.json?v=${Math.floor(Date.now() / 3600000)}`, { cache: 'no-store' });
+                    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                    const d = await r.json();
+                    allListings = Array.isArray(d?.listings) ? d.listings : [];
+                    computeAreaReport();
+                } catch (_) {
+                    document.getElementById('dk-status').textContent = window.location.protocol === 'file:'
+                        ? 'Open at https://kenmorgan.ca/value/host/ for live MLS® stats (local file:// blocks fetch).'
+                        : 'Could not load listings.json right now.';
+                }
+            }
+
+            document.getElementById('dk-city').addEventListener('change', computeAreaReport);
+            document.getElementById('dk-street').addEventListener('input', computeAreaReport);
+            document.getElementById('dk-load-btn').addEventListener('click', () => {
+                const raw = document.getElementById('dk-mls').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (!raw) { computeAreaReport(); return; }
+                const found = allListings.find((it) => {
+                    const idc = String(it.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                    const kc = String(it.key || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                    return idc === raw || kc === raw;
+                });
+                if (found) {
+                    const sel = document.getElementById('dk-city');
+                    if (Array.from(sel.options).some((o) => o.value.toLowerCase() === String(found.city || '').toLowerCase())) {
+                        sel.value = Array.from(sel.options).find((o) => o.value.toLowerCase() === String(found.city || '').toLowerCase()).value;
+                    }
+                    const streetName = String(found.address || '').split(',')[0].replace(/^\d+[a-z]?\s+/i, '').trim();
+                    document.getElementById('dk-street').value = streetName;
+                    computeAreaReport();
+                    document.getElementById('dk-status').textContent = `✓ Anchored to ${found.address} (${found.city}) — MLS® #${found.id}!`;
+                } else {
+                    document.getElementById('dk-status').textContent = `MLS® "${raw}" not found in local 11-market feed — select city above manually.`;
+                }
+            });
+
+            document.getElementById('dk-copy-qr').addEventListener('click', () => {
+                const inp = document.getElementById('dk-qr-url');
+                navigator.clipboard?.writeText(inp.value).catch(() => { inp.select(); document.execCommand('copy'); });
+                const btn = document.getElementById('dk-copy-qr');
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
+            });
+
+            document.getElementById('btn-print-full').addEventListener('click', () => {
+                document.body.setAttribute('data-print-mode', 'full');
+                window.print();
+            });
+            document.getElementById('btn-print-2up').addEventListener('click', () => {
+                document.body.setAttribute('data-print-mode', '2up');
+                window.print();
+            });
+
+            init();
+        })();
+    </script>
+</body>
+</html>
