@@ -1313,11 +1313,16 @@
         el.lightbox?.classList.add('hidden');
     }
 
-    function getDaysOnMarketLabel(rawDate) {
-        if (!rawDate) return '';
+    function getDaysOnMarketDays(rawDate) {
+        if (!rawDate) return null;
         const dt = new Date(rawDate);
-        if (Number.isNaN(dt.getTime())) return '';
-        const diffDays = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+        if (Number.isNaN(dt.getTime())) return null;
+        return Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+    }
+
+    function getDaysOnMarketLabel(rawDate) {
+        const diffDays = getDaysOnMarketDays(rawDate);
+        if (diffDays === null) return '';
         if (diffDays === 0) return 'New Today';
         if (diffDays === 1) return '1 Day on Market';
         return `${diffDays} Days on Market`;
@@ -1402,7 +1407,18 @@
         const office = listing.office || 'MLS® Participating Brokerage';
         const priceNum = Number(listing.price) || 0;
         const listedDateStr = formatDateShort(listing.listed_date || listing.modified);
+        const domDays = getDaysOnMarketDays(listing.listed_date);
         const domLabel = getDaysOnMarketLabel(listing.listed_date);
+        const sqftNum = Number(listing.sqft) || 0;
+        const pricePerSqft = priceNum > 0 && sqftNum > 100 ? Math.round(priceNum / sqftNum) : 0;
+        let domAdvisorHtml = '';
+        if (domDays !== null && domDays <= 3) {
+            const prefillEarly = `Hi Ken, I noticed ${cleanAddr}${listing.id ? ` (MLS® #${listing.id})` : ''} was just listed. Could we arrange a private early showing?`;
+            domAdvisorHtml = `<button type="button" data-action="prefill-inquiry" data-msg="${escapeHtml(prefillEarly)}" class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-navy hover:text-brand-lime underline cursor-pointer">Just listed &mdash; request a private early showing &rarr;</button>`;
+        } else if (domDays !== null && domDays >= 30) {
+            const prefillComps = `Hi Ken, I noticed ${cleanAddr}${listing.id ? ` (MLS® #${listing.id})` : ''} has been on the market for ${domDays} days. Could you share recent comparable sales and your thoughts on negotiation insight?`;
+            domAdvisorHtml = `<button type="button" data-action="prefill-inquiry" data-msg="${escapeHtml(prefillComps)}" class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-navy hover:text-brand-lime underline cursor-pointer">Active ${domDays} days &mdash; ask for recent comps &amp; negotiation insight &rarr;</button>`;
+        }
         const isOpenHouseMode = new URLSearchParams(window.location.search).get('openhouse') === '1';
         const ohStorageKey = `km_oh_unlocked_${listing.id || listing.key || 'open'}`;
         let ohUnlocked = false;
@@ -1625,6 +1641,7 @@
         const mapAddressQuery = encodeURIComponent([cleanAddr, listing.city || '', listing.province || 'ON', listing.postal_code || '', 'Canada'].filter(Boolean).join(', '));
         const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapAddressQuery}`;
         const streetViewUrl = `https://www.google.com/maps/place/${mapAddressQuery}`;
+        const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapAddressQuery}`;
 
         const locationSectionHtml = `
             <section class="bg-stone-100 border-t border-b border-stone-200 py-14 sm:py-16">
@@ -1639,6 +1656,7 @@
                         <div class="flex flex-wrap gap-2">
                             <span class="rounded-lg bg-brand-navy text-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em]">Area Map</span>
                             <a href="${escapeHtml(streetViewUrl)}" target="_blank" rel="noopener noreferrer" title="Opens exact address in Google Maps for Street View" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Street View &#8599;</a>
+                            <a href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer" title="Open turn-by-turn directions in Google Maps" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Get Directions &#8599;</a>
                             <a href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Open in Google Maps &#8599;</a>
                         </div>
                     </div>
@@ -1763,9 +1781,8 @@
                                 </button>
                                 <div id="oh-gate-status" class="hidden rounded-lg text-xs font-light px-3 py-2 border text-center" role="status" aria-live="polite"></div>
                             </form>
-                            <div class="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between gap-2 text-[10.5px]">
-                                <span class="text-stone-400">100% private &mdash; straight to Ken only.</span>
-                                <button id="oh-gate-skip" type="button" class="text-brand-navy hover:text-brand-lime font-semibold underline cursor-pointer shrink-0">Just browsing? View listing &rarr;</button>
+                            <div class="mt-3 pt-3 border-t border-stone-100 text-center text-[10.5px] text-stone-400">
+                                100% private &mdash; straight to Ken&rsquo;s inbox only, never shared with ad networks.
                             </div>
                         </div>
                     </div>`
@@ -1802,10 +1819,13 @@
                         </div>
                         <div class="md:text-right shrink-0">
                             <p class="font-serif text-4xl sm:text-5xl font-light text-brand-navy leading-none">${escapeHtml(formatCurrency(listing.price))}</p>
+                            ${priceNum > 0 ? `<p class="text-xs text-stone-500 font-light mt-1.5">Est. <strong class="font-medium text-brand-navy">${escapeHtml(formatCurrency(initMonthly))}/mo</strong> (${Math.round(state.calcDownPct)}% down) &middot; <a href="#mls-calc-down-input" class="underline hover:text-brand-lime">Adjust &rarr;</a></p>` : ''}
                             <div class="flex flex-wrap md:justify-end items-center gap-2 mt-2">
                                 ${domLabel ? `<span class="inline-block rounded-full bg-brand-lime/20 text-brand-navy border border-brand-lime/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em]">${escapeHtml(domLabel)}</span>` : ''}
+                                ${pricePerSqft > 0 ? `<span class="inline-block rounded-full bg-stone-100 text-brand-navy border border-stone-300 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">${escapeHtml(formatCurrency(pricePerSqft))}/sq ft</span>` : ''}
                                 ${listedDateStr ? `<p class="text-xs text-stone-400 font-light">${listing.listed_date ? 'Listed' : 'Updated'} ${escapeHtml(listedDateStr)}</p>` : ''}
                             </div>
+                            ${domAdvisorHtml}
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-stone-100">
@@ -2442,6 +2462,22 @@
             if (!target) return;
             const action = target.getAttribute('data-action');
 
+            if (action === 'prefill-inquiry') {
+                event.preventDefault();
+                const msg = target.getAttribute('data-msg') || '';
+                const card = document.getElementById('mls-sidebar-inquiry-card');
+                const form = document.getElementById('mls-sidebar-inquiry-form');
+                if (form) {
+                    const ta = form.querySelector('textarea[name="message"]');
+                    if (ta && msg) ta.value = msg;
+                }
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setTimeout(() => {
+                    const nameInp = form?.querySelector('input[name="name"]');
+                    if (nameInp) nameInp.focus({ preventScroll: true });
+                }, 480);
+                return;
+            }
             if (action === 'open-detail') {
                 event.preventDefault();
                 openDetailByKey(target.getAttribute('data-listing-key'), 'push');
