@@ -518,6 +518,50 @@ def _extract_photos(raw: dict[str, Any]) -> tuple[str | None, list[str]]:
     return (urls[0] if urls else None), urls
 
 
+def _clean_media_url(value: Any) -> str | None:
+    url = str(value or "").strip()
+    if not url:
+        return None
+    if url.startswith("http://"):
+        url = "https://" + url[7:]
+    elif url.startswith("//"):
+        url = "https:" + url
+    if not url.startswith("https://"):
+        return None
+    return url
+
+
+def _extract_multimedia(raw: dict[str, Any]) -> dict[str, str | None]:
+    """Extract optional Virtual Tour, Video, and Floor Plan HTTPS URLs (preferring unbranded)."""
+    virtual_tour = _clean_media_url(raw.get("VirtualTourURLUnbranded")) or _clean_media_url(raw.get("VirtualTourURLBranded"))
+    video_url: str | None = None
+    floor_plan: str | None = None
+
+    media = raw.get("Media")
+    if isinstance(media, list):
+        for item in media:
+            if not isinstance(item, dict):
+                continue
+            url = _clean_media_url(item.get("MediaURL"))
+            if not url:
+                continue
+            category = str(item.get("MediaCategory") or "").strip().lower()
+            desc = str(item.get("LongDescription") or item.get("ShortDescription") or "").strip().lower()
+            combined = f"{category} {desc}"
+            if not floor_plan and "floor" in combined:
+                floor_plan = url
+            elif not video_url and "video" in combined:
+                video_url = url
+            elif not virtual_tour and ("virtual" in combined or "tour" in combined):
+                virtual_tour = url
+
+    return {
+        "virtual_tour": virtual_tour,
+        "video_url": video_url,
+        "floor_plan": floor_plan,
+    }
+
+
 def _extract_coords(raw: dict[str, Any]) -> tuple[float | None, float | None]:
     lat = _to_number(raw.get("Latitude"))
     lng = _to_number(raw.get("Longitude"))
@@ -706,8 +750,13 @@ def normalize_listing(
         "remarks": _trim_remarks(raw.get("PublicRemarks")),
     }
 
+    multimedia = _extract_multimedia(raw)
+
     # Optional rich RESO detail fields (included only when populated to keep JSON lean)
     optional_fields: dict[str, Any] = {
+        "virtual_tour": multimedia["virtual_tour"],
+        "video_url": multimedia["video_url"],
+        "floor_plan": multimedia["floor_plan"],
         "rooms": _to_int(raw.get("RoomsTotal")),
         "stories": _to_number(raw.get("Stories") if raw.get("Stories") is not None else raw.get("StoriesTotal")),
         "style": _join_list(raw.get("ArchitecturalStyle")),
