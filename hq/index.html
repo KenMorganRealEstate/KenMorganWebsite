@@ -31,39 +31,46 @@
         body { font-family: 'Inter', system-ui, sans-serif; }
         .hq-card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
         .hq-card:hover { transform: translateY(-2px); border-color: #A4C214; box-shadow: 0 14px 28px rgba(0, 27, 59, 0.12); }
+        .hq-hidden { display: none !important; }
     </style>
 </head>
 <body class="bg-stone-100 text-slate-800 min-h-screen">
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-9">
         <!-- HEADER -->
-        <header class="bg-brand-navyDeep text-white border-t-4 border-brand-lime p-7 sm:p-9 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div>
-                <span class="text-[10px] font-bold uppercase tracking-[0.28em] text-brand-lime block mb-1.5">Private Launchpad &middot; Bookmark This One Page</span>
-                <h1 class="font-serif text-3xl sm:text-5xl font-light text-white">Ken Morgan HQ</h1>
-                <p class="text-sm text-stone-300 font-light mt-2 max-w-xl">One private, $0/month command hub linking your field tools, live MLS&reg; site, business playbooks, analytics, and automated Gmail-to-Sheet CRM.</p>
+        <header class="bg-brand-navyDeep text-white border-t-4 border-brand-lime p-7 sm:p-9 shadow-xl flex flex-col gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.28em] text-brand-lime block mb-1.5">Private Launchpad &middot; Bookmark This One Page</span>
+                    <h1 class="font-serif text-3xl sm:text-5xl font-light text-white">Ken Morgan HQ</h1>
+                    <p class="text-sm text-stone-300 font-light mt-2 max-w-2xl">One private, $0/month command hub pulling together your live field tools, board &amp; brokerage portals, custom AI Studio &amp; GitHub apps, Drive folders, analytics, and automated Gmail-to-Sheet CRM.</p>
+                </div>
+                <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" class="h-16 w-auto object-contain self-start sm:self-center" />
             </div>
-            <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" class="h-16 w-auto object-contain self-start sm:self-center" />
+            <!-- Quick Filter -->
+            <div class="relative max-w-md">
+                <input id="hq-filter" type="search" placeholder="Filter any tool (e.g. webforms, cma, route, tax, drive)..." class="w-full bg-white/10 border border-white/25 focus:border-brand-lime text-white placeholder-stone-400 px-4 py-2.5 text-sm outline-none transition-colors" />
+            </div>
         </header>
 
-        <!-- SECTION 1: FIELD & CLOSING TOOLS -->
-        <section>
+        <!-- SECTION 1: LIVE FIELD & CLOSING TOOLS -->
+        <section data-hq-section>
             <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime block mb-1">Everyday Field Weapons</span>
-            <h2 class="font-serif text-2xl sm:text-3xl text-brand-navy mb-4">Your Private Tools</h2>
+            <h2 class="font-serif text-2xl sm:text-3xl text-brand-navy mb-4">Your Private Site Tools</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <a href="../open-house/host/" class="hq-card bg-white border border-stone-200 border-t-4 border-t-brand-lime p-6 block">
+                <a href="../open-house/host/" data-hq-item class="hq-card bg-white border border-stone-200 border-t-4 border-t-brand-lime p-6 block">
                     <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 block mb-2">Open Houses</span>
                     <h3 class="font-serif text-2xl text-brand-navy mb-2">Open House QR Generator</h3>
                     <p class="text-xs text-slate-600 font-light leading-relaxed mb-4">Load any MLS&reg; listing, print a Full 8.5&times;11 sign or Folded Table Tent, and send guests to your hard-gate Full Listing Page.</p>
                     <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Launch Tool &rarr;</span>
                 </a>
-                <a href="../value/host/" class="hq-card bg-white border border-stone-200 border-t-4 border-t-brand-lime p-6 block">
+                <a href="../value/host/" data-hq-item class="hq-card bg-white border border-stone-200 border-t-4 border-t-brand-lime p-6 block">
                     <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 block mb-2">Prospecting</span>
                     <h3 class="font-serif text-2xl text-brand-navy mb-2">Door-Knocking Command Kit</h3>
                     <p class="text-xs text-slate-600 font-light leading-relaxed mb-4">Live MLS&reg; area stats by home type &amp; bedrooms, printable QR flyers (with optional sold stats), your scripts, checklist &amp; porch log.</p>
                     <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">Launch Tool &rarr;</span>
                 </a>
-                <a href="../sellers/presentation/" class="hq-card bg-white border border-stone-200 border-t-4 border-t-brand-lime p-6 block">
+                <a href="../sellers/presentation/" data-hq-item class="hq-card bg-white border border-stone-200 border-t-4 border-t-brand-lime p-6 block">
                     <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400 block mb-2">Seller Appointments</span>
                     <h3 class="font-serif text-2xl text-brand-navy mb-2">20-Slide Listing Presentation</h3>
                     <p class="text-xs text-slate-600 font-light leading-relaxed mb-4">Your private luxury listing deck with custom diagrams, speaker script drawer, personalization &amp; PDF print mode.</p>
@@ -72,55 +79,279 @@
             </div>
         </section>
 
-        <!-- SECTION 2: BUSINESS SYSTEMS & ANALYTICS -->
-        <section>
-            <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime block mb-1">Operations &amp; Tracking</span>
-            <h2 class="font-serif text-2xl sm:text-3xl text-brand-navy mb-4">Dashboards, Leads &amp; Stats</h2>
+        <!-- SECTION 2: BOARD, BROKERAGE, FORMS & COMPLIANCE -->
+        <section data-hq-section>
+            <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime block mb-1">Daily Portals &amp; Compliance</span>
+            <h2 class="font-serif text-2xl sm:text-3xl text-brand-navy mb-4">Board, Brokerage &amp; RECO</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <a href="https://kenmorganrealestate.github.io/Home/v6DeepSeekFullPlaybook.html" target="_blank" rel="noopener" class="hq-card bg-white border border-stone-200 p-5 block">
-                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Phases 0–9</div>
-                    <div class="font-serif text-lg text-brand-navy">Full Business Playbook</div>
-                    <p class="text-[11px] text-stone-500 mt-1">CEO ops to post-closing checklists &#8599;</p>
+                <a href="https://iam.itsorealestate.ca/idp/login" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">MLS&reg; / Matrix</div>
+                    <div class="font-serif text-lg text-brand-navy">ITSO Real Estate Login</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Matrix, stats &amp; member SSO &#8599;</p>
                 </a>
-                <a href="https://kenmorganrealestate.github.io/Home/UpdatedFullCompleteDashboardPerfected2025.html" target="_blank" rel="noopener" class="hq-card bg-white border border-stone-200 p-5 block">
-                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">KPIs &amp; Goals</div>
-                    <div class="font-serif text-lg text-brand-navy">Performance Tracker V6</div>
-                    <p class="text-[11px] text-stone-500 mt-1">Annual targets &amp; projections &#8599;</p>
+                <a href="https://agent.onehome.com/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Client Portals</div>
+                    <div class="font-serif text-lg text-brand-navy">OneHome&trade; Agent</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Auto-emails &amp; saved searches &#8599;</p>
                 </a>
-                <a href="https://app.web3forms.com/dashboard" target="_blank" rel="noopener" class="hq-card bg-white border border-stone-200 p-5 block">
-                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Form Submissions</div>
-                    <div class="font-serif text-lg text-brand-navy">Web3Forms Dashboard</div>
-                    <p class="text-[11px] text-stone-500 mt-1">All website &amp; QR lead submissions &#8599;</p>
+                <a href="https://edge.brokerbay.com/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Showings &amp; Office</div>
+                    <div class="font-serif text-lg text-brand-navy">BrokerBay</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Casora listings &amp; appointments &#8599;</p>
                 </a>
-                <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="hq-card bg-white border border-stone-200 p-5 block">
-                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">GA4 Live Traffic</div>
-                    <div class="font-serif text-lg text-brand-navy">Google Analytics</div>
-                    <p class="text-[11px] text-stone-500 mt-1">G-EJR44R93Q4 visitor insights &#8599;</p>
+                <a href="https://webforms.ca/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Offers &amp; Contracts</div>
+                    <div class="font-serif text-lg text-brand-navy">CREA WEBForms&reg;</div>
+                    <p class="text-[11px] text-stone-500 mt-1">TransactionDesk &amp; OREA forms &#8599;</p>
                 </a>
-                <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="hq-card bg-white border border-stone-200 p-5 block">
-                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">SEO &amp; Indexing</div>
-                    <div class="font-serif text-lg text-brand-navy">Search Console</div>
-                    <p class="text-[11px] text-stone-500 mt-1">Google clicks &amp; sitemap status &#8599;</p>
+                <a href="https://www.geowarehouse.ca/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Title &amp; Parcel Data</div>
+                    <div class="font-serif text-lg text-brand-navy">GeoWarehouse</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Ownership, PINs &amp; lot reports &#8599;</p>
                 </a>
-                <a href="https://cornerstone.inc/hamilton-burlington-haldimand-niagara-north-housing-statistics" target="_blank" rel="noopener" class="hq-card bg-white border border-stone-200 p-5 block">
-                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">ITSO Local Stats</div>
-                    <div class="font-serif text-lg text-brand-navy">Cornerstone Stats</div>
-                    <p class="text-[11px] text-stone-500 mt-1">Monthly regional sold numbers &#8599;</p>
+                <a href="https://myweb.reco.on.ca/members/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Licensing &amp; CE</div>
+                    <div class="font-serif text-lg text-brand-navy">RECO MyWeb Portal</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Registration &amp; renewals &#8599;</p>
                 </a>
-                <a href="https://wahi.com/ca/en/housing-market/" target="_blank" rel="noopener" class="hq-card bg-white border border-stone-200 p-5 block">
-                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Market Trends</div>
-                    <div class="font-serif text-lg text-brand-navy">Wahi Housing Market</div>
-                    <p class="text-[11px] text-stone-500 mt-1">City price &amp; bidding insights &#8599;</p>
-                </a>
-                <a href="https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/" target="_blank" rel="noopener" class="hq-card bg-white border border-stone-200 p-5 block">
+                <a href="https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
                     <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Mandatory First Step</div>
                     <div class="font-serif text-lg text-brand-navy">RECO Info Guide</div>
                     <p class="text-[11px] text-stone-500 mt-1">Official consumer guide link &#8599;</p>
                 </a>
+                <a href="https://www.reco.on.ca/recoinformationguide/share-the-self-represented-party-form-designated-representation" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Unrepresented Buyers</div>
+                    <div class="font-serif text-lg text-brand-navy">RECO Self-Rep Tool</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Share SRP form for offers &#8599;</p>
+                </a>
             </div>
         </section>
 
-        <!-- SECTION 3: $0 GOOGLE SHEET CRM + GMAIL AUTO-LOGGER & DRAFT CREATOR -->
+        <!-- SECTION 3: CUSTOM AI STUDIO & GEMINI WORKFLOW APPS -->
+        <section data-hq-section>
+            <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime block mb-1">From Your Presentation Order Folder</span>
+            <h2 class="font-serif text-2xl sm:text-3xl text-brand-navy mb-4">Your Custom AI Assistants</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="https://aistudio.google.com/apps/e7df8b72-0f3b-4d67-81eb-ae65b1cb09b2?showPreview=true&showAssistant=true" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">Daily Brain Dump PM</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Capture &amp; organize daily tasks &#8599;</p>
+                </a>
+                <a href="https://gemini.google.com/gem/4544fd7ccec6/365a9b8b4f40a6a7" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Gemini Gem</div>
+                    <div class="font-serif text-lg text-brand-navy">Agent&rsquo;s Daily Log</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Fast voice/text activity log &#8599;</p>
+                </a>
+                <a href="https://aistudio.google.com/app/apps/1c054fcb-6a1a-44de-ab0a-22ad9afacfbc?showAssistant=true&showPreview=true" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">Visual CMA App</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Enhanced visual comp reports &#8599;</p>
+                </a>
+                <a href="https://aistudio.google.com/app/apps/drive/1ww5bM49BFD0Ez2vh9LMFBLJsbrhjNFgZ?showPreview=true&showAssistant=true" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">Route Optimizer</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Plan door-knock &amp; showing loops &#8599;</p>
+                </a>
+                <a href="https://aistudio.google.com/apps/drive/1mHgLRHS0MYgln8JCPde64y_f_o_JXkRp?showPreview=true&showAssistant=true" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">REALegal Form Filler V8</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Clauses &amp; comparables helper &#8599;</p>
+                </a>
+                <a href="https://aistudio.google.com/apps/drive/1TvnIwiI5orI7-e02cg_jEAM7wmaNb11u?showAssistant=true&showPreview=true" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">Casora Transaction Guide</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Step-by-step deal compliance &#8599;</p>
+                </a>
+                <a href="https://aistudio.google.com/apps/drive/1wkT5SZnKa2BuwNXaxFv7matjCxLRTvLd?showPreview=true&showAssistant=true" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">Image Virtual Stager</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Stage empty rooms fast &#8599;</p>
+                </a>
+                <a href="https://notebooklm.google.com/notebook/9a284d83-7d1e-4187-9655-c0e5660f2c3e" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">NotebookLM</div>
+                    <div class="font-serif text-lg text-brand-navy">Ontario Forms Notebook</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Ask questions across OREA forms &#8599;</p>
+                </a>
+                <a href="https://aistudio.google.com/apps/4e29c758-102f-4161-b639-71683671230e?showPreview=true&showAssistant=true" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">Maverick Ledger OS</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Bookkeeping &amp; ledger assistant &#8599;</p>
+                </a>
+                <a href="https://aistudio.google.com/apps/97c84427-598b-44cc-9ce8-ae0cad81054d?showPreview=true&showAssistant=true" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">Website Listing Creator</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Build bespoke feature pages &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/ListingPresentation/FormsDeepDiveTutorial.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Training</div>
+                    <div class="font-serif text-lg text-brand-navy">Casora Forms Masterclass</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Deep-dive form tutorial &#8599;</p>
+                </a>
+                <a href="https://aistudio.google.com/app/apps?source=user" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Directory</div>
+                    <div class="font-serif text-lg text-brand-navy">All My AI Studio Apps</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Full library of custom apps &#8599;</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PLAYBOOKS, CHECKLISTS & GITHUB TOOLS -->
+        <section data-hq-section>
+            <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime block mb-1">Operations, Tax &amp; Client Calculators</span>
+            <h2 class="font-serif text-2xl sm:text-3xl text-brand-navy mb-4">Playbooks &amp; Built-In Tools</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="https://kenmorganrealestate.github.io/Home/v6DeepSeekFullPlaybook.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Phases 0–9</div>
+                    <div class="font-serif text-lg text-brand-navy">Full Business Playbook</div>
+                    <p class="text-[11px] text-stone-500 mt-1">CEO ops to post-closing checklists &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/UpdatedFullCompleteDashboardPerfected2025.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">KPIs &amp; Goals</div>
+                    <div class="font-serif text-lg text-brand-navy">Performance Tracker V6</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Annual targets &amp; projections &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/FullTransactionChecklist2.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Deal Execution</div>
+                    <div class="font-serif text-lg text-brand-navy">Transaction Checklist</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Master listing &amp; selling steps &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/DailyProspecting.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Lead Generation</div>
+                    <div class="font-serif text-lg text-brand-navy">Daily Prospecting V2.1</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Daily activity tracker &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/3DueDilligence.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Client Research</div>
+                    <div class="font-serif text-lg text-brand-navy">GTHA Due Diligence</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Hamilton-West resource manual &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/Demographics.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Area Intel</div>
+                    <div class="font-serif text-lg text-brand-navy">Ontario Demographics</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Population &amp; crime stats &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/3KenMorganEquityStrategizer.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Personal Finance</div>
+                    <div class="font-serif text-lg text-brand-navy">2026 Tax &amp; Cash Flow</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Commission &amp; tax planner &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/FinalRevisedBusinessTravelLog2025.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">CRA Mileage</div>
+                    <div class="font-serif text-lg text-brand-navy">Business Travel Log</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Track deductible kilometres &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/propertydescriptiongenerator.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Listing Copy</div>
+                    <div class="font-serif text-lg text-brand-navy">Description Generator</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Draft MLS&reg; remarks quickly &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/V10RentvsBuySandbox.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Buyer Tool</div>
+                    <div class="font-serif text-lg text-brand-navy">Rent vs. Buy Simulator</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Investment comparison sandbox &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/GithubChecklistfor3DueDilligence.html" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Buyer Verification</div>
+                    <div class="font-serif text-lg text-brand-navy">Due Diligence Checklist</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Printable property checks &#8599;</p>
+                </a>
+                <a href="https://kenmorganrealestate.github.io/Home/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Archive</div>
+                    <div class="font-serif text-lg text-brand-navy">Home Repo Directory</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Browse all legacy HTML tools &#8599;</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ANALYTICS, MARKET DATA, DRIVE & MEDIA -->
+        <section data-hq-section>
+            <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime block mb-1">Leads, Market Intel &amp; Creative Assets</span>
+            <h2 class="font-serif text-2xl sm:text-3xl text-brand-navy mb-4">Analytics, Stats, Drive &amp; Media</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="https://app.web3forms.com/dashboard" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Form Submissions</div>
+                    <div class="font-serif text-lg text-brand-navy">Web3Forms Dashboard</div>
+                    <p class="text-[11px] text-stone-500 mt-1">All website &amp; QR lead submissions &#8599;</p>
+                </a>
+                <a href="https://analytics.google.com/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">GA4 Live Traffic</div>
+                    <div class="font-serif text-lg text-brand-navy">Google Analytics</div>
+                    <p class="text-[11px] text-stone-500 mt-1">G-EJR44R93Q4 visitor insights &#8599;</p>
+                </a>
+                <a href="https://search.google.com/search-console" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">SEO &amp; Indexing</div>
+                    <div class="font-serif text-lg text-brand-navy">Search Console</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Google clicks &amp; sitemap status &#8599;</p>
+                </a>
+                <a href="https://cornerstone.inc/hamilton-burlington-haldimand-niagara-north-housing-statistics" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">ITSO Local Stats</div>
+                    <div class="font-serif text-lg text-brand-navy">Cornerstone Stats</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Monthly regional sold numbers &#8599;</p>
+                </a>
+                <a href="https://wahi.com/ca/en/housing-market/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Market Trends</div>
+                    <div class="font-serif text-lg text-brand-navy">Wahi Housing Market</div>
+                    <p class="text-[11px] text-stone-500 mt-1">City price &amp; bidding insights &#8599;</p>
+                </a>
+                <a href="https://taxcalculator.hamilton.ca/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Municipal Taxes</div>
+                    <div class="font-serif text-lg text-brand-navy">Hamilton Tax Calc</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Estimate local property taxes &#8599;</p>
+                </a>
+                <a href="https://drive.google.com/drive/u/0/folders/1tNN0Zqz-zLaqVHZlz123Df1_vt8TvxM_" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Google Drive</div>
+                    <div class="font-serif text-lg text-brand-navy">Casora Realty Folder</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Brokerage docs &amp; templates &#8599;</p>
+                </a>
+                <a href="https://drive.google.com/drive/u/0/folders/1uSVi9h4Hr6srVAsHSyR5mz3Lc-X_MEL2" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Google Drive</div>
+                    <div class="font-serif text-lg text-brand-navy">Master Folder</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Main real estate archive &#8599;</p>
+                </a>
+                <a href="https://docs.google.com/document/d/1eIhE6ldiZxJUZL02xHlSsH_M4tUZT1cOaYP4dJqWDjA/edit?tab=t.0" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Google Doc</div>
+                    <div class="font-serif text-lg text-brand-navy">Active Hunter Script</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Listing appointment execution &#8599;</p>
+                </a>
+                <a href="https://docs.google.com/document/d/1mBJhMncuC0GG-_b7_GgFTJdIwzkmUdZAgV8ck2p-f4k/edit?tab=t.0" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Google Doc</div>
+                    <div class="font-serif text-lg text-brand-navy">Seller&rsquo;s Guide (Staging)</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Virtual staging seller edition &#8599;</p>
+                </a>
+                <a href="https://www.canva.com/projects" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Design Studio</div>
+                    <div class="font-serif text-lg text-brand-navy">Canva Projects</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Business cards, flyers &amp; decks &#8599;</p>
+                </a>
+                <a href="https://visualadvantage.ca/halton-and-hamilton-region-packages/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Photo &amp; 3D Tours</div>
+                    <div class="font-serif text-lg text-brand-navy">Visual Advantage</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Halton &amp; Hamilton packages &#8599;</p>
+                </a>
+                <a href="https://www.ilovepdf.com/unlock_pdf" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">PDF Utility</div>
+                    <div class="font-serif text-lg text-brand-navy">iLovePDF Unlock</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Remove PDF passwords cleanly &#8599;</p>
+                </a>
+                <a href="https://www.adobe.com/express/feature/image/remove-background" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">Image Utility</div>
+                    <div class="font-serif text-lg text-brand-navy">Adobe BG Remover</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Instant transparent cutouts &#8599;</p>
+                </a>
+                <a href="https://labs.google/fx/tools/flow/" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">AI Media</div>
+                    <div class="font-serif text-lg text-brand-navy">Google Flow</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Generate luxury scenes &amp; video &#8599;</p>
+                </a>
+                <a href="https://www.marzipano.net/tool/#" target="_blank" rel="noopener" data-hq-item class="hq-card bg-white border border-stone-200 p-5 block">
+                    <div class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-lime mb-1">360&deg; Tours</div>
+                    <div class="font-serif text-lg text-brand-navy">Marzipano Tool</div>
+                    <p class="text-[11px] text-stone-500 mt-1">Build free 360&deg; web tours &#8599;</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 6: $0 GOOGLE SHEET CRM + GMAIL AUTO-LOGGER & DRAFT CREATOR -->
         <section class="bg-white border border-stone-200 border-t-4 border-t-brand-navy p-6 sm:p-8 shadow-md">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                 <div>
@@ -220,6 +451,20 @@ function buildDraftReply(source, firstName, prop) {
             const btn = document.getElementById('copy-gas-btn');
             btn.textContent = '✓ Script Copied!';
             setTimeout(() => { btn.textContent = 'Copy Apps Script'; }, 2000);
+        });
+
+        const filterInput = document.getElementById('hq-filter');
+        filterInput.addEventListener('input', () => {
+            const q = filterInput.value.trim().toLowerCase();
+            document.querySelectorAll('[data-hq-section]').forEach((sec) => {
+                let visible = 0;
+                sec.querySelectorAll('[data-hq-item]').forEach((item) => {
+                    const match = !q || item.textContent.toLowerCase().includes(q) || (item.getAttribute('href') || '').toLowerCase().includes(q);
+                    item.classList.toggle('hq-hidden', !match);
+                    if (match) visible++;
+                });
+                sec.classList.toggle('hq-hidden', q && visible === 0);
+            });
         });
     </script>
 </body>
