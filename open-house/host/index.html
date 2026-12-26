@@ -223,17 +223,23 @@
             };
 
             function guestUrl() {
-                const base = window.location.protocol === 'file:'
+                if (state.mls) {
+                    const listingsBase = window.location.protocol === 'file:'
+                        ? 'https://kenmorgan.ca/listings/'
+                        : new URL('../../listings/', window.location.href).toString();
+                    const u = new URL(listingsBase);
+                    u.searchParams.set('listing', state.mls);
+                    u.searchParams.set('openhouse', '1');
+                    return u.toString();
+                }
+                const fallbackBase = window.location.protocol === 'file:'
                     ? 'https://kenmorgan.ca/open-house/'
                     : new URL('../', window.location.href).toString();
-                const u = new URL(base);
-                if (state.mls) u.searchParams.set('mls', state.mls);
-                else {
-                    if (state.address) u.searchParams.set('address', state.address);
-                    if (state.city) u.searchParams.set('city', state.city);
-                    if (state.price) u.searchParams.set('price', state.price);
-                    if (state.office && state.office !== 'Casora Realty Inc.') u.searchParams.set('office', state.office);
-                }
+                const u = new URL(fallbackBase);
+                if (state.address) u.searchParams.set('address', state.address);
+                if (state.city) u.searchParams.set('city', state.city);
+                if (state.price) u.searchParams.set('price', state.price);
+                if (state.office && state.office !== 'Casora Realty Inc.') u.searchParams.set('office', state.office);
                 return u.toString();
             }
 

@@ -1313,21 +1313,37 @@
         el.lightbox?.classList.add('hidden');
     }
 
+    function getDaysOnMarketLabel(rawDate) {
+        if (!rawDate) return '';
+        const dt = new Date(rawDate);
+        if (Number.isNaN(dt.getTime())) return '';
+        const diffDays = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+        if (diffDays === 0) return 'New Today';
+        if (diffDays === 1) return '1 Day on Market';
+        return `${diffDays} Days on Market`;
+    }
+
     function updateMortgageReadout() {
         if (!state.activeListing) return;
         const price = Number(state.activeListing.price) || 0;
-        const downDollar = price * (state.calcDownPct / 100);
+        const downDollar = Math.round(price * (state.calcDownPct / 100));
         const monthly = calcCanadianMonthlyPayment(price, state.calcDownPct, state.calcRatePct, state.calcAmortYears);
 
         const rateEl = document.getElementById('mls-calc-rate-val');
         const downEl = document.getElementById('mls-calc-down-val');
+        const downPctEl = document.getElementById('mls-calc-down-pct');
+        const downInput = document.getElementById('mls-calc-down-input');
         const monthlyEl = document.getElementById('mls-calc-monthly');
         if (rateEl) rateEl.textContent = `${state.calcRatePct.toFixed(2)}%`;
         if (downEl) downEl.textContent = formatCurrency(downDollar);
+        if (downPctEl) downPctEl.textContent = `${Math.round(state.calcDownPct)}%`;
+        if (downInput && document.activeElement !== downInput) {
+            downInput.value = downDollar > 0 ? String(downDollar) : '';
+        }
         if (monthlyEl) monthlyEl.textContent = formatCurrency(monthly);
 
         document.querySelectorAll('[data-calc-down]').forEach((btn) => {
-            const active = Number(btn.getAttribute('data-calc-down')) === state.calcDownPct;
+            const active = Math.abs(Number(btn.getAttribute('data-calc-down')) - state.calcDownPct) < 0.5;
             btn.classList.toggle('bg-brand-lime', active);
             btn.classList.toggle('text-brand-navy', active);
             btn.classList.toggle('border-brand-lime', active);
@@ -1386,6 +1402,8 @@
         const office = listing.office || 'MLS® Participating Brokerage';
         const priceNum = Number(listing.price) || 0;
         const listedDateStr = formatDateShort(listing.listed_date || listing.modified);
+        const domLabel = getDaysOnMarketLabel(listing.listed_date);
+        const isOpenHouseMode = new URLSearchParams(window.location.search).get('openhouse') === '1';
         const updatedStr = formatTimestamp(listing.modified);
         const initDownDollar = priceNum * (state.calcDownPct / 100);
         const initMonthly = calcCanadianMonthlyPayment(priceNum, state.calcDownPct, state.calcRatePct, state.calcAmortYears);
@@ -1699,6 +1717,13 @@
             </div>
 
             <!-- Dark Navy Cinematic Gallery Stage + Scrollable Thumbnails -->
+            ${
+                isOpenHouseMode
+                    ? `<div class="bg-brand-lime text-brand-navy py-3 px-4 text-center border-b border-brand-navy/15">
+                        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em]">Welcome to Today&rsquo;s Open House &middot; <a href="#mls-sidebar-inquiry-card" class="underline hover:opacity-80">Tap Here to Sign In &darr;</a></p>
+                    </div>`
+                    : ''
+            }
             <div class="bg-brand-navyDeep relative">
                 <div class="max-w-[1360px] mx-auto relative flex items-center justify-center min-h-[300px] sm:min-h-[440px] lg:min-h-[520px] px-2 sm:px-6 py-4">
                     <button type="button" data-action="open-lightbox" class="block w-full flex items-center justify-center cursor-zoom-in focus:outline-none" aria-label="Open photo in fullscreen lightbox">
@@ -1730,7 +1755,10 @@
                         </div>
                         <div class="md:text-right shrink-0">
                             <p class="font-serif text-4xl sm:text-5xl font-light text-brand-navy leading-none">${escapeHtml(formatCurrency(listing.price))}</p>
-                            ${listedDateStr ? `<p class="text-xs text-stone-400 font-light mt-2">${listing.listed_date ? 'Listed' : 'Updated'} ${escapeHtml(listedDateStr)}</p>` : ''}
+                            <div class="flex flex-wrap md:justify-end items-center gap-2 mt-2">
+                                ${domLabel ? `<span class="inline-block rounded-full bg-brand-lime/20 text-brand-navy border border-brand-lime/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em]">${escapeHtml(domLabel)}</span>` : ''}
+                                ${listedDateStr ? `<p class="text-xs text-stone-400 font-light">${listing.listed_date ? 'Listed' : 'Updated'} ${escapeHtml(listedDateStr)}</p>` : ''}
+                            </div>
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-stone-100">
@@ -1839,11 +1867,15 @@
                                     </div>
                                     <div>
                                         <div class="flex items-center justify-between text-xs mb-2">
-                                            <span class="text-stone-400 uppercase tracking-[0.14em]">Down Payment</span>
-                                            <span id="mls-calc-down-val" class="text-white font-medium">${escapeHtml(formatCurrency(initDownDollar))}</span>
+                                            <label for="mls-calc-down-input" class="text-stone-400 uppercase tracking-[0.14em]">Down Payment</label>
+                                            <span class="text-white font-medium"><span id="mls-calc-down-val">${escapeHtml(formatCurrency(initDownDollar))}</span> <span class="text-brand-lime text-[10px]">(<span id="mls-calc-down-pct">${Math.round(state.calcDownPct)}%</span>)</span></span>
                                         </div>
-                                        <div class="grid grid-cols-5 gap-1.5">
-                                            ${[5, 10, 20, 25, 35].map((pct) => `<button type="button" data-calc-down="${pct}" class="rounded-md py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${pct === state.calcDownPct ? 'bg-brand-lime text-brand-navy border-brand-lime' : 'bg-white/5 text-stone-300 border-white/15 hover:border-brand-lime'}">${pct}%</button>`).join('')}
+                                        <div class="grid grid-cols-5 gap-1.5 mb-2.5">
+                                            ${[5, 10, 20, 35, 50].map((pct) => `<button type="button" data-calc-down="${pct}" class="rounded-md py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${Math.abs(pct - state.calcDownPct) < 0.5 ? 'bg-brand-lime text-brand-navy border-brand-lime' : 'bg-white/5 text-stone-300 border-white/15 hover:border-brand-lime'}">${pct}%</button>`).join('')}
+                                        </div>
+                                        <div class="relative">
+                                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs">$</span>
+                                            <input id="mls-calc-down-input" type="number" min="0" max="${Math.round(priceNum * 0.95)}" step="5000" value="${Math.round(initDownDollar)}" placeholder="Or enter exact equity ($)" class="w-full rounded-md bg-white/10 border border-white/20 focus:border-brand-lime focus:outline-none pl-7 pr-3 py-1.5 text-xs text-white placeholder-stone-400" />
                                         </div>
                                     </div>
                                     <div>
@@ -1864,8 +1896,44 @@
                                 : ''
                         }
 
-                        <!-- 3. Inline "Ask About This Property" Quick Form -->
-                        <div id="mls-sidebar-inquiry-card" class="scroll-mt-32 rounded-xl bg-stone-100 border border-stone-200 p-6 shadow-sm">
+                        <!-- 3. Inline Inquiry Form OR Open House Sign-In Form (only when ?openhouse=1) -->
+                        ${
+                            isOpenHouseMode
+                                ? `<div id="mls-sidebar-inquiry-card" class="scroll-mt-32 rounded-xl bg-white border-2 border-brand-lime p-6 shadow-xl">
+                                    <span class="block text-brand-lime text-[10px] font-bold uppercase tracking-[0.24em] mb-1">Welcome &middot; Quick Check-In</span>
+                                    <h3 class="font-serif text-2xl font-light text-brand-navy mb-1">Open House Sign-In</h3>
+                                    <p class="text-xs text-stone-500 font-light mb-4">Thank you for visiting! Sign in for property updates &amp; local sales info.</p>
+                                    <form id="mls-sidebar-inquiry-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
+                                        <input type="hidden" name="access_key" value="${WEB3FORMS_KEY}">
+                                        <input type="hidden" name="subject" value="${escapeHtml(`[Open House Sign-In] ${fullAddr}${listing.id ? ` (MLS# ${listing.id})` : ''}`)}">
+                                        <input type="hidden" name="from_name" value="KenMorgan.ca Open House Sign-In">
+                                        <input type="hidden" name="listing_mls" value="${escapeHtml(listing.id || '')}">
+                                        <input type="hidden" name="listing_address" value="${escapeHtml(fullAddr)}">
+                                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
+                                        <input type="text" name="name" required placeholder="Full Name *" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                        <input type="email" name="email" required placeholder="Email Address *" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                        <input type="tel" name="phone" placeholder="Phone Number (Optional)" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                        <div class="pt-1">
+                                            <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-brand-navy mb-1.5">Working with a REALTOR&reg;?</span>
+                                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                                <label class="flex items-center gap-2 border border-stone-300 bg-stone-50 rounded-md px-2.5 py-1.5 cursor-pointer"><input type="radio" name="working_with_agent" value="No" checked class="accent-[#002A5C]" /><span>No, browsing</span></label>
+                                                <label class="flex items-center gap-2 border border-stone-300 bg-stone-50 rounded-md px-2.5 py-1.5 cursor-pointer"><input type="radio" name="working_with_agent" value="Yes" class="accent-[#002A5C]" /><span>Yes</span></label>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-1.5 text-xs text-slate-700 pt-1">
+                                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="Full Details for This Home" checked class="accent-[#002A5C]" /><span>Details &amp; updates for this home</span></label>
+                                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="New Listings & Recent Area Sales Alerts" class="accent-[#002A5C]" /><span>New listings &amp; recent area sales</span></label>
+                                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="Free Home Evaluation" class="accent-[#002A5C]" /><span>Free evaluation of my current home</span></label>
+                                        </div>
+                                        <textarea name="message" rows="2" placeholder="Questions or feedback (optional)..." class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2 text-sm font-light resize-y"></textarea>
+                                        <button type="submit" class="rounded-full w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-3 text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer">
+                                            Complete Sign-In
+                                        </button>
+                                        <div id="mls-sidebar-inquiry-status" class="hidden rounded-lg text-xs font-light px-3.5 py-2.5 border" role="status" aria-live="polite"></div>
+                                        <p class="text-[10px] text-stone-500 text-center">100% private &mdash; straight to Ken&rsquo;s inbox only.</p>
+                                    </form>
+                                </div>`
+                                : `<div id="mls-sidebar-inquiry-card" class="scroll-mt-32 rounded-xl bg-stone-100 border border-stone-200 p-6 shadow-sm">
                             <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.24em] mb-1">Quick Question</span>
                             <h3 class="font-serif text-2xl font-light text-brand-navy mb-4">Ask About This Property</h3>
                             <form id="mls-sidebar-inquiry-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
@@ -1884,7 +1952,8 @@
                                 </button>
                                 <div id="mls-sidebar-inquiry-status" class="hidden rounded-lg text-xs font-light px-3.5 py-2.5 border" role="status" aria-live="polite"></div>
                             </form>
-                        </div>
+                        </div>`
+                        }
 
                         <!-- 4. Official CREA Listing Source & Attribution Box -->
                         <div class="rounded-xl bg-white border border-stone-200 p-5 shadow-sm">
@@ -2249,6 +2318,13 @@
             if (event.target && event.target.id === 'mls-calc-rate') {
                 state.calcRatePct = Number(event.target.value) || 4.79;
                 updateMortgageReadout();
+            } else if (event.target && event.target.id === 'mls-calc-down-input' && state.activeListing) {
+                const price = Number(state.activeListing.price) || 0;
+                const val = Math.max(0, Number(event.target.value) || 0);
+                if (price > 0) {
+                    state.calcDownPct = Math.min(95, Math.max(0, (val / price) * 100));
+                    updateMortgageReadout();
+                }
             }
         });
 
