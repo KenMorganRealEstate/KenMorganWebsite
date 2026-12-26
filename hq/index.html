@@ -373,7 +373,7 @@
             </div>
 
             <div class="bg-amber-50 border-l-4 border-brand-lime text-slate-800 px-4 py-3 text-xs leading-relaxed mb-5">
-                <strong class="text-brand-navy">Runs inside <code>kenmorgan3001@gmail.com</code>:</strong> Your website &amp; QR leads filter into the <strong>KenMorgan.ca Mail</strong> label inside <strong>kenmorgan3001@gmail.com</strong>. Keep the Sheet, Apps Script, and trigger all inside <strong>kenmorgan3001@gmail.com</strong> so everything lives in one place (with zero dependency on Google Workspace).
+                <strong class="text-brand-navy">Runs inside <code>kenmorgan3001@gmail.com</code>:</strong> Your website &amp; QR leads filter into the <strong>01. KenMorgan.ca Mail</strong> label inside <strong>kenmorgan3001@gmail.com</strong>. Keep the Sheet, Apps Script, and trigger all inside <strong>kenmorgan3001@gmail.com</strong> so everything lives in one place (with zero dependency on Google Workspace).
             </div>
 
             <ol class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs mb-5">
@@ -390,7 +390,7 @@
 const CRM_SPREADSHEET_ID = '1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo';
 const CRM_SHEET_NAME = 'Leads';
 const PROCESSED_LABEL = 'KM-Logged';
-const SEARCH_QUERY = 'label:"KenMorgan.ca Mail" newer_than:7d -label:' + PROCESSED_LABEL + ' -subject:"New Draft Ready:" (from:web3forms.com OR subject:"[Open House Sign-In]" OR subject:"[Door Knock / Flyer]" OR subject:"KenMorgan.ca")';
+const SEARCH_QUERY = 'label:"01. KenMorgan.ca Mail" newer_than:7d -label:' + PROCESSED_LABEL + ' -subject:"New Draft Ready:" (from:web3forms.com OR subject:"[Open House Sign-In]" OR subject:"[Door Knock / Flyer]" OR subject:"KenMorgan.ca")';
 
 function processKenMorganLeads() {
   const ss = SpreadsheetApp.openById(CRM_SPREADSHEET_ID);
@@ -433,11 +433,19 @@ function processKenMorganLeads() {
       const prop = pick(/(?:property_address|open_house_property|listing_address|alert_area|area)\s*[:\-]\s*(.+)/i);
 
       let source = 'Website';
-      if (/open house/i.test(subject)) source = 'Open House';
-      else if (/door knock|flyer/i.test(subject)) source = 'Door Knock / Flyer';
-      else if (/evaluation|valuation/i.test(subject)) source = 'Home Evaluation';
+      let subLabelName = '01. KenMorgan.ca Mail/New Leads';
+      if (/open house/i.test(subject)) {
+        source = 'Open House';
+        subLabelName = '01. KenMorgan.ca Mail/Open Houses';
+      } else if (/door knock|flyer/i.test(subject)) {
+        source = 'Door Knock / Flyer';
+        subLabelName = '01. KenMorgan.ca Mail/Door Knocking';
+      } else if (/evaluation|valuation/i.test(subject)) source = 'Home Evaluation';
       else if (/alert/i.test(subject)) source = 'Market Alert';
       else if (/concierge/i.test(subject)) source = 'Concierge';
+
+      const subLabel = GmailApp.getUserLabelByName(subLabelName);
+      if (subLabel) thread.addLabel(subLabel);
 
       sheet.appendRow([dateStr, source, name, email, phone, prop, 'New', subject, 'Day 1', body.slice(0, 300)]);
 
