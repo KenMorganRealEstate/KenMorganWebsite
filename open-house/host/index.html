@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Private Host Tool — Open House QR Generator | Ken Morgan</title>
+    <link rel="icon" type="image/png" href="../../favicon-96x96.png" sizes="96x96">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#002A5C',
+                            navyDeep: '#001B3B',
+                            lime: '#A4C214',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .print-full, .print-tent { display: none; }
+        @media print {
+            @page { size: letter portrait; margin: 0.35in; }
+            body { background: #fff !important; margin: 0 !important; }
+            .no-print { display: none !important; }
+            body[data-print-mode="full"] .print-full { display: flex !important; }
+            body[data-print-mode="tent"] .print-tent { display: flex !important; }
+        }
+        .tent-flip { transform: rotate(180deg); }
+    </style>
+</head>
+<body data-print-mode="full" class="bg-stone-100 text-slate-800 min-h-screen">
+
+    <!-- PRIVATE HOST GENERATOR UI -->
+    <div class="no-print max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        <div class="bg-brand-navyDeep text-white border-t-4 border-brand-lime p-6 sm:p-8 shadow-xl mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.26em] text-brand-lime block mb-1">Private Host Tool &middot; Never Linked Publicly</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-light text-white">Open House QR &amp; Sign Generator</h1>
+                    <p class="text-sm text-stone-300 font-light mt-1">Guests scan the QR code and land on your clean showcase page with zero host buttons visible.</p>
+                </div>
+                <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" class="h-14 w-auto object-contain self-start" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- LEFT: CONTROLS -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white border border-stone-200 p-6 shadow-sm space-y-3">
+                    <label for="setup-mls" class="block text-[10px] font-bold uppercase tracking-[0.22em] text-brand-navy">Option 1 &mdash; Load Live MLS&reg; Listing (MLS&reg; # or Address)</label>
+                    <div class="flex gap-2">
+                        <input id="setup-mls" type="text" placeholder="e.g. 40884121, X14274098, or 1425 Ghent" class="flex-1 border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-navy bg-stone-50" />
+                        <button id="setup-load-mls" type="button" class="bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-6 py-2.5 text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer">
+                            Load
+                        </button>
+                    </div>
+                    <p id="setup-status" class="text-xs text-stone-600 min-h-[16px]"></p>
+                </div>
+
+                <div class="bg-white border border-stone-200 p-6 shadow-sm space-y-3">
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-brand-navy">Option 2 &mdash; Custom / Exclusive Brokerage Listing</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="setup-address" type="text" placeholder="Street Address" class="border border-stone-300 px-3.5 py-2.5 text-sm outline-none bg-stone-50" />
+                        <input id="setup-city" type="text" placeholder="City" class="border border-stone-300 px-3.5 py-2.5 text-sm outline-none bg-stone-50" />
+                        <input id="setup-price" type="text" placeholder="List Price (e.g. $899,900)" class="border border-stone-300 px-3.5 py-2.5 text-sm outline-none bg-stone-50" />
+                        <input id="setup-office" type="text" placeholder="Listing Brokerage" class="border border-stone-300 px-3.5 py-2.5 text-sm outline-none bg-stone-50" />
+                    </div>
+                    <button id="setup-apply-custom" type="button" class="border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                        Apply Custom Details
+                    </button>
+                </div>
+
+                <!-- PRINT STYLE PICKER -->
+                <div class="bg-white border border-stone-200 p-6 shadow-sm space-y-4">
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-brand-navy">Choose Print Layout</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button id="btn-print-full" type="button" class="border-2 border-brand-navy bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy hover:border-brand-lime p-4 text-left transition-colors cursor-pointer">
+                            <div class="text-xs font-bold uppercase tracking-[0.18em] mb-1">Full 8.5 &times; 11 Sign</div>
+                            <div class="text-[11px] opacity-85 font-light">Full-page portrait sign for a countertop frame or easel.</div>
+                        </button>
+                        <button id="btn-print-tent" type="button" class="border-2 border-brand-navy bg-white text-brand-navy hover:bg-brand-lime hover:border-brand-lime p-4 text-left transition-colors cursor-pointer">
+                            <div class="text-xs font-bold uppercase tracking-[0.18em] mb-1">Folded Table Tent</div>
+                            <div class="text-[11px] text-stone-600 font-light">Double-sided half-page fold (top inverted so both sides read right-side up!).</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: LIVE QR PREVIEW -->
+            <div class="lg:col-span-5 bg-white border-t-4 border-brand-lime border border-stone-200 p-6 shadow-md text-center space-y-4">
+                <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-stone-500">Guest Sign-In QR Preview</div>
+                <div id="prev-title" class="font-serif text-xl text-brand-navy">No Listing Loaded Yet</div>
+                <div id="prev-meta" class="text-xs text-stone-500 uppercase tracking-[0.14em]"></div>
+                <img id="prev-photo" src="../../assets/images/luxury/twilight-estate-exterior.jpg" alt="" class="w-full aspect-[16/9] object-cover border border-stone-200" />
+                <img id="setup-qr-img" src="" alt="Guest QR Code" class="w-44 h-44 mx-auto border border-stone-200 p-2 bg-white" />
+                <input id="setup-share-url" type="text" readonly class="w-full text-[11px] bg-stone-50 border border-stone-200 px-3 py-2 text-slate-600 text-center" />
+                <div class="flex gap-2">
+                    <button id="setup-copy-url" type="button" class="flex-1 bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                        Copy Guest Link
+                    </button>
+                    <a id="setup-preview-link" href="../" target="_blank" rel="noopener" class="flex-1 border border-brand-navy text-brand-navy hover:bg-stone-100 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center justify-center">
+                        Preview Guest Page &#8599;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT LAYOUT A: FULL 8.5 x 11 SIGN -->
+    <section class="print-full flex-col items-center justify-between text-center min-h-[10.1in] p-7 border-4 border-brand-navy bg-white">
+        <div class="w-full border-b-4 border-brand-lime pb-4 flex items-center justify-between">
+            <img src="../../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-14 w-auto object-contain" />
+            <img src="../../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-10 w-auto object-contain" />
+        </div>
+        <div class="my-4 w-full">
+            <span class="block text-xs font-bold uppercase tracking-[0.35em] text-brand-lime mb-2">Welcome &middot; Open House</span>
+            <h1 id="pf-address" class="font-serif text-4xl text-brand-navy leading-tight mb-1">Welcome to Today&rsquo;s Open House</h1>
+            <p id="pf-meta" class="text-sm uppercase tracking-[0.2em] text-stone-500 font-semibold"></p>
+        </div>
+        <div class="w-full max-w-[540px] aspect-[16/9] overflow-hidden border border-stone-200 my-2">
+            <img id="pf-photo" src="../../assets/images/luxury/twilight-estate-exterior.jpg" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="my-4 flex flex-col items-center">
+            <div class="p-3 border-2 border-brand-navy bg-white mb-3">
+                <img id="pf-qr" src="" alt="Scan to Sign In" class="w-52 h-52 object-contain" />
+            </div>
+            <p class="font-serif text-2xl text-brand-navy">Scan for Full Photos, Specs &amp; Sign-In</p>
+            <p class="text-[11px] text-stone-500 uppercase tracking-[0.18em] mt-1">Instant Access &middot; Private &middot; No Spam</p>
+        </div>
+        <div class="w-full border-t border-stone-200 pt-4 flex items-center justify-center gap-4">
+            <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="Ken Morgan" class="w-16 h-16 rounded-full object-cover object-top border-2 border-brand-lime" />
+            <div class="text-left">
+                <div class="font-serif text-xl text-brand-navy leading-tight">Ken Morgan, REALTOR&reg;</div>
+                <div class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Sales Representative &middot; Casora Realty Inc.</div>
+                <div class="text-xs text-brand-navy font-medium mt-0.5">905-630-1225 &middot; sales@kenmorgan.ca &middot; kenmorgan.ca</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINT LAYOUT B: FOLDED HALF-PAGE TABLE TENT (Top half inverted for double-sided stand) -->
+    <section class="print-tent flex-col justify-between min-h-[10.1in] bg-white">
+        <!-- BACK SIDE (Inverted 180° so it reads upright once folded in half!) -->
+        <div class="tent-flip h-[4.85in] border-4 border-brand-navy p-5 flex items-center justify-between gap-6">
+            <div class="flex-1 text-left space-y-2">
+                <div class="flex items-center gap-3 mb-2">
+                    <img src="../../assets/images/logos/ken-morgan-logo.png" alt="" class="h-10 w-auto object-contain" />
+                    <img src="../../assets/images/logos/casora-primary-blue.png" alt="" class="h-7 w-auto object-contain" />
+                </div>
+                <span class="block text-[10px] font-bold uppercase tracking-[0.28em] text-brand-lime">Welcome &middot; Open House</span>
+                <h2 id="pt-address-back" class="font-serif text-2xl text-brand-navy leading-tight">Welcome to Today&rsquo;s Open House</h2>
+                <p id="pt-meta-back" class="text-[11px] uppercase tracking-[0.16em] text-stone-500 font-semibold"></p>
+                <p class="text-xs text-slate-600 pt-2">Scan the QR code for every photo, full property specs, and quick mobile sign-in.</p>
+                <div class="flex items-center gap-2.5 pt-3 border-t border-stone-200 mt-3">
+                    <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="" class="w-11 h-11 rounded-full object-cover object-top border border-brand-lime" />
+                    <div class="text-[10.5px] leading-snug">
+                        <div class="font-serif text-base text-brand-navy">Ken Morgan, REALTOR&reg;</div>
+                        <div class="text-stone-500">905-630-1225 &middot; kenmorgan.ca</div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col items-center shrink-0">
+                <div class="p-2 border-2 border-brand-navy bg-white">
+                    <img id="pt-qr-back" src="" alt="" class="w-40 h-40 object-contain" />
+                </div>
+                <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-brand-navy mt-2">Scan to Sign In</span>
+            </div>
+        </div>
+
+        <!-- FOLD LINE -->
+        <div class="w-full border-t-2 border-dashed border-stone-400 text-center relative my-1">
+            <span class="bg-white px-3 text-[9px] uppercase tracking-[0.25em] text-stone-400 relative -top-2">Fold Along Dashed Line</span>
+        </div>
+
+        <!-- FRONT SIDE (Upright) -->
+        <div class="h-[4.85in] border-4 border-brand-navy p-5 flex items-center justify-between gap-6">
+            <div class="flex-1 text-left space-y-2">
+                <div class="flex items-center gap-3 mb-2">
+                    <img src="../../assets/images/logos/ken-morgan-logo.png" alt="" class="h-10 w-auto object-contain" />
+                    <img src="../../assets/images/logos/casora-primary-blue.png" alt="" class="h-7 w-auto object-contain" />
+                </div>
+                <span class="block text-[10px] font-bold uppercase tracking-[0.28em] text-brand-lime">Welcome &middot; Open House</span>
+                <h2 id="pt-address-front" class="font-serif text-2xl text-brand-navy leading-tight">Welcome to Today&rsquo;s Open House</h2>
+                <p id="pt-meta-front" class="text-[11px] uppercase tracking-[0.16em] text-stone-500 font-semibold"></p>
+                <p class="text-xs text-slate-600 pt-2">Scan the QR code for every photo, full property specs, and quick mobile sign-in.</p>
+                <div class="flex items-center gap-2.5 pt-3 border-t border-stone-200 mt-3">
+                    <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="" class="w-11 h-11 rounded-full object-cover object-top border border-brand-lime" />
+                    <div class="text-[10.5px] leading-snug">
+                        <div class="font-serif text-base text-brand-navy">Ken Morgan, REALTOR&reg;</div>
+                        <div class="text-stone-500">905-630-1225 &middot; kenmorgan.ca</div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col items-center shrink-0">
+                <div class="p-2 border-2 border-brand-navy bg-white">
+                    <img id="pt-qr-front" src="" alt="" class="w-40 h-40 object-contain" />
+                </div>
+                <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-brand-navy mt-2">Scan to Sign In</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const state = { mls: '', address: '', city: '', price: '', office: 'Casora Realty Inc.', photo: '' };
+            const fmtPrice = (n) => {
+                const num = Number(n);
+                if (!Number.isFinite(num) || num <= 0) return String(n || '').trim();
+                return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(num);
+            };
+
+            function guestUrl() {
+                const base = window.location.protocol === 'file:'
+                    ? 'https://kenmorgan.ca/open-house/'
+                    : new URL('../', window.location.href).toString();
+                const u = new URL(base);
+                if (state.mls) u.searchParams.set('mls', state.mls);
+                else {
+                    if (state.address) u.searchParams.set('address', state.address);
+                    if (state.city) u.searchParams.set('city', state.city);
+                    if (state.price) u.searchParams.set('price', state.price);
+                    if (state.office && state.office !== 'Casora Realty Inc.') u.searchParams.set('office', state.office);
+                }
+                return u.toString();
+            }
+
+            function render() {
+                const url = guestUrl();
+                const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&color=002A5C&bgcolor=FFFFFF&data=' + encodeURIComponent(url);
+                const title = state.address || 'Welcome to Today’s Open House';
+                const meta = [state.city, fmtPrice(state.price), state.mls ? `MLS® #${state.mls}` : ''].filter(Boolean).join(' · ');
+                const photo = state.photo || '../../assets/images/luxury/twilight-estate-exterior.jpg';
+
+                document.getElementById('prev-title').textContent = title;
+                document.getElementById('prev-meta').textContent = meta || 'Enter an MLS® # or custom details';
+                document.getElementById('prev-photo').src = photo;
+                document.getElementById('setup-qr-img').src = qr;
+                document.getElementById('setup-share-url').value = url;
+                document.getElementById('setup-preview-link').href = url;
+
+                document.getElementById('pf-address').textContent = title;
+                document.getElementById('pf-meta').textContent = meta;
+                document.getElementById('pf-photo').src = photo;
+                document.getElementById('pf-qr').src = qr;
+
+                document.getElementById('pt-address-front').textContent = title;
+                document.getElementById('pt-address-back').textContent = title;
+                document.getElementById('pt-meta-front').textContent = meta;
+                document.getElementById('pt-meta-back').textContent = meta;
+                document.getElementById('pt-qr-front').src = qr;
+                document.getElementById('pt-qr-back').src = qr;
+            }
+
+            let cache = null;
+            let lastErr = '';
+            async function loadListings() {
+                if (cache) return cache;
+                lastErr = '';
+                try {
+                    const b = Math.floor(Date.now() / 3600000);
+                    const r = await fetch(`../../assets/data/listings.json?v=${b}`, { cache: 'no-store' });
+                    if (!r.ok) { lastErr = `HTTP ${r.status}`; return []; }
+                    const d = await r.json();
+                    cache = Array.isArray(d?.listings) ? d.listings : [];
+                    return cache;
+                } catch (_) {
+                    lastErr = window.location.protocol === 'file:'
+                        ? 'Open this tool at https://kenmorgan.ca/open-house/host/ (local file:// blocks live MLS® lookups).'
+                        : 'Could not reach listings.json — please try again.';
+                    return [];
+                }
+            }
+
+            async function runLookup() {
+                const raw = document.getElementById('setup-mls').value.trim().toLowerCase();
+                const clean = raw.replace(/[^a-z0-9]/g, '');
+                const status = document.getElementById('setup-status');
+                if (!raw) { status.textContent = 'Enter an MLS® number or street address first.'; return; }
+                status.textContent = 'Searching live MLS® feed…';
+                const list = await loadListings();
+                if (!list.length) { status.textContent = lastErr || 'Feed empty.'; return; }
+
+                let found = list.find((it) => {
+                    const idc = String(it.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                    const kc = String(it.key || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                    return clean && (idc === clean || kc === clean);
+                });
+                if (!found && raw.length >= 4) {
+                    found = list.find((it) => String(it.address || '').toLowerCase().includes(raw));
+                }
+                if (found) {
+                    state.mls = String(found.id || '');
+                    state.address = found.address || '';
+                    state.city = found.city || '';
+                    state.price = found.price || '';
+                    state.office = found.office || 'Casora Realty Inc.';
+                    state.photo = found.photo || '';
+                    render();
+                    status.textContent = `✓ Loaded: ${found.address} (${found.city}) — MLS® #${found.id}`;
+                } else {
+                    status.textContent = `Not found in your local 11-market feed (${list.length} active homes). Use Option 2 below!`;
+                }
+            }
+
+            document.getElementById('setup-load-mls').addEventListener('click', runLookup);
+            document.getElementById('setup-mls').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); runLookup(); }
+            });
+
+            document.getElementById('setup-apply-custom').addEventListener('click', () => {
+                state.mls = '';
+                state.photo = '';
+                state.address = document.getElementById('setup-address').value.trim();
+                state.city = document.getElementById('setup-city').value.trim();
+                state.price = document.getElementById('setup-price').value.trim();
+                state.office = document.getElementById('setup-office').value.trim() || 'Casora Realty Inc.';
+                render();
+                document.getElementById('setup-status').textContent = '✓ Custom listing applied — QR code updated!';
+            });
+
+            document.getElementById('setup-copy-url').addEventListener('click', () => {
+                const inp = document.getElementById('setup-share-url');
+                navigator.clipboard?.writeText(inp.value).catch(() => { inp.select(); document.execCommand('copy'); });
+                const btn = document.getElementById('setup-copy-url');
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => { btn.textContent = 'Copy Guest Link'; }, 1800);
+            });
+
+            document.getElementById('btn-print-full').addEventListener('click', () => {
+                document.body.setAttribute('data-print-mode', 'full');
+                window.print();
+            });
+            document.getElementById('btn-print-tent').addEventListener('click', () => {
+                document.body.setAttribute('data-print-mode', 'tent');
+                window.print();
+            });
+
+            render();
+        })();
+    </script>
+</body>
+</html>
