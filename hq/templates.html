@@ -30,6 +30,7 @@
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
         .tab-btn.active { background: #002A5C; color: #ffffff; border-color: #002A5C; }
+        .group-btn.active { background: #A4C214; color: #002A5C; border-color: #A4C214; }
         .view-btn.active { background: #A4C214; color: #002A5C; border-color: #A4C214; }
         .email-frame { transition: max-width 0.25s ease; }
     </style>
@@ -37,15 +38,22 @@
 <body class="bg-stone-100 text-slate-800 min-h-screen">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
         <!-- HEADER -->
-        <header class="bg-brand-navyDeep text-white border-t-4 border-brand-lime p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <a href="index.html" class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime hover:underline block mb-1.5">&larr; Back to Ken Morgan HQ</a>
-                <h1 class="font-serif text-3xl sm:text-4xl font-light text-white">Live Email Templates Gallery</h1>
-                <p class="text-xs sm:text-sm text-stone-300 font-light mt-1.5 max-w-xl">Exact visual previews of all 6 automated Gmail Draft replies created by your <strong>kenmorgan3001</strong> Apps Script — rendered with your real logos, handwritten signature, lime recap boxes, and live website deep-links.</p>
+        <header class="bg-brand-navyDeep text-white border-t-4 border-brand-lime p-6 sm:p-8 shadow-xl flex flex-col gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <a href="index.html" class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime hover:underline block mb-1.5">&larr; Back to Ken Morgan HQ</a>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-light text-white">Email Templates Library</h1>
+                    <p class="text-xs sm:text-sm text-stone-300 font-light mt-1.5 max-w-2xl"><strong>6 live automated replies</strong> (created by your Apps Script) plus <strong>12 modern manual Gmail Templates</strong> rebuilt from your old canned responses &amp; 71 ACT letters — ready to copy straight into Gmail Compose &rarr; Templates.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-width="640" class="view-btn active px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] border border-white/25 cursor-pointer">Desktop</button>
+                    <button type="button" data-width="375" class="view-btn px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] border border-white/25 text-white cursor-pointer">Mobile</button>
+                </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-width="640" class="view-btn active px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] border border-white/25 cursor-pointer">Desktop</button>
-                <button type="button" data-width="375" class="view-btn px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] border border-white/25 text-white cursor-pointer">Mobile</button>
+            <!-- GROUP SWITCHER -->
+            <div class="flex flex-wrap gap-2">
+                <button type="button" data-group="auto" class="group-btn active px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] border border-white/25 cursor-pointer">Auto-Replies (6)</button>
+                <button type="button" data-group="manual" class="group-btn px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] border border-white/25 text-white cursor-pointer">Manual Gmail Templates (12)</button>
             </div>
         </header>
 
@@ -62,19 +70,28 @@
                 </div>
             </div>
 
-            <div class="bg-white border border-stone-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+            <div class="bg-white border border-stone-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
                 <div>
-                    <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Trigger Rule</div>
+                    <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">When to Use</div>
                     <p id="tpl-trigger" class="text-slate-600 font-light"></p>
                 </div>
-                <button id="copy-html-btn" type="button" class="bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-5 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] transition-colors shrink-0 cursor-pointer">
-                    Copy Rendered HTML
-                </button>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button id="copy-rich-btn" type="button" class="bg-brand-lime hover:bg-brand-navy text-brand-navy hover:text-white px-5 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                        Copy Visual (Paste Into Gmail)
+                    </button>
+                    <button id="copy-html-btn" type="button" class="bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-4 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                        Copy Raw HTML
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-amber-50 border-l-4 border-brand-lime px-4 py-3 text-[11.5px] text-slate-700 leading-relaxed">
+                <strong class="text-brand-navy">How to save any manual template into Gmail:</strong> Click <strong>Copy Visual (Paste Into Gmail)</strong> &rarr; open Gmail <strong>Compose</strong> &rarr; press <strong>Ctrl+V</strong> &rarr; click <strong>&#8942;</strong> (bottom right) &rarr; <strong>Templates &rarr; Save draft as template &rarr; Save as new template</strong>. <em>(Replace <code>[First Name]</code> / <code>[Address]</code> / <code>[Price]</code> slots before sending!)</em>
             </div>
         </section>
 
         <footer class="text-center text-[11px] text-stone-400 pt-2 pb-4">
-            Private Internal Preview &middot; <code>noindex, nofollow</code> &middot; Sample data shown for preview only
+            Private Internal Library &middot; <code>noindex, nofollow</code> &middot; Sample placeholders shown for preview
         </footer>
     </div>
 
@@ -101,153 +118,296 @@
                     </tr>
                 </table>`;
 
+            const SIG_LIVE_HTML = SIG_HTML.replace(/\.\.\/assets\//g, 'https://kenmorgan.ca/assets/');
             const btn = (url, label) => `<p style="margin:4px 0 14px;"><a href="${url}" target="_blank" rel="noopener" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:11px 20px;border-bottom:3px solid #A4C214;">${label}</a></p>`;
             const box = (title, items) => `<div style="background:#f8fafc;border-left:3px solid #A4C214;padding:10px 14px;margin:0 0 16px;font-size:13px;color:#0f172a;"><div style="font-weight:600;color:#002A5C;margin-bottom:4px;">${title}</div>${items.map(i => `<div style="margin:2px 0;">&bull; ${i}</div>`).join('')}</div>`;
             const sub = (html) => `<p style="margin:0 0 16px;font-size:12px;color:#64748b;">${html}</p>`;
             const p = (txt) => `<p style="margin:0 0 14px;">${txt}</p>`;
 
-            const TEMPLATES = [
-                {
-                    id: 'alert',
-                    label: 'Market Alert',
-                    badge: '01. KenMorgan.ca Mail / New Leads',
-                    subject: 'Re: Buyer Listing Alert Request — KenMorgan.ca',
-                    to: 'Sarah Thompson <sarah@example.com>',
-                    trigger: 'Matches incoming Web3Forms submissions with "alert" in the subject line. Deep-links straight to the first chosen city plus every extra city selected.',
-                    body: p('Hi Sarah,')
-                        + p('Thanks for setting up a custom listing alert on kenmorgan.ca! I&rsquo;m putting together your tailored OneHome&trade; / MLS&reg; feed right now so new listings and market updates come straight to you—no clutter, no third-party portals.')
-                        + box('Here is what I have noted from your request:', [
-                            'Focus: Buying',
-                            'Area(s): Grimsby, Burlington',
-                            'Home Type: Detached',
-                            'Price Range: $900K – $1.2M',
-                            'Updates: Instant new listings'
-                        ])
-                        + btn('https://kenmorgan.ca/listings/?city=Grimsby#mls-search', 'Browse Live Grimsby Listings &rarr;')
-                        + sub('Also explore live listings in: <a href="https://kenmorgan.ca/listings/?city=Burlington#mls-search" target="_blank" rel="noopener" style="color:#002A5C;font-weight:600;text-decoration:none;">Burlington</a>')
-                        + sub('Helpful tools: <a href="https://kenmorgan.ca/communities/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Community Guides</a> &middot; <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Home Financing Toolkit</a>')
-                        + p('If you&rsquo;d like to narrow down bedrooms, preferred streets, or school zones, just reply here and I&rsquo;ll fine-tune it immediately.')
-                },
-                {
-                    id: 'property',
-                    label: 'Property Inquiry',
-                    badge: '01. KenMorgan.ca Mail / New Leads',
-                    subject: 'Re: 18 Nancy Court (MLS® 40878152) — Property Inquiry',
-                    to: 'David Chen <david@example.com>',
-                    trigger: 'Matches listing inquiries or Book a Showing submissions containing an MLS® number or "showing" in the subject line.',
-                    body: p('Hi David,')
-                        + p('Thanks for reaching out about 18 Nancy Court (MLS&reg; 40878152)! I&rsquo;m reviewing the details right now and would be happy to share comparable sales, answer questions, or coordinate a private showing.')
-                        + box('Quick recap:', ['Preferred Contact: Text'])
-                        + btn('https://kenmorgan.ca/listings/?listing=40878152', 'View Full Listing on kenmorgan.ca &rarr;')
-                        + sub('Helpful next steps: <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Mortgage &amp; Closing Calculators</a> &middot; <a href="https://kenmorgan.ca/buyers/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Buyer&rsquo;s Strategy</a>')
-                        + p('Just reply here with a couple of times that work for you—or call/text me directly at 905-630-1225.')
-                },
-                {
-                    id: 'openhouse',
-                    label: 'Open House',
-                    badge: '01. KenMorgan.ca Mail / Open Houses',
-                    subject: 'Re: [Open House Sign-In] 260 Cornwallis Road, Ancaster, ON (MLS# 40881712)',
-                    to: 'Rachel Martin <rachel@example.com>',
-                    trigger: 'Matches QR Open House hard-gate sign-ins. Auto-tags the thread into the amber "Open Houses" label.',
-                    body: p('Hi Rachel,')
-                        + p('Thanks so much for stopping by 260 Cornwallis Road, Ancaster, ON (MLS&reg; 40881712)! It was great meeting you.')
-                        + btn('https://kenmorgan.ca/listings/?listing=40881712', 'Revisit Listing Details on kenmorgan.ca &rarr;')
-                        + sub('Helpful resources: <a href="https://kenmorgan.ca/listings/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Explore Similar Homes</a> &middot; <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Home Financing Toolkit</a>')
-                        + p('If any questions came up after you left—or if you&rsquo;d like recent comparable sales for the street, utility/tax details, or updates on similar homes—just reply here anytime.')
-                },
-                {
-                    id: 'evaluation',
-                    label: 'Home Evaluation',
-                    badge: '01. KenMorgan.ca Mail / New Leads (or Door Knocking)',
-                    subject: 'Re: Home Valuation Request — KenMorgan.ca',
-                    to: 'Mark & Lisa <mark@example.com>',
-                    trigger: 'Matches Seller Valuation & Door-Knock QR flyer requests. Links straight to your Seller Strategy and active local competition.',
-                    body: p('Hi Mark,')
-                        + p('Thanks for requesting a tailored market snapshot for 142 Main St E, Waterdown. I&rsquo;m pulling together real, street-level numbers using active competition and recent comparable sales (no automated guesses!).')
-                        + box('Details noted from your request:', [
-                            'Property: 142 Main St E, Waterdown',
-                            'Area: Waterdown',
-                            'Timeline: 3–6 Months'
-                        ])
-                        + btn('https://kenmorgan.ca/sellers/', 'Preview My Seller Strategy &rarr;')
-                        + sub('While I prepare your report: <a href="https://kenmorgan.ca/listings/?city=Waterdown#mls-search" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Active Waterdown Competition</a> &middot; <a href="https://kenmorgan.ca/guides/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Seller Guides</a> &middot; <a href="https://kenmorgan.ca/testimonials/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Client Stories</a>')
-                        + p('I&rsquo;ll follow up shortly with what I find. Feel free to reply with any recent renovations or features you&rsquo;d like me to factor in.')
-                },
-                {
-                    id: 'testimonial',
-                    label: 'Testimonial',
-                    badge: '01. KenMorgan.ca Mail / New Leads',
-                    subject: 'Re: New Client Testimonial — KenMorgan.ca',
-                    to: 'Paul & Barb <paul@example.com>',
-                    trigger: 'Matches review submissions from /testimonials/. Sends a warm, zero-pressure thank-you note.',
-                    body: p('Hi Paul,')
-                        + p('Thank you so much for taking the time to share a review about your move in Burlington! I truly appreciate your kind words and your trust.')
-                        + btn('https://kenmorgan.ca/testimonials/', 'Visit Client Stories on kenmorgan.ca &rarr;')
-                        + p('It was a pleasure working with you—please never hesitate to reach out anytime if you or someone you know needs a hand with real estate.')
-                },
-                {
-                    id: 'general',
-                    label: 'General / Contact',
-                    badge: '01. KenMorgan.ca Mail / New Leads',
-                    subject: 'Re: New Website Inquiry — KenMorgan.ca',
-                    to: 'Jordan Ellis <jordan@example.com>',
-                    trigger: 'Fallback for Homepage, Contact & Concierge notes. Smart-routes the main button based on inquiry_type (Sell → /sellers/, Finance → Toolkit, else → /listings/).',
-                    body: p('Hi Jordan,')
-                        + p('Thank you for reaching out via kenmorgan.ca regarding Buying a First Home. I received your note directly—no third-party portals or hand-offs—and I&rsquo;m happy to help.')
-                        + box('Quick recap of your request:', [
-                            'Topic: Buying a First Home',
-                            'Preferred Contact: Email'
-                        ])
-                        + btn('https://kenmorgan.ca/listings/', 'Browse Live MLS&reg; Listings &rarr;')
-                        + sub('Explore: <a href="https://kenmorgan.ca/communities/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Communities</a> &middot; <a href="https://kenmorgan.ca/guides/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Guides</a> &middot; <a href="https://kenmorgan.ca/tools/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Tools</a>')
-                        + p('I&rsquo;ll follow up using your preferred method (Email).')
-                }
-            ];
+            const GROUPS = {
+                auto: [
+                    {
+                        id: 'alert', label: 'Market Alert', badge: 'Auto · New Leads',
+                        subject: 'Re: Buyer Listing Alert Request — KenMorgan.ca', to: 'Sarah Thompson <sarah@example.com>',
+                        trigger: 'Auto-created when someone submits the Buyer Listing Alert form. Deep-links to their exact chosen city/cities.',
+                        body: p('Hi Sarah,')
+                            + p('Thanks for setting up a custom listing alert on kenmorgan.ca! I&rsquo;m putting together your tailored OneHome&trade; / MLS&reg; feed right now so new listings and market updates come straight to you—no clutter, no third-party portals.')
+                            + box('Here is what I have noted from your request:', ['Focus: Buying', 'Area(s): Grimsby, Burlington', 'Home Type: Detached', 'Price Range: $900K – $1.2M', 'Updates: Instant new listings'])
+                            + btn('https://kenmorgan.ca/listings/?city=Grimsby#mls-search', 'Browse Live Grimsby Listings &rarr;')
+                            + sub('Also explore live listings in: <a href="https://kenmorgan.ca/listings/?city=Burlington#mls-search" target="_blank" rel="noopener" style="color:#002A5C;font-weight:600;text-decoration:none;">Burlington</a>')
+                            + sub('Helpful tools: <a href="https://kenmorgan.ca/communities/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Community Guides</a> &middot; <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Home Financing Toolkit</a>')
+                            + p('If you&rsquo;d like to narrow down bedrooms, preferred streets, or school zones, just reply here and I&rsquo;ll fine-tune it immediately.')
+                    },
+                    {
+                        id: 'property', label: 'Property Inquiry', badge: 'Auto · New Leads',
+                        subject: 'Re: 18 Nancy Court (MLS® 40878152) — Property Inquiry', to: 'David Chen <david@example.com>',
+                        trigger: 'Auto-created for MLS® listing inquiries & Book a Showing requests.',
+                        body: p('Hi David,')
+                            + p('Thanks for reaching out about 18 Nancy Court (MLS&reg; 40878152)! I&rsquo;m reviewing the details right now and would be happy to share comparable sales, answer questions, or coordinate a private showing.')
+                            + box('Quick recap:', ['Preferred Contact: Text'])
+                            + btn('https://kenmorgan.ca/listings/?listing=40878152', 'View Full Listing on kenmorgan.ca &rarr;')
+                            + sub('Helpful next steps: <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Mortgage &amp; Closing Calculators</a> &middot; <a href="https://kenmorgan.ca/buyers/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Buyer&rsquo;s Strategy</a>')
+                            + p('Just reply here with a couple of times that work for you—or call/text me directly at 905-630-1225.')
+                    },
+                    {
+                        id: 'openhouse', label: 'Open House', badge: 'Auto · Open Houses',
+                        subject: 'Re: [Open House Sign-In] 260 Cornwallis Road, Ancaster, ON (MLS# 40881712)', to: 'Rachel Martin <rachel@example.com>',
+                        trigger: 'Auto-created from QR Open House hard-gate sign-ins. Auto-labels into Open Houses.',
+                        body: p('Hi Rachel,')
+                            + p('Thanks so much for stopping by 260 Cornwallis Road, Ancaster, ON (MLS&reg; 40881712)! It was great meeting you.')
+                            + btn('https://kenmorgan.ca/listings/?listing=40881712', 'Revisit Listing Details on kenmorgan.ca &rarr;')
+                            + sub('Helpful resources: <a href="https://kenmorgan.ca/listings/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Explore Similar Homes</a> &middot; <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Home Financing Toolkit</a>')
+                            + p('If any questions came up after you left—or if you&rsquo;d like recent comparable sales for the street, utility/tax details, or updates on similar homes—just reply here anytime.')
+                    },
+                    {
+                        id: 'evaluation', label: 'Home Evaluation', badge: 'Auto · Evaluation / Door Knock',
+                        subject: 'Re: Home Valuation Request — KenMorgan.ca', to: 'Mark & Lisa <mark@example.com>',
+                        trigger: 'Auto-created for Seller Valuation & Door-Knock QR flyer requests.',
+                        body: p('Hi Mark,')
+                            + p('Thanks for requesting a tailored market snapshot for 142 Main St E, Waterdown. I&rsquo;m pulling together real, street-level numbers using active competition and recent comparable sales (no automated guesses!).')
+                            + box('Details noted from your request:', ['Property: 142 Main St E, Waterdown', 'Area: Waterdown', 'Timeline: 3–6 Months'])
+                            + btn('https://kenmorgan.ca/sellers/', 'Preview My Seller Strategy &rarr;')
+                            + sub('While I prepare your report: <a href="https://kenmorgan.ca/listings/?city=Waterdown#mls-search" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Active Waterdown Competition</a> &middot; <a href="https://kenmorgan.ca/guides/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Seller Guides</a> &middot; <a href="https://kenmorgan.ca/testimonials/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Client Stories</a>')
+                            + p('I&rsquo;ll follow up shortly with what I find. Feel free to reply with any recent renovations or features you&rsquo;d like me to factor in.')
+                    },
+                    {
+                        id: 'testimonial', label: 'Testimonial', badge: 'Auto · New Leads',
+                        subject: 'Re: New Client Testimonial — KenMorgan.ca', to: 'Paul & Barb <paul@example.com>',
+                        trigger: 'Auto-created for reviews submitted on /testimonials/.',
+                        body: p('Hi Paul,')
+                            + p('Thank you so much for taking the time to share a review about your move in Burlington! I truly appreciate your kind words and your trust.')
+                            + btn('https://kenmorgan.ca/testimonials/', 'Visit Client Stories on kenmorgan.ca &rarr;')
+                            + p('It was a pleasure working with you—please never hesitate to reach out anytime if you or someone you know needs a hand with real estate.')
+                    },
+                    {
+                        id: 'general', label: 'General / Contact', badge: 'Auto · New Leads',
+                        subject: 'Re: New Website Inquiry — KenMorgan.ca', to: 'Jordan Ellis <jordan@example.com>',
+                        trigger: 'Auto-created for Homepage, Contact & Concierge inquiries.',
+                        body: p('Hi Jordan,')
+                            + p('Thank you for reaching out via kenmorgan.ca regarding Buying a First Home. I received your note directly—no third-party portals or hand-offs—and I&rsquo;m happy to help.')
+                            + box('Quick recap of your request:', ['Topic: Buying a First Home', 'Preferred Contact: Email'])
+                            + btn('https://kenmorgan.ca/listings/', 'Browse Live MLS&reg; Listings &rarr;')
+                            + sub('Explore: <a href="https://kenmorgan.ca/communities/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Communities</a> &middot; <a href="https://kenmorgan.ca/guides/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Guides</a> &middot; <a href="https://kenmorgan.ca/tools/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Tools</a>')
+                            + p('I&rsquo;ll follow up using your preferred method (Email).')
+                    }
+                ],
+                manual: [
+                    {
+                        id: 'm-reco', label: '1. RECO Info Guide', badge: 'Manual · Mandatory First Step',
+                        subject: 'Required First Step: RECO Information Guide', to: '[Client Name] <[email]>',
+                        trigger: 'Send BEFORE providing any real estate services or signing a representation agreement in Ontario.',
+                        body: p('Hi [First Name],')
+                            + p('Before we dive into showings, pricing, or offers, Ontario requires every real estate professional to share the official <strong>RECO Information Guide</strong>. It&rsquo;s a quick, plain-English overview of how representation works and how your interests are protected.')
+                            + box('Mandatory First Step:', ['Review the official RECO Information Guide below', 'No commitment required just to read it', 'Quick ID verification (FINTRAC) is handled securely through our brokerage app when we move forward'])
+                            + btn('https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/', 'Read RECO Information Guide &rarr;')
+                            + sub('Explore anytime: <a href="https://kenmorgan.ca/buyers/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Buyer&rsquo;s Strategy</a> &middot; <a href="https://kenmorgan.ca/sellers/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Seller Strategy</a> &middot; <a href="https://kenmorgan.ca/guides/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Ontario Guides</a>')
+                            + p('Take a quick look whenever you have a minute and let me know if any questions pop up.')
+                    },
+                    {
+                        id: 'm-buyer', label: '2. Buyer Welcome', badge: 'Manual · New Buyer Client',
+                        subject: 'Welcome — Your Home Search Strategy', to: '[Client Name] <[email]>',
+                        trigger: 'Replaces old ACT Buyer Agency letters with modern, zero-fluff Ontario buyer representation language.',
+                        body: p('Hi [First Name],')
+                            + p('It was great connecting! I&rsquo;m looking forward to helping you find the right home—and making sure your interests, timing, and budget are protected at every step.')
+                            + box('What you can count on from me:', ['Direct MLS&reg; / OneHome&trade; alerts tailored to your exact criteria', 'Honest, data-backed pricing &amp; street-level comparable sales before you bid', 'Strict confidentiality on your needs, budget, and negotiation strategy', 'Zero pressure—we move at your pace'])
+                            + btn('https://kenmorgan.ca/buyers/', 'Explore My Buyer&rsquo;s Strategy &rarr;')
+                            + sub('Also handy: <a href="https://kenmorgan.ca/listings/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Live MLS&reg; Listings</a> &middot; <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Financing Toolkit</a> &middot; <a href="https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">RECO Info Guide</a>')
+                            + p('Reply anytime with any must-haves or deal-breakers you think of, and I&rsquo;ll fine-tune your search right away.')
+                    },
+                    {
+                        id: 'm-tour', label: '3. Showing Tour', badge: 'Manual · Active Buyers',
+                        subject: 'Confirmed: Your Private Showing Tour — [Day / Date]', to: '[Client Name] <[email]>',
+                        trigger: 'Send once you book a multi-property showing tour.',
+                        body: p('Hi [First Name],')
+                            + p('We&rsquo;re all set for our showing tour on <strong>[Day, Date]</strong>! I&rsquo;ve lined up the appointments below so we can move comfortably without feeling rushed.')
+                            + box('Our Showing Schedule:', ['[Time 1] — [Address 1] (MLS® [ID])', '[Time 2] — [Address 2] (MLS® [ID])', '[Time 3] — [Address 3] (MLS® [ID])'])
+                            + btn('https://kenmorgan.ca/listings/', 'Browse Live Listings &amp; Notes &rarr;')
+                            + sub('Before we head out: <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Mortgage &amp; Closing Calculators</a> &middot; <a href="https://kenmorgan.ca/guides/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Showing Checklist</a>')
+                            + p('Text or call me at 905-630-1225 if your timing shifts at all—I&rsquo;ll see you at the first stop!')
+                    },
+                    {
+                        id: 'm-cond', label: '4. Conditional Property', badge: 'Manual · Inquiry Follow-Up',
+                        subject: 'Update on [Property Address] — Currently Conditional', to: '[Client Name] <[email]>',
+                        trigger: 'Replaces your old Waterdown conditional-offer reply. Keeps the buyer on your site with live alternatives.',
+                        body: p('Hi [First Name],')
+                            + p('Quick update on <strong>[Property Address]</strong>—the sellers have accepted a conditional offer (subject to conditions expiring on <strong>[Date]</strong>).')
+                            + p('Deals do fall through more often than most people expect, so I&rsquo;m keeping a close eye on it and will let you know immediately if it comes back on the market.')
+                            + btn('https://kenmorgan.ca/listings/?city=[City]#mls-search', 'See Similar Active Homes &rarr;')
+                            + sub('Want instant alerts before the public sites catch up? <a href="https://kenmorgan.ca/listings/#buyer-alerts" target="_blank" rel="noopener" style="color:#002A5C;font-weight:600;text-decoration:none;">Set Up Custom Alerts</a>')
+                            + p('Just reply with your must-haves if you&rsquo;d like me to put you first in line for similar homes.')
+                    },
+                    {
+                        id: 'm-accepted', label: '5. Offer Accepted!', badge: 'Manual · Under Contract',
+                        subject: 'Congratulations! Offer Accepted on [Property Address]', to: '[Client Name] <[email]>',
+                        trigger: 'Replaces old ACT p.61 letter with clean Ontario closing steps (zero U.S. jargon).',
+                        body: p('Hi [First Name],')
+                            + p('Congratulations—your offer on <strong>[Property Address]</strong> has been officially accepted! Here&rsquo;s a quick snapshot of our next steps so everything stays smooth and stress-free.')
+                            + box('Key Next Steps &amp; Dates:', ['<strong>Deposit:</strong> Deliver to listing brokerage per agreement (by [Time/Date])', '<strong>Conditions:</strong> Financing / inspection deadline is [Date]', '<strong>Legal &amp; Insurance:</strong> Forward signed Agreement to your lawyer &amp; confirm home insurance', '<strong>Closing Day:</strong> [Closing Date]'])
+                            + btn('https://kenmorgan.ca/tools/home-financing-toolkit/', 'Closing Costs &amp; Mortgage Toolkit &rarr;')
+                            + sub('Helpful reference: <a href="https://kenmorgan.ca/guides/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Buyer Closing Checklists &amp; Guides</a>')
+                            + p('I&rsquo;m coordinating everything behind the scenes with your lender and lawyer—reach out anytime if a question pops up.')
+                    },
+                    {
+                        id: 'm-firm', label: '6. Sold / Firm Congrats', badge: 'Manual · Deal Firm',
+                        subject: 'It’s Official — [Property Address] Is Firm!', to: '[Client Name] <[email]>',
+                        trigger: 'Replaces old "Congratulations Irene!" note. Celebratory, classy, and invites a review naturally.',
+                        body: p('Hi [First Name],')
+                            + p('It&rsquo;s official—all conditions have been fulfilled and <strong>[Property Address]</strong> is now <strong>firm</strong>! Final paperwork is on its way for your records.')
+                            + p('It has truly been a pleasure working with you through every step of this move. As we count down to closing on <strong>[Closing Date]</strong>, I&rsquo;ll be right here to coordinate final details and make sure handover day goes seamlessly.')
+                            + btn('https://kenmorgan.ca/testimonials/', 'Share a Quick Review (Optional) &rarr;')
+                            + p('Thank you again for placing your trust in me—congratulations!')
+                    },
+                    {
+                        id: 'm-postlist', label: '7. After Listing Meeting', badge: 'Manual · Seller Prospect',
+                        subject: 'Thank You for Having Me Over — [Property Address]', to: '[Client Name] <[email]>',
+                        trigger: 'Replaces old Poole & ACT p.59 post-presentation letters.',
+                        body: p('Hi [First Name],')
+                            + p('Thank you again for inviting me into your home and walking me through <strong>[Property Address]</strong>. I genuinely appreciate the conversation and the chance to share how I would position your property.')
+                            + box('What drives the strongest result:', ['Strategic launch pricing grounded in real comparable sales', 'High-end photography, video &amp; virtual staging to stand out online', 'Direct, personal negotiation protecting your bottom line'])
+                            + btn('https://kenmorgan.ca/sellers/', 'Review My 4-Stage Seller Strategy &rarr;')
+                            + sub('Explore anytime: <a href="https://kenmorgan.ca/testimonials/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Client Stories</a> &middot; <a href="https://kenmorgan.ca/guides/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Seller Prep Guides</a>')
+                            + p('Take your time reviewing everything—and never hesitate to call or text me at 905-630-1225 with any questions.')
+                    },
+                    {
+                        id: 'm-cma', label: '8. Valuation Follow-Up', badge: 'Manual · Seller Pricing',
+                        subject: 'Your Market Snapshot — [Property Address]', to: '[Client Name] <[email]>',
+                        trigger: 'Replaces old Dianne/Cathy CMA range email with modern, confident pricing tone.',
+                        body: p('Hi [First Name],')
+                            + p('After reviewing recent comparable sales and active competition around <strong>[Property Address]</strong>, here is the realistic market range I see right now:')
+                            + box('Estimated Market Range:', ['<strong>Suggested List Range:</strong> $[Low] – $[High]', '<strong>Expected Sale Range:</strong> $[Low] – $[High]', '<strong>Key Driver:</strong> Current active competition &amp; buyer demand in [Area]'])
+                            + btn('https://kenmorgan.ca/listings/?city=[City]#mls-search', 'View Active Competition in [City] &rarr;')
+                            + sub('Also helpful: <a href="https://kenmorgan.ca/sellers/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">My Seller Strategy</a> &middot; <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Net Proceeds &amp; Financing Tools</a>')
+                            + p('I&rsquo;m happy to walk through the specific sold comparables behind these numbers whenever you&rsquo;re ready—zero pressure.')
+                    },
+                    {
+                        id: 'm-prep', label: '9. Seller Prep Checklist', badge: 'Manual · Coming Soon',
+                        subject: 'Quick Prep Checklist for [Property Address]', to: '[Client Name] <[email]>',
+                        trigger: 'Replaces the giant wall-of-text prep email with a crisp, scannable executive summary + website link.',
+                        body: p('Hi [First Name],')
+                            + p('To get <strong>[Property Address]</strong> looking its absolute best for photography and showings, focus on the high-ROI basics—you rarely need major renovations.')
+                            + box('Top 5 High-Impact Prep Steps:', ['<strong>Declutter &amp; Simplify:</strong> Clear countertops, entryways, and extra furniture so rooms feel larger', '<strong>Fresh &amp; Bright:</strong> Replace dim bulbs, open blinds, and touch up scuffed baseboards/walls', '<strong>Deep Clean:</strong> Kitchen, bathrooms, windows, and floors sparkling inside and out', '<strong>Curb Appeal:</strong> Fresh welcome mat, tidy porch, mowed lawn / swept driveway', '<strong>Show-Ready Details:</strong> Neutral scent, beds made, personal photos tucked away'])
+                            + btn('https://kenmorgan.ca/guides/', 'Open Full Seller Prep Guides &rarr;')
+                            + sub('Want a preview of how virtual staging elevates empty rooms? <a href="https://kenmorgan.ca/sellers/" target="_blank" rel="noopener" style="color:#002A5C;font-weight:600;text-decoration:none;">See My Marketing Standard</a>')
+                            + p('Text me a quick photo if you&rsquo;re unsure whether something is worth tackling—I&rsquo;ll give you an honest straight answer!')
+                    },
+                    {
+                        id: 'm-photo', label: '10. Photo / Video Shoot', badge: 'Manual · Active Listing',
+                        subject: 'Photo &amp; Media Shoot Confirmation — [Day, Date]', to: '[Client Name] <[email]>',
+                        trigger: 'Replaces your old Scott photo-tour email with a crisp, reassuring confirmation.',
+                        body: p('Hi [First Name],')
+                            + p('I&rsquo;ve tentatively booked our photographer/videographer for <strong>[Day, Date] at [Time]</strong>. Please plan for the home to be tied up for about <strong>2 hours</strong> while we capture everything at its best.')
+                            + box('Shoot Details:', ['<strong>Date &amp; Time:</strong> [Day, Date] &middot; [Time] – [End Time]', '<strong>Access:</strong> I&rsquo;ll install the lockbox ahead of time and be on-site the entire shoot', '<strong>Quick Tip:</strong> Tuck cars out of the driveway, flip all lights on, and hide bins/pet bowls'])
+                            + btn('https://kenmorgan.ca/sellers/', 'Preview How Your Home Will Shine &rarr;')
+                            + p('Let me know if that time works for you—or if you&rsquo;d like me to shift it slightly!')
+                    },
+                    {
+                        id: 'm-expired', label: '11. Expired / Re-List Note', badge: 'Manual · Prospecting',
+                        subject: 'A Fresh Approach for [Property Address]', to: '[Owner Name] <[email]>',
+                        trigger: 'Modern, respectful update of ACT expired/cancelled letters (no cheesy gimmicks—RECO compliant!).',
+                        body: p('Hi [First Name],')
+                            + p('I noticed your home is no longer actively listed—and I know how frustrating it can be to go through showings without getting the result you expected. <em style="color:#64748b;">(If you&rsquo;re currently working with another brokerage, please disregard this note.)</em>')
+                            + p('When a listing pauses, it rarely means the home itself is the problem—usually it comes down to positioning, presentation, or timing. Whenever you&rsquo;re ready for a calm, honest second opinion, I&rsquo;d be happy to show you what I would do differently.')
+                            + btn('https://kenmorgan.ca/sellers/', 'See My Modern Marketing Strategy &rarr;')
+                            + sub('Zero obligation: <a href="https://kenmorgan.ca/testimonials/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Read Client Stories</a> &middot; <a href="https://kenmorgan.ca/contact/" target="_blank" rel="noopener" style="color:#002A5C;text-decoration:none;">Book a Quiet Chat</a>')
+                            + p('Wishing you all the best—feel free to reach out anytime if you&rsquo;d like fresh comparable sales for the street.')
+                    },
+                    {
+                        id: 'm-anniv', label: '12. 1-Year Anniversary', badge: 'Manual · Past Clients',
+                        subject: 'Happy Home Anniversary! — [Property Address]', to: '[Client Name] <[email]>',
+                        trigger: 'Modern update of ACT p.2/10/11/52 for annual past-client check-ins.',
+                        body: p('Hi [First Name],')
+                            + p('Hard to believe it&rsquo;s been another year in <strong>[Property Address]</strong>! I hope you&rsquo;ve been enjoying the home and the neighbourhood.')
+                            + p('If you&rsquo;re ever curious what homes on your street have been selling for lately—or if you need a trusted local trade recommendation—just hit reply anytime. I&rsquo;m always glad to help.')
+                            + btn('https://kenmorgan.ca/listings/?city=[City]#mls-search', 'Check What&rsquo;s Listed Nearby &rarr;')
+                            + sub('If I ever earned it, I&rsquo;d be grateful for a quick note on <a href="https://kenmorgan.ca/testimonials/" target="_blank" rel="noopener" style="color:#002A5C;font-weight:600;text-decoration:none;">my Testimonials page</a>—and thank you for always keeping me in mind for friends &amp; family!')
+                            + p('Hope you&rsquo;re doing wonderfully!')
+                    }
+                ]
+            };
 
             const tabsEl = document.getElementById('tpl-tabs');
             const metaEl = document.getElementById('email-meta');
             const prevEl = document.getElementById('email-preview');
             const trigEl = document.getElementById('tpl-trigger');
-            let currentHtml = '';
+            let currentGroup = 'auto';
+            let currentHtmlRaw = '';
 
-            function render(id) {
-                const t = TEMPLATES.find(x => x.id === id) || TEMPLATES[0];
+            function renderTabs() {
+                tabsEl.innerHTML = '';
+                GROUPS[currentGroup].forEach(t => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.dataset.id = t.id;
+                    b.textContent = t.label;
+                    b.className = 'tab-btn bg-white border border-stone-300 text-brand-navy hover:border-brand-navy px-3.5 py-2 text-[10.5px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer';
+                    b.addEventListener('click', () => renderTemplate(t.id));
+                    tabsEl.appendChild(b);
+                });
+                renderTemplate(GROUPS[currentGroup][0].id);
+            }
+
+            function renderTemplate(id) {
+                const t = GROUPS[currentGroup].find(x => x.id === id) || GROUPS[currentGroup][0];
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id === t.id));
                 metaEl.innerHTML = `
                     <div><span class="font-bold text-brand-navy uppercase tracking-[0.12em] text-[10px]">From:</span> <span class="text-slate-700">Ken Morgan &lt;sales@kenmorgan.ca&gt;</span></div>
                     <div><span class="font-bold text-brand-navy uppercase tracking-[0.12em] text-[10px]">To:</span> <span class="text-slate-700">${t.to.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span></div>
                     <div><span class="font-bold text-brand-navy uppercase tracking-[0.12em] text-[10px]">Subject:</span> <span class="text-slate-700 font-medium">${t.subject}</span></div>
-                    <div><span class="font-bold text-brand-navy uppercase tracking-[0.12em] text-[10px]">Label:</span> <span class="inline-block bg-stone-100 border border-stone-200 px-2 py-0.5 text-[10.5px] text-brand-navy font-medium">${t.badge}</span></div>`;
-                currentHtml = `<div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#1e293b;max-width:600px;">${t.body}${SIG_HTML}</div>`;
-                prevEl.innerHTML = currentHtml;
+                    <div><span class="font-bold text-brand-navy uppercase tracking-[0.12em] text-[10px]">Type:</span> <span class="inline-block bg-stone-100 border border-stone-200 px-2 py-0.5 text-[10.5px] text-brand-navy font-medium">${t.badge}</span></div>`;
+                prevEl.innerHTML = `<div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#1e293b;max-width:600px;">${t.body}${SIG_HTML}</div>`;
+                currentHtmlRaw = `<div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#1e293b;max-width:600px;">${t.body}${SIG_LIVE_HTML}</div>`;
                 trigEl.textContent = t.trigger;
             }
 
-            TEMPLATES.forEach(t => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.dataset.id = t.id;
-                b.textContent = t.label;
-                b.className = 'tab-btn bg-white border border-stone-300 text-brand-navy hover:border-brand-navy px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer';
-                b.addEventListener('click', () => render(t.id));
-                tabsEl.appendChild(b);
+            document.querySelectorAll('.group-btn').forEach(b => {
+                b.addEventListener('click', () => {
+                    currentGroup = b.dataset.group;
+                    document.querySelectorAll('.group-btn').forEach(x => {
+                        x.classList.toggle('active', x === b);
+                        x.classList.toggle('text-white', x !== b);
+                    });
+                    renderTabs();
+                });
             });
 
             document.querySelectorAll('.view-btn').forEach(b => {
                 b.addEventListener('click', () => {
-                    document.querySelectorAll('.view-btn').forEach(x => x.classList.toggle('active', x === b));
+                    document.querySelectorAll('.view-btn').forEach(x => {
+                        x.classList.toggle('active', x === b);
+                        x.classList.toggle('text-white', x !== b);
+                    });
                     document.getElementById('email-frame').style.maxWidth = b.dataset.width + 'px';
                 });
             });
 
             document.getElementById('copy-html-btn').addEventListener('click', () => {
-                navigator.clipboard?.writeText(currentHtml).catch(() => {});
+                navigator.clipboard?.writeText(currentHtmlRaw).catch(() => {});
                 const b = document.getElementById('copy-html-btn');
-                b.textContent = '✓ HTML Copied!';
-                setTimeout(() => { b.textContent = 'Copy Rendered HTML'; }, 2000);
+                b.textContent = '✓ Raw HTML Copied!';
+                setTimeout(() => { b.textContent = 'Copy Raw HTML'; }, 2000);
             });
 
-            render('alert');
+            document.getElementById('copy-rich-btn').addEventListener('click', async () => {
+                const b = document.getElementById('copy-rich-btn');
+                try {
+                    const htmlBlob = new Blob([currentHtmlRaw], { type: 'text/html' });
+                    const textBlob = new Blob([prevEl.innerText], { type: 'text/plain' });
+                    await navigator.clipboard.write([new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob })]);
+                    b.textContent = '✓ Copied! Paste in Gmail';
+                } catch (_) {
+                    const range = document.createRange();
+                    range.selectNodeContents(prevEl);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                    document.execCommand('copy');
+                    sel.removeAllRanges();
+                    b.textContent = '✓ Copied! Paste in Gmail';
+                }
+                setTimeout(() => { b.textContent = 'Copy Visual (Paste Into Gmail)'; }, 2200);
+            });
+
+            renderTabs();
         })();
     </script>
 </body>
