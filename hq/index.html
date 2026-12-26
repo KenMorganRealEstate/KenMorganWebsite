@@ -430,11 +430,23 @@ function processKenMorganLeads() {
 
     sheet.appendRow([dateStr, source, name, email, phone, prop, 'New', subject, 'Day 1', body.slice(0, 300)]);
 
-    // Auto-create a personalized Gmail Draft reply (never auto-sends — you stay in control!)
+    // Auto-create a rich branded HTML Gmail Draft reply (never auto-sends — you stay in control!)
     if (email) {
       const firstName = name.split(' ')[0];
-      const draftBody = buildDraftReply(source, firstName, prop);
-      GmailApp.createDraft(email, 'Re: ' + subject, draftBody);
+      const plainBody = buildDraftReply(source, firstName, prop);
+      const htmlBody = buildHtmlDraftReply(source, firstName, prop);
+      try {
+        GmailApp.createDraft(email, 'Re: ' + subject, plainBody, {
+          htmlBody: htmlBody,
+          from: 'sales@kenmorgan.ca',
+          name: 'Ken Morgan, REALTOR®'
+        });
+      } catch (e) {
+        GmailApp.createDraft(email, 'Re: ' + subject, plainBody, {
+          htmlBody: htmlBody,
+          name: 'Ken Morgan, REALTOR®'
+        });
+      }
     }
 
     thread.addLabel(label);
@@ -444,12 +456,44 @@ function processKenMorganLeads() {
 function buildDraftReply(source, firstName, prop) {
   const areaText = prop ? ' regarding ' + prop : '';
   if (source === 'Open House') {
-    return `Hi ${firstName},\n\nThanks so much for stopping by the open house today${areaText}! It was great meeting you.\n\nIf any questions came up after you left—or if you'd like recent comparable sales for the area or updates on similar homes—just reply here anytime.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225\nhttps://kenmorgan.ca`;
+    return `Hi ${firstName},\n\nThanks so much for stopping by the open house today${areaText}! It was great meeting you.\n\nIf any questions came up after you left—or if you'd like recent comparable sales for the area or updates on similar homes—just reply here anytime.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
   }
   if (source === 'Home Evaluation' || source === 'Door Knock / Flyer') {
-    return `Hi ${firstName},\n\nThanks for reaching out${areaText}. I'm pulling together a real, street-level snapshot based on active competition and recent comparable sales (no automated guesses!).\n\nI'll follow up shortly with the numbers. Feel free to reply with any recent updates or questions about your home.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225\nhttps://kenmorgan.ca`;
+    return `Hi ${firstName},\n\nThanks for reaching out${areaText}. I'm pulling together a real, street-level snapshot based on active competition and recent comparable sales (no automated guesses!).\n\nI'll follow up shortly with the numbers. Feel free to reply with any recent updates or questions about your home.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
   }
-  return `Hi ${firstName},\n\nThank you for reaching out via kenmorgan.ca${areaText}. I received your note directly—no third-party portals or hand-offs—and I'm happy to help.\n\nLet me know the best time to connect, or just reply right here with any questions.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225\nhttps://kenmorgan.ca`;
+  return `Hi ${firstName},\n\nThank you for reaching out via kenmorgan.ca${areaText}. I received your note directly—no third-party portals or hand-offs—and I'm happy to help.\n\nLet me know the best time to connect, or just reply right here with any questions.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
+}
+
+function buildHtmlDraftReply(source, firstName, prop) {
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const safeName = esc(firstName);
+  const areaText = prop ? ' regarding <strong>' + esc(prop) + '</strong>' : '';
+  let bodyHtml = '';
+  if (source === 'Open House') {
+    bodyHtml = `<p style="margin:0 0 14px;">Hi ${safeName},</p><p style="margin:0 0 14px;">Thanks so much for stopping by the open house today${areaText}! It was great meeting you.</p><p style="margin:0 0 18px;">If any questions came up after you left&mdash;or if you'd like recent comparable sales for the area or updates on similar homes&mdash;just reply here anytime.</p>`;
+  } else if (source === 'Home Evaluation' || source === 'Door Knock / Flyer') {
+    bodyHtml = `<p style="margin:0 0 14px;">Hi ${safeName},</p><p style="margin:0 0 14px;">Thanks for reaching out${areaText}. I'm pulling together a real, street-level snapshot based on active competition and recent comparable sales (no automated guesses!).</p><p style="margin:0 0 18px;">I'll follow up shortly with the numbers. Feel free to reply with any recent updates or questions about your home.</p>`;
+  } else {
+    bodyHtml = `<p style="margin:0 0 14px;">Hi ${safeName},</p><p style="margin:0 0 14px;">Thank you for reaching out via <a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;">kenmorgan.ca</a>${areaText}. I received your note directly&mdash;no third-party portals or hand-offs&mdash;and I'm happy to help.</p><p style="margin:0 0 18px;">Let me know the best time to connect, or just reply right here with any questions.</p>`;
+  }
+  return `<div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#1e293b;max-width:600px;">
+  ${bodyHtml}
+  <p style="margin:0 0 14px;">Best regards,</p>
+  <table cellpadding="0" cellspacing="0" border="0" style="border-top:3px solid #A4C214;padding-top:14px;margin-top:8px;width:100%;max-width:480px;">
+    <tr>
+      <td style="vertical-align:top;padding-right:16px;">
+        <img src="https://kenmorgan.ca/assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" width="76" style="display:block;border:0;height:auto;" />
+      </td>
+      <td style="vertical-align:top;font-family:Inter,Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.5;color:#334155;">
+        <div style="font-family:Georgia,serif;font-size:17px;font-weight:600;color:#002A5C;">Ken Morgan, REALTOR&reg;</div>
+        <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Sales Representative &middot; Casora Realty Inc.</div>
+        <div><strong>Direct:</strong> <a href="tel:9056301225" style="color:#002A5C;text-decoration:none;">905-630-1225</a> &nbsp;|&nbsp; <strong>Office:</strong> 905-332-4111</div>
+        <div><a href="mailto:sales@kenmorgan.ca" style="color:#002A5C;text-decoration:none;">sales@kenmorgan.ca</a> &nbsp;|&nbsp; <a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;">kenmorgan.ca</a></div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:3px;">2465 Walkers Line, Burlington, ON L7M 4K4 &middot; Independently Owned &amp; Operated</div>
+      </td>
+    </tr>
+  </table>
+</div>`;
 }</pre>
         </section>
 
