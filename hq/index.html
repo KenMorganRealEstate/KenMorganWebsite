@@ -431,6 +431,8 @@ function processKenMorganLeads() {
       const email = (replyTo ? replyTo[1].trim() : '') || pick(/(?:^|\n)\s*email\s*[:\-]\s*([^\s\n]+@[^\s\n]+)/i);
       const phone = pick(/(?:^|\n)\s*phone\s*[:\-]\s*(.+)/i);
       const prop = pick(/(?:property_address|open_house_property|listing_address|alert_area|area)\s*[:\-]\s*(.+)/i);
+      const mlsFromSubject = (subject.match(/MLS[#®:\s]*([A-Z0-9]{5,12})/i) || [])[1] || '';
+      const addrFromSubject = subject.replace(/^\[[^\]]+\]\s*/, '').replace(/\s*\(MLS[#®:\s]*[A-Z0-9]+\)\s*/i, '').replace(/\s*[—\-–|]\s*(?:KenMorgan\.ca|Property Inquiry|Showing).*$/i, '').trim();
       const meta = {
         prop: prop,
         market: pick(/(?:^|\n)\s*market\s*[:\-]\s*(.+)/i),
@@ -443,9 +445,10 @@ function processKenMorganLeads() {
         timeline: pick(/(?:^|\n)\s*timeline\s*[:\-]\s*(.+)/i),
         inquiryType: pick(/(?:^|\n)\s*inquiry_type\s*[:\-]\s*(.+)/i),
         preferredContact: pick(/(?:^|\n)\s*preferred_contact\s*[:\-]\s*(.+)/i),
-        mlsNumber: pick(/(?:^|\n)\s*mls_number\s*[:\-]\s*(.+)/i),
+        mlsNumber: pick(/(?:^|\n)\s*(?:mls_number|mls|listing_id)\s*[:\-]\s*([A-Z0-9]{5,12})/i) || mlsFromSubject,
         city: pick(/(?:^|\n)\s*city\s*[:\-]\s*(.+)/i),
         rating: pick(/(?:^|\n)\s*rating\s*[:\-]\s*(.+)/i),
+        subjectAddr: addrFromSubject,
       };
 
       let source = 'Website';
@@ -459,6 +462,7 @@ function processKenMorganLeads() {
         subLabelName = '01. KenMorgan.ca Mail/Door Knocking';
       } else if (/evaluation|valuation/i.test(subject)) source = 'Home Evaluation';
       else if (/alert/i.test(subject)) source = 'Market Alert';
+      else if (/showing|property inquiry|listing inquiry|mls[#®:\s]*[A-Z0-9]{5,}/i.test(subject) || (meta.mlsNumber &amp;&amp; meta.mlsNumber !== 'N/A')) source = 'Property Inquiry';
       else if (/concierge/i.test(subject)) source = 'Concierge';
 
       const subLabel = GmailApp.getUserLabelByName(subLabelName);
@@ -516,13 +520,30 @@ function buildDraftParagraphs(source, firstName, meta) {
     ].filter(Boolean);
   }
 
+  if (source === 'Property Inquiry') {
+    const cleanAddr = m.prop || m.subjectAddr || 'the property';
+    const hasMls = m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A';
+    const listingUrl = hasMls ? `https://kenmorgan.ca/listings/?listing=${encodeURIComponent(m.mlsNumber)}` : '';
+    const refLine = `${cleanAddr}${hasMls ? ` (MLS® ${m.mlsNumber})` : ''}`;
+    if (m.preferredContact) summaryBits.push('Preferred Contact: ' + m.preferredContact);
+    return [
+      `Hi ${firstName},`,
+      `Thanks for reaching out about ${refLine}! I&rsquo;m reviewing the details right now and would be happy to share comparable sales, answer questions, or coordinate a private showing.`,
+      summaryBits.length ? 'Quick recap:\n' + summaryBits.map((b) =&gt; '&bull; ' + b).join('\n') : '',
+      listingUrl ? `[[LINK_BTN]]${listingUrl}|View Full Listing on kenmorgan.ca &rarr;` : '',
+      `Just reply here with a couple of times that work for you—or call/text me directly at 905-630-1225.`
+    ].filter(Boolean);
+  }
+
   if (source === 'Open House') {
     const homeLabel = m.prop ? `${m.prop}${m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A' ? ` (MLS® ${m.mlsNumber})` : ''}` : 'the open house today';
+    const listingUrl = (m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A') ? `https://kenmorgan.ca/listings/?listing=${encodeURIComponent(m.mlsNumber)}` : '';
     return [
       `Hi ${firstName},`,
       `Thanks so much for stopping by ${homeLabel}! It was great meeting you.`,
+      listingUrl ? `[[LINK_BTN]]${listingUrl}|Revisit Listing Details on kenmorgan.ca &rarr;` : '',
       `If any questions came up after you left—or if you&rsquo;d like recent comparable sales for the street, utility/tax details, or updates on similar homes—just reply here anytime.`
-    ];
+    ].filter(Boolean);
   }
 
   if (source === 'Home Evaluation' || source === 'Door Knock / Flyer') {
@@ -558,9 +579,13 @@ function buildDraftParagraphs(source, firstName, meta) {
 }
 
 function buildDraftReply(source, firstName, meta) {
-  const paras = buildDraftParagraphs(source, firstName, meta).map((p) =&gt;
-    p.replace(/&amp;rsquo;/g, "'").replace(/&amp;trade;/g, '™').replace(/&amp;reg;/g, '®').replace(/&amp;bull;/g, '•').replace(/&amp;mdash;/g, '—').replace(/&rsquo;/g, "'").replace(/&trade;/g, '™').replace(/&reg;/g, '®').replace(/&bull;/g, '•').replace(/&mdash;/g, '—')
-  );
+  const paras = buildDraftParagraphs(source, firstName, meta).map((p) =&gt; {
+    if (p.indexOf('[[LINK_BTN]]') === 0) {
+      const parts = p.replace('[[LINK_BTN]]', '').split('|');
+      return `${parts[1].replace(/&amp;rarr;|&rarr;/g, '->')}: ${parts[0]}`;
+    }
+    return p.replace(/&amp;rsquo;/g, "'").replace(/&amp;trade;/g, '™').replace(/&amp;reg;/g, '®').replace(/&amp;bull;/g, '•').replace(/&amp;mdash;/g, '—').replace(/&rsquo;/g, "'").replace(/&trade;/g, '™').replace(/&reg;/g, '®').replace(/&bull;/g, '•').replace(/&mdash;/g, '—');
+  });
   return paras.join('\n\n') + `\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
 }
 
@@ -568,6 +593,10 @@ function buildHtmlDraftReply(source, firstName, meta) {
   const esc = (s) =&gt; String(s || '').replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
   const paras = buildDraftParagraphs(source, esc(firstName), meta);
   const bodyHtml = paras.map((p) =&gt; {
+    if (p.indexOf('[[LINK_BTN]]') === 0) {
+      const parts = p.replace('[[LINK_BTN]]', '').split('|');
+      return `&lt;p style="margin:4px 0 18px;"&gt;&lt;a href="${parts[0]}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:11px 20px;border-bottom:3px solid #A4C214;"&gt;${parts[1]}&lt;/a&gt;&lt;/p&gt;`;
+    }
     if (p.indexOf('\n&amp;bull;') !== -1 || p.indexOf('\n&bull;') !== -1) {
       const lines = p.split('\n');
       const heading = lines[0];
