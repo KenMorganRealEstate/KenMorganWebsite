@@ -408,7 +408,8 @@ function processKenMorganLeads() {
     const msg = thread.getMessages()[0];
     const subject = msg.getSubject() || '';
     const body = msg.getPlainBody() || '';
-    const dateStr = Utilities.formatDate(msg.getDate(), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm');
+    const tz = ss.getSpreadsheetTimeZone() || 'America/Toronto';
+    const dateStr = Utilities.formatDate(msg.getDate(), tz, 'yyyy-MM-dd HH:mm');
 
     const pick = (regex) => {
       const m = body.match(regex);
