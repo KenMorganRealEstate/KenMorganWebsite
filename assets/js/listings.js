@@ -1723,14 +1723,6 @@
             <!-- Dark Navy Cinematic Gallery Stage + Scrollable Thumbnails -->
             ${
                 isOpenHouseMode
-                    ? `<div class="bg-brand-lime text-brand-navy py-2.5 px-4 text-center border-b border-brand-navy/15 flex items-center justify-center gap-3 flex-wrap">
-                        <p class="text-[11px] font-bold uppercase tracking-[0.2em]">Welcome to Today&rsquo;s Open House &middot; Hosted by Ken Morgan, REALTOR&reg;</p>
-                        <button type="button" id="oh-reopen-overlay-btn" class="${showOhOverlay ? 'hidden' : 'inline-flex'} items-center px-3 py-1 rounded-full bg-brand-navy text-white text-[10px] font-bold uppercase tracking-[0.16em] hover:opacity-90 cursor-pointer">Open House Sign-In</button>
-                    </div>`
-                    : ''
-            }
-            ${
-                isOpenHouseMode
                     ? `<div id="oh-gate-overlay" class="${showOhOverlay ? 'flex' : 'hidden'} fixed inset-0 z-[90] items-center justify-center p-4 bg-brand-navyDeep/55 backdrop-blur-md overflow-y-auto transition-opacity duration-500">
                         <div class="w-full max-w-md bg-white border-t-4 border-brand-lime shadow-2xl rounded-xl p-6 sm:p-7 my-auto text-slate-800 relative">
                             <div class="flex items-center gap-3 pb-4 mb-4 border-b border-stone-200">
@@ -1741,7 +1733,7 @@
                                     <p class="text-[11px] text-stone-500">${escapeHtml([listing.city, formatCurrency(listing.price)].filter(Boolean).join(' · '))}</p>
                                 </div>
                             </div>
-                            <p class="text-xs text-stone-600 font-light leading-relaxed mb-4">Quick sign-in to unlock all photos, specs, map &amp; mortgage calculator for this home:</p>
+                            <p class="text-xs text-stone-600 font-light leading-relaxed mb-4">Sign in below to view all photos, specs, map &amp; mortgage calculator for this home:</p>
                             <form id="oh-gate-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
                                 <input type="hidden" name="access_key" value="${WEB3FORMS_KEY}">
                                 <input type="hidden" name="subject" value="${escapeHtml(`[Open House Sign-In] ${fullAddr}${listing.id ? ` (MLS# ${listing.id})` : ''}`)}">
@@ -1766,8 +1758,8 @@
                                     <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="New Listings & Recent Area Sales Alerts" class="accent-[#002A5C]" /><span>New listings &amp; recent area sales</span></label>
                                     <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="Free Home Evaluation" class="accent-[#002A5C]" /><span>Free evaluation of my current home</span></label>
                                 </div>
-                                <button id="oh-gate-submit" type="submit" class="rounded-full w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-3 text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer">
-                                    Unlock Full Listing &rarr;
+                                <button id="oh-gate-submit" type="submit" class="rounded-full w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-3 text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer">
+                                    Sign In to View Full Listing &rarr;
                                 </button>
                                 <div id="oh-gate-status" class="hidden rounded-lg text-xs font-light px-3 py-2 border text-center" role="status" aria-live="polite"></div>
                             </form>
@@ -1951,44 +1943,8 @@
                                 : ''
                         }
 
-                        <!-- 3. Inline Inquiry Form OR Open House Sign-In Form (only when ?openhouse=1) -->
-                        ${
-                            isOpenHouseMode
-                                ? `<div id="mls-sidebar-inquiry-card" class="scroll-mt-32 rounded-xl bg-white border-2 border-brand-lime p-6 shadow-xl">
-                                    <span class="block text-brand-lime text-[10px] font-bold uppercase tracking-[0.24em] mb-1">Welcome &middot; Quick Check-In</span>
-                                    <h3 class="font-serif text-2xl font-light text-brand-navy mb-1">Open House Sign-In</h3>
-                                    <p class="text-xs text-stone-500 font-light mb-4">Thank you for visiting! Sign in for property updates &amp; local sales info.</p>
-                                    <form id="mls-sidebar-inquiry-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
-                                        <input type="hidden" name="access_key" value="${WEB3FORMS_KEY}">
-                                        <input type="hidden" name="subject" value="${escapeHtml(`[Open House Sign-In] ${fullAddr}${listing.id ? ` (MLS# ${listing.id})` : ''}`)}">
-                                        <input type="hidden" name="from_name" value="KenMorgan.ca Open House Sign-In">
-                                        <input type="hidden" name="listing_mls" value="${escapeHtml(listing.id || '')}">
-                                        <input type="hidden" name="listing_address" value="${escapeHtml(fullAddr)}">
-                                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
-                                        <input type="text" name="name" required placeholder="Full Name *" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
-                                        <input type="email" name="email" required placeholder="Email Address *" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
-                                        <input type="tel" name="phone" placeholder="Phone Number (Optional)" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
-                                        <div class="pt-1">
-                                            <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-brand-navy mb-1.5">Working with a REALTOR&reg;?</span>
-                                            <div class="grid grid-cols-2 gap-2 text-xs">
-                                                <label class="flex items-center gap-2 border border-stone-300 bg-stone-50 rounded-md px-2.5 py-1.5 cursor-pointer"><input type="radio" name="working_with_agent" value="No" checked class="accent-[#002A5C]" /><span>No, browsing</span></label>
-                                                <label class="flex items-center gap-2 border border-stone-300 bg-stone-50 rounded-md px-2.5 py-1.5 cursor-pointer"><input type="radio" name="working_with_agent" value="Yes" class="accent-[#002A5C]" /><span>Yes</span></label>
-                                            </div>
-                                        </div>
-                                        <div class="space-y-1.5 text-xs text-slate-700 pt-1">
-                                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="Full Details for This Home" checked class="accent-[#002A5C]" /><span>Details &amp; updates for this home</span></label>
-                                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="New Listings & Recent Area Sales Alerts" class="accent-[#002A5C]" /><span>New listings &amp; recent area sales</span></label>
-                                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="Free Home Evaluation" class="accent-[#002A5C]" /><span>Free evaluation of my current home</span></label>
-                                        </div>
-                                        <textarea name="message" rows="2" placeholder="Questions or feedback (optional)..." class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2 text-sm font-light resize-y"></textarea>
-                                        <button type="submit" class="rounded-full w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-3 text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer">
-                                            Complete Sign-In
-                                        </button>
-                                        <div id="mls-sidebar-inquiry-status" class="hidden rounded-lg text-xs font-light px-3.5 py-2.5 border" role="status" aria-live="polite"></div>
-                                        <p class="text-[10px] text-stone-500 text-center">100% private &mdash; straight to Ken&rsquo;s inbox only.</p>
-                                    </form>
-                                </div>`
-                                : `<div id="mls-sidebar-inquiry-card" class="scroll-mt-32 rounded-xl bg-stone-100 border border-stone-200 p-6 shadow-sm">
+                        <!-- 3. Inline "Ask About This Property" Quick Form -->
+                        <div id="mls-sidebar-inquiry-card" class="scroll-mt-32 rounded-xl bg-stone-100 border border-stone-200 p-6 shadow-sm">
                             <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.24em] mb-1">Quick Question</span>
                             <h3 class="font-serif text-2xl font-light text-brand-navy mb-4">Ask About This Property</h3>
                             <form id="mls-sidebar-inquiry-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
@@ -2007,8 +1963,7 @@
                                 </button>
                                 <div id="mls-sidebar-inquiry-status" class="hidden rounded-lg text-xs font-light px-3.5 py-2.5 border" role="status" aria-live="polite"></div>
                             </form>
-                        </div>`
-                        }
+                        </div>
 
                         <!-- 4. Official CREA Listing Source & Attribution Box -->
                         <div class="rounded-xl bg-white border border-stone-200 p-5 shadow-sm">
@@ -2397,7 +2352,7 @@
                 const statusEl = document.getElementById('oh-gate-status');
                 const ov = document.getElementById('oh-gate-overlay');
                 const reopenBtn = document.getElementById('oh-reopen-overlay-btn');
-                if (btn) { btn.disabled = true; btn.textContent = 'Unlocking…'; }
+                if (btn) { btn.disabled = true; btn.textContent = 'Signing in…'; }
                 try {
                     const resp = await fetch('https://api.web3forms.com/submit', {
                         method: 'POST',
@@ -2424,7 +2379,7 @@
                         statusEl.className = 'rounded-lg text-xs font-light px-3 py-2 border text-center bg-red-50 text-red-700 border-red-200';
                     }
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = 'Unlock Full Listing →'; }
+                    if (btn) { btn.disabled = false; btn.textContent = 'Sign In to View Full Listing →'; }
                 }
             }
         });
