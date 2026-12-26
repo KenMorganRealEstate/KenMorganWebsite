@@ -363,8 +363,8 @@
                     <a href="https://script.google.com/d/1rF9wRt3sGbtbfv2nvThgqZLb9ez1hUYsueweZzs2SzgDBCUbikLThwnJ/edit?usp=drive_link" target="_blank" rel="noopener" class="bg-brand-lime hover:bg-brand-navy text-brand-navy hover:text-white px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center">
                         Open My Apps Script &#8599;
                     </a>
-                    <a href="https://sheets.new" target="_blank" rel="noopener" class="bg-white border border-brand-navy hover:bg-brand-navy text-brand-navy hover:text-white px-4 py-3 text-xs font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center">
-                        New Sheet &#8599;
+                    <a href="https://docs.google.com/spreadsheets/d/1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo/edit" target="_blank" rel="noopener" class="bg-white border border-brand-navy hover:bg-brand-navy text-brand-navy hover:text-white px-4 py-3 text-xs font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center">
+                        Open My CRM Sheet &#8599;
                     </a>
                     <button id="copy-gas-btn" type="button" class="bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer">
                         Copy Script
@@ -377,7 +377,7 @@
             </div>
 
             <ol class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs mb-5">
-                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">1. New Google Sheet</strong>Signed into <code>sales@kenmorgan.ca</code>, open <a href="https://sheets.new" target="_blank" rel="noopener" class="text-brand-navy underline font-semibold">sheets.new &#8599;</a> &amp; name it <code>KM Real Estate CRM</code> (tabs: <code>Leads</code>, <code>Active Deals</code>, <code>Past Clients</code>).</li>
+                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">1. Share Your CRM Sheet</strong>Open <a href="https://docs.google.com/spreadsheets/d/1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo/edit" target="_blank" rel="noopener" class="text-brand-navy underline font-semibold">KM Real Estate CRM &#8599;</a> (in <code>kenmorgan3001</code>) &rarr; click <strong>Share</strong> &rarr; add <code>sales@kenmorgan.ca</code> as <strong>Editor</strong>.</li>
                 <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">2. Open Apps Script</strong>Jump straight to <a href="https://script.google.com/d/1rF9wRt3sGbtbfv2nvThgqZLb9ez1hUYsueweZzs2SzgDBCUbikLThwnJ/edit?usp=drive_link" target="_blank" rel="noopener" class="text-brand-navy underline font-semibold">your saved script &#8599;</a> (or Extensions &rarr; Apps Script inside the Sheet).</li>
                 <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">3. Paste &amp; Save</strong>Replace the blank code with the script below and click <strong>Save</strong> (Run once to approve permissions).</li>
                 <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">4. Add Time Trigger</strong>Click <strong>Triggers (clock icon)</strong> &rarr; run <code>processKenMorganLeads</code> every <strong>15 minutes</strong>.</li>
@@ -387,12 +387,13 @@
  * Ken Morgan Real Estate — $0 Gmail -> Google Sheet CRM + Auto-Draft Reply
  * Runs inside your own Google account every 15 minutes (zero Zapier fees!).
  */
+const CRM_SPREADSHEET_ID = '1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo';
 const CRM_SHEET_NAME = 'Leads';
 const PROCESSED_LABEL = 'KM-Logged';
 const SEARCH_QUERY = 'in:inbox -label:' + PROCESSED_LABEL + ' (from:web3forms.com OR subject:"[Open House Sign-In]" OR subject:"[Door Knock / Flyer]" OR subject:"KenMorgan.ca")';
 
 function processKenMorganLeads() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(CRM_SPREADSHEET_ID);
   let sheet = ss.getSheetByName(CRM_SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(CRM_SHEET_NAME);
