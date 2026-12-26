@@ -26,7 +26,7 @@ SKIP_PARTS = {
     "presentation",
     "open-house",
 }
-SKIP_FILES = {"404.html"}
+SKIP_FILES = {"404.html", "googlebe075c4c038d467a.html"}
 
 
 def clean_ws(text: str) -> str:
