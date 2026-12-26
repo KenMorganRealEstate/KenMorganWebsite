@@ -503,19 +503,27 @@ function processKenMorganLeads() {
 
 function buildDraftParagraphs(source, firstName, meta) {
   const m = meta || {};
-  const areaList = [m.markets, m.otherCity].filter(Boolean).join(', ');
+  const rawAreas = [m.markets, m.otherCity].filter(Boolean).join(', ');
+  const areaList = rawAreas.split(/[,;]+/).map((s) =&gt; s.trim()).filter(Boolean);
+  const firstCity = areaList[0] || m.market || m.city || '';
   const summaryBits = [];
 
   if (source === 'Market Alert') {
     if (m.alertRole) summaryBits.push('Focus: ' + m.alertRole);
-    if (areaList) summaryBits.push('Area(s): ' + areaList);
+    if (rawAreas) summaryBits.push('Area(s): ' + rawAreas);
     if (m.propertyType) summaryBits.push('Home Type: ' + m.propertyType);
     if (m.priceRange) summaryBits.push('Price Range: ' + m.priceRange);
     if (m.alertPrefs) summaryBits.push('Updates: ' + m.alertPrefs);
+    const alertUrl = firstCity ? `https://kenmorgan.ca/listings/?city=${encodeURIComponent(firstCity)}#mls-search` : 'https://kenmorgan.ca/listings/#mls-search';
+    const alertLabel = firstCity ? `Browse Live ${firstCity} Listings &rarr;` : 'Browse Live MLS&reg; Listings &rarr;';
+    const extraLinks = areaList.slice(1, 5).map((c) =&gt; `&lt;a href="https://kenmorgan.ca/listings/?city=${encodeURIComponent(c)}#mls-search" style="color:#002A5C;font-weight:600;text-decoration:none;"&gt;${c}&lt;/a&gt;`);
     return [
       `Hi ${firstName},`,
       `Thanks for setting up a custom listing alert on kenmorgan.ca! I&rsquo;m putting together your tailored OneHome&trade; / MLS&reg; feed right now so new listings and market updates come straight to you—no clutter, no third-party portals.`,
       summaryBits.length ? 'Here is what I have noted from your request:\n' + summaryBits.map((b) =&gt; '&bull; ' + b).join('\n') : '',
+      `[[LINK_BTN]]${alertUrl}|${alertLabel}`,
+      extraLinks.length ? `[[SUB_LINKS]]Also explore live listings in: ${extraLinks.join(' &middot; ')}` : '',
+      `[[SUB_LINKS]]Helpful tools: &lt;a href="https://kenmorgan.ca/communities/" style="color:#002A5C;text-decoration:none;"&gt;Community Guides&lt;/a&gt; &middot; &lt;a href="https://kenmorgan.ca/tools/home-financing-toolkit/" style="color:#002A5C;text-decoration:none;"&gt;Home Financing Toolkit&lt;/a&gt;`,
       `If you&rsquo;d like to narrow down bedrooms, preferred streets, or school zones, just reply here and I&rsquo;ll fine-tune it immediately.`
     ].filter(Boolean);
   }
@@ -523,25 +531,27 @@ function buildDraftParagraphs(source, firstName, meta) {
   if (source === 'Property Inquiry') {
     const cleanAddr = m.prop || m.subjectAddr || 'the property';
     const hasMls = m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A';
-    const listingUrl = hasMls ? `https://kenmorgan.ca/listings/?listing=${encodeURIComponent(m.mlsNumber)}` : '';
+    const listingUrl = hasMls ? `https://kenmorgan.ca/listings/?listing=${encodeURIComponent(m.mlsNumber)}` : 'https://kenmorgan.ca/listings/';
     const refLine = `${cleanAddr}${hasMls ? ` (MLS® ${m.mlsNumber})` : ''}`;
     if (m.preferredContact) summaryBits.push('Preferred Contact: ' + m.preferredContact);
     return [
       `Hi ${firstName},`,
       `Thanks for reaching out about ${refLine}! I&rsquo;m reviewing the details right now and would be happy to share comparable sales, answer questions, or coordinate a private showing.`,
       summaryBits.length ? 'Quick recap:\n' + summaryBits.map((b) =&gt; '&bull; ' + b).join('\n') : '',
-      listingUrl ? `[[LINK_BTN]]${listingUrl}|View Full Listing on kenmorgan.ca &rarr;` : '',
+      `[[LINK_BTN]]${listingUrl}|${hasMls ? 'View Full Listing on kenmorgan.ca &rarr;' : 'Browse Live MLS&reg; Listings &rarr;'}`,
+      `[[SUB_LINKS]]Helpful next steps: &lt;a href="https://kenmorgan.ca/tools/home-financing-toolkit/" style="color:#002A5C;text-decoration:none;"&gt;Mortgage &amp;amp; Closing Calculators&lt;/a&gt; &middot; &lt;a href="https://kenmorgan.ca/buyers/" style="color:#002A5C;text-decoration:none;"&gt;Buyer&rsquo;s Strategy&lt;/a&gt;`,
       `Just reply here with a couple of times that work for you—or call/text me directly at 905-630-1225.`
     ].filter(Boolean);
   }
 
   if (source === 'Open House') {
     const homeLabel = m.prop ? `${m.prop}${m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A' ? ` (MLS® ${m.mlsNumber})` : ''}` : 'the open house today';
-    const listingUrl = (m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A') ? `https://kenmorgan.ca/listings/?listing=${encodeURIComponent(m.mlsNumber)}` : '';
+    const listingUrl = (m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A') ? `https://kenmorgan.ca/listings/?listing=${encodeURIComponent(m.mlsNumber)}` : 'https://kenmorgan.ca/listings/';
     return [
       `Hi ${firstName},`,
       `Thanks so much for stopping by ${homeLabel}! It was great meeting you.`,
-      listingUrl ? `[[LINK_BTN]]${listingUrl}|Revisit Listing Details on kenmorgan.ca &rarr;` : '',
+      `[[LINK_BTN]]${listingUrl}|${(m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A') ? 'Revisit Listing Details on kenmorgan.ca &rarr;' : 'Browse Similar Listings &rarr;'}`,
+      `[[SUB_LINKS]]Helpful resources: &lt;a href="https://kenmorgan.ca/listings/" style="color:#002A5C;text-decoration:none;"&gt;Explore Similar Homes&lt;/a&gt; &middot; &lt;a href="https://kenmorgan.ca/tools/home-financing-toolkit/" style="color:#002A5C;text-decoration:none;"&gt;Home Financing Toolkit&lt;/a&gt;`,
       `If any questions came up after you left—or if you&rsquo;d like recent comparable sales for the street, utility/tax details, or updates on similar homes—just reply here anytime.`
     ].filter(Boolean);
   }
@@ -550,10 +560,13 @@ function buildDraftParagraphs(source, firstName, meta) {
     if (m.prop) summaryBits.push('Property: ' + m.prop);
     if (m.market) summaryBits.push('Area: ' + m.market);
     if (m.timeline) summaryBits.push('Timeline: ' + m.timeline);
+    const compUrl = m.market ? `https://kenmorgan.ca/listings/?city=${encodeURIComponent(m.market)}#mls-search` : '';
     return [
       `Hi ${firstName},`,
       `Thanks for requesting a tailored market snapshot${m.prop ? ' for ' + m.prop : ''}. I&rsquo;m pulling together real, street-level numbers using active competition and recent comparable sales (no automated guesses!).`,
       summaryBits.length ? 'Details noted from your request:\n' + summaryBits.map((b) =&gt; '&bull; ' + b).join('\n') : '',
+      `[[LINK_BTN]]https://kenmorgan.ca/sellers/|Preview My Seller Strategy &rarr;`,
+      `[[SUB_LINKS]]While I prepare your report: ${compUrl ? `&lt;a href="${compUrl}" style="color:#002A5C;text-decoration:none;"&gt;Active ${m.market} Competition&lt;/a&gt; &middot; ` : ''}&lt;a href="https://kenmorgan.ca/guides/" style="color:#002A5C;text-decoration:none;"&gt;Seller Guides&lt;/a&gt; &middot; &lt;a href="https://kenmorgan.ca/testimonials/" style="color:#002A5C;text-decoration:none;"&gt;Client Stories&lt;/a&gt;`,
       `I&rsquo;ll follow up shortly with what I find. Feel free to reply with any recent renovations or features you&rsquo;d like me to factor in.`
     ].filter(Boolean);
   }
@@ -562,6 +575,7 @@ function buildDraftParagraphs(source, firstName, meta) {
     return [
       `Hi ${firstName},`,
       `Thank you so much for taking the time to share a review${m.city ? ' about your move in ' + m.city : ''}! I truly appreciate your kind words and your trust.`,
+      `[[LINK_BTN]]https://kenmorgan.ca/testimonials/|Visit Client Stories on kenmorgan.ca &rarr;`,
       `It was a pleasure working with you—please never hesitate to reach out anytime if you or someone you know needs a hand with real estate.`
     ];
   }
@@ -569,11 +583,23 @@ function buildDraftParagraphs(source, firstName, meta) {
   // General Website / Contact / Concierge
   if (m.inquiryType) summaryBits.push('Topic: ' + m.inquiryType);
   if (m.preferredContact) summaryBits.push('Preferred Contact: ' + m.preferredContact);
+  const topicLow = (m.inquiryType || '').toLowerCase();
+  let ctaUrl = 'https://kenmorgan.ca/listings/';
+  let ctaLabel = 'Browse Live MLS&reg; Listings &rarr;';
+  if (/sell|valuation|list/.test(topicLow)) {
+    ctaUrl = 'https://kenmorgan.ca/sellers/';
+    ctaLabel = 'Explore My Seller Strategy &rarr;';
+  } else if (/invest|mortgage|financ/.test(topicLow)) {
+    ctaUrl = 'https://kenmorgan.ca/tools/home-financing-toolkit/';
+    ctaLabel = 'Open Home Financing Toolkit &rarr;';
+  }
   const contactLine = m.preferredContact ? `I&rsquo;ll follow up using your preferred method (${m.preferredContact}).` : `Let me know the best time to connect, or just reply right here with any questions.`;
   return [
     `Hi ${firstName},`,
     `Thank you for reaching out via kenmorgan.ca${m.inquiryType ? ' regarding ' + m.inquiryType : ''}. I received your note directly—no third-party portals or hand-offs—and I&rsquo;m happy to help.`,
     summaryBits.length ? 'Quick recap of your request:\n' + summaryBits.map((b) =&gt; '&bull; ' + b).join('\n') : '',
+    `[[LINK_BTN]]${ctaUrl}|${ctaLabel}`,
+    `[[SUB_LINKS]]Explore: &lt;a href="https://kenmorgan.ca/communities/" style="color:#002A5C;text-decoration:none;"&gt;Communities&lt;/a&gt; &middot; &lt;a href="https://kenmorgan.ca/guides/" style="color:#002A5C;text-decoration:none;"&gt;Guides&lt;/a&gt; &middot; &lt;a href="https://kenmorgan.ca/tools/" style="color:#002A5C;text-decoration:none;"&gt;Tools&lt;/a&gt;`,
     contactLine
   ].filter(Boolean);
 }
@@ -582,7 +608,10 @@ function buildDraftReply(source, firstName, meta) {
   const paras = buildDraftParagraphs(source, firstName, meta).map((p) =&gt; {
     if (p.indexOf('[[LINK_BTN]]') === 0) {
       const parts = p.replace('[[LINK_BTN]]', '').split('|');
-      return `${parts[1].replace(/&amp;rarr;|&rarr;/g, '->')}: ${parts[0]}`;
+      return `${parts[1].replace(/&amp;rarr;|&rarr;/g, '->').replace(/&amp;reg;|&reg;/g, '®')}: ${parts[0]}`;
+    }
+    if (p.indexOf('[[SUB_LINKS]]') === 0) {
+      return p.replace('[[SUB_LINKS]]', '').replace(/&lt;[^&gt;]+&gt;/g, '').replace(/&amp;middot;|&middot;/g, '·').replace(/&amp;amp;/g, '&amp;').replace(/&amp;rsquo;|&rsquo;/g, "'");
     }
     return p.replace(/&amp;rsquo;/g, "'").replace(/&amp;trade;/g, '™').replace(/&amp;reg;/g, '®').replace(/&amp;bull;/g, '•').replace(/&amp;mdash;/g, '—').replace(/&rsquo;/g, "'").replace(/&trade;/g, '™').replace(/&reg;/g, '®').replace(/&bull;/g, '•').replace(/&mdash;/g, '—');
   });
@@ -595,7 +624,10 @@ function buildHtmlDraftReply(source, firstName, meta) {
   const bodyHtml = paras.map((p) =&gt; {
     if (p.indexOf('[[LINK_BTN]]') === 0) {
       const parts = p.replace('[[LINK_BTN]]', '').split('|');
-      return `&lt;p style="margin:4px 0 18px;"&gt;&lt;a href="${parts[0]}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:11px 20px;border-bottom:3px solid #A4C214;"&gt;${parts[1]}&lt;/a&gt;&lt;/p&gt;`;
+      return `&lt;p style="margin:4px 0 14px;"&gt;&lt;a href="${parts[0]}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:11px 20px;border-bottom:3px solid #A4C214;"&gt;${parts[1]}&lt;/a&gt;&lt;/p&gt;`;
+    }
+    if (p.indexOf('[[SUB_LINKS]]') === 0) {
+      return `&lt;p style="margin:0 0 16px;font-size:12px;color:#64748b;"&gt;${p.replace('[[SUB_LINKS]]', '')}&lt;/p&gt;`;
     }
     if (p.indexOf('\n&amp;bull;') !== -1 || p.indexOf('\n&bull;') !== -1) {
       const lines = p.split('\n');
