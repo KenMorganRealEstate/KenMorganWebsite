@@ -373,13 +373,13 @@
             </div>
 
             <div class="bg-amber-50 border-l-4 border-brand-lime text-slate-800 px-4 py-3 text-xs leading-relaxed mb-5">
-                <strong class="text-brand-navy">Important &mdash; Use your <code>sales@kenmorgan.ca</code> Google account:</strong> All website, open house, and door-knock leads arrive in <strong>sales@kenmorgan.ca</strong>. Create the Google Sheet and Apps Script while signed into <strong>sales@kenmorgan.ca</strong> (e.g., in an incognito window or that browser profile) so the script can read those emails and create drafts in the right inbox. You can optionally <strong>Share</strong> the finished Sheet with your other Google account for viewing.
+                <strong class="text-brand-navy">Runs inside <code>kenmorgan3001@gmail.com</code>:</strong> Your website &amp; QR leads filter into the <strong>KenMorgan.ca Mail</strong> label inside <strong>kenmorgan3001@gmail.com</strong>. Keep the Sheet, Apps Script, and trigger all inside <strong>kenmorgan3001@gmail.com</strong> so everything lives in one place (with zero dependency on Google Workspace).
             </div>
 
             <ol class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs mb-5">
-                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">1. Share Your CRM Sheet</strong>Open <a href="https://docs.google.com/spreadsheets/d/1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo/edit" target="_blank" rel="noopener" class="text-brand-navy underline font-semibold">KM Real Estate CRM &#8599;</a> (in <code>kenmorgan3001</code>) &rarr; click <strong>Share</strong> &rarr; add <code>sales@kenmorgan.ca</code> as <strong>Editor</strong>.</li>
-                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">2. Open Apps Script</strong>Jump straight to <a href="https://script.google.com/d/1rF9wRt3sGbtbfv2nvThgqZLb9ez1hUYsueweZzs2SzgDBCUbikLThwnJ/edit?usp=drive_link" target="_blank" rel="noopener" class="text-brand-navy underline font-semibold">your saved script &#8599;</a> (or Extensions &rarr; Apps Script inside the Sheet).</li>
-                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">3. Paste &amp; Save</strong>Replace the blank code with the script below and click <strong>Save</strong> (Run once to approve permissions).</li>
+                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">1. Open Your CRM Sheet</strong>Signed into <code>kenmorgan3001</code>, open <a href="https://docs.google.com/spreadsheets/d/1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo/edit" target="_blank" rel="noopener" class="text-brand-navy underline font-semibold">KM Real Estate CRM &#8599;</a>.</li>
+                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">2. Open Apps Script</strong>Inside that Sheet click <strong>Extensions &rarr; Apps Script</strong> (then delete any old trigger in <code>sales@kenmorgan.ca</code>).</li>
+                <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">3. Paste &amp; Save</strong>Replace the blank code with the script below, click <strong>Save</strong>, and click <strong>Run</strong> once to approve permissions.</li>
                 <li class="bg-stone-50 border border-stone-200 p-3.5"><strong class="text-brand-navy block mb-1">4. Add Time Trigger</strong>Click <strong>Triggers (clock icon)</strong> &rarr; run <code>processKenMorganLeads</code> every <strong>15 minutes</strong>.</li>
             </ol>
 
@@ -390,7 +390,7 @@
 const CRM_SPREADSHEET_ID = '1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo';
 const CRM_SHEET_NAME = 'Leads';
 const PROCESSED_LABEL = 'KM-Logged';
-const SEARCH_QUERY = 'in:inbox -label:' + PROCESSED_LABEL + ' (from:web3forms.com OR subject:"[Open House Sign-In]" OR subject:"[Door Knock / Flyer]" OR subject:"KenMorgan.ca")';
+const SEARCH_QUERY = 'label:"KenMorgan.ca Mail" newer_than:7d -label:' + PROCESSED_LABEL + ' -subject:"New Draft Ready:" (from:web3forms.com OR subject:"[Open House Sign-In]" OR subject:"[Door Knock / Flyer]" OR subject:"KenMorgan.ca")';
 
 function processKenMorganLeads() {
   const ss = SpreadsheetApp.openById(CRM_SPREADSHEET_ID);
