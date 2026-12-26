@@ -431,10 +431,27 @@ function processKenMorganLeads() {
       const email = (replyTo ? replyTo[1].trim() : '') || pick(/(?:^|\n)\s*email\s*[:\-]\s*([^\s\n]+@[^\s\n]+)/i);
       const phone = pick(/(?:^|\n)\s*phone\s*[:\-]\s*(.+)/i);
       const prop = pick(/(?:property_address|open_house_property|listing_address|alert_area|area)\s*[:\-]\s*(.+)/i);
+      const meta = {
+        prop: prop,
+        market: pick(/(?:^|\n)\s*market\s*[:\-]\s*(.+)/i),
+        markets: pick(/(?:^|\n)\s*markets(?:\[\])?\s*[:\-]\s*(.+)/i),
+        otherCity: pick(/(?:^|\n)\s*other_city\s*[:\-]\s*(.+)/i),
+        priceRange: pick(/(?:^|\n)\s*price_range\s*[:\-]\s*(.+)/i),
+        propertyType: pick(/(?:^|\n)\s*property_type\s*[:\-]\s*(.+)/i),
+        alertRole: pick(/(?:^|\n)\s*alert_role\s*[:\-]\s*(.+)/i),
+        alertPrefs: pick(/(?:^|\n)\s*alert_preferences(?:\[\])?\s*[:\-]\s*(.+)/i),
+        timeline: pick(/(?:^|\n)\s*timeline\s*[:\-]\s*(.+)/i),
+        inquiryType: pick(/(?:^|\n)\s*inquiry_type\s*[:\-]\s*(.+)/i),
+        preferredContact: pick(/(?:^|\n)\s*preferred_contact\s*[:\-]\s*(.+)/i),
+        mlsNumber: pick(/(?:^|\n)\s*mls_number\s*[:\-]\s*(.+)/i),
+        city: pick(/(?:^|\n)\s*city\s*[:\-]\s*(.+)/i),
+        rating: pick(/(?:^|\n)\s*rating\s*[:\-]\s*(.+)/i),
+      };
 
       let source = 'Website';
       let subLabelName = '01. KenMorgan.ca Mail/New Leads';
-      if (/open house/i.test(subject)) {
+      if (/testimonial|review/i.test(subject)) source = 'Testimonial';
+      else if (/open house/i.test(subject)) {
         source = 'Open House';
         subLabelName = '01. KenMorgan.ca Mail/Open Houses';
       } else if (/door knock|flyer/i.test(subject)) {
@@ -447,13 +464,13 @@ function processKenMorganLeads() {
       const subLabel = GmailApp.getUserLabelByName(subLabelName);
       if (subLabel) thread.addLabel(subLabel);
 
-      sheet.appendRow([dateStr, source, name, email, phone, prop, 'New', subject, 'Day 1', body.slice(0, 300)]);
+      sheet.appendRow([dateStr, source, name, email, phone, prop || meta.markets || meta.market || meta.city, 'New', subject, 'Day 1', body.slice(0, 300)]);
 
-      // Auto-create a rich branded HTML Gmail Draft reply (never auto-sends — you stay in control!)
+      // Auto-create a rich branded HTML Gmail Draft reply tailored to the structured fields (never auto-sends!)
       if (email &amp;&amp; !/web3forms\.com$/i.test(email)) {
         const firstName = name.split(' ')[0];
-        const plainBody = buildDraftReply(source, firstName, prop);
-        const htmlBody = buildHtmlDraftReply(source, firstName, prop);
+        const plainBody = buildDraftReply(source, firstName, meta);
+        const htmlBody = buildHtmlDraftReply(source, firstName, meta);
         try {
           GmailApp.createDraft(email, 'Re: ' + subject, plainBody, {
             htmlBody: htmlBody,
@@ -480,29 +497,85 @@ function processKenMorganLeads() {
   props.setProperty(seenKey, JSON.stringify(seenIds));
 }
 
-function buildDraftReply(source, firstName, prop) {
-  const areaText = prop ? ' regarding ' + prop : '';
+function buildDraftParagraphs(source, firstName, meta) {
+  const m = meta || {};
+  const areaList = [m.markets, m.otherCity].filter(Boolean).join(', ');
+  const summaryBits = [];
+
+  if (source === 'Market Alert') {
+    if (m.alertRole) summaryBits.push('Focus: ' + m.alertRole);
+    if (areaList) summaryBits.push('Area(s): ' + areaList);
+    if (m.propertyType) summaryBits.push('Home Type: ' + m.propertyType);
+    if (m.priceRange) summaryBits.push('Price Range: ' + m.priceRange);
+    if (m.alertPrefs) summaryBits.push('Updates: ' + m.alertPrefs);
+    return [
+      `Hi ${firstName},`,
+      `Thanks for setting up a custom listing alert on kenmorgan.ca! I&rsquo;m putting together your tailored OneHome&trade; / MLS&reg; feed right now so new listings and market updates come straight to you—no clutter, no third-party portals.`,
+      summaryBits.length ? 'Here is what I have noted from your request:\n' + summaryBits.map((b) =&gt; '&bull; ' + b).join('\n') : '',
+      `If you&rsquo;d like to narrow down bedrooms, preferred streets, or school zones, just reply here and I&rsquo;ll fine-tune it immediately.`
+    ].filter(Boolean);
+  }
+
   if (source === 'Open House') {
-    return `Hi ${firstName},\n\nThanks so much for stopping by the open house today${areaText}! It was great meeting you.\n\nIf any questions came up after you left—or if you'd like recent comparable sales for the area or updates on similar homes—just reply here anytime.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
+    const homeLabel = m.prop ? `${m.prop}${m.mlsNumber &amp;&amp; m.mlsNumber !== 'N/A' ? ` (MLS® ${m.mlsNumber})` : ''}` : 'the open house today';
+    return [
+      `Hi ${firstName},`,
+      `Thanks so much for stopping by ${homeLabel}! It was great meeting you.`,
+      `If any questions came up after you left—or if you&rsquo;d like recent comparable sales for the street, utility/tax details, or updates on similar homes—just reply here anytime.`
+    ];
   }
+
   if (source === 'Home Evaluation' || source === 'Door Knock / Flyer') {
-    return `Hi ${firstName},\n\nThanks for reaching out${areaText}. I'm pulling together a real, street-level snapshot based on active competition and recent comparable sales (no automated guesses!).\n\nI'll follow up shortly with the numbers. Feel free to reply with any recent updates or questions about your home.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
+    if (m.prop) summaryBits.push('Property: ' + m.prop);
+    if (m.market) summaryBits.push('Area: ' + m.market);
+    if (m.timeline) summaryBits.push('Timeline: ' + m.timeline);
+    return [
+      `Hi ${firstName},`,
+      `Thanks for requesting a tailored market snapshot${m.prop ? ' for ' + m.prop : ''}. I&rsquo;m pulling together real, street-level numbers using active competition and recent comparable sales (no automated guesses!).`,
+      summaryBits.length ? 'Details noted from your request:\n' + summaryBits.map((b) =&gt; '&bull; ' + b).join('\n') : '',
+      `I&rsquo;ll follow up shortly with what I find. Feel free to reply with any recent renovations or features you&rsquo;d like me to factor in.`
+    ].filter(Boolean);
   }
-  return `Hi ${firstName},\n\nThank you for reaching out via kenmorgan.ca${areaText}. I received your note directly—no third-party portals or hand-offs—and I'm happy to help.\n\nLet me know the best time to connect, or just reply right here with any questions.\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
+
+  if (source === 'Testimonial') {
+    return [
+      `Hi ${firstName},`,
+      `Thank you so much for taking the time to share a review${m.city ? ' about your move in ' + m.city : ''}! I truly appreciate your kind words and your trust.`,
+      `It was a pleasure working with you—please never hesitate to reach out anytime if you or someone you know needs a hand with real estate.`
+    ];
+  }
+
+  // General Website / Contact / Concierge
+  if (m.inquiryType) summaryBits.push('Topic: ' + m.inquiryType);
+  if (m.preferredContact) summaryBits.push('Preferred Contact: ' + m.preferredContact);
+  const contactLine = m.preferredContact ? `I&rsquo;ll follow up using your preferred method (${m.preferredContact}).` : `Let me know the best time to connect, or just reply right here with any questions.`;
+  return [
+    `Hi ${firstName},`,
+    `Thank you for reaching out via kenmorgan.ca${m.inquiryType ? ' regarding ' + m.inquiryType : ''}. I received your note directly—no third-party portals or hand-offs—and I&rsquo;m happy to help.`,
+    summaryBits.length ? 'Quick recap of your request:\n' + summaryBits.map((b) =&gt; '&bull; ' + b).join('\n') : '',
+    contactLine
+  ].filter(Boolean);
 }
 
-function buildHtmlDraftReply(source, firstName, prop) {
+function buildDraftReply(source, firstName, meta) {
+  const paras = buildDraftParagraphs(source, firstName, meta).map((p) =&gt;
+    p.replace(/&amp;rsquo;/g, "'").replace(/&amp;trade;/g, '™').replace(/&amp;reg;/g, '®').replace(/&amp;bull;/g, '•').replace(/&amp;mdash;/g, '—').replace(/&rsquo;/g, "'").replace(/&trade;/g, '™').replace(/&reg;/g, '®').replace(/&bull;/g, '•').replace(/&mdash;/g, '—')
+  );
+  return paras.join('\n\n') + `\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
+}
+
+function buildHtmlDraftReply(source, firstName, meta) {
   const esc = (s) =&gt; String(s || '').replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
-  const safeName = esc(firstName);
-  const areaText = prop ? ' regarding &lt;strong&gt;' + esc(prop) + '&lt;/strong&gt;' : '';
-  let bodyHtml = '';
-  if (source === 'Open House') {
-    bodyHtml = `&lt;p style="margin:0 0 14px;"&gt;Hi ${safeName},&lt;/p&gt;&lt;p style="margin:0 0 14px;"&gt;Thanks so much for stopping by the open house today${areaText}! It was great meeting you.&lt;/p&gt;&lt;p style="margin:0 0 18px;"&gt;If any questions came up after you left&amp;mdash;or if you'd like recent comparable sales for the area or updates on similar homes&amp;mdash;just reply here anytime.&lt;/p&gt;`;
-  } else if (source === 'Home Evaluation' || source === 'Door Knock / Flyer') {
-    bodyHtml = `&lt;p style="margin:0 0 14px;"&gt;Hi ${safeName},&lt;/p&gt;&lt;p style="margin:0 0 14px;"&gt;Thanks for reaching out${areaText}. I'm pulling together a real, street-level snapshot based on active competition and recent comparable sales (no automated guesses!).&lt;/p&gt;&lt;p style="margin:0 0 18px;"&gt;I'll follow up shortly with the numbers. Feel free to reply with any recent updates or questions about your home.&lt;/p&gt;`;
-  } else {
-    bodyHtml = `&lt;p style="margin:0 0 14px;"&gt;Hi ${safeName},&lt;/p&gt;&lt;p style="margin:0 0 14px;"&gt;Thank you for reaching out via &lt;a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;"&gt;kenmorgan.ca&lt;/a&gt;${areaText}. I received your note directly&amp;mdash;no third-party portals or hand-offs&amp;mdash;and I'm happy to help.&lt;/p&gt;&lt;p style="margin:0 0 18px;"&gt;Let me know the best time to connect, or just reply right here with any questions.&lt;/p&gt;`;
-  }
+  const paras = buildDraftParagraphs(source, esc(firstName), meta);
+  const bodyHtml = paras.map((p) =&gt; {
+    if (p.indexOf('\n&amp;bull;') !== -1 || p.indexOf('\n&bull;') !== -1) {
+      const lines = p.split('\n');
+      const heading = lines[0];
+      const items = lines.slice(1).map((li) =&gt; `&lt;div style="margin:2px 0;"&gt;${li}&lt;/div&gt;`).join('');
+      return `&lt;div style="background:#f8fafc;border-left:3px solid #A4C214;padding:10px 14px;margin:0 0 16px;font-size:13px;color:#0f172a;"&gt;&lt;div style="font-weight:600;color:#002A5C;margin-bottom:4px;"&gt;${heading}&lt;/div&gt;${items}&lt;/div&gt;`;
+    }
+    return `&lt;p style="margin:0 0 14px;"&gt;${p}&lt;/p&gt;`;
+  }).join('\n  ');
   return `&lt;div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#1e293b;max-width:600px;"&gt;
   ${bodyHtml}
   &lt;p style="margin:0 0 8px;"&gt;Best regards,&lt;/p&gt;
