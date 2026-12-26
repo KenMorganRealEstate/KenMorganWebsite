@@ -140,6 +140,20 @@
                 </div>
             </div>
 
+            <!-- Live Sold Stats Reference Strip -->
+            <div class="bg-brand-navyDeep text-white p-5 border-l-4 border-l-brand-lime flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[9.5px] font-bold uppercase tracking-[0.22em] text-brand-lime block">External Sold Benchmarks (100% Compliant)</span>
+                    <p class="text-xs text-stone-200 font-light mt-0.5">Grab official recent sold numbers in 15 seconds before heading out &mdash; plug them into Tab 2 to print on your flyer.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0 text-[10px] font-bold uppercase tracking-[0.14em]">
+                    <a href="https://cornerstone.inc/hamilton-burlington-haldimand-niagara-north-housing-statistics" target="_blank" rel="noopener noreferrer" class="bg-brand-lime text-brand-navy hover:bg-white px-3 py-2 transition-colors">Cornerstone Stats &#8599;</a>
+                    <a href="https://wahi.com/ca/en/housing-market/" target="_blank" rel="noopener noreferrer" class="border border-white/30 hover:border-brand-lime hover:text-brand-lime px-3 py-2 transition-colors">Wahi Market &#8599;</a>
+                    <a href="https://trreb.ca/index.php/market-news/market-watch" target="_blank" rel="noopener noreferrer" class="border border-white/30 hover:border-brand-lime hover:text-brand-lime px-3 py-2 transition-colors">TRREB Watch &#8599;</a>
+                    <a href="https://stats.crea.ca/en-CA/" target="_blank" rel="noopener noreferrer" class="border border-white/30 hover:border-brand-lime hover:text-brand-lime px-3 py-2 transition-colors">CREA Stats &#8599;</a>
+                </div>
+            </div>
+
             <!-- Active Nearby Comps Table -->
             <div class="bg-white border border-stone-200 p-6 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -177,6 +191,15 @@
                             <div class="text-xs font-bold uppercase tracking-[0.16em] mb-1">2-Up Leave-Behind Cards</div>
                             <div class="text-[11px] text-stone-600 font-light">Prints 2 half-page handouts per sheet (cut along dashed line!).</div>
                         </button>
+                    </div>
+
+                    <div class="border-t border-stone-200 pt-4 space-y-2.5">
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy">Optional: Recent Sold Stats to Print on Flyer</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input id="dk-sold-avg" type="text" placeholder="Avg Sold (e.g. $965K)" class="border border-stone-300 px-2.5 py-2 text-xs bg-stone-50" />
+                            <input id="dk-sold-splp" type="text" placeholder="Sale/List (e.g. 99.4%)" class="border border-stone-300 px-2.5 py-2 text-xs bg-stone-50" />
+                            <input id="dk-sold-dom" type="text" placeholder="Days Sold (e.g. 14d)" class="border border-stone-300 px-2.5 py-2 text-xs bg-stone-50" />
+                        </div>
                     </div>
 
                     <div class="border-t border-stone-200 pt-4 space-y-2">
@@ -667,8 +690,25 @@
                     <div class="bg-stone-100 border border-stone-200 p-3"><div class="text-[9px] uppercase tracking-[0.16em] text-stone-500 font-bold">Avg Townhouse</div><div class="font-serif text-xl text-brand-navy mt-1">${fmt(townAvg)}</div></div>
                     <div class="bg-stone-100 border border-stone-200 p-3"><div class="text-[9px] uppercase tracking-[0.16em] text-stone-500 font-bold">Avg Condo</div><div class="font-serif text-xl text-brand-navy mt-1">${fmt(condoAvg)}</div></div>
                 `;
+                const sAvg = (document.getElementById('dk-sold-avg')?.value || '').trim();
+                const sSpLp = (document.getElementById('dk-sold-splp')?.value || '').trim();
+                const sDom = (document.getElementById('dk-sold-dom')?.value || '').trim();
+                const soldLine = [sAvg ? `Avg Sold: <strong>${sAvg}</strong>` : '', sSpLp ? `Sale/List: <strong>${sSpLp}</strong>` : '', sDom ? `Days to Sell: <strong>${sDom}</strong>` : ''].filter(Boolean).join(' &middot; ');
+                let pfSoldEl = document.getElementById('pf-sold-strip');
+                if (!pfSoldEl) {
+                    pfSoldEl = document.createElement('div');
+                    pfSoldEl.id = 'pf-sold-strip';
+                    document.getElementById('pf-stats-grid').insertAdjacentElement('afterend', pfSoldEl);
+                }
+                if (soldLine) {
+                    pfSoldEl.className = 'bg-[#f4f7ec] border border-brand-lime/60 text-brand-navy text-xs py-2 px-4 text-center mb-2';
+                    pfSoldEl.innerHTML = `<span class="text-[9px] font-bold uppercase tracking-[0.2em] text-brand-navy/70 mr-2">Recent Sold Benchmark:</span>${soldLine}`;
+                } else {
+                    pfSoldEl.className = 'hidden';
+                    pfSoldEl.innerHTML = '';
+                }
 
-                const shortStats = `<strong>${areaRows.length}</strong> active homes &middot; Avg Detached: <strong>${fmt(detAvg)}</strong> &middot; Townhouse: <strong>${fmt(townAvg)}</strong> &middot; Condo: <strong>${fmt(condoAvg)}</strong>`;
+                const shortStats = `<strong>${areaRows.length}</strong> active homes &middot; Avg Detached: <strong>${fmt(detAvg)}</strong> &middot; Townhouse: <strong>${fmt(townAvg)}</strong> &middot; Condo: <strong>${fmt(condoAvg)}</strong>${soldLine ? `<br><span style="color:#002A5C;">${soldLine}</span>` : ''}`;
                 document.getElementById('p2-head-1').textContent = `What Are Homes Worth in ${displayLabel}?`;
                 document.getElementById('p2-head-2').textContent = `What Are Homes Worth in ${displayLabel}?`;
                 document.getElementById('p2-stats-1').innerHTML = shortStats;
@@ -693,6 +733,9 @@
 
             document.getElementById('dk-city').addEventListener('change', computeAreaReport);
             document.getElementById('dk-street').addEventListener('input', computeAreaReport);
+            ['dk-sold-avg', 'dk-sold-splp', 'dk-sold-dom'].forEach((id) => {
+                document.getElementById(id)?.addEventListener('input', computeAreaReport);
+            });
             document.getElementById('dk-load-btn').addEventListener('click', () => {
                 const raw = document.getElementById('dk-mls').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
                 if (!raw) { computeAreaReport(); return; }

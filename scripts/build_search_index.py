@@ -26,6 +26,7 @@ SKIP_PARTS = {
     "presentation",
     "open-house",
     "value",
+    "hq",
 }
 SKIP_FILES = {"404.html", "googlebe075c4c038d467a.html"}
 
