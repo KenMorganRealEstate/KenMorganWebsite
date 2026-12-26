@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EJR44R93Q4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-EJR44R93Q4');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Open House Sign-In | Ken Morgan, REALTOR&reg;</title>
+    <link rel="icon" type="image/png" href="../favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Ken Morgan">
+    <link rel="manifest" href="../site.webmanifest">
+    <meta name="theme-color" content="#002A5C">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#002A5C',
+                            navyDeep: '#001B3B',
+                            lime: '#A4C214',
+                            limeDark: '#87a10f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .print-only { display: none; }
+        @media print {
+            @page { size: letter portrait; margin: 0.45in; }
+            body { background: #fff !important; color: #002A5C !important; }
+            .no-print { display: none !important; }
+            .print-only { display: flex !important; }
+        }
+    </style>
+</head>
+<body class="bg-stone-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- SLIM BRANDED HEADER -->
+    <header class="no-print bg-white border-b border-stone-200 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-3">
+                <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-11 w-auto object-contain" />
+            </a>
+            <div class="flex items-center gap-3">
+                <button id="host-setup-toggle" type="button" class="text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-2 border border-stone-300 text-brand-navy hover:border-brand-lime hover:bg-[#f4f7ec] transition-colors cursor-pointer">
+                    Host Setup / QR
+                </button>
+                <a href="../index.html" class="hidden sm:inline-block">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 w-auto object-contain" />
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOST SETUP / QR GENERATOR DRAWER (Hidden unless Host clicks button or ?setup=1) -->
+    <section id="host-setup-panel" class="no-print hidden bg-brand-navyDeep text-white border-b-4 border-brand-lime">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-brand-lime block mb-1">Host Tool &middot; Private (Not in Menus)</span>
+                    <h2 class="font-serif text-2xl font-light text-white">Generate an Open House Sign-In Page &amp; QR Sign</h2>
+                </div>
+                <button id="host-setup-close" type="button" class="self-start md:self-auto text-xs uppercase tracking-[0.16em] text-stone-300 hover:text-brand-lime border border-white/20 px-3 py-1.5 cursor-pointer">
+                    Hide Panel &times;
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white/5 border border-white/15 p-5 space-y-3">
+                        <label for="setup-mls" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">Option 1 &mdash; Load Live MLS&reg; Listing (Recommended)</label>
+                        <div class="flex gap-2">
+                            <input id="setup-mls" type="text" placeholder="Enter MLS® # (e.g. X1234567 or 40883997)" class="flex-1 bg-white text-brand-navy px-3.5 py-2.5 text-sm outline-none border border-transparent focus:border-brand-lime" />
+                            <button id="setup-load-mls" type="button" class="bg-brand-lime text-brand-navy hover:bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                                Load
+                            </button>
+                        </div>
+                        <p id="setup-status" class="text-xs text-stone-300 min-h-[16px]"></p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/15 p-5 space-y-3">
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">Option 2 &mdash; Custom / Exclusive Brokerage Listing</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input id="setup-address" type="text" placeholder="Street Address (e.g. 123 Main St)" class="bg-white text-brand-navy px-3.5 py-2 text-sm outline-none" />
+                            <input id="setup-city" type="text" placeholder="City (e.g. Burlington)" class="bg-white text-brand-navy px-3.5 py-2 text-sm outline-none" />
+                            <input id="setup-price" type="text" placeholder="List Price (e.g. $899,900)" class="bg-white text-brand-navy px-3.5 py-2 text-sm outline-none" />
+                            <input id="setup-office" type="text" placeholder="Listing Brokerage (e.g. Casora Realty Inc.)" class="bg-white text-brand-navy px-3.5 py-2 text-sm outline-none" />
+                        </div>
+                        <button id="setup-apply-custom" type="button" class="border border-brand-lime text-brand-lime hover:bg-brand-lime hover:text-brand-navy px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                            Apply Custom Details
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white text-brand-navy p-5 text-center border-t-4 border-brand-lime">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 block mb-2">Live Check-In QR Code</span>
+                    <img id="setup-qr-img" src="" alt="Open House Sign-In QR Code" class="w-44 h-44 mx-auto border border-stone-200 p-2 bg-white mb-3" />
+                    <input id="setup-share-url" type="text" readonly class="w-full text-[11px] bg-stone-50 border border-stone-200 px-2.5 py-2 text-slate-600 mb-3 text-center" />
+                    <div class="flex gap-2 justify-center">
+                        <button id="setup-copy-url" type="button" class="flex-1 bg-brand-navy text-white hover:bg-brand-lime hover:text-brand-navy px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                            Copy Link
+                        </button>
+                        <button id="setup-print-btn" type="button" class="flex-1 bg-brand-lime text-brand-navy hover:bg-brand-navy hover:text-white px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                            Print QR Sign
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINTABLE TABLE-TENT SIGN (Letter Portrait) -->
+    <section class="print-only flex-col items-center justify-between text-center min-h-[9.8in] p-6 border-4 border-brand-navy bg-white">
+        <div class="w-full border-b-4 border-brand-lime pb-4 flex items-center justify-between">
+            <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-14 w-auto object-contain" />
+            <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-10 w-auto object-contain" />
+        </div>
+
+        <div class="my-4 w-full">
+            <span class="block text-xs font-bold uppercase tracking-[0.35em] text-brand-lime mb-2">Welcome &middot; Open House</span>
+            <h1 id="print-address" class="font-serif text-4xl text-brand-navy leading-tight mb-1">Welcome to Today&rsquo;s Open House</h1>
+            <p id="print-meta" class="text-sm uppercase tracking-[0.2em] text-stone-500 font-semibold"></p>
+        </div>
+
+        <div class="w-full max-w-[520px] aspect-[16/9] overflow-hidden border border-stone-200 my-2">
+            <img id="print-photo" src="../assets/images/luxury/twilight-estate-exterior.jpg" alt="" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="my-4 flex flex-col items-center">
+            <div class="p-3 border-2 border-brand-navy bg-white mb-3">
+                <img id="print-qr-img" src="" alt="Scan to Sign In" class="w-52 h-52 object-contain" />
+            </div>
+            <p class="font-serif text-2xl text-brand-navy">Scan to Sign In &amp; Get Property Details</p>
+            <p class="text-xs text-stone-500 uppercase tracking-[0.18em] mt-1">Instant Floor Details &middot; Private &middot; No Spam</p>
+        </div>
+
+        <div class="w-full border-t border-stone-200 pt-4 flex items-center justify-center gap-4">
+            <img src="../assets/images/shared/ken-morgan-suit-headshot.png" alt="Ken Morgan" class="w-16 h-16 rounded-full object-cover object-top border-2 border-brand-lime" />
+            <div class="text-left">
+                <div class="font-serif text-xl text-brand-navy leading-tight">Ken Morgan, REALTOR&reg;</div>
+                <div class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Sales Representative &middot; Casora Realty Inc.</div>
+                <div class="text-xs text-brand-navy font-medium mt-0.5">905-630-1225 &middot; sales@kenmorgan.ca &middot; kenmorgan.ca</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUEST MOBILE CHECK-IN EXPERIENCE -->
+    <main class="no-print flex-1">
+        <!-- Dynamic Property Hero Banner -->
+        <section class="relative bg-brand-navy text-white overflow-hidden">
+            <img id="oh-hero-photo" src="../assets/images/luxury/twilight-estate-exterior.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center opacity-50 pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/95 via-brand-navy/75 to-brand-navyDeep/65 pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-12 md:py-16 text-center">
+                <span class="inline-block text-brand-lime text-[10px] font-bold uppercase tracking-[0.3em] border border-brand-lime/50 px-3 py-1 mb-4">
+                    Welcome &middot; Open House Sign-In
+                </span>
+                <h1 id="oh-address" class="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white leading-tight mb-2">
+                    Welcome to Today&rsquo;s Open House
+                </h1>
+                <p id="oh-subtitle" class="text-stone-200 text-sm sm:text-base font-light">
+                    Hosted by Ken Morgan, REALTOR&reg; &middot; Casora Realty Inc.
+                </p>
+
+                <div id="oh-specs-row" class="hidden flex-wrap justify-center gap-3 mt-5 text-xs uppercase tracking-[0.16em] text-white/95">
+                    <span id="oh-price" class="bg-brand-lime text-brand-navy font-bold px-3.5 py-1.5"></span>
+                    <span id="oh-beds" class="bg-white/10 border border-white/25 px-3 py-1.5"></span>
+                    <span id="oh-baths" class="bg-white/10 border border-white/25 px-3 py-1.5"></span>
+                    <span id="oh-mls-badge" class="bg-white/10 border border-white/25 px-3 py-1.5"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sign-In Form Card -->
+        <section class="max-w-xl mx-auto px-4 sm:px-6 -mt-6 pb-16 relative z-20">
+            <div id="oh-form-card" class="bg-white shadow-xl border-t-4 border-brand-lime p-6 sm:p-8">
+                <div class="flex items-center gap-3 pb-5 mb-6 border-b border-stone-200">
+                    <img src="../assets/images/shared/ken-morgan-suit-headshot.png" alt="Ken Morgan" class="w-12 h-12 rounded-full object-cover object-top border-2 border-brand-lime shrink-0" />
+                    <div>
+                        <p class="font-serif text-lg text-brand-navy leading-tight">Quick 10-Second Sign-In</p>
+                        <p class="text-xs text-stone-500 font-light">Thank you for stopping by! Sign in below for full property details.</p>
+                    </div>
+                </div>
+
+                <form id="oh-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+                    <input type="hidden" name="access_key" value="603499e7-1839-4fb6-b948-7654608b8ef1">
+                    <input id="oh-subject" type="hidden" name="subject" value="[Open House Sign-In] Property Inquiry">
+                    <input type="hidden" name="from_name" value="KenMorgan.ca Open House">
+                    <input id="oh-field-property" type="hidden" name="open_house_property" value="Open House Visitor">
+                    <input id="oh-field-mls" type="hidden" name="mls_number" value="N/A">
+                    <input id="oh-field-brokerage" type="hidden" name="listing_brokerage" value="Casora Realty Inc.">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off">
+
+                    <div>
+                        <label for="oh-name" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-navy mb-1.5">Full Name *</label>
+                        <input id="oh-name" name="name" type="text" required placeholder="Your full name" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-4 py-3 text-sm bg-stone-50" />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="oh-email" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-navy mb-1.5">Email Address *</label>
+                            <input id="oh-email" name="email" type="email" required placeholder="you@email.com" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-4 py-3 text-sm bg-stone-50" />
+                        </div>
+                        <div>
+                            <label for="oh-phone" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-navy mb-1.5">Phone (Optional)</label>
+                            <input id="oh-phone" name="phone" type="tel" placeholder="905-555-0123" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-4 py-3 text-sm bg-stone-50" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-navy mb-2">Are you currently working with a REALTOR&reg;? *</span>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2.5 border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm cursor-pointer hover:border-brand-navy">
+                                <input type="radio" name="working_with_agent" value="No" checked class="accent-[#002A5C]" />
+                                <span>No, just browsing</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm cursor-pointer hover:border-brand-navy">
+                                <input type="radio" name="working_with_agent" value="Yes" class="accent-[#002A5C]" />
+                                <span>Yes, represented</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-navy mb-2">What can I send you?</span>
+                        <div class="space-y-2 text-sm text-slate-700">
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" name="requested_info[]" value="Full Details for This Home" checked class="accent-[#002A5C] w-4 h-4" />
+                                <span>Full details &amp; photos for this home</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" name="requested_info[]" value="New Listings & Recent Area Sales Alerts" class="accent-[#002A5C] w-4 h-4" />
+                                <span>New listings &amp; recent sales in this area</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" name="requested_info[]" value="Free Home Evaluation" class="accent-[#002A5C] w-4 h-4" />
+                                <span>A complimentary evaluation of my current home</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="oh-notes" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-navy mb-1.5">Questions or Feedback (Optional)</label>
+                        <textarea id="oh-notes" name="message" rows="2" placeholder="Anything you loved or want to ask about this home?" class="w-full border border-stone-300 focus:border-brand-navy focus:outline-none px-4 py-2.5 text-sm bg-stone-50 resize-y"></textarea>
+                    </div>
+
+                    <button id="oh-submit-btn" type="submit" class="w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-4 text-xs font-bold uppercase tracking-[0.22em] transition-colors cursor-pointer">
+                        Complete Sign-In &amp; View Details
+                    </button>
+
+                    <p id="oh-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-2 text-center"></p>
+
+                    <p class="text-[11px] text-stone-500 text-center leading-relaxed pt-1">
+                        100% private &mdash; comes straight to my inbox, never shared with portals or ad networks.
+                    </p>
+                </form>
+            </div>
+
+            <!-- THANK YOU STATE -->
+            <div id="oh-thanks-card" class="hidden bg-white shadow-xl border-t-4 border-brand-lime p-8 sm:p-10 text-center">
+                <div class="w-12 h-12 rounded-full bg-brand-lime/20 text-brand-navy flex items-center justify-center mx-auto mb-4 text-xl font-bold">&#10003;</div>
+                <h2 class="font-serif text-3xl text-brand-navy mb-2">Thanks for Signing In!</h2>
+                <p id="oh-thanks-msg" class="text-sm text-stone-600 font-light leading-relaxed mb-7 max-w-md mx-auto">
+                    Enjoy touring the home! Feel free to grab me with any questions, or tap below to browse full photos and nearby listings.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a id="oh-full-listing-link" href="../listings/" class="inline-flex items-center justify-center bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-colors">
+                        View Full Listing &rarr;
+                    </a>
+                    <a href="../listings/#buyer-alerts" class="inline-flex items-center justify-center border border-brand-navy text-brand-navy hover:bg-stone-100 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.2em] transition-colors">
+                        Explore More Homes
+                    </a>
+                </div>
+                <button id="oh-reset-btn" type="button" class="mt-8 text-[11px] uppercase tracking-[0.18em] text-stone-400 hover:text-brand-navy underline cursor-pointer">
+                    Sign In Next Guest
+                </button>
+            </div>
+
+            <!-- Compact RECO + CREA Compliance Footer -->
+            <div class="mt-8 text-center text-[10.5px] text-stone-500 leading-relaxed space-y-1.5 px-2">
+                <p id="oh-brokerage-note" class="font-medium text-stone-600">Ken Morgan, REALTOR&reg;, Sales Representative &middot; Casora Realty Inc., Independently Owned &amp; Operated</p>
+                <p>Not intended to solicit buyers or sellers currently under contract with a brokerage. Under Ontario&rsquo;s TRESA rules, please review the official <a href="https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-navy">RECO Information Guide &#8599;</a> before real estate services begin.</p>
+                <p>MLS&reg;, Multiple Listing Service&reg;, and REALTOR&reg; are trademarks owned or licensed by CREA. <a href="../terms/" class="underline hover:text-brand-navy">Terms &amp; Privacy</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const params = new URLSearchParams(window.location.search);
+            const state = {
+                mls: (params.get('mls') || params.get('listing') || '').trim(),
+                address: (params.get('address') || '').trim(),
+                city: (params.get('city') || '').trim(),
+                price: (params.get('price') || '').trim(),
+                office: (params.get('office') || 'Casora Realty Inc.').trim(),
+                photo: (params.get('photo') || '').trim(),
+                beds: '',
+                baths: '',
+                listingKey: ''
+            };
+
+            const fmtPrice = (n) => {
+                const num = Number(n);
+                if (!Number.isFinite(num) || num <= 0) return String(n || '').trim();
+                return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(num);
+            };
+
+            function currentShareUrl() {
+                const u = new URL(window.location.href.split('?')[0]);
+                if (state.mls) u.searchParams.set('mls', state.mls);
+                else {
+                    if (state.address) u.searchParams.set('address', state.address);
+                    if (state.city) u.searchParams.set('city', state.city);
+                    if (state.price) u.searchParams.set('price', state.price);
+                    if (state.office && state.office !== 'Casora Realty Inc.') u.searchParams.set('office', state.office);
+                }
+                return u.toString();
+            }
+
+            function updateQrAndPrint() {
+                const shareUrl = currentShareUrl();
+                const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&color=002A5C&bgcolor=FFFFFF&data=' + encodeURIComponent(shareUrl);
+                document.getElementById('setup-qr-img').src = qrSrc;
+                document.getElementById('print-qr-img').src = qrSrc;
+                document.getElementById('setup-share-url').value = shareUrl;
+            }
+
+            function applyListingToUI() {
+                const fullAddr = [state.address, state.city].filter(Boolean).join(', ');
+                const titleAddr = state.address || 'Welcome to Today’s Open House';
+                document.getElementById('oh-address').textContent = titleAddr;
+                document.getElementById('print-address').textContent = titleAddr;
+                document.title = fullAddr ? `Open House: ${fullAddr} | Ken Morgan, REALTOR®` : 'Open House Sign-In | Ken Morgan, REALTOR®';
+
+                const subParts = [];
+                if (state.city) subParts.push(state.city);
+                if (state.office) subParts.push(`Listed by ${state.office}`);
+                document.getElementById('oh-subtitle').textContent = subParts.length
+                    ? subParts.join(' · ')
+                    : 'Hosted by Ken Morgan, REALTOR® · Casora Realty Inc.';
+
+                const printMeta = [state.city, fmtPrice(state.price), state.mls ? `MLS® #${state.mls}` : ''].filter(Boolean).join(' · ');
+                document.getElementById('print-meta').textContent = printMeta;
+
+                const photoUrl = state.photo || '../assets/images/luxury/twilight-estate-exterior.jpg';
+                document.getElementById('oh-hero-photo').src = photoUrl;
+                document.getElementById('print-photo').src = photoUrl;
+
+                const specsRow = document.getElementById('oh-specs-row');
+                const priceEl = document.getElementById('oh-price');
+                const bedsEl = document.getElementById('oh-beds');
+                const bathsEl = document.getElementById('oh-baths');
+                const mlsEl = document.getElementById('oh-mls-badge');
+
+                const pFormatted = fmtPrice(state.price);
+                priceEl.textContent = pFormatted;
+                priceEl.classList.toggle('hidden', !pFormatted);
+                bedsEl.textContent = state.beds !== '' ? `${state.beds} Bd` : '';
+                bedsEl.classList.toggle('hidden', state.beds === '');
+                bathsEl.textContent = state.baths !== '' ? `${state.baths} Ba` : '';
+                bathsEl.classList.toggle('hidden', state.baths === '');
+                mlsEl.textContent = state.mls ? `MLS® #${state.mls}` : '';
+                mlsEl.classList.toggle('hidden', !state.mls);
+
+                const anySpec = Boolean(pFormatted || state.beds !== '' || state.baths !== '' || state.mls);
+                specsRow.classList.toggle('hidden', !anySpec);
+                specsRow.classList.toggle('flex', anySpec);
+
+                // Hidden Web3Forms metadata
+                const subjLabel = fullAddr || 'Open House Visitor';
+                document.getElementById('oh-subject').value = `[Open House Sign-In] ${subjLabel}${state.mls ? ` (MLS# ${state.mls})` : ''}`;
+                document.getElementById('oh-field-property').value = fullAddr || 'Open House Visitor';
+                document.getElementById('oh-field-mls').value = state.mls || 'N/A';
+                document.getElementById('oh-field-brokerage').value = state.office || 'Casora Realty Inc.';
+
+                const fullLink = document.getElementById('oh-full-listing-link');
+                if (state.listingKey || state.mls) {
+                    fullLink.href = `../listings/?listing=${encodeURIComponent(state.listingKey || state.mls)}`;
+                    fullLink.textContent = 'View Full Listing →';
+                } else {
+                    fullLink.href = '../listings/';
+                    fullLink.textContent = 'Browse Live Listings →';
+                }
+
+                updateQrAndPrint();
+            }
+
+            let listingsCache = null;
+            async function loadListings() {
+                if (listingsCache) return listingsCache;
+                try {
+                    const r = await fetch('../assets/data/listings.json');
+                    if (!r.ok) return [];
+                    const d = await r.json();
+                    listingsCache = Array.isArray(d?.listings) ? d.listings : [];
+                    return listingsCache;
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            async function lookupByMls(code) {
+                const target = String(code || '').trim().toLowerCase();
+                if (!target) return null;
+                const list = await loadListings();
+                return list.find((it) =>
+                    String(it.id || '').toLowerCase() === target ||
+                    String(it.key || '').toLowerCase() === target
+                ) || null;
+            }
+
+            function hydrateFromListing(item) {
+                state.mls = String(item.id || state.mls || '');
+                state.listingKey = String(item.id || item.key || '');
+                state.address = item.address || '';
+                state.city = item.city || '';
+                state.price = item.price || '';
+                state.office = item.office || 'Casora Realty Inc.';
+                state.photo = item.photo || '';
+                state.beds = item.beds != null ? item.beds : '';
+                state.baths = item.baths != null ? item.baths : '';
+                applyListingToUI();
+            }
+
+            // Host setup drawer toggles
+            const setupPanel = document.getElementById('host-setup-panel');
+            document.getElementById('host-setup-toggle').addEventListener('click', () => setupPanel.classList.toggle('hidden'));
+            document.getElementById('host-setup-close').addEventListener('click', () => setupPanel.classList.add('hidden'));
+            if (params.get('setup') === '1') setupPanel.classList.remove('hidden');
+
+            document.getElementById('setup-load-mls').addEventListener('click', async () => {
+                const code = document.getElementById('setup-mls').value.trim();
+                const status = document.getElementById('setup-status');
+                if (!code) { status.textContent = 'Enter an MLS® number first.'; return; }
+                status.textContent = 'Searching live MLS® feed…';
+                const found = await lookupByMls(code);
+                if (found) {
+                    hydrateFromListing(found);
+                    window.history.replaceState({}, '', currentShareUrl());
+                    status.textContent = `Loaded: ${found.address} (${found.city}) — ready to print or share!`;
+                } else {
+                    status.textContent = 'Not found in the local 11-market feed — use Option 2 below for instant custom setup.';
+                }
+            });
+
+            document.getElementById('setup-apply-custom').addEventListener('click', () => {
+                state.mls = '';
+                state.listingKey = '';
+                state.beds = '';
+                state.baths = '';
+                state.photo = '';
+                state.address = document.getElementById('setup-address').value.trim();
+                state.city = document.getElementById('setup-city').value.trim();
+                state.price = document.getElementById('setup-price').value.trim();
+                state.office = document.getElementById('setup-office').value.trim() || 'Casora Realty Inc.';
+                applyListingToUI();
+                window.history.replaceState({}, '', currentShareUrl());
+                document.getElementById('setup-status').textContent = 'Custom details applied — QR code updated!';
+            });
+
+            document.getElementById('setup-copy-url').addEventListener('click', () => {
+                const input = document.getElementById('setup-share-url');
+                navigator.clipboard?.writeText(input.value).catch(() => { input.select(); document.execCommand('copy'); });
+                const btn = document.getElementById('setup-copy-url');
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
+            });
+
+            document.getElementById('setup-print-btn').addEventListener('click', () => window.print());
+
+            // Form AJAX submission
+            const form = document.getElementById('oh-form');
+            const submitBtn = document.getElementById('oh-submit-btn');
+            const errEl = document.getElementById('oh-error');
+            const formCard = document.getElementById('oh-form-card');
+            const thanksCard = document.getElementById('oh-thanks-card');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errEl.classList.add('hidden');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Signing You In…';
+                try {
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: { Accept: 'application/json' }
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        formCard.classList.add('hidden');
+                        thanksCard.classList.remove('hidden');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        errEl.textContent = 'Something went wrong — please try again or let me know directly.';
+                        errEl.classList.remove('hidden');
+                    }
+                } catch (_) {
+                    errEl.textContent = 'Connection issue — please check signal and try again.';
+                    errEl.classList.remove('hidden');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Complete Sign-In & View Details';
+                }
+            });
+
+            document.getElementById('oh-reset-btn').addEventListener('click', () => {
+                form.reset();
+                thanksCard.classList.add('hidden');
+                formCard.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Initial load
+            applyListingToUI();
+            if (state.mls) {
+                lookupByMls(state.mls).then((found) => {
+                    if (found) hydrateFromListing(found);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
