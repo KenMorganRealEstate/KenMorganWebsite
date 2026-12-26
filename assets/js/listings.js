@@ -1404,6 +1404,10 @@
         const listedDateStr = formatDateShort(listing.listed_date || listing.modified);
         const domLabel = getDaysOnMarketLabel(listing.listed_date);
         const isOpenHouseMode = new URLSearchParams(window.location.search).get('openhouse') === '1';
+        const ohStorageKey = `km_oh_unlocked_${listing.id || listing.key || 'open'}`;
+        let ohUnlocked = false;
+        try { ohUnlocked = sessionStorage.getItem(ohStorageKey) === '1'; } catch (_) { ohUnlocked = false; }
+        const showOhOverlay = isOpenHouseMode && !ohUnlocked;
         const updatedStr = formatTimestamp(listing.modified);
         const initDownDollar = priceNum * (state.calcDownPct / 100);
         const initMonthly = calcCanadianMonthlyPayment(priceNum, state.calcDownPct, state.calcRatePct, state.calcAmortYears);
@@ -1719,8 +1723,59 @@
             <!-- Dark Navy Cinematic Gallery Stage + Scrollable Thumbnails -->
             ${
                 isOpenHouseMode
-                    ? `<div class="bg-brand-lime text-brand-navy py-3 px-4 text-center border-b border-brand-navy/15">
-                        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em]">Welcome to Today&rsquo;s Open House &middot; <a href="#mls-sidebar-inquiry-card" class="underline hover:opacity-80">Tap Here to Sign In &darr;</a></p>
+                    ? `<div class="bg-brand-lime text-brand-navy py-2.5 px-4 text-center border-b border-brand-navy/15 flex items-center justify-center gap-3 flex-wrap">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.2em]">Welcome to Today&rsquo;s Open House &middot; Hosted by Ken Morgan, REALTOR&reg;</p>
+                        <button type="button" id="oh-reopen-overlay-btn" class="${showOhOverlay ? 'hidden' : 'inline-flex'} items-center px-3 py-1 rounded-full bg-brand-navy text-white text-[10px] font-bold uppercase tracking-[0.16em] hover:opacity-90 cursor-pointer">Open House Sign-In</button>
+                    </div>`
+                    : ''
+            }
+            ${
+                isOpenHouseMode
+                    ? `<div id="oh-gate-overlay" class="${showOhOverlay ? 'flex' : 'hidden'} fixed inset-0 z-[90] items-center justify-center p-4 bg-brand-navyDeep/55 backdrop-blur-md overflow-y-auto transition-opacity duration-500">
+                        <div class="w-full max-w-md bg-white border-t-4 border-brand-lime shadow-2xl rounded-xl p-6 sm:p-7 my-auto text-slate-800 relative">
+                            <div class="flex items-center gap-3 pb-4 mb-4 border-b border-stone-200">
+                                <img src="../assets/images/shared/ken-morgan-suit-headshot.png" alt="Ken Morgan" class="w-12 h-12 rounded-full object-cover object-top border-2 border-brand-lime shrink-0" />
+                                <div class="min-w-0">
+                                    <span class="block text-[9.5px] font-bold uppercase tracking-[0.24em] text-brand-lime">Open House Welcome</span>
+                                    <h2 class="font-serif text-xl text-brand-navy leading-tight truncate">${escapeHtml(cleanAddr)}</h2>
+                                    <p class="text-[11px] text-stone-500">${escapeHtml([listing.city, formatCurrency(listing.price)].filter(Boolean).join(' · '))}</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-stone-600 font-light leading-relaxed mb-4">Quick sign-in to unlock all photos, specs, map &amp; mortgage calculator for this home:</p>
+                            <form id="oh-gate-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
+                                <input type="hidden" name="access_key" value="${WEB3FORMS_KEY}">
+                                <input type="hidden" name="subject" value="${escapeHtml(`[Open House Sign-In] ${fullAddr}${listing.id ? ` (MLS# ${listing.id})` : ''}`)}">
+                                <input type="hidden" name="from_name" value="KenMorgan.ca Open House Sign-In">
+                                <input type="hidden" name="listing_mls" value="${escapeHtml(listing.id || '')}">
+                                <input type="hidden" name="listing_address" value="${escapeHtml(fullAddr)}">
+                                <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
+                                <input type="text" name="name" required placeholder="Full Name *" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <input type="email" name="email" required placeholder="Email Address *" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                    <input type="tel" name="phone" placeholder="Phone (Optional)" class="rounded-lg w-full bg-stone-50 border border-stone-300 focus:border-brand-navy focus:outline-none px-3.5 py-2.5 text-sm font-light" />
+                                </div>
+                                <div>
+                                    <span class="block text-[9.5px] font-bold uppercase tracking-[0.16em] text-brand-navy mb-1">Working with a REALTOR&reg;?</span>
+                                    <div class="grid grid-cols-2 gap-2 text-xs">
+                                        <label class="flex items-center gap-2 border border-stone-300 bg-stone-50 rounded-md px-2.5 py-1.5 cursor-pointer"><input type="radio" name="working_with_agent" value="No" checked class="accent-[#002A5C]" /><span>No, browsing</span></label>
+                                        <label class="flex items-center gap-2 border border-stone-300 bg-stone-50 rounded-md px-2.5 py-1.5 cursor-pointer"><input type="radio" name="working_with_agent" value="Yes" class="accent-[#002A5C]" /><span>Yes</span></label>
+                                    </div>
+                                </div>
+                                <div class="space-y-1 text-[11.5px] text-slate-700">
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="Full Details for This Home" checked class="accent-[#002A5C]" /><span>Updates &amp; details for this home</span></label>
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="New Listings & Recent Area Sales Alerts" class="accent-[#002A5C]" /><span>New listings &amp; recent area sales</span></label>
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="requested_info[]" value="Free Home Evaluation" class="accent-[#002A5C]" /><span>Free evaluation of my current home</span></label>
+                                </div>
+                                <button id="oh-gate-submit" type="submit" class="rounded-full w-full bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy py-3 text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer">
+                                    Unlock Full Listing &rarr;
+                                </button>
+                                <div id="oh-gate-status" class="hidden rounded-lg text-xs font-light px-3 py-2 border text-center" role="status" aria-live="polite"></div>
+                            </form>
+                            <div class="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between gap-2 text-[10.5px]">
+                                <span class="text-stone-400">100% private &mdash; straight to Ken only.</span>
+                                <button id="oh-gate-skip" type="button" class="text-brand-navy hover:text-brand-lime font-semibold underline cursor-pointer shrink-0">Just browsing? View listing &rarr;</button>
+                            </div>
+                        </div>
                     </div>`
                     : ''
             }
@@ -2329,10 +2384,48 @@
         });
 
         // Inline sidebar form submission
-        document.addEventListener('submit', (event) => {
+        document.addEventListener('submit', async (event) => {
             if (event.target && event.target.id === 'mls-sidebar-inquiry-form') {
                 event.preventDefault();
                 handleSidebarInquirySubmit(event.target);
+                return;
+            }
+            if (event.target && event.target.id === 'oh-gate-form') {
+                event.preventDefault();
+                const form = event.target;
+                const btn = document.getElementById('oh-gate-submit');
+                const statusEl = document.getElementById('oh-gate-status');
+                const ov = document.getElementById('oh-gate-overlay');
+                const reopenBtn = document.getElementById('oh-reopen-overlay-btn');
+                if (btn) { btn.disabled = true; btn.textContent = 'Unlocking…'; }
+                try {
+                    const resp = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: { Accept: 'application/json' },
+                    });
+                    const data = await resp.json();
+                    if (resp.ok && data.success) {
+                        if (state.activeListing) {
+                            try { sessionStorage.setItem(`km_oh_unlocked_${state.activeListing.id || state.activeListing.key || 'open'}`, '1'); } catch (_) {}
+                        }
+                        if (ov) {
+                            ov.style.opacity = '0';
+                            setTimeout(() => { ov.classList.add('hidden'); ov.classList.remove('flex'); ov.style.opacity = ''; }, 380);
+                        }
+                        if (reopenBtn) { reopenBtn.classList.remove('hidden'); reopenBtn.classList.add('inline-flex'); }
+                    } else if (statusEl) {
+                        statusEl.textContent = data.message || 'Could not submit right now — please tap "Just browsing" to view the listing.';
+                        statusEl.className = 'rounded-lg text-xs font-light px-3 py-2 border text-center bg-red-50 text-red-700 border-red-200';
+                    }
+                } catch (_) {
+                    if (statusEl) {
+                        statusEl.textContent = 'Connection issue — tap "Just browsing" to view the listing immediately.';
+                        statusEl.className = 'rounded-lg text-xs font-light px-3 py-2 border text-center bg-red-50 text-red-700 border-red-200';
+                    }
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = 'Unlock Full Listing →'; }
+                }
             }
         });
 
@@ -2359,6 +2452,24 @@
 
         // Delegated clicks across cards, map popups, detail view, pagination
         document.addEventListener('click', (event) => {
+            if (event.target.closest('#oh-gate-skip')) {
+                const ov = document.getElementById('oh-gate-overlay');
+                const reopenBtn = document.getElementById('oh-reopen-overlay-btn');
+                if (state.activeListing) {
+                    try { sessionStorage.setItem(`km_oh_unlocked_${state.activeListing.id || state.activeListing.key || 'open'}`, '1'); } catch (_) {}
+                }
+                if (ov) {
+                    ov.style.opacity = '0';
+                    setTimeout(() => { ov.classList.add('hidden'); ov.classList.remove('flex'); ov.style.opacity = ''; }, 320);
+                }
+                if (reopenBtn) { reopenBtn.classList.remove('hidden'); reopenBtn.classList.add('inline-flex'); }
+                return;
+            }
+            if (event.target.closest('#oh-reopen-overlay-btn')) {
+                const ov = document.getElementById('oh-gate-overlay');
+                if (ov) { ov.classList.remove('hidden'); ov.classList.add('flex'); ov.style.opacity = '1'; }
+                return;
+            }
             const calcDownBtn = event.target.closest('[data-calc-down]');
             if (calcDownBtn) {
                 state.calcDownPct = Number(calcDownBtn.getAttribute('data-calc-down')) || 20;
