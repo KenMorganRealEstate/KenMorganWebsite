@@ -403,54 +403,73 @@ function processKenMorganLeads() {
   let label = GmailApp.getUserLabelByName(PROCESSED_LABEL);
   if (!label) label = GmailApp.createLabel(PROCESSED_LABEL);
 
+  const props = PropertiesService.getScriptProperties();
+  const seenKey = 'KM_SEEN_MSG_IDS';
+  let seenIds = [];
+  try { seenIds = JSON.parse(props.getProperty(seenKey) || '[]'); } catch (e) { seenIds = []; }
+  const seenSet = new Set(seenIds);
+
   const threads = GmailApp.search(SEARCH_QUERY, 0, 25);
   threads.forEach((thread) =&gt; {
-    const msg = thread.getMessages()[0];
-    const subject = msg.getSubject() || '';
-    const body = msg.getPlainBody() || '';
-    const tz = ss.getSpreadsheetTimeZone() || 'America/Toronto';
-    const dateStr = Utilities.formatDate(msg.getDate(), tz, 'yyyy-MM-dd HH:mm');
+    const msgs = thread.getMessages();
+    msgs.forEach((msg) =&gt; {
+      const msgId = msg.getId();
+      if (seenSet.has(msgId)) return;
+      const subject = msg.getSubject() || '';
+      if (/^New Draft Ready:/i.test(subject)) return;
+      const body = msg.getPlainBody() || '';
+      const tz = ss.getSpreadsheetTimeZone() || 'America/Toronto';
+      const dateStr = Utilities.formatDate(msg.getDate(), tz, 'yyyy-MM-dd HH:mm');
 
-    const pick = (regex) =&gt; {
-      const m = body.match(regex);
-      return m ? m[1].trim() : '';
-    };
+      const pick = (regex) =&gt; {
+        const m = body.match(regex);
+        return m ? m[1].trim() : '';
+      };
 
-    const name = pick(/(?:^|\n)\s*name\s*[:\-]\s*(.+)/i) || 'There';
-    const email = pick(/(?:^|\n)\s*email\s*[:\-]\s*([^\s\n]+@[^\s\n]+)/i);
-    const phone = pick(/(?:^|\n)\s*phone\s*[:\-]\s*(.+)/i);
-    const prop = pick(/(?:property_address|open_house_property|listing_address|alert_area|area)\s*[:\-]\s*(.+)/i);
+      const name = pick(/(?:^|\n)\s*name\s*[:\-]\s*(.+)/i) || 'There';
+      const replyTo = (msg.getReplyTo() || '').match(/([^\s&lt;&gt;]+@[^\s&lt;&gt;]+)/);
+      const email = (replyTo ? replyTo[1].trim() : '') || pick(/(?:^|\n)\s*email\s*[:\-]\s*([^\s\n]+@[^\s\n]+)/i);
+      const phone = pick(/(?:^|\n)\s*phone\s*[:\-]\s*(.+)/i);
+      const prop = pick(/(?:property_address|open_house_property|listing_address|alert_area|area)\s*[:\-]\s*(.+)/i);
 
-    let source = 'Website';
-    if (/open house/i.test(subject)) source = 'Open House';
-    else if (/door knock|flyer/i.test(subject)) source = 'Door Knock / Flyer';
-    else if (/evaluation|valuation/i.test(subject)) source = 'Home Evaluation';
-    else if (/alert/i.test(subject)) source = 'Market Alert';
-    else if (/concierge/i.test(subject)) source = 'Concierge';
+      let source = 'Website';
+      if (/open house/i.test(subject)) source = 'Open House';
+      else if (/door knock|flyer/i.test(subject)) source = 'Door Knock / Flyer';
+      else if (/evaluation|valuation/i.test(subject)) source = 'Home Evaluation';
+      else if (/alert/i.test(subject)) source = 'Market Alert';
+      else if (/concierge/i.test(subject)) source = 'Concierge';
 
-    sheet.appendRow([dateStr, source, name, email, phone, prop, 'New', subject, 'Day 1', body.slice(0, 300)]);
+      sheet.appendRow([dateStr, source, name, email, phone, prop, 'New', subject, 'Day 1', body.slice(0, 300)]);
 
-    // Auto-create a rich branded HTML Gmail Draft reply (never auto-sends — you stay in control!)
-    if (email) {
-      const firstName = name.split(' ')[0];
-      const plainBody = buildDraftReply(source, firstName, prop);
-      const htmlBody = buildHtmlDraftReply(source, firstName, prop);
-      try {
-        GmailApp.createDraft(email, 'Re: ' + subject, plainBody, {
-          htmlBody: htmlBody,
-          from: 'sales@kenmorgan.ca',
-          name: 'Ken Morgan, REALTOR®'
-        });
-      } catch (e) {
-        GmailApp.createDraft(email, 'Re: ' + subject, plainBody, {
-          htmlBody: htmlBody,
-          name: 'Ken Morgan, REALTOR®'
-        });
+      // Auto-create a rich branded HTML Gmail Draft reply (never auto-sends — you stay in control!)
+      if (email &amp;&amp; !/web3forms\.com$/i.test(email)) {
+        const firstName = name.split(' ')[0];
+        const plainBody = buildDraftReply(source, firstName, prop);
+        const htmlBody = buildHtmlDraftReply(source, firstName, prop);
+        try {
+          GmailApp.createDraft(email, 'Re: ' + subject, plainBody, {
+            htmlBody: htmlBody,
+            from: 'sales@kenmorgan.ca',
+            name: 'Ken Morgan, REALTOR®'
+          });
+        } catch (e) {
+          GmailApp.createDraft(email, 'Re: ' + subject, plainBody, {
+            htmlBody: htmlBody,
+            name: 'Ken Morgan, REALTOR®'
+          });
+        }
       }
-    }
+
+      seenSet.add(msgId);
+      seenIds.push(msgId);
+    });
 
     thread.addLabel(label);
   });
+
+  // Keep last 500 processed message IDs so script properties stay tiny
+  if (seenIds.length &gt; 500) seenIds = seenIds.slice(seenIds.length - 500);
+  props.setProperty(seenKey, JSON.stringify(seenIds));
 }
 
 function buildDraftReply(source, firstName, prop) {

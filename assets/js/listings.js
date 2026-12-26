@@ -2130,8 +2130,13 @@
             });
             const data = await response.json();
             if (response.ok && data.success) {
-                showInquiryStatus(statusEl, 'Thank you! Your message has been sent to Ken Morgan.', 'success');
-                form.reset();
+                const doneCard = document.createElement('div');
+                doneCard.className = 'text-center py-6 px-4 bg-stone-50 border border-stone-200 border-t-4 border-t-brand-lime space-y-2.5';
+                doneCard.innerHTML = '<div class="w-10 h-10 mx-auto rounded-full bg-lime-50 border-2 border-brand-lime flex items-center justify-center text-brand-navy text-lg font-bold">&#10003;</div>'
+                    + '<div class="text-[9.5px] font-bold uppercase tracking-[0.22em] text-brand-lime">Request Received</div>'
+                    + '<div class="font-serif text-xl text-brand-navy">Your Note Is On Its Way!</div>'
+                    + '<p class="text-xs text-slate-600 font-light leading-relaxed">Thank you for reaching out. I will follow up personally shortly.</p>';
+                form.replaceWith(doneCard);
             } else {
                 showInquiryStatus(statusEl, data.message || 'Unable to send right now. Please call 905-630-1225.', 'error');
             }

@@ -121,7 +121,7 @@
     <script src="../assets/js/site.js" defer></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
-    <script src="../assets/js/listings.js?v=20261226f" defer></script>
+    <script src="../assets/js/listings.js?v=20261226g" defer></script>
     <link rel="canonical" href="https://kenmorgan.ca/listings/">
     <!-- Open Graph / Social Sharing Preview -->
     <meta property="og:type" content="website">
@@ -926,8 +926,15 @@
                         });
                         const data = await response.json();
                         if (response.ok && data.success) {
-                            showStatus("Thank you! Your custom property alert request has been received and I'll follow up personally.", 'success');
-                            form.reset();
+                            const doneCard = document.createElement('div');
+                            doneCard.className = 'text-center py-10 px-6 bg-stone-50 border border-stone-200 border-t-4 border-t-brand-lime space-y-4';
+                            doneCard.innerHTML = '<div class="w-12 h-12 mx-auto rounded-full bg-lime-50 border-2 border-brand-lime flex items-center justify-center text-brand-navy text-xl font-bold">&#10003;</div>'
+                                + '<div class="text-[10px] font-bold uppercase tracking-[0.26em] text-brand-lime">Alerts Requested</div>'
+                                + '<h3 class="font-serif text-3xl text-brand-navy font-light">You&rsquo;re All Set!</h3>'
+                                + '<p class="text-sm text-slate-600 font-light max-w-md mx-auto leading-relaxed">I&rsquo;ve received your custom property criteria and will reach out personally to activate your tailored alerts.</p>'
+                                + '<div class="pt-2"><a href="#mls-search" class="inline-flex items-center justify-center bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">Continue Browsing Listings &rarr;</a></div>';
+                            form.replaceWith(doneCard);
+                            doneCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         } else {
                             showStatus(data.message || 'Unable to send right now. Please call 905-630-1225.', 'error');
                         }

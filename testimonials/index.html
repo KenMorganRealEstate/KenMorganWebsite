@@ -542,8 +542,15 @@
                         });
                         const data = await response.json();
                         if (response.ok && data.success) {
-                            showStatus('Thank you so much for sharing your experience! Ken has received your review privately.', 'success');
-                            form.reset();
+                            const doneCard = document.createElement('div');
+                            doneCard.className = 'text-center py-10 px-6 bg-white/10 backdrop-blur-md border border-white/25 border-t-4 border-t-brand-lime space-y-4';
+                            doneCard.innerHTML = '<div class="w-12 h-12 mx-auto rounded-full bg-brand-lime/20 border-2 border-brand-lime flex items-center justify-center text-brand-lime text-xl font-bold">&#10003;</div>'
+                                + '<div class="text-[10px] font-bold uppercase tracking-[0.26em] text-brand-lime">Review Received</div>'
+                                + '<h3 class="font-serif text-3xl text-white font-light">Thank You for Your Kind Words!</h3>'
+                                + '<p class="text-sm text-stone-200 font-light max-w-md mx-auto leading-relaxed">I received your testimonial privately and truly appreciate you taking the time to share your experience.</p>'
+                                + '<div class="pt-2"><a href="../index.html" class="inline-flex items-center justify-center bg-brand-lime hover:bg-white text-brand-navy px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors">Return Home &rarr;</a></div>';
+                            form.replaceWith(doneCard);
+                            doneCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         } else {
                             showStatus(data.message || 'Unable to submit right now. Please email sales@kenmorgan.ca.', 'error');
                         }

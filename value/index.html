@@ -287,9 +287,13 @@
                         const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
                         const d = await r.json();
                         if (r.ok && d.success) {
-                            status.textContent = okMsg;
-                            status.className = 'text-xs px-3.5 py-2.5 border text-center bg-green-50 text-green-800 border-green-200';
-                            form.reset();
+                            const doneCard = document.createElement('div');
+                            doneCard.className = 'text-center py-8 px-5 bg-stone-50 border border-stone-200 border-t-4 border-t-brand-lime space-y-3';
+                            doneCard.innerHTML = '<div class="w-11 h-11 mx-auto rounded-full bg-lime-50 border-2 border-brand-lime flex items-center justify-center text-brand-navy text-lg font-bold">&#10003;</div>'
+                                + '<div class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime">Request Received</div>'
+                                + '<div class="font-serif text-2xl text-brand-navy">You&rsquo;re All Set!</div>'
+                                + '<p class="text-xs text-slate-600 font-light leading-relaxed">' + okMsg + '</p>';
+                            form.replaceWith(doneCard);
                         } else {
                             status.textContent = 'Something went wrong — please call or text 905-630-1225.';
                             status.className = 'text-xs px-3.5 py-2.5 border text-center bg-red-50 text-red-700 border-red-200';
