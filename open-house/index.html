@@ -91,9 +91,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-7 space-y-4">
                     <div class="bg-white/5 border border-white/15 p-5 space-y-3">
-                        <label for="setup-mls" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">Option 1 &mdash; Load Live MLS&reg; Listing (Recommended)</label>
+                        <label for="setup-mls" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-lime">Option 1 &mdash; Load Live MLS&reg; Listing by MLS&reg; # or Street Address</label>
                         <div class="flex gap-2">
-                            <input id="setup-mls" type="text" placeholder="Enter MLS® # (e.g. X1234567 or 40883997)" class="flex-1 bg-white text-brand-navy px-3.5 py-2.5 text-sm outline-none border border-transparent focus:border-brand-lime" />
+                            <input id="setup-mls" type="text" placeholder="e.g. X14274098, 40884121, or 1425 Ghent" class="flex-1 bg-white text-brand-navy px-3.5 py-2.5 text-sm outline-none border border-transparent focus:border-brand-lime" />
                             <button id="setup-load-mls" type="button" class="bg-brand-lime text-brand-navy hover:bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">
                                 Load
                             </button>
@@ -412,27 +412,47 @@
             }
 
             let listingsCache = null;
+            let lastLoadError = '';
             async function loadListings() {
                 if (listingsCache) return listingsCache;
+                lastLoadError = '';
                 try {
-                    const r = await fetch('../assets/data/listings.json');
-                    if (!r.ok) return [];
+                    const bucket = Math.floor(Date.now() / 3600000);
+                    const r = await fetch(`../assets/data/listings.json?v=${bucket}`, { cache: 'no-store' });
+                    if (!r.ok) {
+                        lastLoadError = `HTTP ${r.status}`;
+                        return [];
+                    }
                     const d = await r.json();
                     listingsCache = Array.isArray(d?.listings) ? d.listings : [];
                     return listingsCache;
-                } catch (_) {
+                } catch (err) {
+                    lastLoadError = window.location.protocol === 'file:'
+                        ? 'Open this page at https://kenmorgan.ca/open-house/?setup=1 (browsers block live data lookups on local file:// links).'
+                        : 'Could not reach listings.json — check your connection and try again.';
                     return [];
                 }
             }
 
             async function lookupByMls(code) {
-                const target = String(code || '').trim().toLowerCase();
-                if (!target) return null;
+                const raw = String(code || '').trim().toLowerCase();
+                const clean = raw.replace(/[^a-z0-9]/g, '');
+                if (!raw) return null;
                 const list = await loadListings();
-                return list.find((it) =>
-                    String(it.id || '').toLowerCase() === target ||
-                    String(it.key || '').toLowerCase() === target
-                ) || null;
+                if (!list.length) return null;
+                // 1. Exact MLS® ID or Listing Key (ignoring spaces, dashes, or leading #)
+                let found = list.find((it) => {
+                    const idClean = String(it.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                    const keyClean = String(it.key || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                    return (clean && (idClean === clean || keyClean === clean));
+                });
+                if (found) return found;
+                // 2. Fallback: street address match if user typed an address
+                if (raw.length >= 4) {
+                    found = list.find((it) => String(it.address || '').toLowerCase().includes(raw));
+                    if (found) return found;
+                }
+                return null;
             }
 
             function hydrateFromListing(item) {
@@ -450,23 +470,31 @@
 
             // Host setup drawer toggles
             const setupPanel = document.getElementById('host-setup-panel');
+            const mlsInput = document.getElementById('setup-mls');
             document.getElementById('host-setup-toggle').addEventListener('click', () => setupPanel.classList.toggle('hidden'));
             document.getElementById('host-setup-close').addEventListener('click', () => setupPanel.classList.add('hidden'));
             if (params.get('setup') === '1') setupPanel.classList.remove('hidden');
 
-            document.getElementById('setup-load-mls').addEventListener('click', async () => {
-                const code = document.getElementById('setup-mls').value.trim();
+            async function runMlsLookup() {
+                const code = mlsInput.value.trim();
                 const status = document.getElementById('setup-status');
-                if (!code) { status.textContent = 'Enter an MLS® number first.'; return; }
+                if (!code) { status.textContent = 'Enter an MLS® number or street address first.'; return; }
                 status.textContent = 'Searching live MLS® feed…';
                 const found = await lookupByMls(code);
                 if (found) {
                     hydrateFromListing(found);
-                    window.history.replaceState({}, '', currentShareUrl());
-                    status.textContent = `Loaded: ${found.address} (${found.city}) — ready to print or share!`;
+                    try { window.history.replaceState({}, '', currentShareUrl()); } catch (_) {}
+                    status.textContent = `✓ Loaded: ${found.address} (${found.city}) — MLS® #${found.id} — ready to print or share!`;
+                } else if (lastLoadError) {
+                    status.textContent = lastLoadError;
                 } else {
-                    status.textContent = 'Not found in the local 11-market feed — use Option 2 below for instant custom setup.';
+                    status.textContent = `MLS® "${code}" wasn't found in your local 11-market feed (${listingsCache ? listingsCache.length : 0} active homes). If it's outside those 11 markets or brand-new, use Option 2 below!`;
                 }
+            }
+
+            document.getElementById('setup-load-mls').addEventListener('click', runMlsLookup);
+            mlsInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); runMlsLookup(); }
             });
 
             document.getElementById('setup-apply-custom').addEventListener('click', () => {
@@ -480,8 +508,8 @@
                 state.price = document.getElementById('setup-price').value.trim();
                 state.office = document.getElementById('setup-office').value.trim() || 'Casora Realty Inc.';
                 applyListingToUI();
-                window.history.replaceState({}, '', currentShareUrl());
-                document.getElementById('setup-status').textContent = 'Custom details applied — QR code updated!';
+                try { window.history.replaceState({}, '', currentShareUrl()); } catch (_) {}
+                document.getElementById('setup-status').textContent = '✓ Custom details applied — QR code updated!';
             });
 
             document.getElementById('setup-copy-url').addEventListener('click', () => {
