@@ -1,14 +1,11 @@
 /**
  * ============================================================================
- *  Ken Morgan CRM OS — Private Salesforce-Style Web App + Auto-Draft Engine
- *  Runs 100% inside kenmorgan3001@gmail.com ($0/month, PIPEDA/RECO private!)
+ * Ken Morgan CRM OS — Elastic Pipeline & Auto-Draft Engine (v6)
+ * Runs 100% inside kenmorgan3001@gmail.com ($0/month, PIPEDA/RECO private!)
  * ============================================================================
- *  Files required in this Apps Script project:
- *    1. Code.gs        (this file)
- *    2. Dashboard.html (HTML file named "Dashboard")
- *
- *  Deploy once as Web App:
- *    Deploy -> New deployment -> Web app -> Execute as: Me -> Access: Only myself
+ * Required files:
+ *   1. Code.gs        (this file)
+ *   2. Dashboard.html (HTML file named "Dashboard")
  */
 
 const CRM_SPREADSHEET_ID = '1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo';
@@ -16,8 +13,22 @@ const CRM_SHEET_NAME = 'Leads';
 const ACTIVE_DEALS_SHEET = 'Active Deals';
 const PAST_CLIENTS_SHEET = 'Past Clients';
 const PROCESSED_LABEL = 'KM-Logged';
-const SEARCH_QUERY = 'label:"01. KenMorgan.ca Mail" newer_than:7d -label:' + PROCESSED_LABEL + ' -subject:"New Draft Ready:" (from:web3forms.com OR subject:"[Open House Sign-In]" OR subject:"[Door Knock / Flyer]" OR subject:"KenMorgan.ca")';
 const DRIVE_ROOT_NAME = 'KM Real Estate Clients';
+
+const SEARCH_QUERY =
+  'label:"01. KenMorgan.ca Mail" newer_than:7d -label:' + PROCESSED_LABEL +
+  ' -subject:"New Draft Ready:" (from:web3forms.com OR subject:"[Open House Sign-In]" OR subject:"[Door Knock / Flyer]" OR subject:"KenMorgan.ca")';
+
+// Strict values matching your Leads!G dropdown validation
+const ALLOWED_STATUSES = [
+  'New',
+  'Contacted',
+  'Met / Showing',
+  'Active Client',
+  'Nurture',
+  'Cold',
+  'Closed',
+];
 
 // ── 1. WEB APP ENTRY POINT ──────────────────────────────────────────────────
 function doGet() {
@@ -27,7 +38,57 @@ function doGet() {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
 }
 
-// ── 2. CRM DATA API (called by Dashboard.html via google.script.run) ────────
+// ── 2. ELASTIC NORMALIZERS (Natural Language -> Clean CRM Schema) ───────────
+function normalizeStatus_(raw) {
+  const s = String(raw || '').trim().toLowerCase();
+  if (!s) return 'New';
+  const exact = ALLOWED_STATUSES.find((a) => a.toLowerCase() === s);
+  if (exact) return exact;
+
+  if (/hot|active|ready|pre-approved|signed|listing soon|buying soon/.test(s)) return 'Active Client';
+  if (/met|showing|open house|coffee|tour|walkthrough|presentation/.test(s)) return 'Met / Showing';
+  if (/contacted|called|texted|emailed|spoke|replied/.test(s)) return 'Contacted';
+  if (/nurture|warm|future|later|next year|2027|2028|downsiz|thinking/.test(s)) return 'Nurture';
+  if (/cold|dead|not interested|wrong number|unsub|dnd/.test(s)) return 'Cold';
+  if (/closed|sold|firm|completed/.test(s)) return 'Closed';
+  return 'New';
+}
+
+function detectSource_(rawSource, textBlob) {
+  const combined = (String(rawSource || '') + ' ' + String(textBlob || '')).toLowerCase();
+  if (/open house/.test(combined)) return 'Open House';
+  if (/door knock|flyer|canvass|postcard|door hanger/.test(combined)) return 'Door Knock / Flyer';
+  if (/cold call|prospecting call|circle prospect|expired|fsbo/.test(combined)) return 'Cold Call';
+  if (/referral|referred by|friend of|brother|sister|neighbour|neighbor|past client/.test(combined)) return 'Phone / Referral';
+  if (/parking lot|grocery|store|costco|tim horton|coffee|gym|golf|dog park|school|hockey|soccer|event|party|bar|pub|karaoke|church|community|met someone|ran into/.test(combined)) {
+    return 'Community / Encounter';
+  }
+  if (/evaluation|valuation|cma|what is my home worth/.test(combined)) return 'Home Evaluation';
+  if (/alert|onehome/.test(combined)) return 'Market Alert';
+  if (/showing|property inquiry|listing inquiry|mls[#®:\s]*[a-z0-9]{5,}/i.test(combined)) return 'Property Inquiry';
+  if (/testimonial|review/.test(combined)) return 'Testimonial';
+  if (/concierge/.test(combined)) return 'Concierge';
+  return rawSource ? String(rawSource).trim() : 'Website';
+}
+
+function defaultActionPlan_(source, status) {
+  if (source === 'Open House') return status === 'Active Client' ? 'Open House (High Intent)' : 'Open House Follow-Up';
+  if (source === 'Community / Encounter') return 'Casual Encounter (Warm Touch)';
+  if (source === 'Cold Call') return 'Cold Call Follow-Up';
+  if (source === 'Door Knock / Flyer') return 'Door Knock Follow-Up';
+  if (source === 'Phone / Referral') return 'Referral / Direct Outreach';
+  if (source === 'Home Evaluation') return 'CMA / Evaluation Follow-Up';
+  return '';
+}
+
+function normalizeFollowUp_(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return 'Day 1';
+  if (/^day\s+\d+$/i.test(s)) return s.replace(/\s+/g, ' ').replace(/^day/i, 'Day');
+  return s;
+}
+
+// ── 3. SPREADSHEET HELPERS ──────────────────────────────────────────────────
 function getSpreadsheet_() {
   return SpreadsheetApp.openById(CRM_SPREADSHEET_ID);
 }
@@ -37,12 +98,19 @@ function getTz_(ss) {
 }
 
 function ensureLeadHeaders_(sheet) {
-  const expected = ['Date', 'Source', 'Name', 'Email', 'Phone', 'Property / Area', 'Status', 'Subject', 'Next Follow-Up', 'Notes', 'Drive Folder', 'Action Plan'];
+  const expected = [
+    'Date', 'Source', 'Name', 'Email', 'Phone',
+    'Property / Area', 'Status', 'Subject', 'Next Follow-Up',
+    'Notes', 'Drive Folder', 'Action Plan',
+  ];
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(expected);
   } else {
-    if (sheet.getLastColumn() < 11) sheet.getRange(1, 11).setValue('Drive Folder');
-    if (sheet.getLastColumn() < 12) sheet.getRange(1, 12).setValue('Action Plan');
+    for (let i = 0; i < expected.length; i++) {
+      if (sheet.getLastColumn() < i + 1) {
+        sheet.getRange(1, i + 1).setValue(expected[i]);
+      }
+    }
   }
 }
 
@@ -60,6 +128,7 @@ function prependLeadRow_(sheet, values) {
   }
 }
 
+// ── 4. CRM DATA API ─────────────────────────────────────────────────────────
 function getCrmData() {
   const ss = getSpreadsheet_();
   const tz = getTz_(ss);
@@ -68,12 +137,10 @@ function getCrmData() {
     return v === null || v === undefined ? '' : String(v);
   };
 
-  // Leads
   let leadsSheet = ss.getSheetByName(CRM_SHEET_NAME);
-  if (!leadsSheet) {
-    leadsSheet = ss.insertSheet(CRM_SHEET_NAME);
-  }
+  if (!leadsSheet) leadsSheet = ss.insertSheet(CRM_SHEET_NAME);
   ensureLeadHeaders_(leadsSheet);
+
   const leadsValues = leadsSheet.getDataRange().getValues();
   const leads = [];
   for (let r = 1; r < leadsValues.length; r++) {
@@ -87,9 +154,9 @@ function getCrmData() {
       email: fmtVal(row[3]),
       phone: fmtVal(row[4]),
       property: fmtVal(row[5]),
-      status: fmtVal(row[6]) || 'New',
+      status: normalizeStatus_(fmtVal(row[6])),
       subject: fmtVal(row[7]),
-      followUp: fmtVal(row[8]) || 'Day 1',
+      followUp: normalizeFollowUp_(fmtVal(row[8])),
       notes: fmtVal(row[9]),
       driveUrl: fmtVal(row[10]),
       actionPlan: fmtVal(row[11]),
@@ -143,19 +210,21 @@ function getCrmData() {
     }
   }
 
-  // KPIs
   const statusCount = (s) => leads.filter((l) => l.status === s).length;
   return {
     ok: true,
     updatedAt: Utilities.formatDate(new Date(), tz, 'MMM d, h:mm a'),
+    allowedStatuses: ALLOWED_STATUSES,
     kpis: {
       totalLeads: leads.length,
       newLeads: statusCount('New'),
+      contacted: statusCount('Contacted'),
       activeClients: statusCount('Active Client') + statusCount('Met / Showing'),
+      nurture: statusCount('Nurture'),
       activeDeals: deals.length,
       closed: statusCount('Closed') + pastClients.length,
     },
-    leads: leads.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')), // newest first
+    leads: leads.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')),
     deals: deals,
     pastClients: pastClients,
   };
@@ -167,8 +236,8 @@ function updateLead(payload) {
   const r = Number(payload.rowIndex);
   if (!sheet || r < 2) throw new Error('Invalid row index.');
   if (payload.property !== undefined) sheet.getRange(r, 6).setValue(payload.property);
-  if (payload.status !== undefined) sheet.getRange(r, 7).setValue(payload.status);
-  if (payload.followUp !== undefined) sheet.getRange(r, 9).setValue(payload.followUp);
+  if (payload.status !== undefined) sheet.getRange(r, 7).setValue(normalizeStatus_(payload.status));
+  if (payload.followUp !== undefined) sheet.getRange(r, 9).setValue(normalizeFollowUp_(payload.followUp));
   if (payload.notes !== undefined) sheet.getRange(r, 10).setValue(payload.notes);
   if (payload.actionPlan !== undefined) sheet.getRange(r, 12).setValue(payload.actionPlan);
   return { ok: true };
@@ -184,31 +253,46 @@ function deleteLead(rowIndex) {
 }
 
 function addManualLead(payload) {
+  return addBrainDumpLead(payload);
+}
+
+// Unified entry point for manual adds & natural-language brain dumps
+function addBrainDumpLead(payload) {
   const ss = getSpreadsheet_();
   const tz = getTz_(ss);
   let sheet = ss.getSheetByName(CRM_SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(CRM_SHEET_NAME);
   ensureLeadHeaders_(sheet);
+
   const nowStr = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm');
   const name = (payload.name || '').trim();
   if (!name) throw new Error('Lead name is required.');
+
+  const notes = (payload.notes || '').trim();
+  const subject = (payload.subject || ('Field Lead — ' + name)).trim();
+  const source = detectSource_(payload.source, subject + ' ' + notes);
+  const status = normalizeStatus_(payload.status || (source === 'Open House' ? 'Met / Showing' : 'New'));
+  const followUp = normalizeFollowUp_(payload.followUp || 'Day 1');
+  const actionPlan = (payload.actionPlan || defaultActionPlan_(source, status)).trim();
+
   prependLeadRow_(sheet, [
     nowStr,
-    payload.source || 'Phone / Referral',
+    source,
     name,
     (payload.email || '').trim(),
     (payload.phone || '').trim(),
     (payload.property || '').trim(),
-    payload.status || 'New',
-    payload.subject || ('Manual Lead — ' + name),
-    payload.followUp || 'Day 1',
-    (payload.notes || '').trim(),
-    '',
-    '',
+    status,
+    subject,
+    followUp,
+    notes,
+    (payload.driveUrl || '').trim(),
+    actionPlan,
   ]);
-  return { ok: true };
+  return { ok: true, source: source, status: status, actionPlan: actionPlan };
 }
 
+// ── 5. GOOGLE DRIVE DEAL ROOM ───────────────────────────────────────────────
 function createDealFolder(rowIndex) {
   const ss = getSpreadsheet_();
   const sheet = ss.getSheetByName(CRM_SHEET_NAME);
@@ -233,20 +317,20 @@ function createDealFolder(rowIndex) {
   const yearDir = getOrCreate(root, year);
   const dealDir = getOrCreate(yearDir, folderName);
 
-  const subFolders = [
+  [
     '01. RECO Guide & FINTRAC',
     '02. Offers & Agreements',
     '03. Inspections & Status Cert',
     '04. Marketing, Photos & Video',
     '05. Lawyer & Closing Docs',
-  ];
-  subFolders.forEach((sf) => getOrCreate(dealDir, sf));
+  ].forEach((sf) => getOrCreate(dealDir, sf));
 
   const url = dealDir.getUrl();
   sheet.getRange(r, 11).setValue(url);
   return { ok: true, url: url, existed: false };
 }
 
+// ── 6. EMAIL TEMPLATES & DRAFT ENGINE ───────────────────────────────────────
 function getTemplateCatalog() {
   return [
     { group: 'Auto (By Lead Source)', id: 'auto', label: 'Auto-Match From Lead Source' },
