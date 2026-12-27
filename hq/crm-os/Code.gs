@@ -37,11 +37,12 @@ function getTz_(ss) {
 }
 
 function ensureLeadHeaders_(sheet) {
-  const expected = ['Date', 'Source', 'Name', 'Email', 'Phone', 'Property / Area', 'Status', 'Subject', 'Next Follow-Up', 'Notes', 'Drive Folder'];
+  const expected = ['Date', 'Source', 'Name', 'Email', 'Phone', 'Property / Area', 'Status', 'Subject', 'Next Follow-Up', 'Notes', 'Drive Folder', 'Action Plan'];
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(expected);
-  } else if (sheet.getLastColumn() < 11) {
-    sheet.getRange(1, 11).setValue('Drive Folder');
+  } else {
+    if (sheet.getLastColumn() < 11) sheet.getRange(1, 11).setValue('Drive Folder');
+    if (sheet.getLastColumn() < 12) sheet.getRange(1, 12).setValue('Action Plan');
   }
 }
 
@@ -77,6 +78,7 @@ function getCrmData() {
       followUp: fmtVal(row[8]) || 'Day 1',
       notes: fmtVal(row[9]),
       driveUrl: fmtVal(row[10]),
+      actionPlan: fmtVal(row[11]),
     });
   }
 
@@ -154,6 +156,7 @@ function updateLead(payload) {
   if (payload.status !== undefined) sheet.getRange(r, 7).setValue(payload.status);
   if (payload.followUp !== undefined) sheet.getRange(r, 9).setValue(payload.followUp);
   if (payload.notes !== undefined) sheet.getRange(r, 10).setValue(payload.notes);
+  if (payload.actionPlan !== undefined) sheet.getRange(r, 12).setValue(payload.actionPlan);
   return { ok: true };
 }
 
@@ -220,7 +223,142 @@ function createDealFolder(rowIndex) {
   return { ok: true, url: url, existed: false };
 }
 
-function createDraftForLead(rowIndex) {
+function getTemplateCatalog() {
+  return [
+    { group: 'Auto (By Lead Source)', id: 'auto', label: 'Auto-Match From Lead Source' },
+    { group: 'Action Plan Follow-Ups', id: 'ap-day3', label: 'Day 3 — Similar Homes Check-In' },
+    { group: 'Action Plan Follow-Ups', id: 'ap-day7', label: 'Day 7 — Local Market Snapshot' },
+    { group: 'Action Plan Follow-Ups', id: 'ap-day14', label: 'Day 14 — Winning Offer Strategy' },
+    { group: 'Action Plan Follow-Ups', id: 'ap-day30', label: 'Day 30 — Still Keeping an Eye Out?' },
+    { group: 'Action Plan Follow-Ups', id: 'ap-sphere', label: 'Sphere / Friend-of-a-Friend Intro' },
+    { group: 'Action Plan Follow-Ups', id: 'ap-event', label: 'Community Encounter Follow-Up' },
+    { group: 'Monthly Gentle Presence', id: 'mo-area', label: 'Monthly — Local Sales Worth Noting' },
+    { group: 'Monthly Gentle Presence', id: 'mo-diy', label: 'Monthly — High-ROI Prep vs. Skip' },
+    { group: 'Monthly Gentle Presence', id: 'mo-proof', label: 'Monthly — What Clients Are Saying' },
+    { group: 'Monthly Gentle Presence', id: 'mo-process', label: 'Monthly — How My Approach Works' },
+    { group: 'Monthly Gentle Presence', id: 'mo-street', label: 'Monthly — In Your Neighbourhood Soon' },
+    { group: 'Monthly Gentle Presence', id: 'mo-quiet', label: 'Monthly — Any Quiet Questions?' },
+    { group: 'Client & Deal Templates', id: 'm-reco', label: '1. RECO Info Guide (Mandatory First Step)' },
+    { group: 'Client & Deal Templates', id: 'm-buyer', label: '2. Buyer Welcome & Strategy' },
+    { group: 'Client & Deal Templates', id: 'm-tour', label: '3. Showing Tour Confirmation' },
+    { group: 'Client & Deal Templates', id: 'm-cond', label: '4. Conditional Property Update' },
+    { group: 'Client & Deal Templates', id: 'm-accepted', label: '5. Offer Accepted — Next Steps' },
+    { group: 'Client & Deal Templates', id: 'm-firm', label: '6. Sold / Firm Congratulations' },
+    { group: 'Client & Deal Templates', id: 'm-postlist', label: '7. After Listing Presentation' },
+    { group: 'Client & Deal Templates', id: 'm-cma', label: '8. Valuation Follow-Up' },
+    { group: 'Client & Deal Templates', id: 'm-prep', label: '9. Seller Prep Checklist' },
+    { group: 'Client & Deal Templates', id: 'm-photo', label: '10. Photo & Video Shoot Confirm' },
+    { group: 'Client & Deal Templates', id: 'm-expired', label: '11. Expired / Re-List Check-In' },
+    { group: 'Client & Deal Templates', id: 'm-anniv', label: '12. 1-Year Home Anniversary' },
+  ];
+}
+
+function buildNamedTemplate_(templateId, firstName, prop, city) {
+  const safeAddr = prop || '[Property Address]';
+  const safeCity = city || 'Burlington';
+  const cityUrl = `https://kenmorgan.ca/listings/?city=${encodeURIComponent(safeCity)}#mls-search`;
+  const T = {
+    'ap-day3': {
+      subj: `A few similar options near ${safeCity}`,
+      paras: [`Hi ${firstName},`, `Just circling back quickly after we connected! I pulled together active homes in ${safeCity} that match the style and areas buyers have been asking about most this week.`, `[[LINK_BTN]]${cityUrl}|Browse Live ${safeCity} Listings &rarr;`, `Let me know if any catch your eye—or tell me one must-have feature and I&rsquo;ll narrow it right down.`],
+    },
+    'ap-day7': {
+      subj: `Quick ${safeCity} market snapshot`,
+      paras: [`Hi ${firstName},`, `One week in—I wanted to send over two zero-fluff tools so you can track pricing and monthly numbers on your own schedule without getting spammed by third-party portals.`, `[[LINK_BTN]]https://kenmorgan.ca/tools/home-financing-toolkit/|Open Home Financing Toolkit &rarr;`, `[[SUB_LINKS]]Live homes: <a href="${cityUrl}" style="color:#002A5C;text-decoration:none;">${safeCity} Listings</a> &middot; <a href="https://kenmorgan.ca/communities/" style="color:#002A5C;text-decoration:none;">Community Guides</a>`, `Always happy to pull real comparable sales whenever you&rsquo;re curious.`],
+    },
+    'ap-day14': {
+      subj: `A quick edge when you find the right home`,
+      paras: [`Hi ${firstName},`, `When the right home shows up, preparation beats speed. Here&rsquo;s my concise overview of how we protect your budget, spot negotiation leverage (including days on market), and move cleanly.`, `[[LINK_BTN]]https://kenmorgan.ca/buyers/|Read My Buyer&rsquo;s Strategy &rarr;`, `[[SUB_LINKS]]More reading: <a href="https://kenmorgan.ca/guides/" style="color:#002A5C;text-decoration:none;">Ontario Buyer Guides</a>`, `Reply anytime if you&rsquo;d like to run through a specific street or neighbourhood.`],
+    },
+    'ap-day30': {
+      subj: `Still keeping an eye on ${safeCity}?`,
+      paras: [`Hi ${firstName},`, `Just checking in—no rush, no sales pitch. Real estate timing is personal, and plans shift.`, `[[LINK_BTN]]${cityUrl}|Check What&rsquo;s New in ${safeCity} &rarr;`, `Whenever you want to adjust your search criteria or take a quiet look at a home, just hit reply.`],
+    },
+    'ap-sphere': {
+      subj: `Great connecting — Ken Morgan`,
+      paras: [`Hi ${firstName},`, `It was great hearing about your plans! No pressure at all—I&rsquo;d be glad to grab a quick coffee or hop on a 10-minute call whenever it fits your week.`, `[[LINK_BTN]]https://kenmorgan.ca/|Explore kenmorgan.ca &rarr;`, `In the meantime, feel free to browse live MLS&reg; listings or text me anytime at 905-630-1225.`],
+    },
+    'ap-event': {
+      subj: `Great meeting you!`,
+      paras: [`Hi ${firstName},`, `It was a genuine pleasure meeting you recently! Here&rsquo;s my direct contact info and website in case real estate ever comes up—whether for you or someone you care about.`, `[[LINK_BTN]]https://kenmorgan.ca/communities/|Explore Local Communities &rarr;`, `Always happy to be a calm, honest local resource whenever you need one.`],
+    },
+    'mo-area': {
+      subj: `Recent sales activity in ${safeCity}`,
+      paras: [`Hi ${firstName},`, `A few homes have quietly changed hands in and around ${safeCity} recently—the kind of street-level shifts that don&rsquo;t show up accurately in online estimates.`, `[[LINK_BTN]]${cityUrl}|See Active Competition in ${safeCity} &rarr;`, `If you&rsquo;d ever like a concise, private breakdown of what comparable homes actually sold for near you, just reply with your street name.`],
+    },
+    'mo-diy': {
+      subj: `Before you renovate: what actually pays back`,
+      paras: [`Hi ${firstName},`, `One of the most common questions I hear from homeowners is which pre-sale fixes are genuinely worth the time and money—and which ones you should skip entirely.`, `[[LINK_BTN]]https://kenmorgan.ca/guides/|Open My Prep &amp; ROI Guides &rarr;`, `Text me a quick photo if you&rsquo;re ever debating a project—I&rsquo;ll give you an honest, local straight answer.`],
+    },
+    'mo-proof': {
+      subj: `What recent Halton & Hamilton clients are saying`,
+      paras: [`Hi ${firstName},`, `If you&rsquo;re ever wondering what it&rsquo;s actually like to work together—calm guidance, honest pricing, and zero pressure—I let my past clients speak for me.`, `[[LINK_BTN]]https://kenmorgan.ca/testimonials/|Read Client Stories &rarr;`, `Always here whenever the timing feels right on your end.`],
+    },
+    'mo-process': {
+      subj: `How I keep moves calm & predictable`,
+      paras: [`Hi ${firstName},`, `Your time is valuable, so I&rsquo;ll keep this short: I built my entire process around clarity—real data, elevated presentation, and direct personal communication with zero hand-offs.`, `[[LINK_BTN]]https://kenmorgan.ca/sellers/|Preview My 4-Stage Process &rarr;`, `Take a peek whenever you have two minutes—no obligation, ever.`],
+    },
+    'mo-street': {
+      subj: `I’ll be in ${safeCity} next week`,
+      paras: [`Hi ${firstName},`, `I&rsquo;ll be in ${safeCity} next week reviewing recent sales and active inventory for a couple of local homeowners. If you&rsquo;d ever like a quiet 10-minute check-in on where your home sits in today&rsquo;s market, just let me know.`, `[[LINK_BTN]]https://kenmorgan.ca/sellers/#valuation-form|Request a Private Snapshot &rarr;`, `No pressure at all—I&rsquo;m always glad to stay a useful local resource.`],
+    },
+    'mo-quiet': {
+      subj: `Any quiet real estate questions?`,
+      paras: [`Hi ${firstName},`, `Even if you have zero plans to move anytime soon, I&rsquo;m always happy to answer a quick question about neighbourhood values, interest rates, renovations, or trusted local trades.`, `[[LINK_BTN]]https://kenmorgan.ca/|Visit kenmorgan.ca &rarr;`, `Just hit reply anytime—it comes straight to me.`],
+    },
+    'm-reco': {
+      subj: 'Required First Step: RECO Information Guide',
+      paras: [`Hi ${firstName},`, `Before we dive into showings, pricing, or offers, Ontario requires every real estate professional to share the official <strong>RECO Information Guide</strong>. It&rsquo;s a quick, plain-English overview of how representation works and how your interests are protected.`, `[[LINK_BTN]]https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/|Read RECO Information Guide &rarr;`, `[[SUB_LINKS]]Quick ID verification (FINTRAC) is handled securely through our brokerage app when we move forward.`],
+    },
+    'm-buyer': {
+      subj: 'Welcome — Your Home Search Strategy',
+      paras: [`Hi ${firstName},`, `I&rsquo;m looking forward to helping you find the right home—and protecting your interests, timing, and budget at every step with zero pressure.`, `[[LINK_BTN]]https://kenmorgan.ca/buyers/|Explore My Buyer&rsquo;s Strategy &rarr;`, `[[SUB_LINKS]]<a href="https://kenmorgan.ca/listings/" style="color:#002A5C;text-decoration:none;">Live Listings</a> &middot; <a href="https://kenmorgan.ca/tools/home-financing-toolkit/" style="color:#002A5C;text-decoration:none;">Financing Toolkit</a>`],
+    },
+    'm-tour': {
+      subj: 'Confirmed: Your Private Showing Tour',
+      paras: [`Hi ${firstName},`, `We&rsquo;re all set for our showing tour! I&rsquo;ve lined up our appointments so we can move comfortably without feeling rushed.`, `[[LINK_BTN]]https://kenmorgan.ca/listings/|Browse Live Listings &amp; Notes &rarr;`, `Text or call me at 905-630-1225 if your timing shifts at all.`],
+    },
+    'm-cond': {
+      subj: `Update on ${safeAddr} — Currently Conditional`,
+      paras: [`Hi ${firstName},`, `Quick update on <strong>${safeAddr}</strong>—the sellers have accepted a conditional offer. I&rsquo;m keeping a close eye on it and will let you know immediately if it comes back up.`, `[[LINK_BTN]]${cityUrl}|See Similar Active Homes &rarr;`, `[[SUB_LINKS]]<a href="https://kenmorgan.ca/listings/#buyer-alerts" style="color:#002A5C;text-decoration:none;">Set Up Custom Alerts</a>`],
+    },
+    'm-accepted': {
+      subj: `Congratulations! Offer Accepted on ${safeAddr}`,
+      paras: [`Hi ${firstName},`, `Congratulations—your offer on <strong>${safeAddr}</strong> has been officially accepted! I&rsquo;m coordinating next steps with your lender and lawyer so everything stays smooth from deposit through closing day.`, `[[LINK_BTN]]https://kenmorgan.ca/tools/home-financing-toolkit/|Closing Costs &amp; Mortgage Toolkit &rarr;`, `Reach out anytime if a question pops up along the way.`],
+    },
+    'm-firm': {
+      subj: `It’s Official — ${safeAddr} Is Firm!`,
+      paras: [`Hi ${firstName},`, `All conditions have been fulfilled and <strong>${safeAddr}</strong> is officially <strong>firm</strong>! Final paperwork is on its way for your records. Thank you for placing your trust in me—congratulations!`, `[[LINK_BTN]]https://kenmorgan.ca/testimonials/|Share a Quick Review (Optional) &rarr;`],
+    },
+    'm-postlist': {
+      subj: `Thank You for Having Me Over — ${safeAddr}`,
+      paras: [`Hi ${firstName},`, `Thank you again for inviting me into your home and walking me through <strong>${safeAddr}</strong>. I genuinely appreciate the conversation and the chance to share how I would position your property.`, `[[LINK_BTN]]https://kenmorgan.ca/sellers/|Review My 4-Stage Seller Strategy &rarr;`, `Take your time reviewing everything—call or text me anytime with questions.`],
+    },
+    'm-cma': {
+      subj: `Your Market Snapshot — ${safeAddr}`,
+      paras: [`Hi ${firstName},`, `After reviewing recent comparable sales and active competition around <strong>${safeAddr}</strong>, I&rsquo;m ready to walk through a realistic pricing range and net proceeds breakdown whenever you&rsquo;re ready—zero pressure.`, `[[LINK_BTN]]${cityUrl}|View Active Competition in ${safeCity} &rarr;`, `[[SUB_LINKS]]<a href="https://kenmorgan.ca/sellers/" style="color:#002A5C;text-decoration:none;">My Seller Strategy</a>`],
+    },
+    'm-prep': {
+      subj: `Quick Prep Checklist for ${safeAddr}`,
+      paras: [`Hi ${firstName},`, `To get <strong>${safeAddr}</strong> looking its absolute best for photography and showings, focus on the high-ROI basics: declutter counters, brighten lighting, deep clean, and boost curb appeal.`, `[[LINK_BTN]]https://kenmorgan.ca/guides/|Open Full Seller Prep Guides &rarr;`, `Text me a quick photo anytime if you&rsquo;re unsure whether a fix is worth tackling!`],
+    },
+    'm-photo': {
+      subj: `Photo & Media Shoot Confirmation — ${safeAddr}`,
+      paras: [`Hi ${firstName},`, `I&rsquo;ve tentatively booked our photographer/videographer for <strong>${safeAddr}</strong>. Please plan for about 2 hours—tuck cars out of the driveway, turn all lights on, and hide bins/pet bowls. I&rsquo;ll be on-site the entire shoot.`, `[[LINK_BTN]]https://kenmorgan.ca/sellers/|Preview How Your Home Will Shine &rarr;`],
+    },
+    'm-expired': {
+      subj: `A Fresh Approach for ${safeAddr}`,
+      paras: [`Hi ${firstName},`, `I noticed your home is no longer actively listed. <em>(If you&rsquo;re currently working with another brokerage, please disregard this note.)</em> When a listing pauses, it usually comes down to positioning, presentation, or timing. I&rsquo;d be glad to share a calm, honest second opinion whenever you&rsquo;re ready.`, `[[LINK_BTN]]https://kenmorgan.ca/sellers/|See My Modern Marketing Strategy &rarr;`],
+    },
+    'm-anniv': {
+      subj: `Happy Home Anniversary! — ${safeAddr}`,
+      paras: [`Hi ${firstName},`, `Hard to believe it&rsquo;s been another year in <strong>${safeAddr}</strong>! I hope you&rsquo;ve been enjoying the home and the neighbourhood. Reply anytime if you&rsquo;re curious what homes nearby are selling for or need a local trade recommendation.`, `[[LINK_BTN]]${cityUrl}|Check What&rsquo;s Listed Nearby &rarr;`, `[[SUB_LINKS]]If I ever earned it, I&rsquo;d be grateful for a quick note on <a href="https://kenmorgan.ca/testimonials/" style="color:#002A5C;font-weight:600;text-decoration:none;">my Testimonials page</a>.`],
+    },
+  };
+  return T[templateId] || null;
+}
+
+function createDraftForLead(rowIndex, templateId) {
   const ss = getSpreadsheet_();
   const sheet = ss.getSheetByName(CRM_SHEET_NAME);
   const r = Number(rowIndex);
@@ -234,16 +372,29 @@ function createDraftForLead(rowIndex) {
   if (!email) throw new Error('This lead does not have an email address.');
   const firstName = name.split(' ')[0];
   const mlsMatch = (subject + ' ' + prop).match(/MLS[#®:\s]*([A-Z0-9]{5,12})/i);
-  const meta = {
-    prop: prop,
-    market: '',
-    markets: source === 'Market Alert' ? prop : '',
-    mlsNumber: mlsMatch ? mlsMatch[1] : '',
-    subjectAddr: prop,
-  };
-  const plainBody = buildDraftReply(source, firstName, meta);
-  const htmlBody = buildHtmlDraftReply(source, firstName, meta);
-  const draftSubject = /^Re:/i.test(subject) ? subject : 'Re: ' + subject;
+  const cityGuess = prop ? prop.split(',').slice(-1)[0].trim() : '';
+
+  let plainBody = '';
+  let htmlBody = '';
+  let draftSubject = /^Re:/i.test(subject) ? subject : 'Re: ' + subject;
+
+  const named = templateId && templateId !== 'auto' ? buildNamedTemplate_(templateId, firstName, prop, cityGuess) : null;
+  if (named) {
+    draftSubject = named.subj;
+    plainBody = named.paras.map((p) => p.replace(/\[\[LINK_BTN\]\]([^|]+)\|([^\n]+)/g, '$2: $1').replace(/\[\[SUB_LINKS\]\]/g, '').replace(/<[^>]+>/g, '').replace(/&rsquo;/g, "'").replace(/&rarr;/g, '->').replace(/&reg;/g, '®').replace(/&middot;/g, '·').replace(/&amp;/g, '&')).join('\n\n')
+      + `\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
+    htmlBody = renderHtmlShell_(named.paras);
+  } else {
+    const meta = {
+      prop: prop,
+      market: '',
+      markets: source === 'Market Alert' ? prop : '',
+      mlsNumber: mlsMatch ? mlsMatch[1] : '',
+      subjectAddr: prop,
+    };
+    plainBody = buildDraftReply(source, firstName, meta);
+    htmlBody = buildHtmlDraftReply(source, firstName, meta);
+  }
 
   try {
     GmailApp.createDraft(email, draftSubject, plainBody, {
@@ -257,7 +408,48 @@ function createDraftForLead(rowIndex) {
       name: 'Ken Morgan, REALTOR®',
     });
   }
-  return { ok: true, email: email };
+  return { ok: true, email: email, subject: draftSubject };
+}
+
+function renderHtmlShell_(paras) {
+  const bodyHtml = paras.map((p) => {
+    if (p.indexOf('[[LINK_BTN]]') === 0) {
+      const parts = p.replace('[[LINK_BTN]]', '').split('|');
+      return `<p style="margin:4px 0 14px;"><a href="${parts[0]}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:11px 20px;border-bottom:3px solid #A4C214;">${parts[1]}</a></p>`;
+    }
+    if (p.indexOf('[[SUB_LINKS]]') === 0) {
+      return `<p style="margin:0 0 16px;font-size:12px;color:#64748b;">${p.replace('[[SUB_LINKS]]', '')}</p>`;
+    }
+    if (p.indexOf('\n&bull;') !== -1) {
+      const lines = p.split('\n');
+      const heading = lines[0];
+      const items = lines.slice(1).map((li) => `<div style="margin:2px 0;">${li}</div>`).join('');
+      return `<div style="background:#f8fafc;border-left:3px solid #A4C214;padding:10px 14px;margin:0 0 16px;font-size:13px;color:#0f172a;"><div style="font-weight:600;color:#002A5C;margin-bottom:4px;">${heading}</div>${items}</div>`;
+    }
+    return `<p style="margin:0 0 14px;">${p}</p>`;
+  }).join('\n  ');
+  return `<div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#1e293b;max-width:600px;">
+  ${bodyHtml}
+  <p style="margin:0 0 8px;">Best regards,</p>
+  <img src="https://kenmorgan.ca/assets/images/logos/ken-signature.png" alt="Ken Morgan Signature" width="120" style="display:block;border:0;height:auto;margin:0 0 12px;" />
+  <table cellpadding="0" cellspacing="0" border="0" style="border-top:3px solid #A4C214;padding-top:14px;margin-top:4px;width:100%;max-width:520px;">
+    <tr>
+      <td style="vertical-align:top;padding-right:16px;width:84px;">
+        <img src="https://kenmorgan.ca/assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan" width="76" style="display:block;border:0;height:auto;" />
+      </td>
+      <td style="vertical-align:top;font-family:Inter,Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.5;color:#334155;">
+        <div style="font-family:Georgia,serif;font-size:17px;font-weight:600;color:#002A5C;">Ken Morgan, REALTOR&reg;</div>
+        <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Sales Representative &middot; Casora Realty Inc.</div>
+        <div><strong>Direct:</strong> <a href="tel:9056301225" style="color:#002A5C;text-decoration:none;">905-630-1225</a> &nbsp;|&nbsp; <strong>Office:</strong> 905-332-4111</div>
+        <div><a href="mailto:sales@kenmorgan.ca" style="color:#002A5C;text-decoration:none;">sales@kenmorgan.ca</a> &nbsp;|&nbsp; <a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;">kenmorgan.ca</a></div>
+        <div style="margin-top:8px;">
+          <img src="https://kenmorgan.ca/assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." width="96" style="display:block;border:0;height:auto;" />
+        </div>
+        <div style="font-size:10.5px;color:#94a3b8;margin-top:4px;">2465 Walkers Line, Burlington, ON L7M 4K4 &middot; Independently Owned &amp; Operated</div>
+      </td>
+    </tr>
+  </table>
+</div>`;
 }
 
 // ── 3. EXISTING 15-MINUTE GMAIL AUTO-LOGGER & BRANDED DRAFT ENGINE ──────────

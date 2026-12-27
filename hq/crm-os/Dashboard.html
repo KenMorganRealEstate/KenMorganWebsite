@@ -174,9 +174,24 @@
 
       <div style="display:flex;flex-direction:column;gap:7px;padding:12px;background:#F8FAFC;border:1px solid var(--line);">
         <div style="font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--navy);">One-Click Actions</div>
+        <select id="d-template" style="width:100%;font-size:12px;padding:7px 9px;border:1px solid #CBD5E1;"></select>
         <button id="d-draft-btn" class="btn btn-primary" style="justify-content:center;">Create Branded HTML Draft</button>
+        <a id="d-drafts-link" target="_blank" href="https://mail.google.com/mail/u/0/#drafts" class="btn btn-outline hidden" style="justify-content:center;">Open Gmail Drafts &#8599;</a>
         <button id="d-folder-btn" class="btn btn-lime" style="justify-content:center;">Create Google Drive Deal Folder</button>
         <a id="d-folder-link" target="_blank" href="#" class="btn btn-outline hidden" style="justify-content:center;">Open Deal Folder in Drive &#8599;</a>
+      </div>
+
+      <div class="field"><label>Action Plan</label>
+        <select id="d-plan">
+          <option value="">None</option>
+          <option>Open House (High Intent)</option>
+          <option>Buyer Search</option>
+          <option>Seller Prospect</option>
+          <option>Door Knocking</option>
+          <option>Sphere of Influence</option>
+          <option>Monthly Gentle Presence</option>
+          <option>Past Client — 5-Year</option>
+        </select>
       </div>
 
       <div class="field"><label>Status</label>
@@ -323,6 +338,8 @@
       document.getElementById('d-date').textContent = 'Added ' + l.date;
       document.getElementById('d-status').value = l.status;
       document.getElementById('d-followup').value = l.followUp || 'Day 1';
+      document.getElementById('d-plan').value = l.actionPlan || '';
+      document.getElementById('d-drafts-link').classList.add('hidden');
       document.getElementById('d-prop').value = l.property || '';
       document.getElementById('d-notes').value = l.notes || '';
       document.getElementById('d-subject').textContent = l.subject || '—';
@@ -371,6 +388,7 @@
           rowIndex: STATE.activeLead.rowIndex,
           status: document.getElementById('d-status').value,
           followUp: document.getElementById('d-followup').value,
+          actionPlan: document.getElementById('d-plan').value,
           property: document.getElementById('d-prop').value,
           notes: document.getElementById('d-notes').value,
         });
@@ -379,11 +397,16 @@
     document.getElementById('d-draft-btn').addEventListener('click', () => {
       if (!STATE.activeLead) return;
       const btn = document.getElementById('d-draft-btn');
+      const tplId = document.getElementById('d-template').value || 'auto';
       btn.textContent = 'Creating Draft…'; btn.disabled = true;
       google.script.run
-        .withSuccessHandler((res) => { btn.textContent = 'Create Branded HTML Draft'; btn.disabled = false; toast('✓ Draft created in Gmail for ' + res.email); })
+        .withSuccessHandler((res) => {
+          btn.textContent = 'Create Branded HTML Draft'; btn.disabled = false;
+          document.getElementById('d-drafts-link').classList.remove('hidden');
+          toast('✓ Draft ready in Gmail for ' + res.email);
+        })
         .withFailureHandler((e) => { btn.textContent = 'Create Branded HTML Draft'; btn.disabled = false; toast('Error: ' + e.message); })
-        .createDraftForLead(STATE.activeLead.rowIndex);
+        .createDraftForLead(STATE.activeLead.rowIndex, tplId);
     });
 
     document.getElementById('d-folder-btn').addEventListener('click', () => {
@@ -424,6 +447,18 @@
         });
     });
 
+    function loadTemplates() {
+      google.script.run.withSuccessHandler((list) => {
+        const sel = document.getElementById('d-template');
+        const groups = {};
+        (list || []).forEach((t) => { (groups[t.group] = groups[t.group] || []).push(t); });
+        sel.innerHTML = Object.keys(groups).map((g) =>
+          `<optgroup label="${esc(g)}">${groups[g].map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')}</optgroup>`
+        ).join('');
+      }).getTemplateCatalog();
+    }
+
+    loadTemplates();
     loadData();
   </script>
 </body>
