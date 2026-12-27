@@ -843,7 +843,7 @@
         loadSiteIndexOnce().then((siteEntries) => {
             botReplyWithDots(() => {
                 const siteMatches = searchSiteEntries(siteEntries, q);
-                if (/\b(worth|value|valuation|evaluation|estimate|cma)\b/.test(low)) {
+                if (/\b(worth|value|evaluation|evaluation|estimate|cma)\b/.test(low)) {
                     startValuationFlow();
                 } else if (/\b(sell my|list my|listing plan|commission)\b/.test(low)) {
                     startSellerFlow();
@@ -862,7 +862,7 @@
                     addBotMsg("You can reach me directly anytime:<br><strong>Direct:</strong> <a href='tel:9056301225' style='color:#A4C214;'>905-630-1225</a><br><strong>Email:</strong> <a href='mailto:sales@kenmorgan.ca' style='color:#A4C214;'>sales@kenmorgan.ca</a>");
                 } else {
                     // Transparent, honest fallback (never stalls!)
-                    addBotMsg("Just to be transparent—I'm a <strong>guided real estate concierge</strong> rather than an open-ended chatbot, so I stick to buying, selling, valuations, site resources, and local listings. Try typing something like <em>\"paperwork involved in buying\"</em> or <em>\"townhouse under 750k in Waterdown\"</em>!");
+                    addBotMsg("Just to be transparent—I'm a <strong>guided real estate concierge</strong> rather than an open-ended chatbot, so I stick to buying, selling, evaluations, site resources, and local listings. Try typing something like <em>\"paperwork involved in buying\"</em> or <em>\"townhouse under 750k in Waterdown\"</em>!");
                     showHomeChips();
                 }
             }, 520);

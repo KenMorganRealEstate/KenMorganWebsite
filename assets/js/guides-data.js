@@ -265,7 +265,7 @@ window.KM_GUIDES = [
     {
         id: "first-14-days-strategic-pricing",
         category: "Selling",
-        image: "../assets/images/shared/valuation-blueprint.png",
+        image: "../assets/images/shared/evaluation-blueprint.png",
         readTime: "6 min read",
         title: "The First 14 Days on Market: Why Strategic Pricing Wins",
         summary: "Buyer activity peaks immediately after launch. Understand price brackets, market psychology, and why chasing the market downward almost always costs more equity.",
@@ -275,7 +275,7 @@ window.KM_GUIDES = [
             "Online search filters cluster around clean thresholds ($750K, $1M, $1.25M, $1.5M)—pricing strategically puts your home in front of more eyes.",
             "Two or three later price reductions almost always net less than launching sharply from day one."
         ],
-        ctaText: "Preview Sample Valuation Report",
+        ctaText: "Preview Sample Evaluation Report",
         ctaHref: "../sellers/sample-valuation-report/",
         sections: [
             {
@@ -302,7 +302,7 @@ window.KM_GUIDES = [
             },
             {
                 heading: "5. Data Over Guesswork",
-                body: "Before launching any listing, I prepare a custom Strategic Valuation Report analyzing recent comparable solds (not just wishful asking prices), active competing inventory, months of supply, and micro-neighbourhood demand trends—so every decision rests on real local math."
+                body: "Before launching any listing, I prepare a custom Strategic Evaluation Report analyzing recent comparable solds (not just wishful asking prices), active competing inventory, months of supply, and micro-neighbourhood demand trends—so every decision rests on real local math."
             }
         ]
     },
