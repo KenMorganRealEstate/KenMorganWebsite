@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ken Morgan CRM OS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#002A5C; --deep:#001B3B; --lime:#A4C214; --bg:#F3F4F6; --card:#FFFFFF; --line:#E5E7EB; --muted:#64748B; --text:#0F172A; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); display:flex; min-height:100vh; }
+
+    /* Sidebar */
+    aside { width:235px; background:var(--deep); color:#CBD5E1; flex-shrink:0; display:flex; flex-direction:column; border-right:1px solid rgba(255,255,255,0.08); }
+    .brand { padding:22px 18px 18px; border-bottom:1px solid rgba(255,255,255,0.1); }
+    .brand img { height:40px; width:auto; margin-bottom:8px; display:block; }
+    .brand-title { font-family:'Playfair Display',Georgia,serif; font-size:19px; color:#fff; letter-spacing:0.01em; }
+    .brand-sub { font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--lime); margin-top:2px; font-weight:700; }
+    .nav-group { padding:14px 10px 6px; }
+    .nav-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:#64748B; padding:0 10px 6px; font-weight:700; }
+    .nav-btn, .nav-link { display:flex; align-items:center; justify-content:space-between; width:100%; padding:9px 12px; font-size:12.5px; color:#CBD5E1; background:transparent; border:none; border-left:3px solid transparent; text-decoration:none; cursor:pointer; text-align:left; transition:0.15s; }
+    .nav-btn:hover, .nav-link:hover { background:rgba(255,255,255,0.06); color:#fff; }
+    .nav-btn.active { background:rgba(164,194,20,0.12); color:#fff; border-left-color:var(--lime); font-weight:600; }
+
+    /* Main */
+    main { flex:1; min-width:0; display:flex; flex-direction:column; }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:16px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .hdr-title { font-family:'Playfair Display',Georgia,serif; font-size:26px; color:var(--navy); font-weight:500; }
+    .hdr-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+    .hdr-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    input[type=search], select, input[type=text], input[type=email], textarea { font-family:inherit; font-size:12.5px; border:1px solid #CBD5E1; padding:8px 11px; background:#fff; color:var(--text); outline:none; }
+    input[type=search]:focus, select:focus, input[type=text]:focus, textarea:focus { border-color:var(--navy); }
+    .btn { padding:9px 15px; font-size:11px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; border:1px solid transparent; cursor:pointer; transition:0.15s; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-primary { background:var(--navy); color:#fff; }
+    .btn-primary:hover { background:var(--lime); color:var(--navy); }
+    .btn-lime { background:var(--lime); color:var(--navy); }
+    .btn-lime:hover { background:var(--navy); color:#fff; }
+    .btn-outline { background:#fff; color:var(--navy); border-color:#CBD5E1; }
+    .btn-outline:hover { border-color:var(--navy); background:#F8FAFC; }
+
+    /* KPIs */
+    .kpi-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; padding:18px 24px 0; }
+    .kpi { background:#fff; border:1px solid var(--line); border-top:3px solid var(--lime); padding:14px 16px; }
+    .kpi-label { font-size:9.5px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); }
+    .kpi-val { font-family:'Playfair Display',Georgia,serif; font-size:30px; color:var(--navy); margin-top:4px; }
+
+    /* Views */
+    .content { padding:18px 24px 28px; flex:1; overflow-x:auto; }
+    .kanban { display:grid; grid-template-columns:repeat(6, minmax(225px, 1fr)); gap:12px; align-items:start; }
+    .col { background:#E9ECEF; border-top:3px solid var(--navy); padding:10px; min-height:220px; }
+    .col-hdr { display:flex; align-items:center; justify-content:space-between; font-size:10.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--navy); padding:2px 4px 10px; }
+    .col-count { background:#fff; color:var(--navy); font-size:10px; padding:1px 7px; border-radius:99px; font-weight:700; }
+    .lead-card { background:#fff; border:1px solid var(--line); border-left:3px solid var(--lime); padding:11px 12px; margin-bottom:8px; cursor:pointer; transition:0.15s; }
+    .lead-card:hover { transform:translateY(-1px); border-color:var(--navy); box-shadow:0 8px 18px rgba(0,27,59,0.09); }
+    .lead-name { font-weight:600; font-size:13px; color:var(--navy); margin-bottom:2px; }
+    .lead-prop { font-size:11.5px; color:#334155; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .lead-meta { display:flex; align-items:center; justify-content:space-between; font-size:10px; color:var(--muted); gap:4px; }
+    .badge { display:inline-block; background:#F1F5F9; color:var(--navy); padding:2px 6px; font-size:9.5px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; }
+    .badge-oh { background:#FEF3C7; color:#92400E; }
+    .badge-dk { background:#EDE9FE; color:#5B21B6; }
+    .badge-ev { background:#ECFCCB; color:#365314; }
+    .badge-prop { background:#DBEAFE; color:#1E40AF; }
+
+    /* Tables */
+    table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); font-size:12.5px; }
+    th { background:var(--navy); color:#fff; text-align:left; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; padding:11px 12px; }
+    td { padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    tr:hover td { background:#F8FAFC; }
+
+    /* Drawer & Modal */
+    .overlay { position:fixed; inset:0; background:rgba(0,27,59,0.48); display:none; z-index:100; }
+    .overlay.open { display:flex; justify-content:flex-end; }
+    .overlay.center { justify-content:center; align-items:center; padding:16px; }
+    .drawer { width:100%; max-width:460px; background:#fff; height:100%; overflow-y:auto; padding:24px; border-left:4px solid var(--lime); display:flex; flex-direction:column; gap:14px; }
+    .modal { width:100%; max-width:480px; background:#fff; padding:24px; border-top:4px solid var(--lime); display:flex; flex-direction:column; gap:12px; max-height:92vh; overflow-y:auto; }
+    .field label { display:block; font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--navy); margin-bottom:4px; }
+    .field input, .field select, .field textarea { width:100%; }
+    .toast { position:fixed; bottom:20px; right:20px; background:var(--deep); color:#fff; border-left:4px solid var(--lime); padding:11px 18px; font-size:12.5px; z-index:200; display:none; box-shadow:0 12px 24px rgba(0,0,0,0.2); }
+    .hidden { display:none !important; }
+    .empty { font-size:11.5px; color:#94A3B8; text-align:center; padding:18px 8px; }
+    @media (max-width:900px) { aside { display:none; } .kpi-grid { grid-template-columns:repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <img src="https://kenmorgan.ca/assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan">
+      <div class="brand-title">CRM Command OS</div>
+      <div class="brand-sub">Private &middot; $0/mo</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">CRM Views</div>
+      <button class="nav-btn active" data-view="pipeline">Pipeline Board</button>
+      <button class="nav-btn" data-view="deals">Active Deals</button>
+      <button class="nav-btn" data-view="past">Past Clients</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Your Tools</div>
+      <a class="nav-link" target="_blank" href="https://kenmorgan.ca/hq/">HQ Launchpad &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://kenmorgan.ca/hq/templates.html">Email Templates &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://kenmorgan.ca/open-house/host/">Open House QR &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://kenmorgan.ca/value/host/">Door-Knock Kit &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://kenmorgan.ca/sellers/presentation/">Listing Deck &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://kenmorganrealestate.github.io/Home/v6DeepSeekFullPlaybook.html">Full Playbook &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://kenmorganrealestate.github.io/Home/UpdatedFullCompleteDashboardPerfected2025.html">Tracker V6 &#8599;</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Daily Portals</div>
+      <a class="nav-link" target="_blank" href="https://docs.google.com/spreadsheets/d/1LuICfTqu-RvRiUEAIYX1ysG-i7T6unxlBBPQTDSu7vo/edit">Open CRM Sheet &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://edge.brokerbay.com/">BrokerBay &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://agent.onehome.com/">OneHome &#8599;</a>
+      <a class="nav-link" target="_blank" href="https://webforms.ca/">CREA WEBForms &#8599;</a>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <div class="hdr-title" id="view-title">Lead Pipeline</div>
+        <div class="hdr-sub" id="updated-at">Loading live CRM data from Google Sheets…</div>
+      </div>
+      <div class="hdr-actions">
+        <input type="search" id="search-box" placeholder="Search name, address, email…" style="width:220px;">
+        <select id="source-filter">
+          <option value="">All Sources</option>
+          <option>Website</option>
+          <option>Property Inquiry</option>
+          <option>Market Alert</option>
+          <option>Open House</option>
+          <option>Home Evaluation</option>
+          <option>Door Knock / Flyer</option>
+          <option>Testimonial</option>
+          <option>Phone / Referral</option>
+        </select>
+        <button class="btn btn-outline" id="refresh-btn">Refresh</button>
+        <button class="btn btn-lime" id="add-btn">+ Add Lead</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Total Leads</div><div class="kpi-val" id="k-total">—</div></div>
+      <div class="kpi"><div class="kpi-label">New Unworked</div><div class="kpi-val" id="k-new">—</div></div>
+      <div class="kpi"><div class="kpi-label">Active Clients</div><div class="kpi-val" id="k-active">—</div></div>
+      <div class="kpi"><div class="kpi-label">Active Deals</div><div class="kpi-val" id="k-deals">—</div></div>
+      <div class="kpi"><div class="kpi-label">Closed / Past</div><div class="kpi-val" id="k-closed">—</div></div>
+    </div>
+
+    <div class="content">
+      <div id="view-pipeline" class="kanban"></div>
+      <div id="view-deals" class="hidden"></div>
+      <div id="view-past" class="hidden"></div>
+    </div>
+  </main>
+
+  <!-- LEAD DETAIL DRAWER -->
+  <div id="lead-overlay" class="overlay">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <span class="badge" id="d-source"></span>
+          <h2 id="d-name" style="font-family:'Playfair Display',Georgia,serif;font-size:26px;color:var(--navy);margin-top:6px;"></h2>
+          <div id="d-date" style="font-size:11px;color:var(--muted);"></div>
+        </div>
+        <button class="btn btn-outline" id="close-drawer" style="padding:5px 10px;">✕</button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a id="d-call" class="btn btn-outline" href="#">Call</a>
+        <a id="d-text" class="btn btn-outline" href="#">Text</a>
+        <a id="d-mail" class="btn btn-outline" href="#">Email</a>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:7px;padding:12px;background:#F8FAFC;border:1px solid var(--line);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--navy);">One-Click Actions</div>
+        <button id="d-draft-btn" class="btn btn-primary" style="justify-content:center;">Create Branded HTML Draft</button>
+        <button id="d-folder-btn" class="btn btn-lime" style="justify-content:center;">Create Google Drive Deal Folder</button>
+        <a id="d-folder-link" target="_blank" href="#" class="btn btn-outline hidden" style="justify-content:center;">Open Deal Folder in Drive &#8599;</a>
+      </div>
+
+      <div class="field"><label>Status</label>
+        <select id="d-status">
+          <option>New</option><option>Contacted</option><option>Met / Showing</option>
+          <option>Active Client</option><option>Nurture</option><option>Cold</option><option>Closed</option>
+        </select>
+      </div>
+      <div class="field"><label>Next Follow-Up</label>
+        <select id="d-followup">
+          <option>Day 1</option><option>Day 3</option><option>Day 7</option>
+          <option>Day 14</option><option>Day 30</option><option>Monthly</option><option>Done</option>
+        </select>
+      </div>
+      <div class="field"><label>Property / Area</label><input type="text" id="d-prop"></div>
+      <div class="field"><label>Notes</label><textarea id="d-notes" rows="5"></textarea></div>
+      <div style="font-size:11px;color:var(--muted);"><strong>Original Subject:</strong> <span id="d-subject"></span></div>
+      <button id="d-save-btn" class="btn btn-primary" style="justify-content:center;padding:12px;">Save Changes to Sheet</button>
+    </div>
+  </div>
+
+  <!-- ADD LEAD MODAL -->
+  <div id="add-overlay" class="overlay center">
+    <form id="add-form" class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--navy);">Add New Lead</h2>
+        <button type="button" class="btn btn-outline" id="close-add" style="padding:5px 10px;">✕</button>
+      </div>
+      <div class="field"><label>Name *</label><input type="text" id="a-name" required></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field"><label>Email</label><input type="email" id="a-email"></div>
+        <div class="field"><label>Phone</label><input type="text" id="a-phone"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field"><label>Source</label>
+          <select id="a-source">
+            <option>Phone / Referral</option><option>Open House</option><option>Door Knock / Flyer</option>
+            <option>Website</option><option>Property Inquiry</option><option>Market Alert</option><option>Home Evaluation</option>
+          </select>
+        </div>
+        <div class="field"><label>Status</label>
+          <select id="a-status"><option>New</option><option>Contacted</option><option>Met / Showing</option><option>Active Client</option><option>Nurture</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Property / Area</label><input type="text" id="a-prop" placeholder="e.g. Waterdown, 18 Nancy Ct"></div>
+      <div class="field"><label>Notes</label><textarea id="a-notes" rows="3"></textarea></div>
+      <button type="submit" class="btn btn-lime" style="justify-content:center;padding:12px;">Save Lead to CRM Sheet</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const COLS = ['New', 'Contacted', 'Met / Showing', 'Active Client', 'Nurture', 'Closed'];
+    let STATE = { leads: [], deals: [], pastClients: [], activeLead: null };
+
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      clearTimeout(toast._tm); toast._tm = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+    function badgeCls(src) {
+      if (/open house/i.test(src)) return 'badge badge-oh';
+      if (/door knock/i.test(src)) return 'badge badge-dk';
+      if (/evaluation/i.test(src)) return 'badge badge-ev';
+      if (/property/i.test(src)) return 'badge badge-prop';
+      return 'badge';
+    }
+
+    function loadData() {
+      document.getElementById('updated-at').textContent = 'Syncing with KM Real Estate CRM…';
+      google.script.run
+        .withSuccessHandler((res) => {
+          STATE.leads = res.leads || [];
+          STATE.deals = res.deals || [];
+          STATE.pastClients = res.pastClients || [];
+          document.getElementById('k-total').textContent = res.kpis.totalLeads;
+          document.getElementById('k-new').textContent = res.kpis.newLeads;
+          document.getElementById('k-active').textContent = res.kpis.activeClients;
+          document.getElementById('k-deals').textContent = res.kpis.activeDeals;
+          document.getElementById('k-closed').textContent = res.kpis.closed;
+          document.getElementById('updated-at').textContent = 'Live sync · Updated ' + res.updatedAt;
+          renderPipeline(); renderDeals(); renderPast();
+        })
+        .withFailureHandler((err) => {
+          document.getElementById('updated-at').textContent = 'Sync error: ' + err.message;
+          toast('Error: ' + err.message);
+        })
+        .getCrmData();
+    }
+
+    function filteredLeads() {
+      const q = document.getElementById('search-box').value.trim().toLowerCase();
+      const src = document.getElementById('source-filter').value;
+      return STATE.leads.filter((l) => {
+        if (src && l.source !== src) return false;
+        if (!q) return true;
+        return [l.name, l.email, l.phone, l.property, l.subject, l.notes].join(' ').toLowerCase().includes(q);
+      });
+    }
+
+    function renderPipeline() {
+      const list = filteredLeads();
+      const wrap = document.getElementById('view-pipeline');
+      wrap.innerHTML = COLS.map((col) => {
+        const items = list.filter((l) => (l.status === col) || (col === 'Nurture' && l.status === 'Cold'));
+        const cards = items.length ? items.map((l) => `
+          <div class="lead-card" data-row="${l.rowIndex}">
+            <div class="lead-name">${esc(l.name)}</div>
+            <div class="lead-prop">${esc(l.property || l.subject || '—')}</div>
+            <div class="lead-meta">
+              <span class="${badgeCls(l.source)}">${esc(l.source)}</span>
+              <span>${esc(l.followUp)}</span>
+            </div>
+          </div>`).join('') : '<div class="empty">No leads</div>';
+        return `<div class="col"><div class="col-hdr"><span>${esc(col)}</span><span class="col-count">${items.length}</span></div>${cards}</div>`;
+      }).join('');
+      wrap.querySelectorAll('.lead-card').forEach((c) => {
+        c.addEventListener('click', () => openDrawer(Number(c.dataset.row)));
+      });
+    }
+
+    function renderDeals() {
+      const el = document.getElementById('view-deals');
+      if (!STATE.deals.length) { el.innerHTML = '<table><tr><th>Active Deals</th></tr><tr><td class="empty">No active deals added yet — add them in the Active Deals tab of your CRM Sheet.</td></tr></table>'; return; }
+      el.innerHTML = `<table><tr><th>Property</th><th>Client</th><th>Side</th><th>Status</th><th>Price</th><th>Condition</th><th>Closing</th><th>Next Step</th></tr>` +
+        STATE.deals.map((d) => `<tr><td><strong>${esc(d.address)}</strong></td><td>${esc(d.client)}</td><td>${esc(d.side)}</td><td><span class="badge">${esc(d.status)}</span></td><td>${esc(d.price)}</td><td>${esc(d.condDate)}</td><td>${esc(d.closeDate)}</td><td>${esc(d.nextStep)}</td></tr>`).join('') + '</table>';
+    }
+
+    function renderPast() {
+      const el = document.getElementById('view-past');
+      if (!STATE.pastClients.length) { el.innerHTML = '<table><tr><th>Past Clients</th></tr><tr><td class="empty">No past clients added yet — add them in the Past Clients tab of your CRM Sheet.</td></tr></table>'; return; }
+      el.innerHTML = `<table><tr><th>Closed</th><th>Client(s)</th><th>Address</th><th>Side</th><th>Email</th><th>Phone</th><th>Review?</th><th>Check-In</th></tr>` +
+        STATE.pastClients.map((p) => `<tr><td>${esc(p.closedDate)}</td><td><strong>${esc(p.name)}</strong></td><td>${esc(p.address)}</td><td>${esc(p.side)}</td><td>${esc(p.email)}</td><td>${esc(p.phone)}</td><td>${esc(p.reviewRequested)}</td><td>${esc(p.annualCheckIn)}</td></tr>`).join('') + '</table>';
+    }
+
+    function openDrawer(rowIndex) {
+      const l = STATE.leads.find((x) => x.rowIndex === rowIndex);
+      if (!l) return;
+      STATE.activeLead = l;
+      document.getElementById('d-source').textContent = l.source;
+      document.getElementById('d-name').textContent = l.name;
+      document.getElementById('d-date').textContent = 'Added ' + l.date;
+      document.getElementById('d-status').value = l.status;
+      document.getElementById('d-followup').value = l.followUp || 'Day 1';
+      document.getElementById('d-prop').value = l.property || '';
+      document.getElementById('d-notes').value = l.notes || '';
+      document.getElementById('d-subject').textContent = l.subject || '—';
+      document.getElementById('d-call').href = l.phone ? 'tel:' + l.phone : '#';
+      document.getElementById('d-text').href = l.phone ? 'sms:' + l.phone : '#';
+      document.getElementById('d-mail').href = l.email ? 'mailto:' + l.email : '#';
+      const fBtn = document.getElementById('d-folder-btn');
+      const fLink = document.getElementById('d-folder-link');
+      if (l.driveUrl) { fBtn.classList.add('hidden'); fLink.href = l.driveUrl; fLink.classList.remove('hidden'); }
+      else { fBtn.classList.remove('hidden'); fLink.classList.add('hidden'); }
+      document.getElementById('lead-overlay').classList.add('open');
+    }
+
+    // Events
+    document.querySelectorAll('.nav-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach((x) => x.classList.toggle('active', x === b));
+        const v = b.dataset.view;
+        document.getElementById('view-pipeline').classList.toggle('hidden', v !== 'pipeline');
+        document.getElementById('view-deals').classList.toggle('hidden', v !== 'deals');
+        document.getElementById('view-past').classList.toggle('hidden', v !== 'past');
+        document.getElementById('view-title').textContent = b.textContent;
+      });
+    });
+    document.getElementById('search-box').addEventListener('input', renderPipeline);
+    document.getElementById('source-filter').addEventListener('change', renderPipeline);
+    document.getElementById('refresh-btn').addEventListener('click', loadData);
+    document.getElementById('close-drawer').addEventListener('click', () => document.getElementById('lead-overlay').classList.remove('open'));
+    document.getElementById('lead-overlay').addEventListener('click', (e) => { if (e.target.id === 'lead-overlay') e.target.classList.remove('open'); });
+    document.getElementById('add-btn').addEventListener('click', () => document.getElementById('add-overlay').classList.add('open'));
+    document.getElementById('close-add').addEventListener('click', () => document.getElementById('add-overlay').classList.remove('open'));
+
+    document.getElementById('d-save-btn').addEventListener('click', () => {
+      if (!STATE.activeLead) return;
+      const btn = document.getElementById('d-save-btn');
+      btn.textContent = 'Saving…'; btn.disabled = true;
+      google.script.run
+        .withSuccessHandler(() => {
+          btn.textContent = 'Save Changes to Sheet'; btn.disabled = false;
+          document.getElementById('lead-overlay').classList.remove('open');
+          toast('✓ Saved to KM Real Estate CRM');
+          loadData();
+        })
+        .withFailureHandler((e) => { btn.textContent = 'Save Changes to Sheet'; btn.disabled = false; toast('Error: ' + e.message); })
+        .updateLead({
+          rowIndex: STATE.activeLead.rowIndex,
+          status: document.getElementById('d-status').value,
+          followUp: document.getElementById('d-followup').value,
+          property: document.getElementById('d-prop').value,
+          notes: document.getElementById('d-notes').value,
+        });
+    });
+
+    document.getElementById('d-draft-btn').addEventListener('click', () => {
+      if (!STATE.activeLead) return;
+      const btn = document.getElementById('d-draft-btn');
+      btn.textContent = 'Creating Draft…'; btn.disabled = true;
+      google.script.run
+        .withSuccessHandler((res) => { btn.textContent = 'Create Branded HTML Draft'; btn.disabled = false; toast('✓ Draft created in Gmail for ' + res.email); })
+        .withFailureHandler((e) => { btn.textContent = 'Create Branded HTML Draft'; btn.disabled = false; toast('Error: ' + e.message); })
+        .createDraftForLead(STATE.activeLead.rowIndex);
+    });
+
+    document.getElementById('d-folder-btn').addEventListener('click', () => {
+      if (!STATE.activeLead) return;
+      const btn = document.getElementById('d-folder-btn');
+      btn.textContent = 'Creating Drive Folders…'; btn.disabled = true;
+      google.script.run
+        .withSuccessHandler((res) => {
+          btn.textContent = 'Create Google Drive Deal Folder'; btn.disabled = false;
+          btn.classList.add('hidden');
+          const link = document.getElementById('d-folder-link');
+          link.href = res.url; link.classList.remove('hidden');
+          STATE.activeLead.driveUrl = res.url;
+          toast(res.existed ? 'Folder already exists!' : '✓ Deal folder + 5 subfolders created!');
+        })
+        .withFailureHandler((e) => { btn.textContent = 'Create Google Drive Deal Folder'; btn.disabled = false; toast('Error: ' + e.message); })
+        .createDealFolder(STATE.activeLead.rowIndex);
+    });
+
+    document.getElementById('add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      google.script.run
+        .withSuccessHandler(() => {
+          document.getElementById('add-form').reset();
+          document.getElementById('add-overlay').classList.remove('open');
+          toast('✓ Lead added to CRM Sheet');
+          loadData();
+        })
+        .withFailureHandler((err) => toast('Error: ' + err.message))
+        .addManualLead({
+          name: document.getElementById('a-name').value,
+          email: document.getElementById('a-email').value,
+          phone: document.getElementById('a-phone').value,
+          source: document.getElementById('a-source').value,
+          status: document.getElementById('a-status').value,
+          property: document.getElementById('a-prop').value,
+          notes: document.getElementById('a-notes').value,
+        });
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
