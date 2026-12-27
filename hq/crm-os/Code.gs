@@ -361,10 +361,39 @@ function getTemplateCatalog() {
   ];
 }
 
+const KNOWN_CITIES = [
+  'Niagara-on-the-Lake', 'St. Catharines', 'Niagara Falls', 'Stoney Creek',
+  'Burlington', 'Oakville', 'Waterdown', 'Hamilton', 'Ancaster',
+  'Dundas', 'Grimsby', 'Flamborough', 'Carlisle', 'Milton',
+  'Mississauga', 'Toronto',
+];
+
+function extractCities_(raw) {
+  const text = String(raw || '');
+  if (!text) return [];
+  const lower = text.toLowerCase();
+  const found = [];
+  KNOWN_CITIES.forEach((city) => {
+    const idx = lower.indexOf(city.toLowerCase());
+    if (idx !== -1) found.push({ city: city, idx: idx });
+  });
+  found.sort((a, b) => a.idx - b.idx);
+  return found.map((x) => x.city);
+}
+
+function extractPrimaryCity_(prop, subject) {
+  const fromProp = extractCities_(prop);
+  if (fromProp.length) return fromProp[0];
+  const fromSubj = extractCities_(subject);
+  if (fromSubj.length) return fromSubj[0];
+  return '';
+}
+
 function buildNamedTemplate_(templateId, firstName, prop, city) {
   const safeAddr = prop || '[Property Address]';
-  const safeCity = city || 'Burlington';
-  const cityUrl = `https://kenmorgan.ca/listings/?city=${encodeURIComponent(safeCity)}#mls-search`;
+  const cleanCity = extractPrimaryCity_(city, prop) || '';
+  const safeCity = cleanCity || 'Burlington';
+  const cityUrl = cleanCity ? `https://kenmorgan.ca/listings/?city=${encodeURIComponent(cleanCity)}#mls-search` : 'https://kenmorgan.ca/listings/#mls-search';
   const T = {
     'ap-day3': {
       subj: `A few similar options near ${safeCity}`,
@@ -480,7 +509,7 @@ function createDraftForLead(rowIndex, templateId) {
   if (!email) throw new Error('This lead does not have an email address.');
   const firstName = name.split(' ')[0];
   const mlsMatch = (subject + ' ' + prop).match(/MLS[#®:\s]*([A-Z0-9]{5,12})/i);
-  const cityGuess = prop ? prop.split(',').slice(-1)[0].trim() : '';
+  const cityGuess = extractPrimaryCity_(prop, subject);
 
   let plainBody = '';
   let htmlBody = '';
@@ -490,7 +519,7 @@ function createDraftForLead(rowIndex, templateId) {
   if (named) {
     draftSubject = named.subj;
     plainBody = named.paras.map((p) => p.replace(/\[\[LINK_BTN\]\]([^|]+)\|([^\n]+)/g, '$2: $1').replace(/\[\[SUB_LINKS\]\]/g, '').replace(/<[^>]+>/g, '').replace(/&rsquo;/g, "'").replace(/&rarr;/g, '->').replace(/&reg;/g, '®').replace(/&middot;/g, '·').replace(/&amp;/g, '&')).join('\n\n')
-      + `\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
+      + `\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc., Brokerage\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
     htmlBody = renderHtmlShell_(named.paras);
   } else {
     const meta = {
@@ -547,7 +576,7 @@ function renderHtmlShell_(paras) {
       </td>
       <td style="vertical-align:top;font-family:Inter,Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.5;color:#334155;">
         <div style="font-family:Georgia,serif;font-size:17px;font-weight:600;color:#002A5C;">Ken Morgan, REALTOR&reg;</div>
-        <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Sales Representative &middot; Casora Realty Inc.</div>
+        <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Sales Representative &middot; Casora Realty Inc., Brokerage</div>
         <div><strong>Direct:</strong> <a href="tel:9056301225" style="color:#002A5C;text-decoration:none;">905-630-1225</a> &nbsp;|&nbsp; <strong>Office:</strong> 905-332-4111</div>
         <div><a href="mailto:sales@kenmorgan.ca" style="color:#002A5C;text-decoration:none;">sales@kenmorgan.ca</a> &nbsp;|&nbsp; <a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;">kenmorgan.ca</a></div>
         <div style="margin-top:8px;">
@@ -669,8 +698,9 @@ function processKenMorganLeads() {
 function buildDraftParagraphs(source, firstName, meta) {
   const m = meta || {};
   const rawAreas = [m.markets, m.otherCity].filter(Boolean).join(', ');
-  const areaList = rawAreas.split(/[,;]+/).map((s) => s.trim()).filter(Boolean);
-  const firstCity = areaList[0] || m.market || m.city || '';
+  const parsedKnown = extractCities_(rawAreas || m.market || m.city || m.prop || m.subjectAddr);
+  const areaList = parsedKnown.length ? parsedKnown : [];
+  const firstCity = areaList[0] || '';
   const summaryBits = [];
 
   if (source === 'Market Alert') {
@@ -725,13 +755,14 @@ function buildDraftParagraphs(source, firstName, meta) {
     if (m.prop) summaryBits.push('Property: ' + m.prop);
     if (m.market) summaryBits.push('Area: ' + m.market);
     if (m.timeline) summaryBits.push('Timeline: ' + m.timeline);
-    const compUrl = m.market ? `https://kenmorgan.ca/listings/?city=${encodeURIComponent(m.market)}#mls-search` : '';
+    const cleanMarket = extractPrimaryCity_(m.market || m.prop, m.subjectAddr);
+    const compUrl = cleanMarket ? `https://kenmorgan.ca/listings/?city=${encodeURIComponent(cleanMarket)}#mls-search` : '';
     return [
       `Hi ${firstName},`,
       `Thanks for requesting a tailored market snapshot${m.prop ? ' for ' + m.prop : ''}. I&rsquo;m pulling together real, street-level numbers using active competition and recent comparable sales (no automated guesses!).`,
       summaryBits.length ? 'Details noted from your request:\n' + summaryBits.map((b) => '&bull; ' + b).join('\n') : '',
       `[[LINK_BTN]]https://kenmorgan.ca/sellers/|Preview My Seller Strategy &rarr;`,
-      `[[SUB_LINKS]]While I prepare your report: ${compUrl ? `<a href="${compUrl}" style="color:#002A5C;text-decoration:none;">Active ${m.market} Competition</a> &middot; ` : ''}<a href="https://kenmorgan.ca/guides/" style="color:#002A5C;text-decoration:none;">Seller Guides</a> &middot; <a href="https://kenmorgan.ca/testimonials/" style="color:#002A5C;text-decoration:none;">Client Stories</a>`,
+      `[[SUB_LINKS]]While I prepare your report: ${compUrl ? `<a href="${compUrl}" style="color:#002A5C;text-decoration:none;">Active ${cleanMarket} Competition</a> &middot; ` : ''}<a href="https://kenmorgan.ca/guides/" style="color:#002A5C;text-decoration:none;">Seller Guides</a> &middot; <a href="https://kenmorgan.ca/testimonials/" style="color:#002A5C;text-decoration:none;">Client Stories</a>`,
       `I&rsquo;ll follow up shortly with what I find. Feel free to reply with any recent renovations or features you&rsquo;d like me to factor in.`,
     ].filter(Boolean);
   }
@@ -779,7 +810,7 @@ function buildDraftReply(source, firstName, meta) {
     }
     return p.replace(/&rsquo;/g, "'").replace(/&trade;/g, '™').replace(/&reg;/g, '®').replace(/&bull;/g, '•').replace(/&mdash;/g, '—');
   });
-  return paras.join('\n\n') + `\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc.\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
+  return paras.join('\n\n') + `\n\nBest regards,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc., Brokerage\nDirect: 905-630-1225 | Office: 905-332-4111\nsales@kenmorgan.ca | https://kenmorgan.ca`;
 }
 
 function buildHtmlDraftReply(source, firstName, meta) {
@@ -812,7 +843,7 @@ function buildHtmlDraftReply(source, firstName, meta) {
       </td>
       <td style="vertical-align:top;font-family:Inter,Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.5;color:#334155;">
         <div style="font-family:Georgia,serif;font-size:17px;font-weight:600;color:#002A5C;">Ken Morgan, REALTOR&reg;</div>
-        <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Sales Representative &middot; Casora Realty Inc.</div>
+        <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#64748b;margin-bottom:6px;">Sales Representative &middot; Casora Realty Inc., Brokerage</div>
         <div><strong>Direct:</strong> <a href="tel:9056301225" style="color:#002A5C;text-decoration:none;">905-630-1225</a> &nbsp;|&nbsp; <strong>Office:</strong> 905-332-4111</div>
         <div><a href="mailto:sales@kenmorgan.ca" style="color:#002A5C;text-decoration:none;">sales@kenmorgan.ca</a> &nbsp;|&nbsp; <a href="https://kenmorgan.ca" style="color:#002A5C;font-weight:600;text-decoration:none;">kenmorgan.ca</a></div>
         <div style="margin-top:8px;">
