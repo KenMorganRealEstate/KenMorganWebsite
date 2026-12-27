@@ -739,7 +739,7 @@
     function startSellerFlow() {
         addUserMsg('I want to sell my home');
         botReplyWithDots(() => {
-            addBotMsg("Every listing receives my <strong>5-5-5 pricing strategy</strong>, <strong>Dual-Board MLS&reg; reach</strong> (including TRREB's 70,000+ agents), twilight media, interactive staging, and written <strong>Tuesday 10 AM Briefings</strong>.");
+            addBotMsg("Every listing receives my <strong>5-5-5 pricing strategy</strong> (5 active, 5 pending &amp; 5 sold comparables), <strong>Dual-Board MLS&reg; reach</strong> (Cornerstone Hamilton-Burlington &amp; TRREB Toronto boards), twilight media, interactive virtual staging, and <strong>direct, personal availability&mdash;day or evening</strong>&mdash;whenever you need me.");
             addChips([
                 { label: 'Free Home Evaluation', onClick: () => startValuationFlow() },
                 { label: 'See Selling Blueprint', onClick: () => { window.location.href = `${ROOT_PREFIX}sellers/`; } },
