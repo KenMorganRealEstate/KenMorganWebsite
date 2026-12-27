@@ -46,6 +46,20 @@ function ensureLeadHeaders_(sheet) {
   }
 }
 
+function prependLeadRow_(sheet, values) {
+  if (sheet.getLastRow() < 2) {
+    sheet.getRange(2, 1, 1, values.length).setValues([values]);
+  } else {
+    sheet.insertRowBefore(2);
+    const cols = Math.max(sheet.getLastColumn(), values.length);
+    const src = sheet.getRange(3, 1, 1, cols);
+    const dst = sheet.getRange(2, 1, 1, cols);
+    src.copyTo(dst, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+    src.copyTo(dst, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+    sheet.getRange(2, 1, 1, values.length).setValues([values]);
+  }
+}
+
 function getCrmData() {
   const ss = getSpreadsheet_();
   const tz = getTz_(ss);
@@ -141,7 +155,7 @@ function getCrmData() {
       activeDeals: deals.length,
       closed: statusCount('Closed') + pastClients.length,
     },
-    leads: leads.reverse(), // newest first
+    leads: leads.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')), // newest first
     deals: deals,
     pastClients: pastClients,
   };
@@ -178,7 +192,7 @@ function addManualLead(payload) {
   const nowStr = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm');
   const name = (payload.name || '').trim();
   if (!name) throw new Error('Lead name is required.');
-  sheet.appendRow([
+  prependLeadRow_(sheet, [
     nowStr,
     payload.source || 'Phone / Referral',
     name,
@@ -189,6 +203,7 @@ function addManualLead(payload) {
     payload.subject || ('Manual Lead — ' + name),
     payload.followUp || 'Day 1',
     (payload.notes || '').trim(),
+    '',
     '',
   ]);
   return { ok: true };
@@ -535,7 +550,7 @@ function processKenMorganLeads() {
       const subLabel = GmailApp.getUserLabelByName(subLabelName);
       if (subLabel) thread.addLabel(subLabel);
 
-      sheet.appendRow([dateStr, source, name, email, phone, prop || meta.markets || meta.market || meta.city, 'New', subject, 'Day 1', body.slice(0, 300), '']);
+      prependLeadRow_(sheet, [dateStr, source, name, email, phone, prop || meta.markets || meta.market || meta.city, 'New', subject, 'Day 1', body.slice(0, 300), '', '']);
 
       if (email && !/web3forms\.com$/i.test(email)) {
         const firstName = name.split(' ')[0];

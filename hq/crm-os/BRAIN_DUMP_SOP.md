@@ -40,7 +40,7 @@ Always embed these live search links so **every Google app jumps straight to the
    - Any referrals to ask about
    - Bi-directional links (**Calendar Events Search**, **Gmail Search**, **Drive Deal Folder**)
    - Upload the `.vcf` directly into the client's Drive deal folder.
-4. **Google Sheets CRM Row (`gsheets`):** Append to `Leads!A:L`:
+4. **Google Sheets CRM Row (`gsheets`):** Insert at **row 2** of `Leads!A:L` (right under the header so the newest lead is always at the top, preserving data formatting & dropdown validations):
    `Date | Source | Name | Email | Phone | Property / Area | Status | Subject | Next Follow-Up | Notes (all details!) | Drive Folder URL | Action Plan`
 5. **Branded HTML Gmail Draft (`gmail`):** Create draft in `kenmorgan3001` → Drafts (`NEVER auto-send!`), using:
    - Warm, personal recall of what they shared
