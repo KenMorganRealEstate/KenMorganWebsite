@@ -212,6 +212,7 @@
       <div class="field"><label>Notes</label><textarea id="d-notes" rows="5"></textarea></div>
       <div style="font-size:11px;color:var(--muted);"><strong>Original Subject:</strong> <span id="d-subject"></span></div>
       <button id="d-save-btn" class="btn btn-primary" style="justify-content:center;padding:12px;">Save Changes to Sheet</button>
+      <button id="d-delete-btn" class="btn btn-outline" style="justify-content:center;padding:9px;color:#B91C1C;border-color:#FECACA;background:#FEF2F2;">Delete Lead from Sheet</button>
     </div>
   </div>
 
@@ -394,6 +395,23 @@
           property: document.getElementById('d-prop').value,
           notes: document.getElementById('d-notes').value,
         });
+    });
+
+    document.getElementById('d-delete-btn').addEventListener('click', () => {
+      if (!STATE.activeLead) return;
+      const name = STATE.activeLead.name || 'this lead';
+      if (!confirm('Delete "' + name + '" permanently from KM Real Estate CRM? (Their Drive folder, Calendar events, and Gmail drafts are NOT deleted.)')) return;
+      const btn = document.getElementById('d-delete-btn');
+      btn.textContent = 'Deleting…'; btn.disabled = true;
+      google.script.run
+        .withSuccessHandler(() => {
+          btn.textContent = 'Delete Lead from Sheet'; btn.disabled = false;
+          document.getElementById('lead-overlay').classList.remove('open');
+          toast('Deleted ' + name);
+          loadData();
+        })
+        .withFailureHandler((e) => { btn.textContent = 'Delete Lead from Sheet'; btn.disabled = false; toast('Error: ' + e.message); })
+        .deleteLead(STATE.activeLead.rowIndex);
     });
 
     document.getElementById('d-draft-btn').addEventListener('click', () => {

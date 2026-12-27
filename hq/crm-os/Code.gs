@@ -160,6 +160,15 @@ function updateLead(payload) {
   return { ok: true };
 }
 
+function deleteLead(rowIndex) {
+  const ss = getSpreadsheet_();
+  const sheet = ss.getSheetByName(CRM_SHEET_NAME);
+  const r = Number(rowIndex);
+  if (!sheet || r < 2 || r > sheet.getLastRow()) throw new Error('Invalid row index.');
+  sheet.deleteRow(r);
+  return { ok: true };
+}
+
 function addManualLead(payload) {
   const ss = getSpreadsheet_();
   const tz = getTz_(ss);
