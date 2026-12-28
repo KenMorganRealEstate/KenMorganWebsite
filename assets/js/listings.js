@@ -388,6 +388,11 @@
                 });
         }
         el.typeSelect.innerHTML = base.join('');
+        const mfType = document.getElementById('mls-mf-type');
+        if (mfType) {
+            mfType.innerHTML = base.join('');
+            mfType.value = el.typeSelect.value || '';
+        }
     }
 
     function applyQueryPreselection() {
@@ -519,6 +524,7 @@
 
         state.filteredListings = filtered;
         updateSummaryLabel();
+        if (typeof syncCoreFiltersToPanel === 'function') syncCoreFiltersToPanel();
 
         if (state.view === 'map') renderMapMarkers();
         else renderGrid();
@@ -2783,9 +2789,30 @@
             basement: chk('mls-mf-basement'),
         };
     }
+    function syncCoreFiltersToPanel() {
+        const mfCity = document.getElementById('mls-mf-city');
+        const mfPrice = document.getElementById('mls-mf-price');
+        const mfBeds = document.getElementById('mls-mf-beds');
+        const mfType = document.getElementById('mls-mf-type');
+        if (mfCity) {
+            const targetCity = (state.activeCityFilter || el.citySelect?.value || '').trim();
+            const opt = Array.from(mfCity.options).find((o) => o.value.toLowerCase() === targetCity.toLowerCase());
+            mfCity.value = opt ? opt.value : '';
+        }
+        if (mfPrice && el.priceSelect) mfPrice.value = el.priceSelect.value || '';
+        if (mfBeds && el.bedsSelect) mfBeds.value = el.bedsSelect.value || '0';
+        if (mfType && el.typeSelect) mfType.value = el.typeSelect.value || '';
+        updateMoreFiltersBadge();
+    }
     function updateMoreFiltersBadge() {
         const mf = getMoreFilters();
-        const count = [mf.baths, mf.sqftMin, mf.sqftMax, mf.days, mf.style, mf.condoMax, mf.taxMax, mf.yearMin, mf.garage, mf.pool, mf.fireplace, mf.waterfront, mf.basement].filter(Boolean).length;
+        const coreCount = [
+            (state.activeCityFilter || el.citySelect?.value || '').trim(),
+            (el.priceSelect?.value || '').trim(),
+            el.bedsSelect && el.bedsSelect.value !== '0' && el.bedsSelect.value !== '' ? el.bedsSelect.value : '',
+            (el.typeSelect?.value || '').trim(),
+        ].filter(Boolean).length;
+        const count = coreCount + [mf.baths, mf.sqftMin, mf.sqftMax, mf.days, mf.style, mf.condoMax, mf.taxMax, mf.yearMin, mf.garage, mf.pool, mf.fireplace, mf.waterfront, mf.basement].filter(Boolean).length;
         const badge = document.getElementById('mls-more-filters-count');
         if (badge) { badge.textContent = String(count); badge.classList.toggle('hidden', count === 0); }
     }
@@ -2863,15 +2890,53 @@
         mfToggle?.addEventListener('click', () => {
             const hidden = mfPanel.classList.toggle('hidden');
             mfToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+            if (!hidden) syncCoreFiltersToPanel();
+        });
+        document.getElementById('mls-mf-done')?.addEventListener('click', () => {
+            mfPanel?.classList.add('hidden');
+            mfToggle?.setAttribute('aria-expanded', 'false');
+        });
+        document.getElementById('mls-mf-city')?.addEventListener('change', (e) => {
+            const picked = (e.target.value || '').trim();
+            state.activeCityFilter = picked;
+            if (el.citySelect) el.citySelect.value = picked;
+            document.querySelectorAll('.mls-area-pill').forEach((p) => {
+                const isActive = picked && (p.getAttribute('data-quick-area') || '').toLowerCase() === picked.toLowerCase();
+                p.classList.toggle('bg-brand-navy', !!isActive);
+                p.classList.toggle('text-white', !!isActive);
+                p.classList.toggle('border-brand-lime', !!isActive);
+                p.classList.toggle('bg-white', !isActive);
+                p.classList.toggle('text-brand-navy', !isActive);
+                p.classList.toggle('border-stone-200', !isActive);
+            });
+            const liveName = picked && Object.keys(EXTENDED_LIVE_CITIES).find((k) => k.toLowerCase() === picked.toLowerCase());
+            if (liveName) {
+                const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[liveName];
+                fetchCanadaByCenter(lat, lng, `${liveName}, Ontario`, zoom);
+            } else {
+                if (state.mode === 'canada') setMode('local');
+                applyFilters(true);
+            }
+            updateMoreFiltersBadge();
+        });
+        document.getElementById('mls-mf-price')?.addEventListener('change', (e) => {
+            if (el.priceSelect) el.priceSelect.value = e.target.value || '';
+            applyFilters(true);
+        });
+        document.getElementById('mls-mf-beds')?.addEventListener('change', (e) => {
+            if (el.bedsSelect) el.bedsSelect.value = e.target.value || '0';
+            applyFilters(true);
+        });
+        document.getElementById('mls-mf-type')?.addEventListener('change', (e) => {
+            if (el.typeSelect) el.typeSelect.value = e.target.value || '';
+            applyFilters(true);
         });
         ['mls-mf-baths','mls-mf-sqft-min','mls-mf-sqft-max','mls-mf-days','mls-mf-style','mls-mf-condo-max','mls-mf-tax-max','mls-mf-year-min','mls-mf-garage','mls-mf-pool','mls-mf-fireplace','mls-mf-waterfront','mls-mf-basement'].forEach((id) => {
             document.getElementById(id)?.addEventListener('change', () => { updateMoreFiltersBadge(); applyFilters(true); });
         });
         document.getElementById('mls-mf-clear')?.addEventListener('click', () => {
-            ['mls-mf-baths','mls-mf-sqft-min','mls-mf-sqft-max','mls-mf-days','mls-mf-style','mls-mf-condo-max','mls-mf-tax-max','mls-mf-year-min'].forEach((id) => { const x = document.getElementById(id); if (x) x.value = ''; });
-            ['mls-mf-garage','mls-mf-pool','mls-mf-fireplace','mls-mf-waterfront','mls-mf-basement'].forEach((id) => { const x = document.getElementById(id); if (x) x.checked = false; });
-            updateMoreFiltersBadge();
-            applyFilters(true);
+            resetFilters();
+            syncCoreFiltersToPanel();
         });
 
         const savedModal = document.getElementById('mls-saved-modal');
