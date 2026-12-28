@@ -1904,6 +1904,45 @@
                 </div>
             </div>
 
+            ${
+                new URLSearchParams(window.location.search).get('hero') === '1'
+                    ? `<!-- SANDBOX PREVIEW: Full-Bleed Cinematic Hero (?hero=1 only; live listings untouched) -->
+            <section class="relative bg-brand-navyDeep text-white min-h-[460px] lg:min-h-[540px] flex items-end overflow-hidden border-b border-white/10">
+                <img src="${escapeHtml(getPrimaryPhoto(listing))}" alt="${escapeHtml(fullAddr)}" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#00142A] via-[#00142A]/45 to-[#00142A]/15"></div>
+                <div class="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 pt-24 pb-9">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em]">${escapeHtml(listing.property_type || 'For Sale')}</span>
+                                ${listing.id ? `<span class="rounded-full bg-black/40 border border-white/20 px-3 py-0.5 text-[10px] font-semibold tracking-[0.12em]">MLS&reg; ${escapeHtml(listing.id)}</span>` : ''}
+                                ${domLabel ? `<span class="rounded-full bg-brand-lime/20 border border-brand-lime/50 text-brand-lime px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em]">${escapeHtml(domLabel)}</span>` : ''}
+                            </div>
+                            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light leading-tight tracking-tight text-white">${escapeHtml(cleanAddr)}</h1>
+                            <p class="text-stone-200 text-sm sm:text-base font-light mt-2">${escapeHtml(locationLine)}</p>
+                        </div>
+                        <div class="lg:text-right shrink-0">
+                            <p class="font-serif text-4xl sm:text-5xl font-light text-white">${escapeHtml(formatCurrency(listing.price))}</p>
+                            ${initMonthly > 0 ? `<a href="#mls-calc-down-input" class="inline-block text-xs text-brand-lime hover:underline mt-1">Est. ${escapeHtml(formatCurrency(initMonthly))}/mo (${Math.round(state.calcDownPct)}% down) &middot; Adjust &rarr;</a>` : ''}
+                            ${listing.office ? `<p class="text-[11px] text-stone-300 mt-1">${escapeHtml(listing.office)}</p>` : ''}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-7">
+                        ${kpis
+                            .map(
+                                (k) => `
+                        <div class="rounded-xl px-4 py-3 text-center" style="background:rgba(0,24,51,0.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.14);">
+                            <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-brand-lime">${escapeHtml(k.label)}</p>
+                            <p class="font-serif text-lg sm:text-xl text-white mt-0.5">${escapeHtml(k.value)}</p>
+                        </div>`
+                            )
+                            .join('')}
+                    </div>
+                </div>
+            </section>`
+                    : ''
+            }
+
             <!-- Dark Navy Cinematic Gallery Stage + Scrollable Thumbnails -->
             ${
                 isOpenHouseMode
