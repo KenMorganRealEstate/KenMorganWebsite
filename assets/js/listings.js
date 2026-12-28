@@ -601,6 +601,7 @@
         const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
         const propType = (el.typeSelect?.value || '').trim().toLowerCase();
         const sortBy = el.sortSelect?.value || 'newest';
+        const mf = getMoreFilters();
 
         let minPrice = 0;
         let maxPrice = Infinity;
@@ -615,6 +616,7 @@
             if (price < minPrice || price > maxPrice) return false;
             if (minBeds > 0 && !(Number(item.beds) >= minBeds)) return false;
             if (propType && !String(item.property_type || '').toLowerCase().includes(propType)) return false;
+            if (!matchesMoreFilters(item, mf)) return false;
             if (keyword) {
                 const hay = [item.id, item.address, item.city, item.province, item.subdivision, item.office].filter(Boolean).join(' ').toLowerCase();
                 if (!hay.includes(keyword)) return false;
