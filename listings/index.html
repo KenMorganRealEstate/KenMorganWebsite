@@ -943,14 +943,55 @@
                 <h2 id="mls-qa-heading" class="font-serif text-2xl text-brand-navy font-light">New Listing Alerts</h2>
                 <p class="text-xs text-stone-500 font-light mt-1">Stay right on this listing &mdash; get notified the moment matching homes hit the market.</p>
             </div>
-            <form id="mls-qa-form" class="px-6 py-5 space-y-3">
+            <form id="mls-qa-form" class="px-6 py-5 space-y-3 max-h-[75vh] overflow-y-auto">
                 <input type="hidden" name="access_key" value="603499e7-1839-4fb6-b948-7654608b8ef1" />
                 <input type="hidden" name="from_name" value="KenMorgan.ca Quick Listing Alert" />
                 <input type="hidden" id="mls-qa-subject" name="subject" value="Market Alert Request — KenMorgan.ca" />
                 <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off" />
                 <div>
-                    <label for="mls-qa-city" class="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Community / Area</label>
-                    <input id="mls-qa-city" name="target_area" type="text" required class="w-full rounded-lg border border-stone-300 bg-[#f7fbe9] px-3.5 py-2 text-xs font-semibold text-brand-navy focus:border-brand-navy focus:outline-none" />
+                    <label for="mls-qa-city" class="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-brand-navy mb-1">Target Market</label>
+                    <input id="mls-qa-city" name="target_area" type="text" readonly class="w-full rounded-lg border border-brand-lime/70 bg-[#f7fbe9] px-3.5 py-2 text-xs font-semibold text-brand-navy focus:outline-none cursor-default" />
+                </div>
+                <div>
+                    <span class="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-stone-500 mb-1.5">I Am Primarily</span>
+                    <div class="grid grid-cols-3 gap-1.5 text-[10.5px]">
+                        <label class="flex items-center justify-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2 py-1.5 cursor-pointer hover:border-brand-navy text-center"><input type="radio" name="intent" value="Buying a Home" checked class="accent-[#002A5C]" /><span>Buying</span></label>
+                        <label class="flex items-center justify-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2 py-1.5 cursor-pointer hover:border-brand-navy text-center"><input type="radio" name="intent" value="Tracking My Neighbourhood Value" class="accent-[#002A5C]" /><span>Selling / Value</span></label>
+                        <label class="flex items-center justify-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2 py-1.5 cursor-pointer hover:border-brand-navy text-center"><input type="radio" name="intent" value="Both Buying &amp; Selling" class="accent-[#002A5C]" /><span>Both</span></label>
+                    </div>
+                </div>
+                <div>
+                    <span class="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-stone-500 mb-1.5">Send Me Alerts For</span>
+                    <div class="flex flex-wrap gap-1.5 text-[10.5px]">
+                        <label class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 cursor-pointer hover:border-brand-lime"><input type="checkbox" name="alert_types" value="New Listings" checked class="accent-[#A4C214]" /><span>New Listings</span></label>
+                        <label class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 cursor-pointer hover:border-brand-lime"><input type="checkbox" name="alert_types" value="Price Drops" checked class="accent-[#A4C214]" /><span>Price Drops</span></label>
+                        <label class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 cursor-pointer hover:border-brand-lime"><input type="checkbox" name="alert_types" value="Recent Area Sales" class="accent-[#A4C214]" /><span>Recent Area Sales</span></label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="mls-qa-price" class="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-stone-500 mb-1">Price Range</label>
+                        <select id="mls-qa-price" name="price_range" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-brand-navy focus:border-brand-navy focus:outline-none">
+                            <option value="Any Price">Any Price</option>
+                            <option value="Under $750,000">Under $750,000</option>
+                            <option value="$750K – $1M">$750K &ndash; $1M</option>
+                            <option value="$1M – $1.5M">$1M &ndash; $1.5M</option>
+                            <option value="$1.5M – $2M">$1.5M &ndash; $2M</option>
+                            <option value="$2M+">$2M+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mls-qa-type" class="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-stone-500 mb-1">Property Type</label>
+                        <select id="mls-qa-type" name="property_type" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-brand-navy focus:border-brand-navy focus:outline-none">
+                            <option value="Any Type">Any Type</option>
+                            <option value="Detached">Detached</option>
+                            <option value="Semi-Detached">Semi-Detached</option>
+                            <option value="Townhouse">Townhouse</option>
+                            <option value="Condo / Apartment">Condo / Apartment</option>
+                            <option value="Bungalow">Bungalow</option>
+                            <option value="Multi-Family">Multi-Family</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
@@ -965,10 +1006,6 @@
                 <div>
                     <label for="mls-qa-email" class="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-stone-500 mb-1">Email Address *</label>
                     <input id="mls-qa-email" name="email" type="email" required placeholder="you@example.com" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-brand-navy focus:border-brand-navy focus:outline-none" />
-                </div>
-                <div>
-                    <label for="mls-qa-price" class="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-stone-500 mb-1">Budget / Price Range (Optional)</label>
-                    <input id="mls-qa-price" name="price_range" type="text" placeholder="e.g. Under $950,000" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-brand-navy focus:border-brand-navy focus:outline-none" />
                 </div>
                 <label class="flex items-start gap-2 pt-1 text-[10.5px] text-stone-500 leading-snug cursor-pointer">
                     <input id="mls-qa-consent" name="casl_consent" type="checkbox" required class="mt-0.5 accent-[#002A5C] shrink-0" />
