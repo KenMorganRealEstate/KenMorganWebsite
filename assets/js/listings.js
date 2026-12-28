@@ -2865,7 +2865,28 @@
             const first = state.allListings.find((x) => String(x.key || x.id) === saved[0].key) || saved[0];
             openInquiryByKey(first.key || first.id);
             const msgEl = document.getElementById('mls-inq-message');
-            if (msgEl) msgEl.value = `Hi Ken, I saved these homes on kenmorgan.ca and would love your thoughts / recent comparable sales:\n\n${summary}`;
+            if (msgEl) msgEl.value = `Hi Ken, I saved these ${saved.length} homes on kenmorgan.ca and would love your thoughts / recent comparable sales:\n\n${summary}`;
+            if (saved.length > 1) {
+                const subjEl = document.getElementById('mls-inquiry-subject');
+                if (subjEl) subjEl.value = `Saved Homes Inquiry (${saved.length} Properties) — KenMorgan.ca`;
+                const cardEl = document.getElementById('mls-inquiry-property-card');
+                if (cardEl) {
+                    cardEl.innerHTML = `
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-3">Sending ${saved.length} Saved Homes</p>
+                        <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                            ${saved.map((s) => `
+                                <div class="flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-lg p-2">
+                                    <img src="${escapeHtml(s.photo || PLACEHOLDER_IMG)}" alt="${escapeHtml(s.address)}" class="w-12 h-9 object-cover rounded shrink-0 bg-brand-navy" />
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-medium text-white truncate">${escapeHtml(s.address || s.city)}</p>
+                                        <p class="text-[10px] text-stone-300">${escapeHtml(formatCurrency(s.price))}${s.id ? ` &middot; MLS&reg; ${escapeHtml(s.id)}` : ''}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            }
         });
         document.getElementById('mls-clear-recent')?.addEventListener('click', () => { writeJsonList(KM_RECENT_KEY, []); renderRecentlyViewed(); });
     }
