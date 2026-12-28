@@ -2773,7 +2773,7 @@
             else if (mf.style === 'contemporary' && !st.includes('contemporary')) return false;
             else if (mf.style === 'cape-cod' && !st.includes('cape cod')) return false;
             else if (mf.style === 'split' && !(st.includes('multi-level') || /backsplit|sidesplit|multi-?level/.test(rmLow))) return false;
-            else if (mf.style === 'condo' && !(Number(item.condo_fee) > 0 || /condominium|condo corp|apartment/.test(rmLow))) return false;
+            else if (mf.style === 'condo' && !(Number(item.condo_fee) > 0 && /single family|multi-family|other/i.test(String(item.property_type || '')))) return false;
         }
         if (mf.condoMax > 0) { const cf = Number(item.condo_fee); if (!Number.isFinite(cf) || cf <= 0 || cf > mf.condoMax) return false; }
         if (mf.taxMax > 0) { const tx = Number(item.tax_annual); if (!Number.isFinite(tx) || tx <= 0 || tx > mf.taxMax) return false; }
