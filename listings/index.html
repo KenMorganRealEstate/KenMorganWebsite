@@ -121,7 +121,7 @@
     <script src="../assets/js/site.js" defer></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
-    <script src="../assets/js/listings.js?v=20261228e" defer></script>
+    <script src="../assets/js/listings.js?v=20261228f" defer></script>
     <link rel="canonical" href="https://kenmorgan.ca/listings/">
     <!-- Open Graph / Social Sharing Preview -->
     <meta property="og:type" content="website">
@@ -810,6 +810,9 @@
                 <button id="mls-saved-close" type="button" aria-label="Close saved homes" class="w-9 h-9 rounded-full border border-stone-200 hover:border-brand-navy text-stone-500 hover:text-brand-navy flex items-center justify-center text-xl cursor-pointer">&times;</button>
             </div>
             <div id="mls-saved-list" class="p-6 overflow-y-auto space-y-3 flex-1"></div>
+            <p class="px-6 py-2.5 bg-amber-50/70 border-t border-amber-200/70 text-[11px] text-amber-900 font-light leading-snug">
+                <strong class="font-semibold">Note:</strong> Saved privately in this browser&rsquo;s local storage (no account required). Clearing your browser data will remove this list &mdash; send it to Ken anytime to keep a permanent copy.
+            </p>
             <div class="px-6 py-4 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
                 <button id="mls-saved-clear" type="button" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500 hover:text-rose-600 underline cursor-pointer">Clear All</button>
                 <button id="mls-saved-send" type="button" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">Send My Saved Homes to Ken &rarr;</button>

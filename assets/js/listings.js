@@ -1738,6 +1738,10 @@
                         ${listing.id ? `<span class="text-xs text-stone-500 font-medium">MLS&reg; #${escapeHtml(listing.id)}</span>` : ''}
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" data-action="toggle-save" data-listing-key="${keyAttr}" aria-pressed="${isListingSaved(listing.key || listing.id) ? 'true' : 'false'}" class="rounded-lg inline-flex items-center gap-1.5 bg-white border border-stone-300 hover:border-rose-300 hover:bg-rose-50 text-brand-navy px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors cursor-pointer">
+                            <span class="km-save-heart ${isListingSaved(listing.key || listing.id) ? 'text-rose-500' : 'text-stone-400'}">${isListingSaved(listing.key || listing.id) ? '&#9829;' : '&#9825;'}</span>
+                            <span class="km-save-label">${isListingSaved(listing.key || listing.id) ? 'Saved' : 'Save'}</span>
+                        </button>
                         <button type="button" data-action="goto-area-alerts" data-city="${escapeHtml(listing.city || '')}" class="rounded-lg inline-flex items-center gap-1.5 bg-white border border-stone-300 hover:border-brand-lime hover:bg-brand-lime/15 text-brand-navy px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors cursor-pointer">
                             <span aria-hidden="true">&#128276;</span>
                             <span>Alerts${listing.city ? `: ${escapeHtml(listing.city)}` : ''}</span>
@@ -2675,9 +2679,18 @@
         document.querySelectorAll(`[data-action="toggle-save"][data-listing-key="${CSS.escape(k)}"]`).forEach((btn) => {
             const on = isListingSaved(k);
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            btn.innerHTML = on ? '&#9829;' : '&#9825;';
-            btn.classList.toggle('text-rose-400', on);
-            btn.classList.toggle('text-white/90', !on);
+            const lbl = btn.querySelector('.km-save-label');
+            const ht = btn.querySelector('.km-save-heart');
+            if (lbl && ht) {
+                ht.innerHTML = on ? '&#9829;' : '&#9825;';
+                ht.classList.toggle('text-rose-500', on);
+                ht.classList.toggle('text-stone-400', !on);
+                lbl.textContent = on ? 'Saved' : 'Save';
+            } else {
+                btn.innerHTML = on ? '&#9829;' : '&#9825;';
+                btn.classList.toggle('text-rose-400', on);
+                btn.classList.toggle('text-white/90', !on);
+            }
         });
     }
     function renderSavedModal() {
@@ -2695,6 +2708,7 @@
                     <p class="font-serif text-base text-brand-navy truncate">${escapeHtml(s.address || 'Listing')}</p>
                     <p class="text-xs text-stone-500">${escapeHtml(s.city)} &middot; <strong class="text-brand-navy">${escapeHtml(formatCurrency(s.price))}</strong>${s.id ? ` &middot; MLS&reg; ${escapeHtml(s.id)}` : ''}</p>
                 </div>
+                <button type="button" data-action="saved-ask" data-listing-key="${escapeHtml(s.key || s.id)}" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-lime hover:text-brand-navy px-2 py-1 cursor-pointer">Ask Ken</button>
                 <button type="button" data-action="saved-open" data-listing-key="${escapeHtml(s.key || s.id)}" class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-navy hover:text-brand-lime px-2 py-1 cursor-pointer">View</button>
                 <button type="button" data-action="saved-remove" data-listing-key="${escapeHtml(s.key || s.id)}" aria-label="Remove saved home" class="text-stone-400 hover:text-rose-500 text-lg px-2 cursor-pointer">&times;</button>
             </div>
@@ -2803,6 +2817,13 @@
             if (rmBtn) {
                 toggleSaveByKey(rmBtn.dataset.listingKey);
                 renderSavedModal();
+                return;
+            }
+            const askBtn = e.target.closest('[data-action="saved-ask"]');
+            if (askBtn) {
+                const k = askBtn.dataset.listingKey;
+                document.getElementById('mls-saved-modal')?.classList.add('hidden');
+                openInquiryByKey(k);
                 return;
             }
             const openBtn = e.target.closest('[data-action="saved-open"], [data-action="recent-open"]');
