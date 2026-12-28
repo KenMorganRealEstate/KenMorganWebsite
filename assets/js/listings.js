@@ -388,6 +388,11 @@
                 });
         }
         el.typeSelect.innerHTML = base.join('');
+        // Default initial load to Single Family (residential) unless user already chose another type
+        if (!state._didDefaultType && Array.from(el.typeSelect.options).some((o) => o.value === 'Single Family')) {
+            el.typeSelect.value = 'Single Family';
+            state._didDefaultType = true;
+        }
         const mfType = document.getElementById('mls-mf-type');
         if (mfType) {
             mfType.innerHTML = base.join('');
@@ -552,6 +557,10 @@
         if (el.bedsSelect) el.bedsSelect.value = '0';
         if (el.typeSelect) el.typeSelect.value = '';
         if (el.sortSelect) el.sortSelect.value = 'newest';
+        document.querySelectorAll('.mls-area-pill').forEach((p) => {
+            p.classList.remove('bg-brand-navy', 'text-white', 'border-brand-lime', 'km-pill-glow');
+            p.classList.add('bg-white', 'text-brand-navy', 'border-stone-200');
+        });
         ['mls-mf-baths', 'mls-mf-sqft-min', 'mls-mf-sqft-max', 'mls-mf-days', 'mls-mf-style', 'mls-mf-condo-max', 'mls-mf-tax-max', 'mls-mf-year-min'].forEach((id) => {
             const node = document.getElementById(id);
             if (node) node.value = '';
@@ -2804,6 +2813,36 @@
         if (mfType && el.typeSelect) mfType.value = el.typeSelect.value || '';
         updateMoreFiltersBadge();
     }
+    function highlightActiveFilters(activeCount) {
+        const panelSelects = [
+            ['mls-mf-city', (v) => v !== ''],
+            ['mls-mf-price', (v) => v !== ''],
+            ['mls-mf-beds', (v) => v !== '' && v !== '0'],
+            ['mls-mf-baths', (v) => v !== ''],
+            ['mls-mf-type', (v) => v !== ''],
+            ['mls-mf-sqft-min', (v) => v !== ''],
+            ['mls-mf-sqft-max', (v) => v !== ''],
+            ['mls-mf-style', (v) => v !== ''],
+            ['mls-mf-year-min', (v) => v !== ''],
+            ['mls-mf-days', (v) => v !== ''],
+            ['mls-mf-condo-max', (v) => v !== ''],
+            ['mls-mf-tax-max', (v) => v !== ''],
+        ];
+        panelSelects.forEach(([id, isActive]) => {
+            const node = document.getElementById(id);
+            if (!node) return;
+            node.classList.toggle('km-filter-active', isActive(String(node.value || '').trim()));
+        });
+        const cityActive = (state.activeCityFilter || el.citySelect?.value || '').trim().toLowerCase();
+        document.querySelectorAll('.mls-area-pill').forEach((p) => {
+            const match = cityActive && (p.getAttribute('data-quick-area') || '').toLowerCase() === cityActive;
+            p.classList.toggle('km-pill-glow', !!match);
+        });
+        const saveToggle = document.getElementById('mls-saved-searches-toggle');
+        if (saveToggle) saveToggle.classList.toggle('km-save-active', activeCount > 0);
+        const mfSave = document.getElementById('mls-mf-save');
+        if (mfSave) mfSave.classList.toggle('km-save-active', activeCount > 0);
+    }
     function updateMoreFiltersBadge() {
         const mf = getMoreFilters();
         const coreCount = [
@@ -2815,6 +2854,7 @@
         const count = coreCount + [mf.baths, mf.sqftMin, mf.sqftMax, mf.days, mf.style, mf.condoMax, mf.taxMax, mf.yearMin, mf.garage, mf.pool, mf.fireplace, mf.waterfront, mf.basement].filter(Boolean).length;
         const badge = document.getElementById('mls-more-filters-count');
         if (badge) { badge.textContent = String(count); badge.classList.toggle('hidden', count === 0); }
+        highlightActiveFilters(count);
     }
     function matchesMoreFilters(item, mf) {
         if (!mf) return true;
@@ -3093,6 +3133,17 @@
             const list = readJsonList(KM_SAVED_SEARCHES_KEY);
             const countEl = document.getElementById('mls-saved-search-count');
             if (countEl) countEl.textContent = String(list.length);
+            const bar = document.getElementById('mls-saved-searches-bar');
+            const chips = document.getElementById('mls-saved-searches-chips');
+            if (bar && chips) {
+                bar.classList.toggle('hidden', list.length === 0);
+                chips.innerHTML = list.map((s) => `
+                    <span class="inline-flex items-center gap-1 rounded-full bg-white border border-brand-navy/20 hover:border-brand-lime shadow-sm pl-3 pr-1.5 py-1 text-[11px] font-medium text-brand-navy transition-colors">
+                        <button type="button" data-action="run-saved-search" data-search-uid="${escapeHtml(s.uid)}" class="cursor-pointer hover:text-[#0A417D] whitespace-nowrap">${escapeHtml(s.name || 'Saved Search')}</button>
+                        <button type="button" data-action="delete-saved-search" data-search-uid="${escapeHtml(s.uid)}" aria-label="Remove saved search" class="w-4 h-4 rounded-full hover:bg-rose-100 hover:text-rose-600 text-stone-400 inline-flex items-center justify-center text-xs leading-none cursor-pointer">&times;</button>
+                    </span>
+                `).join('');
+            }
         }
 
         function describeSearchCriteria(s) {
@@ -3234,6 +3285,11 @@
         document.getElementById('mls-saved-searches-toggle')?.addEventListener('click', () => {
             renderSavedSearchesModal();
             document.getElementById('mls-saved-searches-modal')?.classList.remove('hidden');
+        });
+        document.getElementById('mls-mf-save')?.addEventListener('click', () => {
+            renderSavedSearchesModal();
+            document.getElementById('mls-saved-searches-modal')?.classList.remove('hidden');
+            setTimeout(() => document.getElementById('mls-save-search-name')?.focus(), 80);
         });
         document.getElementById('mls-saved-searches-close')?.addEventListener('click', () => {
             document.getElementById('mls-saved-searches-modal')?.classList.add('hidden');
