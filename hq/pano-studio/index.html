@@ -2364,6 +2364,30 @@
           <input id="chk-visitor-minimap-fp" type="checkbox" checked />
           <span>Include uploaded floorplan underlay in Mini-Map</span>
         </label>
+        <div class="pl-4 space-y-1.5 pt-1 text-[10px] text-slate-300 border-l border-white/15 ml-2">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chk-mm-ground" type="checkbox" />
+            <span>Show ground-photo circles on Mini-Map</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chk-mm-active-only" type="checkbox" />
+            <span>Show active room dot only (hide crowded dots)</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <span class="w-16 shrink-0">Dot Size</span>
+            <input id="rng-mm-dot" type="range" min="2" max="12" step="0.5" value="4" class="flex-1 accent-[#A4C214]" />
+            <span id="lbl-mm-dot" class="w-8 text-right text-[#A4C214] font-semibold">4px</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-16 shrink-0">Position</span>
+            <select id="sel-mm-pos" class="flex-1 px-2 py-1 rounded bg-black/50 border border-white/20 text-white text-[10px]">
+              <option value="bottom-left" selected>Bottom-Left</option>
+              <option value="bottom-right">Bottom-Right</option>
+              <option value="top-left">Top-Left</option>
+              <option value="top-right">Top-Right</option>
+            </select>
+          </div>
+        </div>
 
         <!-- Branding & Contact Links (Export) -->
         <div id="branding-settings-box" class="bg-sky-500/10 p-2 rounded-lg border border-sky-400/30 space-y-1.5 mt-1">
@@ -3719,6 +3743,10 @@
       allowVisitorFeatureToggle: true,
       showMiniMap: true,
       includeMiniMapFloorplan: true,
+      miniMapShowGroundCircles: false,
+      miniMapActiveOnly: false,
+      miniMapDotSize: 4,
+      miniMapPosition: "bottom-left",
       showAutoTour: true,
       autoStartTour: false,
       autoTourSpeed: 1.0,
@@ -10363,6 +10391,12 @@
       setChk("chk-visitor-toggle", CONFIG.allowVisitorFeatureToggle !== false);
       setChk("chk-visitor-minimap", CONFIG.showMiniMap !== false);
       setChk("chk-visitor-minimap-fp", CONFIG.includeMiniMapFloorplan !== false);
+      setChk("chk-mm-ground", CONFIG.miniMapShowGroundCircles === true);
+      setChk("chk-mm-active-only", CONFIG.miniMapActiveOnly === true);
+      const rngMmDot = document.getElementById("rng-mm-dot");
+      if (rngMmDot) { rngMmDot.value = CONFIG.miniMapDotSize ?? 4; const lbl = document.getElementById("lbl-mm-dot"); if (lbl) lbl.textContent = rngMmDot.value + "px"; }
+      const selMmPos = document.getElementById("sel-mm-pos");
+      if (selMmPos) selMmPos.value = CONFIG.miniMapPosition || "bottom-left";
       setChk("chk-visitor-autotour", CONFIG.showAutoTour !== false);
       setChk("chk-at-autostart", !!CONFIG.autoStartTour);
     }
@@ -10553,6 +10587,10 @@
     document.getElementById("chk-visitor-toggle").addEventListener("change", (e) => { CONFIG.allowVisitorFeatureToggle = e.target.checked; scheduleAutosave(); });
     document.getElementById("chk-visitor-minimap").addEventListener("change", (e) => { CONFIG.showMiniMap = e.target.checked; if (typeof window.__syncMiniMap === "function") window.__syncMiniMap(false); scheduleAutosave(); });
     document.getElementById("chk-visitor-minimap-fp").addEventListener("change", (e) => { CONFIG.includeMiniMapFloorplan = e.target.checked; if (typeof window.__drawMiniMap === "function") window.__drawMiniMap(); scheduleAutosave(); });
+    document.getElementById("chk-mm-ground")?.addEventListener("change", (e) => { CONFIG.miniMapShowGroundCircles = e.target.checked; if (typeof window.__drawMiniMap === "function") window.__drawMiniMap(); scheduleAutosave(); });
+    document.getElementById("chk-mm-active-only")?.addEventListener("change", (e) => { CONFIG.miniMapActiveOnly = e.target.checked; if (typeof window.__drawMiniMap === "function") window.__drawMiniMap(); scheduleAutosave(); });
+    document.getElementById("rng-mm-dot")?.addEventListener("input", (e) => { CONFIG.miniMapDotSize = parseFloat(e.target.value) || 4; const lbl = document.getElementById("lbl-mm-dot"); if (lbl) lbl.textContent = CONFIG.miniMapDotSize + "px"; if (typeof window.__drawMiniMap === "function") window.__drawMiniMap(); scheduleAutosave(); });
+    document.getElementById("sel-mm-pos")?.addEventListener("change", (e) => { CONFIG.miniMapPosition = e.target.value || "bottom-left"; if (typeof window.__syncMiniMap === "function") window.__syncMiniMap(false); scheduleAutosave(); });
     document.getElementById("chk-visitor-autotour").addEventListener("change", (e) => { CONFIG.showAutoTour = e.target.checked; if (typeof window.__syncAutoTourUI === "function") window.__syncAutoTourUI(); scheduleAutosave(); });
     document.getElementById("chk-at-autostart").addEventListener("change", (e) => { CONFIG.autoStartTour = e.target.checked; scheduleAutosave(); });
     document.getElementById("rng-at-speed").addEventListener("input", (e) => { CONFIG.autoTourSpeed = Number(e.target.value) || 1.0; document.getElementById("lbl-at-speed").textContent = CONFIG.autoTourSpeed.toFixed(1) + "×"; if (typeof window.__syncAutoTourUI === "function") window.__syncAutoTourUI(); scheduleAutosave(); });
@@ -15677,7 +15715,7 @@
           ctx.drawImage(img, -fw / 2, -fh / 2, fw, fh);
           ctx.restore();
         }
-      } else if (CONFIG.showGroundPhotos !== false) {
+      } else if (CONFIG.miniMapShowGroundCircles === true && CONFIG.showGroundPhotos !== false) {
         // Draw cached top-down ground projections directly on the Mini-Map!
         for (const { sc } of layerScenes) {
           const gRec = groundTexCache.get(sc.id);
@@ -15697,29 +15735,32 @@
       }
 
       mmNodeHits = [];
+      const mmDotSz = Math.max(2, Math.min(12, Number(CONFIG.miniMapDotSize ?? 4)));
+      const mmActiveOnly = CONFIG.miniMapActiveOnly === true;
       for (const { sc, idx } of layerScenes) {
-        const [px, py] = toPx(sc.worldOffset[0] || 0, sc.worldOffset[2] || 0);
         const isAct = idx === activeSceneIndex;
-        const rPx = Math.max(4, Math.min(28, (sc.walkRadius || 2.5) * scale));
+        if (mmActiveOnly && !isAct) continue;
+        const [px, py] = toPx(sc.worldOffset[0] || 0, sc.worldOffset[2] || 0);
+        const rPx = Math.max(mmDotSz + 2, Math.min(14, mmDotSz * 1.9));
         ctx.strokeStyle = isAct ? "#A4C214" : "rgba(56,189,248,0.6)";
-        ctx.lineWidth = isAct ? 2 : 1.2;
+        ctx.lineWidth = isAct ? 1.5 : 1;
         ctx.beginPath();
         ctx.arc(px, py, rPx, 0, Math.PI * 2);
         ctx.stroke();
 
         if (isAct) {
           const wedgeDir = yaw;
-          ctx.fillStyle = "rgba(56,189,248,0.4)";
+          ctx.fillStyle = "rgba(164,194,20,0.32)";
           ctx.beginPath();
           ctx.moveTo(px, py);
-          ctx.arc(px, py, Math.max(12, rPx * 0.85), -wedgeDir - Math.PI / 2 - 0.55, -wedgeDir - Math.PI / 2 + 0.55);
+          ctx.arc(px, py, Math.max(12, rPx * 1.4), -wedgeDir - Math.PI / 2 - 0.55, -wedgeDir - Math.PI / 2 + 0.55);
           ctx.closePath();
           ctx.fill();
         }
 
-        ctx.fillStyle = isAct ? "#facc15" : "#38bdf8";
+        ctx.fillStyle = isAct ? "#A4C214" : "#38bdf8";
         ctx.beginPath();
-        ctx.arc(px, py, isAct ? 5.5 : 4, 0, Math.PI * 2);
+        ctx.arc(px, py, isAct ? mmDotSz + 1 : mmDotSz, 0, Math.PI * 2);
         ctx.fill();
 
         mmNodeHits.push({ idx, px, py, r: Math.max(12, rPx) });
@@ -19905,7 +19946,24 @@
       const scFactor = Math.min((w - 28) / Math.max(4, maxX - minX), (h - 28) / Math.max(4, maxZ - minZ));
       const cx = (minX + maxX) * 0.5, cz = (minZ + maxZ) * 0.5;
       const toPx = (wx, wz) => [w * 0.5 + (wx - cx) * scFactor, h * 0.5 + (wz - cz) * scFactor];
-      if (CONFIG.showGroundPhotos !== false) {
+      const pos = CONFIG.miniMapPosition || "bottom-left";
+      miniMap.style.top = pos.startsWith("top-") ? "68px" : "auto";
+      miniMap.style.bottom = pos.startsWith("bottom-") ? "56px" : "auto";
+      miniMap.style.left = pos.endsWith("-left") ? "16px" : "auto";
+      miniMap.style.right = pos.endsWith("-right") ? "16px" : "auto";
+      const fpObj = CONFIG.includeMiniMapFloorplan !== false ? CONFIG.floorplans?.[mmFloor] : null;
+      if (fpObj && fpObj.visible !== false && fpObj.dataUrl) {
+        if (!window.__mmFpCache) window.__mmFpCache = {};
+        if (!window.__mmFpCache[mmFloor]) { const im = new Image(); im.src = fpObj.dataUrl; window.__mmFpCache[mmFloor] = im; }
+        const im = window.__mmFpCache[mmFloor];
+        if (im.complete && im.naturalWidth) {
+          const fw = (fpObj.widthMeters || 20) * scFactor;
+          const fh = fw * (im.naturalHeight / Math.max(1, im.naturalWidth));
+          const [fx, fy] = toPx(fpObj.x || 0, fpObj.z || 0);
+          ctx.save(); ctx.translate(fx, fy); ctx.rotate(-(fpObj.rot || 0)); ctx.globalAlpha = fpObj.opacity ?? 0.65;
+          ctx.drawImage(im, -fw / 2, -fh / 2, fw, fh); ctx.restore();
+        }
+      } else if (CONFIG.miniMapShowGroundCircles === true && CONFIG.showGroundPhotos !== false) {
         ls.forEach(({ sc }) => {
           const rec = groundTexCache.get(sc.id);
           if (!rec?.canvas) return;
@@ -19917,13 +19975,17 @@
         });
       }
       mmHits = [];
+      const mmDotSz = Math.max(2, Math.min(12, Number(CONFIG.miniMapDotSize ?? 4)));
+      const mmActiveOnly = CONFIG.miniMapActiveOnly === true;
       ls.forEach(({ sc, idx }) => {
-        const [px, py] = toPx(sc.worldOffset[0], sc.worldOffset[2]);
         const act = idx === activeSceneIndex;
-        ctx.strokeStyle = act ? "#A4C214" : "rgba(56,189,248,0.65)"; ctx.lineWidth = act ? 2 : 1;
-        ctx.beginPath(); ctx.arc(px, py, Math.max(4, (sc.walkRadius || 2.5) * scFactor), 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = act ? "#facc15" : "#38bdf8"; ctx.beginPath(); ctx.arc(px, py, act ? 5 : 4, 0, Math.PI * 2); ctx.fill();
-        mmHits.push({ idx, px, py, r: 16 });
+        if (mmActiveOnly && !act) return;
+        const [px, py] = toPx(sc.worldOffset[0], sc.worldOffset[2]);
+        const ringR = Math.max(mmDotSz + 2, mmDotSz * 1.8);
+        ctx.strokeStyle = act ? "#A4C214" : "rgba(56,189,248,0.55)"; ctx.lineWidth = act ? 1.5 : 1;
+        ctx.beginPath(); ctx.arc(px, py, ringR, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = act ? "#A4C214" : "#38bdf8"; ctx.beginPath(); ctx.arc(px, py, act ? mmDotSz + 1 : mmDotSz, 0, Math.PI * 2); ctx.fill();
+        mmHits.push({ idx, px, py, r: Math.max(12, ringR + 4) });
       });
     }
     mmCanvas.addEventListener("click", (e) => {
