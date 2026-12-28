@@ -1223,13 +1223,54 @@
             </div>
         `;
         window.L.marker([lat, lng], {
+            zIndexOffset: 1000,
             icon: window.L.divIcon({
                 className: 'mls-price-pin-wrapper',
-                html: `<div class="mls-price-pin" style="cursor:pointer;" title="Click for property details">${escapeHtml(formatShortPrice(listing.price))}</div>`,
+                html: `<div class="mls-price-pin" style="background:#A4C214;color:#002A5C;border-color:#002A5C;cursor:pointer;" title="This Listing">${escapeHtml(formatShortPrice(listing.price))}</div>`,
                 iconSize: [null, null],
                 iconAnchor: [32, 16],
             }),
         }).addTo(map).bindPopup(popupHtml, { maxWidth: 260, closeButton: true });
+
+        // Add up to 25 nearby active listings for true neighbourhood price context
+        const pool = state.mode === 'canada' && state.canadaListings.length ? state.canadaListings : state.allListings;
+        const targetId = String(listing.id || '');
+        const nearby = pool
+            .filter((x) => {
+                if (String(x.id || '') === targetId) return false;
+                const xLat = Number(x.lat);
+                const xLng = Number(x.lng);
+                if (!Number.isFinite(xLat) || !Number.isFinite(xLng)) return false;
+                const dLat = Math.abs(xLat - lat);
+                const dLng = Math.abs(xLng - lng);
+                return dLat <= 0.035 && dLng <= 0.05;
+            })
+            .sort((a, b) => (Math.hypot(a.lat - lat, a.lng - lng)) - (Math.hypot(b.lat - lat, b.lng - lng)))
+            .slice(0, 25);
+
+        nearby.forEach((sim) => {
+            const sLat = Number(sim.lat);
+            const sLng = Number(sim.lng);
+            const sKey = escapeHtml(sim.key || sim.id);
+            const sThumb = sim.photo ? `<img src="${escapeHtml(sim.photo)}" alt="" style="width:100%;height:96px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />` : '';
+            const sPopup = `
+                <div style="min-width:190px;font-family:Inter,system-ui,sans-serif;">
+                    ${sThumb}
+                    <div style="font-family:'Playfair Display',Georgia,serif;font-size:16px;color:#002A5C;font-weight:500;">${escapeHtml(formatCurrency(sim.price))}</div>
+                    <div style="font-size:11px;color:#1e293b;font-weight:600;margin-top:2px;">${escapeHtml(sim.address || '')}</div>
+                    <button type="button" data-action="open-detail" data-listing-key="${sKey}" style="margin-top:6px;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#002A5C;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;">View Listing &rarr;</button>
+                </div>
+            `;
+            window.L.marker([sLat, sLng], {
+                icon: window.L.divIcon({
+                    className: 'mls-price-pin-wrapper',
+                    html: `<div class="mls-price-pin" style="cursor:pointer;opacity:0.92;" title="${escapeHtml(sim.address || '')}">${escapeHtml(formatShortPrice(sim.price))}</div>`,
+                    iconSize: [null, null],
+                    iconAnchor: [28, 14],
+                }),
+            }).addTo(map).bindPopup(sPopup, { maxWidth: 230, closeButton: true });
+        });
+
         state.detailMap = map;
         setTimeout(() => map.invalidateSize(), 150);
     }
@@ -1280,7 +1321,24 @@
         }
 
         window.scrollTo({ top: 0, behavior: 'auto' });
-        initDetailMap(found);
+        const tabGoogle = document.getElementById('mls-dmap-tab-google');
+        const tabNearby = document.getElementById('mls-dmap-tab-nearby');
+        const googleWrap = document.getElementById('mls-detail-google-wrap');
+        const nearbyWrap = document.getElementById('mls-detail-nearby-wrap');
+        tabGoogle?.addEventListener('click', () => {
+            tabGoogle.className = 'rounded-lg bg-brand-navy text-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] cursor-pointer';
+            if (tabNearby) tabNearby.className = 'rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer';
+            googleWrap?.classList.remove('hidden');
+            nearbyWrap?.classList.add('hidden');
+        });
+        tabNearby?.addEventListener('click', () => {
+            tabNearby.className = 'rounded-lg bg-brand-navy text-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] cursor-pointer';
+            if (tabGoogle) tabGoogle.className = 'rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer';
+            googleWrap?.classList.add('hidden');
+            nearbyWrap?.classList.remove('hidden');
+            if (!state.detailMap) initDetailMap(found);
+            else setTimeout(() => state.detailMap.invalidateSize(), 100);
+        });
     }
 
     function closeDetailView(fromPopState = false) {
@@ -1688,31 +1746,50 @@
             </section>
         `;
 
-        // Single-Property Location Map (Address-based Google Maps links for exact front-door accuracy)
-        const hasCoords = Number.isFinite(Number(listing.lat)) && Number.isFinite(Number(listing.lng)) && Number(listing.lat) > 40 && Number(listing.lat) < 85;
+        // Single-Property Location Map & Street View (free $0/mo Google embeds + Nearby Active Homes toggle)
+        const latNum = Number(listing.lat);
+        const lngNum = Number(listing.lng);
+        const hasCoords = Number.isFinite(latNum) && Number.isFinite(lngNum) && latNum > 40 && latNum < 85 && lngNum < -50 && lngNum > -145;
         const mapAddressQuery = encodeURIComponent([cleanAddr, listing.city || '', listing.province || 'ON', listing.postal_code || '', 'Canada'].filter(Boolean).join(', '));
         const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapAddressQuery}`;
-        const streetViewUrl = `https://www.google.com/maps/place/${mapAddressQuery}`;
+        const streetViewUrl = hasCoords
+            ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${latNum},${lngNum}`
+            : `https://www.google.com/maps/place/${mapAddressQuery}`;
         const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapAddressQuery}`;
+        const googleEmbedUrl = `https://maps.google.com/maps?q=${hasCoords ? `${latNum},${lngNum}` : mapAddressQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+        const streetEmbedUrl = hasCoords ? `https://maps.google.com/maps?q=&layer=c&cbll=${latNum},${lngNum}&cbp=11,0,0,0,0&output=svembed` : '';
 
         const locationSectionHtml = `
-            <section class="bg-stone-100 border-t border-b border-stone-200 py-14 sm:py-16">
+            <section id="mls-detail-map-section" class="bg-stone-100 border-t border-b border-stone-200 py-14 sm:py-16 scroll-mt-24">
                 <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
                         <div>
                             <span class="block text-brand-lime text-[10px] font-semibold uppercase tracking-[0.26em] mb-1.5">Location</span>
-                            <h2 class="font-serif text-3xl font-light text-brand-navy">Neighbourhood &amp; Map</h2>
+                            <h2 class="font-serif text-3xl font-light text-brand-navy">Map &amp; Street View</h2>
                             <p class="text-sm text-brand-navy font-medium mt-1.5">${escapeHtml(fullAddr)}</p>
                             <p class="text-xs text-stone-500 font-light mt-0.5">${escapeHtml(locationLine)}</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <span class="rounded-lg bg-brand-navy text-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em]">Area Map</span>
-                            <a href="${escapeHtml(streetViewUrl)}" target="_blank" rel="noopener noreferrer" title="Opens exact address in Google Maps for Street View" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Street View &#8599;</a>
+                            <button id="mls-dmap-tab-google" type="button" class="rounded-lg bg-brand-navy text-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] cursor-pointer">Map &amp; Street View</button>
+                            ${hasCoords ? '<button id="mls-dmap-tab-nearby" type="button" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">Nearby Active Homes</button>' : ''}
                             <a href="${escapeHtml(directionsUrl)}" target="_blank" rel="noopener noreferrer" title="Open turn-by-turn directions in Google Maps" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Get Directions &#8599;</a>
                             <a href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors">Open in Google Maps &#8599;</a>
                         </div>
                     </div>
-                    ${hasCoords ? '<div id="mls-detail-map" class="w-full h-[380px] rounded-xl overflow-hidden border border-stone-200 bg-white shadow-sm"></div><p class="text-[11px] text-stone-400 font-light mt-2">Tip: Click the price pin above for quick property info, or open Google Maps to launch exact address Street View.</p>' : '<p class="rounded-xl text-sm text-stone-500 font-light bg-white border border-stone-200 p-6">Exact map pin is not provided by the local board for this listing. Use Google Maps above to explore the exact street address.</p>'}
+                    <div id="mls-detail-google-wrap" class="grid grid-cols-1 ${hasCoords ? 'lg:grid-cols-2' : ''} gap-4">
+                        <div class="relative rounded-xl overflow-hidden border border-stone-200 bg-white shadow-sm h-[380px]">
+                            <iframe src="${escapeHtml(googleEmbedUrl)}" title="Google Map for ${escapeHtml(fullAddr)}" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                            <a href="${escapeHtml(googleMapsUrl)}" target="_blank" rel="noopener noreferrer" class="absolute bottom-3 left-3 rounded-lg bg-white/95 backdrop-blur-sm border border-stone-200 hover:border-brand-navy text-brand-navy px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] shadow-sm transition-colors">Open in Google Maps &#8599;</a>
+                        </div>
+                        ${hasCoords ? `
+                        <div class="relative rounded-xl overflow-hidden border border-stone-200 bg-stone-900 shadow-sm h-[380px]">
+                            <iframe src="${escapeHtml(streetEmbedUrl)}" title="Google Street View for ${escapeHtml(fullAddr)}" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                            <a href="${escapeHtml(streetViewUrl)}" target="_blank" rel="noopener noreferrer" class="absolute bottom-3 left-3 rounded-lg bg-white/95 backdrop-blur-sm border border-stone-200 hover:border-brand-navy text-brand-navy px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] shadow-sm transition-colors">View 360&deg; on Google Maps &#8599;</a>
+                        </div>
+                        ` : ''}
+                    </div>
+                    ${hasCoords ? '<div id="mls-detail-nearby-wrap" class="hidden"><div id="mls-detail-map" class="w-full h-[380px] rounded-xl overflow-hidden border border-stone-200 bg-white shadow-sm"></div><p class="text-[11px] text-stone-400 font-light mt-2">Green pin shows this listing; navy pins show up to 25 nearby active listings for quick neighbourhood price context.</p></div>' : ''}
+                    <p class="text-[11px] text-stone-400 font-light mt-2">Note: Street View availability depends on Google&rsquo;s coverage for this street (rural or new-build addresses may open a blank pane — use &ldquo;Open in Google Maps&rdquo; above).</p>
                 </div>
             </section>
         `;
@@ -1887,6 +1964,7 @@
                     <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-stone-100">
                         <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">Book Viewing</a>
                         <a href="#mls-sidebar-inquiry-card" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors">Request Info</a>
+                        <a href="#mls-detail-map-section" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors inline-flex items-center gap-1.5">Map &amp; Street View</a>
                         <div class="relative inline-flex">
                             <button type="button" data-action="share-listing" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer inline-flex items-center gap-1.5">
                                 <span id="mls-share-label-bar">Share Link</span>
