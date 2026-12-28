@@ -121,7 +121,7 @@
     <script src="../assets/js/site.js" defer></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
-    <script src="../assets/js/listings.js?v=20261228i" defer></script>
+    <script src="../assets/js/listings.js?v=20261228j" defer></script>
     <link rel="canonical" href="https://kenmorgan.ca/listings/">
     <!-- Open Graph / Social Sharing Preview -->
     <meta property="og:type" content="website">
@@ -362,6 +362,10 @@
                         <button id="mls-saved-toggle" type="button" class="rounded-full inline-flex items-center gap-1.5 bg-white hover:bg-rose-50 border border-stone-300 hover:border-rose-300 text-brand-navy px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap cursor-pointer">
                             <span aria-hidden="true" class="text-rose-500">&#9829;</span>
                             <span>Saved (<span id="mls-saved-count">0</span>)</span>
+                        </button>
+                        <button id="mls-saved-searches-toggle" type="button" class="rounded-full inline-flex items-center gap-1.5 bg-white hover:bg-[#f4f7ec] border border-stone-300 hover:border-brand-navy text-brand-navy px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                            <span>Save Search (<span id="mls-saved-search-count">0</span>)</span>
                         </button>
                         <button id="mls-select-toggle" type="button" aria-pressed="false" class="rounded-full inline-flex items-center gap-1.5 bg-white hover:bg-[#f4f7ec] border border-stone-300 hover:border-brand-lime text-brand-navy px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap cursor-pointer">
                             <span>Select Homes</span>
@@ -813,6 +817,32 @@
         <button id="mls-select-save" type="button" class="rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap">Save to Favorites</button>
         <button id="mls-select-send" type="button" class="rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap">Send to Ken &rarr;</button>
         <button id="mls-select-cancel" type="button" class="text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-300 hover:text-white underline cursor-pointer whitespace-nowrap">Cancel</button>
+    </div>
+
+    <!-- SAVED SEARCHES MODAL (100% Private LocalStorage) -->
+    <div id="mls-saved-searches-modal" class="hidden fixed inset-0 z-[115] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mls-saved-searches-heading">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border-t-4 border-brand-lime">
+            <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-stone-200">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime block">Private On This Device</span>
+                    <h2 id="mls-saved-searches-heading" class="font-serif text-2xl text-brand-navy font-light">Save &amp; Recall Your Searches</h2>
+                </div>
+                <button id="mls-saved-searches-close" type="button" aria-label="Close saved searches" class="w-9 h-9 rounded-full border border-stone-200 hover:border-brand-navy text-stone-500 hover:text-brand-navy flex items-center justify-center text-xl cursor-pointer">&times;</button>
+            </div>
+            <div class="px-6 py-3 bg-[#f4f7ec] border-b border-brand-lime/30 flex items-start gap-2.5 text-[11px] text-brand-navy leading-relaxed">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5 text-brand-navy" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <p><strong>100% Private &amp; Stored Locally.</strong> Your saved searches stay strictly inside this browser&rsquo;s local storage. No information is sent anywhere, no account is needed, and nothing is tracked. <em>Clearing your browser&rsquo;s site data will remove saved searches.</em></p>
+            </div>
+            <div class="px-6 py-4 border-b border-stone-200 bg-stone-50">
+                <label for="mls-save-search-name" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500 mb-1.5">Save Your Current Filters</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="mls-save-search-name" type="text" maxlength="80" placeholder="Optional name (e.g. Burlington 3-Bed Family Homes)..." class="flex-1 rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs text-brand-navy focus:border-brand-navy focus:outline-none" />
+                    <button id="mls-save-search-confirm" type="button" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer whitespace-nowrap">Save Current Search</button>
+                </div>
+                <p id="mls-save-search-preview" class="text-[11px] text-stone-500 mt-2"></p>
+            </div>
+            <div id="mls-saved-searches-list" class="flex-1 overflow-y-auto p-6 space-y-3 bg-white"></div>
+        </div>
     </div>
 
     <!-- SAVED HOMES MODAL (localStorage + Send to Ken) -->

@@ -546,6 +546,15 @@
         if (el.bedsSelect) el.bedsSelect.value = '0';
         if (el.typeSelect) el.typeSelect.value = '';
         if (el.sortSelect) el.sortSelect.value = 'newest';
+        ['mls-mf-baths', 'mls-mf-sqft-min', 'mls-mf-sqft-max', 'mls-mf-days', 'mls-mf-style', 'mls-mf-condo-max', 'mls-mf-tax-max', 'mls-mf-year-min'].forEach((id) => {
+            const node = document.getElementById(id);
+            if (node) node.value = '';
+        });
+        ['mls-mf-garage', 'mls-mf-pool', 'mls-mf-fireplace', 'mls-mf-waterfront', 'mls-mf-basement'].forEach((id) => {
+            const node = document.getElementById(id);
+            if (node) node.checked = false;
+        });
+        if (typeof updateMoreFiltersBadge === 'function') updateMoreFiltersBadge();
         if (state.mode === 'canada') {
             setMode('local');
             return;
@@ -2784,7 +2793,7 @@
         if (!mf) return true;
         if (mf.baths > 0) { const b = Number(item.baths); if (!Number.isFinite(b) || b < mf.baths) return false; }
         if (mf.sqftMin > 0) { const sq = Number(item.sqft); if (!Number.isFinite(sq) || sq < mf.sqftMin) return false; }
-        if (mf.sqftMax > 0) { const sq = Number(item.sqft); if (!Number.isFinite(sq) || sq > mf.sqftMax) return false; }
+        if (mf.sqftMax > 0) { const sq = Number(item.sqft); if (!Number.isFinite(sq) || sq <= 0 || sq > mf.sqftMax) return false; }
         if (mf.days > 0) {
             const dt = Date.parse(item.listed_date || item.modified || '');
             if (!dt || (Date.now() - dt) > mf.days * 86400000) return false;
@@ -3009,6 +3018,190 @@
             });
             exitSelectMode();
             openBatchInquiry(items, 'Selected Homes');
+        });
+
+        // Saved Searches (100% private localStorage)
+        const KM_SAVED_SEARCHES_KEY = 'km_saved_searches_v1';
+        const MAX_SAVED_SEARCHES = 20;
+
+        function updateSavedSearchCount() {
+            const list = readJsonList(KM_SAVED_SEARCHES_KEY);
+            const countEl = document.getElementById('mls-saved-search-count');
+            if (countEl) countEl.textContent = String(list.length);
+        }
+
+        function describeSearchCriteria(s) {
+            const parts = [];
+            if (s.city) parts.push(s.city);
+            else if (s.keyword) parts.push(`“${s.keyword}”`);
+            else parts.push(s.mode === 'canada' ? 'All of Canada' : 'Halton & Hamilton');
+            if (s.priceLabel) parts.push(s.priceLabel);
+            if (s.bedsLabel) parts.push(s.bedsLabel);
+            if (s.typeLabel) parts.push(s.typeLabel);
+            const mf = s.mf || {};
+            if (mf.baths > 0) parts.push(`${mf.baths}+ Baths`);
+            if (mf.sqftMin > 0) parts.push(`${mf.sqftMin.toLocaleString('en-CA')}+ Sq Ft`);
+            if (mf.sqftMax > 0) parts.push(`≤${mf.sqftMax.toLocaleString('en-CA')} Sq Ft`);
+            if (mf.days > 0) parts.push(`Last ${mf.days}d`);
+            if (mf.style) parts.push(s.styleLabel || mf.style);
+            if (mf.condoMax > 0) parts.push(`Fee ≤$${mf.condoMax}`);
+            if (mf.taxMax > 0) parts.push(`Tax ≤$${mf.taxMax.toLocaleString('en-CA')}`);
+            if (mf.yearMin > 0) parts.push(`${mf.yearMin}+`);
+            if (mf.garage) parts.push('Garage');
+            if (mf.pool) parts.push('Pool');
+            if (mf.fireplace) parts.push('Fireplace');
+            if (mf.waterfront) parts.push('Waterfront');
+            if (mf.basement) parts.push('Finished Bsmt');
+            return parts;
+        }
+
+        function captureCurrentSearch(customName = '') {
+            const selectedText = (sel) => (sel && sel.value && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text.trim() : '');
+            const mf = getMoreFilters();
+            const city = (state.activeCityFilter || el.citySelect?.value || '').trim();
+            const entry = {
+                uid: `ss_${Date.now()}`,
+                savedAt: new Date().toISOString(),
+                mode: state.mode,
+                city,
+                keyword: (el.searchInput?.value || '').trim(),
+                price: (el.priceSelect?.value || '').trim(),
+                priceLabel: selectedText(el.priceSelect),
+                beds: (el.bedsSelect?.value || '0').trim(),
+                bedsLabel: el.bedsSelect && el.bedsSelect.value !== '0' && el.bedsSelect.value !== '' ? selectedText(el.bedsSelect) : '',
+                type: (el.typeSelect?.value || '').trim(),
+                typeLabel: selectedText(el.typeSelect),
+                sort: el.sortSelect?.value || 'newest',
+                styleLabel: selectedText(document.getElementById('mls-mf-style')),
+                mf,
+            };
+            const tags = describeSearchCriteria(entry);
+            entry.name = String(customName || '').trim() || tags.slice(0, 4).join(' · ');
+            entry.tags = tags;
+            return entry;
+        }
+
+        function renderSavedSearchesModal() {
+            const previewEl = document.getElementById('mls-save-search-preview');
+            if (previewEl) {
+                const draft = captureCurrentSearch('');
+                previewEl.textContent = `Current criteria: ${draft.tags.join(' · ')}`;
+            }
+            const listEl = document.getElementById('mls-saved-searches-list');
+            if (!listEl) return;
+            const list = readJsonList(KM_SAVED_SEARCHES_KEY);
+            if (!list.length) {
+                listEl.innerHTML = `<div class="text-center py-8 px-4 text-stone-500 text-xs font-light">No saved searches yet. Set your preferred filters above and click <strong>Save Current Search</strong> to keep them handy on this device.</div>`;
+                return;
+            }
+            listEl.innerHTML = list.map((s) => {
+                const dt = s.savedAt ? new Date(s.savedAt).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+                const tags = Array.isArray(s.tags) && s.tags.length ? s.tags : describeSearchCriteria(s);
+                return `
+                    <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-serif text-lg text-brand-navy font-light truncate">${escapeHtml(s.name || 'Saved Search')}</p>
+                            <div class="flex flex-wrap gap-1.5 mt-1.5">
+                                ${tags.map((t) => `<span class="rounded-full bg-white border border-stone-200 px-2.5 py-0.5 text-[10px] font-medium text-stone-600">${escapeHtml(t)}</span>`).join('')}
+                            </div>
+                            ${dt ? `<p class="text-[10px] text-stone-400 mt-1.5">Saved ${escapeHtml(dt)} &middot; Stored locally in this browser</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" data-action="run-saved-search" data-search-uid="${escapeHtml(s.uid)}" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Run Search</button>
+                            <button type="button" data-action="delete-saved-search" data-search-uid="${escapeHtml(s.uid)}" aria-label="Delete saved search" class="rounded-lg border border-stone-300 hover:border-rose-400 hover:text-rose-600 text-stone-500 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer">Remove</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function runSavedSearch(entry) {
+            if (!entry) return;
+            state.activeCityFilter = entry.city || '';
+            if (el.searchInput) el.searchInput.value = entry.keyword || '';
+            if (el.citySelect) el.citySelect.value = entry.city || '';
+            if (el.priceSelect) el.priceSelect.value = entry.price || '';
+            if (el.bedsSelect) el.bedsSelect.value = entry.beds || '0';
+            if (el.typeSelect) el.typeSelect.value = entry.type || '';
+            if (el.sortSelect) el.sortSelect.value = entry.sort || 'newest';
+            const mf = entry.mf || {};
+            const setVal = (id, v) => { const n = document.getElementById(id); if (n) n.value = v || ''; };
+            const setChk = (id, v) => { const n = document.getElementById(id); if (n) n.checked = !!v; };
+            setVal('mls-mf-baths', mf.baths || '');
+            setVal('mls-mf-sqft-min', mf.sqftMin || '');
+            setVal('mls-mf-sqft-max', mf.sqftMax || '');
+            setVal('mls-mf-days', mf.days || '');
+            setVal('mls-mf-style', mf.style || '');
+            setVal('mls-mf-condo-max', mf.condoMax || '');
+            setVal('mls-mf-tax-max', mf.taxMax || '');
+            setVal('mls-mf-year-min', mf.yearMin || '');
+            setChk('mls-mf-garage', mf.garage);
+            setChk('mls-mf-pool', mf.pool);
+            setChk('mls-mf-fireplace', mf.fireplace);
+            setChk('mls-mf-waterfront', mf.waterfront);
+            setChk('mls-mf-basement', mf.basement);
+            updateMoreFiltersBadge();
+
+            document.querySelectorAll('.mls-area-pill').forEach((pill) => {
+                const match = entry.city && pill.dataset.quickArea?.toLowerCase() === entry.city.toLowerCase();
+                pill.classList.toggle('bg-brand-navy', !!match);
+                pill.classList.toggle('text-white', !!match);
+                pill.classList.toggle('border-brand-lime', !!match);
+                pill.classList.toggle('bg-white', !match);
+                pill.classList.toggle('text-brand-navy', !match);
+                pill.classList.toggle('border-stone-200', !match);
+            });
+
+            document.getElementById('mls-saved-searches-modal')?.classList.add('hidden');
+            const liveCity = entry.city && Object.keys(EXTENDED_LIVE_CITIES).find((k) => k.toLowerCase() === entry.city.toLowerCase());
+            if (liveCity) {
+                const [lat, lng, zoom] = EXTENDED_LIVE_CITIES[liveCity];
+                fetchCanadaByCenter(lat, lng, `${liveCity}, Ontario`, zoom);
+            } else if (entry.mode === 'canada' && entry.keyword) {
+                searchAnywhereInCanada(entry.keyword);
+            } else {
+                setMode('local');
+                applyFilters(true);
+            }
+        }
+
+        updateSavedSearchCount();
+        document.getElementById('mls-saved-searches-toggle')?.addEventListener('click', () => {
+            renderSavedSearchesModal();
+            document.getElementById('mls-saved-searches-modal')?.classList.remove('hidden');
+        });
+        document.getElementById('mls-saved-searches-close')?.addEventListener('click', () => {
+            document.getElementById('mls-saved-searches-modal')?.classList.add('hidden');
+        });
+        document.getElementById('mls-saved-searches-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'mls-saved-searches-modal') e.target.classList.add('hidden');
+        });
+        document.getElementById('mls-save-search-confirm')?.addEventListener('click', () => {
+            const nameInput = document.getElementById('mls-save-search-name');
+            const entry = captureCurrentSearch(nameInput?.value || '');
+            const list = readJsonList(KM_SAVED_SEARCHES_KEY);
+            list.unshift(entry);
+            writeJsonList(KM_SAVED_SEARCHES_KEY, list.slice(0, MAX_SAVED_SEARCHES));
+            if (nameInput) nameInput.value = '';
+            updateSavedSearchCount();
+            renderSavedSearchesModal();
+        });
+        document.addEventListener('click', (e) => {
+            const runBtn = e.target.closest('[data-action="run-saved-search"]');
+            if (runBtn) {
+                const uid = runBtn.dataset.searchUid;
+                const found = readJsonList(KM_SAVED_SEARCHES_KEY).find((x) => x.uid === uid);
+                runSavedSearch(found);
+                return;
+            }
+            const delBtn = e.target.closest('[data-action="delete-saved-search"]');
+            if (delBtn) {
+                const uid = delBtn.dataset.searchUid;
+                const next = readJsonList(KM_SAVED_SEARCHES_KEY).filter((x) => x.uid !== uid);
+                writeJsonList(KM_SAVED_SEARCHES_KEY, next);
+                updateSavedSearchCount();
+                renderSavedSearchesModal();
+            }
         });
 
         // Intercept card clicks in Select Mode so cards check/uncheck instead of opening detail view
