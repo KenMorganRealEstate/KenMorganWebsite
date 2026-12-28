@@ -81,7 +81,8 @@
                     <span id="sb-save-heart" class="text-sm leading-none">&#9825;</span>
                     <span id="sb-save-label">Save</span>
                 </button>
-                <a href="../../listings/#buyer-alerts" class="hidden sm:inline-flex rounded-lg border border-stone-300 hover:border-brand-navy bg-white text-brand-navy px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors items-center gap-1">Alerts</a>
+                <a id="sb-alerts-link" href="../../listings/#buyer-alerts" class="hidden sm:inline-flex rounded-lg border border-stone-300 hover:border-brand-navy bg-white text-brand-navy px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors items-center gap-1">Alerts</a>
+                <a href="#sb-map" class="hidden lg:inline-flex rounded-lg border border-stone-300 hover:border-brand-navy bg-white text-brand-navy px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors items-center">Map &amp; Street View</a>
                 <div class="relative inline-flex">
                     <button id="sb-share-btn" type="button" class="rounded-lg border border-stone-300 hover:border-brand-navy bg-white text-brand-navy px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer">
                         <span id="sb-share-label">Share</span>
@@ -174,6 +175,23 @@
 
             document.getElementById('sb-bar-title').textContent = item.address || item.city;
             document.getElementById('sb-bar-price').textContent = money(item.price);
+            const alertsLink = document.getElementById('sb-alerts-link');
+            if (alertsLink) {
+                alertsLink.href = item.city ? `../../listings/?city=${encodeURIComponent(item.city)}#buyer-alerts` : '../../listings/#buyer-alerts';
+                alertsLink.textContent = item.city ? `Alerts: ${item.city}` : 'Alerts';
+            }
+            const realtorUrl = item.url || `https://www.realtor.ca/`;
+            const similar = allListings
+                .filter((x) => String(x.id) !== String(item.id) && String(x.city || '').toLowerCase() === String(item.city || '').toLowerCase() && Number(x.price) > 0 && x.photo)
+                .sort((a, b) => Math.abs(Number(a.price) - Number(item.price)) - Math.abs(Number(b.price) - Number(item.price)))
+                .slice(0, 3);
+            const faqs = [
+                { q: `What is the asking price for ${item.address || 'this property'}?`, a: `The current asking price is ${money(item.price)}. Contact Ken directly for recent comparable sales and market context.` },
+                { q: 'How many bedrooms, bathrooms, and square feet does this home have?', a: `This ${item.property_type || 'property'} features ${item.beds ?? '—'} bedrooms, ${item.baths ?? '—'} bathrooms${item.sqft ? `, and approximately ${Number(item.sqft).toLocaleString('en-CA')} sq ft of living area` : ''}.` },
+                { q: 'What would the estimated monthly mortgage payment be?', a: estMo ? `With 20% down at 4.49% over 25 years (Canadian semi-annual compounding), the estimated principal & interest payment is ${money(estMo)}/month. Use the estimator on the right to adjust.` : 'Use the interactive mortgage estimator on the right to calculate payments.' },
+                { q: 'How can I schedule a private showing?', a: 'Click "Book Showing" at the top of the page or call/text Ken Morgan directly at 905-630-1225.' },
+                { q: 'Which brokerage lists this property?', a: `Listed by ${item.office || 'the listing brokerage'}. Advertised by Casora Realty Inc., Brokerage.` },
+            ];
             document.getElementById('sb-email-share').href = `mailto:?subject=${encodeURIComponent(fullAddr + ' (' + money(item.price) + ')')}&body=${encodeURIComponent('Check out this property: ' + window.location.href)}`;
             syncSaveBtn();
 
@@ -235,15 +253,16 @@
                     </div>
                 </section>
 
-                <!-- EDITORIAL PHOTO MOSAIC -->
+                <!-- INTERACTIVE HORIZONTAL THUMBNAIL STRIP (best of main MLS® view) -->
                 ${photos.length > 1 ? `
-                <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-8">
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-                        ${photos.slice(1, 5).map((p, i) => `
-                            <button type="button" data-open-lb="${i + 1}" class="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 group cursor-pointer">
-                                <img src="${esc(p)}" alt="Interior photo ${i + 2}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                                ${i === 3 && photos.length > 5 ? `<div class="absolute inset-0 bg-brand-navyDeep/65 flex items-center justify-center text-white font-semibold text-sm tracking-wide">+${photos.length - 5} More Photos</div>` : ''}
-                            </button>`).join('')}
+                <section class="bg-brand-navyDeep border-b border-white/10 py-3">
+                    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                        <div class="flex gap-2 overflow-x-auto pb-1">
+                            ${photos.map((p, i) => `
+                                <button type="button" data-open-lb="${i}" class="shrink-0 w-24 h-16 rounded-lg overflow-hidden border border-white/20 hover:border-brand-lime transition-colors cursor-pointer bg-black/40">
+                                    <img src="${esc(p)}" alt="Photo ${i + 1}" class="w-full h-full object-cover" loading="lazy" />
+                                </button>`).join('')}
+                        </div>
                     </div>
                 </section>` : ''}
 
@@ -320,6 +339,46 @@
                                     ${nbhd.map((n) => `<a href="${esc(n.href)}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-stone-50 hover:bg-brand-navy hover:text-white border border-stone-200 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-navy transition-colors">${esc(n.label)} &#8599;</a>`).join('')}
                                 </div>
                             </div>
+
+                            <!-- FREQUENTLY ASKED QUESTIONS (from main MLS® view) -->
+                            <div class="space-y-2.5">
+                                <div>
+                                    <span class="block text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] mb-1">Quick Answers</span>
+                                    <h2 class="font-serif text-3xl font-light text-brand-navy">Frequently Asked Questions</h2>
+                                </div>
+                                ${faqs.map((f) => `
+                                    <details class="rounded-xl bg-white border border-stone-200 overflow-hidden shadow-sm">
+                                        <summary class="px-5 py-3.5 flex items-center justify-between gap-4 cursor-pointer hover:bg-stone-50 text-sm font-medium text-brand-navy">
+                                            <span>${esc(f.q)}</span>
+                                            <span class="sb-chev text-brand-lime text-lg leading-none">+</span>
+                                        </summary>
+                                        <div class="px-5 pb-4 text-xs text-stone-600 font-light leading-relaxed border-t border-stone-100 pt-3">${esc(f.a)}</div>
+                                    </details>`).join('')}
+                            </div>
+
+                            <!-- SIMILAR HOMES NEARBY -->
+                            ${similar.length ? `
+                            <div>
+                                <div class="flex items-end justify-between mb-4">
+                                    <div>
+                                        <span class="block text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] mb-1">Comparable Active Listings</span>
+                                        <h2 class="font-serif text-3xl font-light text-brand-navy">Similar Homes in ${esc(item.city || 'This Area')}</h2>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    ${similar.map((s) => `
+                                        <button type="button" data-pick-mls="${esc(s.id)}" class="rounded-xl bg-white border border-stone-200 hover:border-brand-navy hover:shadow-lg transition-all overflow-hidden text-left cursor-pointer group">
+                                            <div class="aspect-[4/3] overflow-hidden bg-stone-100">
+                                                <img src="${esc(s.photo)}" alt="${esc(s.address)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                                            </div>
+                                            <div class="p-3.5">
+                                                <p class="font-serif text-lg text-brand-navy">${esc(money(s.price))}</p>
+                                                <p class="text-xs text-stone-700 font-medium truncate">${esc(s.address)}</p>
+                                                <p class="text-[11px] text-stone-500 mt-0.5">${esc([s.beds != null ? s.beds + ' Bd' : '', s.baths != null ? s.baths + ' Ba' : '', s.sqft ? Number(s.sqft).toLocaleString('en-CA') + ' Sq Ft' : ''].filter(Boolean).join(' · '))}</p>
+                                            </div>
+                                        </button>`).join('')}
+                                </div>
+                            </div>` : ''}
                         </div>
 
                         <!-- RIGHT STICKY CONCIERGE & MORTGAGE CALC -->
@@ -367,6 +426,23 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <!-- OFFICIAL CREA LISTING SOURCE BOX (neutral copy, required hyperlinked badge) -->
+                            <div class="rounded-2xl bg-white border border-stone-200 p-5 shadow-sm">
+                                <div class="flex items-start justify-between gap-4 pb-3.5 mb-3.5 border-b border-stone-100">
+                                    <div>
+                                        <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-1">Listing Source</span>
+                                        <p class="text-[11px] text-stone-500 font-light leading-snug">Listing data provided via CREA&rsquo;s Data Distribution Facility (DDF&reg;).</p>
+                                    </div>
+                                    <a href="${esc(realtorUrl)}" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 block w-[90px] h-[90px] min-w-[90px] aspect-square hover:opacity-90 transition-opacity" aria-label="Powered by REALTOR.ca®">
+                                        <img src="../../assets/images/logos/powered-by-realtor-ca.svg" alt="Powered by REALTOR.ca®" width="90" height="90" class="w-[90px] h-[90px] aspect-square object-contain" />
+                                    </a>
+                                </div>
+                                <div class="space-y-1 text-xs">
+                                    <p class="text-stone-500">Listing Brokerage: <strong class="text-brand-navy">${esc(item.office || 'CREA DDF®')}</strong></p>
+                                    <p class="text-stone-500">Advertised By: <strong class="text-brand-navy">Casora Realty Inc., Brokerage</strong></p>
+                                </div>
+                            </div>
                         </aside>
                     </div>
                 </section>
@@ -406,6 +482,17 @@
             document.getElementById('sb-lightbox').classList.remove('hidden');
         };
         document.addEventListener('click', (e) => {
+            const pickBtn = e.target.closest('[data-pick-mls]');
+            if (pickBtn) {
+                const found = allListings.find((x) => String(x.id) === String(pickBtn.dataset.pickMls));
+                if (found) {
+                    const picker = document.getElementById('sb-listing-picker');
+                    if (picker) picker.value = found.id;
+                    renderListing(found);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                return;
+            }
             const btn = e.target.closest('[data-open-lb]');
             if (btn) openLb(Number(btn.dataset.openLb));
             if (!e.target.closest('#sb-share-btn') && !e.target.closest('#sb-share-menu')) {
