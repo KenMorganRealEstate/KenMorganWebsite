@@ -879,7 +879,7 @@
             : '';
         return `
             <div class="col-span-full rounded-xl bg-white border border-stone-200 p-10 md:p-14 text-center">
-                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">Outside 11 Core Markets?</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-lime mb-2">Outside 16 Core Markets?</p>
                 <h3 class="font-serif text-3xl font-light text-brand-navy mb-3">No Matches in the Local Feed</h3>
                 <p class="text-stone-500 text-sm font-light max-w-lg mx-auto mb-7">
                     ${currentQuery ? `We didn&rsquo;t find &ldquo;${escapeHtml(currentQuery)}&rdquo; in the 11 core Halton &amp; Hamilton markets—search live across all of Canada instead!` : 'Try widening your price range, lowering the minimum bedrooms, or clearing filters to view all active listings.'}
@@ -2761,14 +2761,15 @@
             if (!dt || (Date.now() - dt) > mf.days * 86400000) return false;
         }
         if (mf.style && !String(item.style || '').toLowerCase().includes(mf.style) && !String(item.property_type || '').toLowerCase().includes(mf.style)) return false;
-        if (mf.condoMax > 0) { const cf = Number(item.condo_fee); if (Number.isFinite(cf) && cf > mf.condoMax) return false; }
-        if (mf.taxMax > 0) { const tx = Number(item.tax_annual); if (!Number.isFinite(tx) || tx > mf.taxMax) return false; }
+        if (mf.condoMax > 0) { const cf = Number(item.condo_fee); if (!Number.isFinite(cf) || cf <= 0 || cf > mf.condoMax) return false; }
+        if (mf.taxMax > 0) { const tx = Number(item.tax_annual); if (!Number.isFinite(tx) || tx <= 0 || tx > mf.taxMax) return false; }
         if (mf.yearMin > 0) { const yr = parseInt(item.year_built, 10); if (!Number.isFinite(yr) || yr < mf.yearMin) return false; }
-        if (mf.garage && !item.garage) return false;
-        if (mf.pool && !item.pool) return false;
-        if (mf.fireplace && !item.fireplace) return false;
-        if (mf.waterfront && !item.waterfront) return false;
-        if (mf.basement && !/finish/i.test(String(item.basement || ''))) return false;
+        const rm = String(item.remarks || '');
+        if (mf.garage && !(item.garage || /garage/i.test(String(item.parking_features || '') + ' ' + rm))) return false;
+        if (mf.pool && !(item.pool || /\b(pool|inground|in-ground)\b/i.test(rm))) return false;
+        if (mf.fireplace && !(item.fireplace || /\bfireplace\b/i.test(rm))) return false;
+        if (mf.waterfront && !(item.waterfront || /\b(waterfront|lakefront|lake view|water view)\b/i.test(rm))) return false;
+        if (mf.basement && !(/finish/i.test(String(item.basement || '')) && !/unfinished/i.test(String(item.basement || '')) || /finished.*basement|basement.*finish/i.test(rm))) return false;
         return true;
     }
     function bindEnhancements() {
