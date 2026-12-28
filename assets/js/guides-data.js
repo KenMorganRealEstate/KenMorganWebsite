@@ -74,7 +74,7 @@ window.KM_GUIDES = [
             "Physical staging shines for vacant luxury homes hosting heavy foot traffic; virtual staging excels for occupied homes, rentals, or tight timelines.",
             "Transparency always wins: clearly labelling virtual staging protects your credibility during in-person showings."
         ],
-        ctaText: "See 18-1750 Creek Way Showcase",
+        ctaText: "See Burlington Townhome Showcase",
         ctaHref: "../past-sales/burlington-corner-townhome/",
         sections: [
             {
