@@ -2733,6 +2733,24 @@
             } else if (action === 'goto-area-alerts') {
                 event.preventDefault();
                 const cityName = (target.getAttribute('data-city') || '').trim();
+                const modal = document.getElementById('mls-quick-alert-modal');
+                if (modal) {
+                    const cityInput = document.getElementById('mls-qa-city');
+                    const subjInput = document.getElementById('mls-qa-subject');
+                    const heading = document.getElementById('mls-qa-heading');
+                    const formEl = document.getElementById('mls-qa-form');
+                    const succEl = document.getElementById('mls-qa-success');
+                    const statusEl = document.getElementById('mls-qa-status');
+                    if (cityInput) cityInput.value = cityName || 'Halton & Hamilton';
+                    if (heading) heading.textContent = cityName ? `${cityName} Listing Alerts` : 'New Listing Alerts';
+                    if (subjInput) subjInput.value = `Market Alert Request — ${cityName || 'Halton & Hamilton'} | KenMorgan.ca`;
+                    if (formEl) formEl.classList.remove('hidden');
+                    if (succEl) succEl.classList.add('hidden');
+                    if (statusEl) { statusEl.classList.add('hidden'); statusEl.textContent = ''; }
+                    modal.classList.remove('hidden');
+                    setTimeout(() => document.getElementById('mls-qa-name')?.focus(), 80);
+                    return;
+                }
                 closeDetailView(false);
                 if (cityName) syncAlertFormLocation(cityName);
                 setTimeout(() => {
@@ -3469,6 +3487,42 @@
                 writeJsonList(KM_SAVED_SEARCHES_KEY, next);
                 updateSavedSearchCount();
                 renderSavedSearchesModal();
+            }
+        });
+
+        // Quick Area Alerts popup wiring (keeps buyer right on the listing)
+        const qaModal = document.getElementById('mls-quick-alert-modal');
+        const closeQa = () => qaModal?.classList.add('hidden');
+        document.getElementById('mls-qa-close')?.addEventListener('click', closeQa);
+        document.getElementById('mls-qa-done')?.addEventListener('click', closeQa);
+        qaModal?.addEventListener('click', (e) => { if (e.target === qaModal) closeQa(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && qaModal && !qaModal.classList.contains('hidden')) closeQa(); });
+        document.getElementById('mls-qa-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formEl = e.currentTarget;
+            const statusEl = document.getElementById('mls-qa-status');
+            const submitBtn = document.getElementById('mls-qa-submit');
+            const cityVal = document.getElementById('mls-qa-city')?.value || 'your area';
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
+            try {
+                const resp = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(formEl) });
+                const data = await resp.json();
+                if (data.success) {
+                    formEl.classList.add('hidden');
+                    const succText = document.getElementById('mls-qa-success-text');
+                    if (succText) succText.textContent = `You're signed up for private ${cityVal} alerts. I'll send matching listings straight to your inbox.`;
+                    document.getElementById('mls-qa-success')?.classList.remove('hidden');
+                    formEl.reset();
+                } else {
+                    throw new Error(data.message || 'Submission error');
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.textContent = 'Could not send right now. Please try again or call 905-630-1225.';
+                    statusEl.className = 'text-xs px-3 py-2 rounded-lg border border-rose-300 bg-rose-50 text-rose-700';
+                }
+            } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Start My Alerts'; }
             }
         });
 
