@@ -1,0 +1,794 @@
+{
+  "kind": "pano360_style_template",
+  "version": 12,
+  "savedAt": "2026-12-18T21:01:28.034Z",
+  "settings": {
+    "show3DLabels": true,
+    "showFloorWaypoints": true,
+    "showFloorDiscLabels": false,
+    "floorDiscColor": "#ffffff",
+    "floorDiscCoreColor": "#A4C214",
+    "floorDiscManualColor": "#facc15",
+    "floorDiscGlowEnabled": true,
+    "floorDiscGlowShape": "circle",
+    "floorDiscGlowColor": "#A4C214",
+    "floorDiscGlowSize": 1.8,
+    "floorDiscGlowOpacity": 0.55,
+    "floorDiscGlowIntensity": 1.3,
+    "floorDiscPulseEnabled": true,
+    "floorDiscPulseSpeed": 0.8,
+    "floorDiscPulseAmount": 0.12,
+    "floorDiscImageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/silversphere.png",
+    "floorDiscSize": 0.85,
+    "floorDiscOrientation": "billboard",
+    "iconHoverEffect": {
+      "enabled": true,
+      "style": "magnetic_tilt",
+      "strength": 1
+    },
+    "defaultPillStyle": {
+      "bgColor": "#002A5C",
+      "textColor": "#ffffff",
+      "borderColor": "#38bdf8",
+      "opacity": 0.88,
+      "size": 1,
+      "glowEnabled": false,
+      "glowColor": "#38bdf8",
+      "glowIntensity": 1
+    },
+    "discPillStyle": {
+      "bgColor": "#002A5C",
+      "textColor": "#ffffff",
+      "borderColor": "#A4C214",
+      "opacity": 0.88,
+      "size": 0.95,
+      "glowEnabled": false,
+      "glowColor": "#A4C214",
+      "glowIntensity": 1
+    },
+    "videoUiStyle": {
+      "bgColor": "#002A5C",
+      "textColor": "#ffffff",
+      "borderColor": "#A4C214",
+      "opacity": 0.9,
+      "size": 1,
+      "glowEnabled": true,
+      "glowColor": "#A4C214",
+      "glowIntensity": 1.2
+    },
+    "videoCinemaLayout": {
+      "fillMode": "edge_fit",
+      "headerPosition": "floating_top",
+      "controlsIdleOpacity": 0.25,
+      "hideNativeControls": false
+    },
+    "branding": {
+      "mode": "real_estate",
+      "agentName": "Ken Morgan",
+      "brokerageName": "Casora Realty Inc., Brokerage",
+      "phone": "905.630.1225",
+      "email": "sales@kenmorgan.ca",
+      "website": "https://www.kenmorgan.ca",
+      "websiteLabel": "kenmorgan.ca",
+      "primaryLogoUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/KenMorganLogoBestOneTransparent.png",
+      "secondaryLogoUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/CASORA%20PRIMARY%20LOGO_blue.png",
+      "showHeaderLogos": true,
+      "showFooterContact": true
+    },
+    "audio": {
+      "enabled": false,
+      "bgUrl": "https://kenmorganrealestate.github.io/mygames/subdivisions.mp3",
+      "bgVolume": 0.25,
+      "bgLoop": true,
+      "autoStartOnInteract": true,
+      "showClientMuteBtn": true,
+      "duckOnVideo": true
+    },
+    "savedLinkUrls": [
+      {
+        "url": "https://www.kenmorgan.ca",
+        "label": "Ken Morgan Real Estate",
+        "btnText": "Visit kenmorgan.ca ↗",
+        "description": "Listings, Waterdown/Burlington/Hamilton market info & contact details.",
+        "openDirect": false
+      },
+      {
+        "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        "label": "Sample Floor Plan PDF",
+        "btnText": "Open Floor Plan PDF ↗",
+        "description": "Placeholder PDF document — swap this URL with your real property floor plan or brochure.",
+        "openDirect": false
+      },
+      {
+        "url": "https://www.realtor.ca",
+        "label": "Browse Realtor.ca",
+        "btnText": "View on Realtor.ca ↗",
+        "description": "Placeholder MLS / property listing link.",
+        "openDirect": true
+      }
+    ],
+    "savedAudioUrls": [
+      {
+        "name": "Limelight",
+        "url": "https://kenmorganrealestate.github.io/mygames/limelight.mp3"
+      },
+      {
+        "name": "Subdivisions",
+        "url": "https://kenmorganrealestate.github.io/mygames/subdivisions.mp3"
+      },
+      {
+        "name": "Tom Sawyer",
+        "url": "https://kenmorganrealestate.github.io/mygames/tsawyer.mp3"
+      },
+      {
+        "name": "YYZ",
+        "url": "https://kenmorganrealestate.github.io/mygames/yyz.mp3"
+      },
+      {
+        "name": "Something For Nothing",
+        "url": "https://kenmorganrealestate.github.io/mygames/somethingfornothing.mp3"
+      },
+      {
+        "name": "Best I Can",
+        "url": "https://kenmorganrealestate.github.io/mygames/bestican.mp3"
+      },
+      {
+        "name": "Stick It Out",
+        "url": "https://kenmorganrealestate.github.io/mygames/stickitout.mp3"
+      },
+      {
+        "name": "Twilight Zone",
+        "url": "https://kenmorganrealestate.github.io/mygames/twilightzone.mp3"
+      }
+    ],
+    "unlimitedAutoDist": false,
+    "exportMode": "rich",
+    "traversalOverride": "hybrid",
+    "entryMode": "center",
+    "showGroundPhotos": true,
+    "groundPhotoOpacity": 0.85,
+    "ringOpacity": 0.45,
+    "showClientDoorways": true,
+    "showClientWormholes": true,
+    "sceneSwitcherStyle": "auto",
+    "showSceneSwitcherPills": true,
+    "allowVisitorFeatureToggle": true,
+    "showMiniMap": true,
+    "includeMiniMapFloorplan": true,
+    "showAutoTour": true,
+    "autoStartTour": false,
+    "autoTourSpeed": 1,
+    "autoTourDefaultTravel": 2.2,
+    "autoTourDefaultPause": 3,
+    "autoTourDwellSec": 4.5,
+    "autoTourPan": true,
+    "autoTourLoop": true,
+    "baseFov": 78,
+    "walkZoomDepth": 22,
+    "parallaxStrength": 0.85,
+    "crossfadeDuration": 1.1,
+    "lookSmoothness": 0.88,
+    "lookInertia": 0.55,
+    "scrollSmoothness": 0.84,
+    "entryZoomStyle": "gentle_pull",
+    "entryPullStrength": 0.45,
+    "walkSpeed": 2.6,
+    "turnSpeed": 1.5,
+    "scrollWalkSpeed": 0.0028,
+    "mouseTurnSpeed": 0.0034,
+    "mouseWalkSpeed": 0.012,
+    "dragMode": "look",
+    "collisionConeDeg": 40,
+    "maxAutoWalkDist": 10,
+    "doubleClickDuration": 0.72,
+    "defaultHotspotStyle": {
+      "showCustomImage": true,
+      "showShapeIcon": false,
+      "showPortalRing": false,
+      "showLabel": false,
+      "active": true,
+      "displayMode": "icon",
+      "iconShape": "image",
+      "iconColor": "#A4C214",
+      "iconSize": 1.05,
+      "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/KenMorganLogoOnSphere.png",
+      "flatOnFloor": false,
+      "glowEnabled": true,
+      "glowColor": "#d4af37",
+      "glowShape": "circle",
+      "glowSize": 1.7,
+      "glowOpacity": 0.6,
+      "glowIntensity": 1.2,
+      "pulseEnabled": true,
+      "pulseSpeed": 0.7,
+      "pulseAmount": 0.1,
+      "pillStyle": {
+        "bgColor": "#002A5C",
+        "textColor": "#ffffff",
+        "borderColor": "#A4C214",
+        "opacity": 0.88,
+        "size": 1,
+        "glowEnabled": false,
+        "glowColor": "#A4C214",
+        "glowIntensity": 1
+      }
+    },
+    "hotspotTypeDefaults": {
+      "portal": {
+        "showCustomImage": true,
+        "showShapeIcon": false,
+        "showPortalRing": false,
+        "showLabel": false,
+        "active": true,
+        "displayMode": "icon",
+        "iconShape": "image",
+        "iconColor": "#A4C214",
+        "iconSize": 1.05,
+        "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/KenMorganLogoOnSphere.png",
+        "flatOnFloor": false,
+        "glowEnabled": true,
+        "glowColor": "#d4af37",
+        "glowShape": "circle",
+        "glowSize": 1.7,
+        "glowOpacity": 0.6,
+        "glowIntensity": 1.2,
+        "pulseEnabled": true,
+        "pulseSpeed": 0.7,
+        "pulseAmount": 0.1,
+        "pillStyle": {
+          "bgColor": "#002A5C",
+          "textColor": "#ffffff",
+          "borderColor": "#A4C214",
+          "opacity": 0.88,
+          "size": 1,
+          "glowEnabled": false,
+          "glowColor": "#A4C214",
+          "glowIntensity": 1
+        }
+      },
+      "link": {
+        "showCustomImage": true,
+        "showShapeIcon": false,
+        "showPortalRing": false,
+        "showLabel": false,
+        "active": true,
+        "displayMode": "icon",
+        "iconShape": "image",
+        "iconColor": "#10b981",
+        "iconSize": 1,
+        "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/floorplan.png",
+        "flatOnFloor": false,
+        "glowEnabled": true,
+        "glowColor": "#10b981",
+        "glowShape": "ring",
+        "glowSize": 1.6,
+        "glowOpacity": 0.55,
+        "glowIntensity": 1.1,
+        "pulseEnabled": false,
+        "pulseSpeed": 1.2,
+        "pulseAmount": 0.15,
+        "pillStyle": {
+          "bgColor": "#002A5C",
+          "textColor": "#ffffff",
+          "borderColor": "#10b981",
+          "opacity": 0.88,
+          "size": 1,
+          "glowEnabled": false,
+          "glowColor": "#10b981",
+          "glowIntensity": 1
+        }
+      },
+      "info": {
+        "showCustomImage": true,
+        "showShapeIcon": false,
+        "showPortalRing": false,
+        "showLabel": false,
+        "active": true,
+        "displayMode": "icon",
+        "iconShape": "image",
+        "iconColor": "#facc15",
+        "iconSize": 0.95,
+        "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/info.png",
+        "flatOnFloor": false,
+        "glowEnabled": true,
+        "glowColor": "#facc15",
+        "glowShape": "circle",
+        "glowSize": 1.5,
+        "glowOpacity": 0.5,
+        "glowIntensity": 1,
+        "pulseEnabled": false,
+        "pulseSpeed": 1.2,
+        "pulseAmount": 0.15,
+        "pillStyle": {
+          "bgColor": "#002A5C",
+          "textColor": "#ffffff",
+          "borderColor": "#facc15",
+          "opacity": 0.88,
+          "size": 1,
+          "glowEnabled": false,
+          "glowColor": "#facc15",
+          "glowIntensity": 1
+        }
+      },
+      "video": {
+        "showCustomImage": true,
+        "showShapeIcon": false,
+        "showPortalRing": false,
+        "showLabel": false,
+        "active": true,
+        "displayMode": "icon",
+        "iconShape": "image",
+        "iconColor": "#a855f7",
+        "iconSize": 1.15,
+        "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/videoicon.png",
+        "flatOnFloor": false,
+        "glowEnabled": true,
+        "glowColor": "#a855f7",
+        "glowShape": "ring",
+        "glowSize": 1.8,
+        "glowOpacity": 0.65,
+        "glowIntensity": 1.3,
+        "pulseEnabled": true,
+        "pulseSpeed": 1,
+        "pulseAmount": 0.12,
+        "pillStyle": {
+          "bgColor": "#002A5C",
+          "textColor": "#ffffff",
+          "borderColor": "#a855f7",
+          "opacity": 0.88,
+          "size": 1,
+          "glowEnabled": false,
+          "glowColor": "#a855f7",
+          "glowIntensity": 1
+        }
+      },
+      "audio": {
+        "showCustomImage": true,
+        "showShapeIcon": false,
+        "showPortalRing": false,
+        "showLabel": false,
+        "active": true,
+        "displayMode": "icon",
+        "iconShape": "image",
+        "iconColor": "#f59e0b",
+        "iconSize": 1.05,
+        "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/headphones.png",
+        "flatOnFloor": false,
+        "glowEnabled": true,
+        "glowColor": "#f59e0b",
+        "glowShape": "circle",
+        "glowSize": 1.6,
+        "glowOpacity": 0.6,
+        "glowIntensity": 1.2,
+        "pulseEnabled": false,
+        "pulseSpeed": 1.2,
+        "pulseAmount": 0.15,
+        "pillStyle": {
+          "bgColor": "#002A5C",
+          "textColor": "#ffffff",
+          "borderColor": "#f59e0b",
+          "opacity": 0.88,
+          "size": 1,
+          "glowEnabled": false,
+          "glowColor": "#f59e0b",
+          "glowIntensity": 1
+        }
+      }
+    }
+  },
+  "hotspotDefaults": {
+    "showCustomImage": true,
+    "showShapeIcon": false,
+    "showPortalRing": false,
+    "showLabel": false,
+    "active": true,
+    "displayMode": "icon",
+    "iconShape": "image",
+    "iconColor": "#A4C214",
+    "iconSize": 1.05,
+    "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/KenMorganLogoOnSphere.png",
+    "flatOnFloor": false,
+    "glowEnabled": true,
+    "glowColor": "#d4af37",
+    "glowShape": "circle",
+    "glowSize": 1.7,
+    "glowOpacity": 0.6,
+    "glowIntensity": 1.2,
+    "pulseEnabled": true,
+    "pulseSpeed": 0.7,
+    "pulseAmount": 0.1,
+    "pillStyle": {
+      "bgColor": "#002A5C",
+      "textColor": "#ffffff",
+      "borderColor": "#A4C214",
+      "opacity": 0.88,
+      "size": 1,
+      "glowEnabled": false,
+      "glowColor": "#A4C214",
+      "glowIntensity": 1
+    }
+  },
+  "hotspotTypeDefaults": {
+    "portal": {
+      "showCustomImage": true,
+      "showShapeIcon": false,
+      "showPortalRing": false,
+      "showLabel": false,
+      "active": true,
+      "displayMode": "icon",
+      "iconShape": "image",
+      "iconColor": "#A4C214",
+      "iconSize": 1.05,
+      "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/KenMorganLogoOnSphere.png",
+      "flatOnFloor": false,
+      "glowEnabled": true,
+      "glowColor": "#d4af37",
+      "glowShape": "circle",
+      "glowSize": 1.7,
+      "glowOpacity": 0.6,
+      "glowIntensity": 1.2,
+      "pulseEnabled": true,
+      "pulseSpeed": 0.7,
+      "pulseAmount": 0.1,
+      "pillStyle": {
+        "bgColor": "#002A5C",
+        "textColor": "#ffffff",
+        "borderColor": "#A4C214",
+        "opacity": 0.88,
+        "size": 1,
+        "glowEnabled": false,
+        "glowColor": "#A4C214",
+        "glowIntensity": 1
+      }
+    },
+    "link": {
+      "showCustomImage": true,
+      "showShapeIcon": false,
+      "showPortalRing": false,
+      "showLabel": false,
+      "active": true,
+      "displayMode": "icon",
+      "iconShape": "image",
+      "iconColor": "#10b981",
+      "iconSize": 1,
+      "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/floorplan.png",
+      "flatOnFloor": false,
+      "glowEnabled": true,
+      "glowColor": "#10b981",
+      "glowShape": "ring",
+      "glowSize": 1.6,
+      "glowOpacity": 0.55,
+      "glowIntensity": 1.1,
+      "pulseEnabled": false,
+      "pulseSpeed": 1.2,
+      "pulseAmount": 0.15,
+      "pillStyle": {
+        "bgColor": "#002A5C",
+        "textColor": "#ffffff",
+        "borderColor": "#10b981",
+        "opacity": 0.88,
+        "size": 1,
+        "glowEnabled": false,
+        "glowColor": "#10b981",
+        "glowIntensity": 1
+      }
+    },
+    "info": {
+      "showCustomImage": true,
+      "showShapeIcon": false,
+      "showPortalRing": false,
+      "showLabel": false,
+      "active": true,
+      "displayMode": "icon",
+      "iconShape": "image",
+      "iconColor": "#facc15",
+      "iconSize": 0.95,
+      "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/info.png",
+      "flatOnFloor": false,
+      "glowEnabled": true,
+      "glowColor": "#facc15",
+      "glowShape": "circle",
+      "glowSize": 1.5,
+      "glowOpacity": 0.5,
+      "glowIntensity": 1,
+      "pulseEnabled": false,
+      "pulseSpeed": 1.2,
+      "pulseAmount": 0.15,
+      "pillStyle": {
+        "bgColor": "#002A5C",
+        "textColor": "#ffffff",
+        "borderColor": "#facc15",
+        "opacity": 0.88,
+        "size": 1,
+        "glowEnabled": false,
+        "glowColor": "#facc15",
+        "glowIntensity": 1
+      }
+    },
+    "video": {
+      "showCustomImage": true,
+      "showShapeIcon": false,
+      "showPortalRing": false,
+      "showLabel": false,
+      "active": true,
+      "displayMode": "icon",
+      "iconShape": "image",
+      "iconColor": "#a855f7",
+      "iconSize": 1.15,
+      "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/videoicon.png",
+      "flatOnFloor": false,
+      "glowEnabled": true,
+      "glowColor": "#a855f7",
+      "glowShape": "ring",
+      "glowSize": 1.8,
+      "glowOpacity": 0.65,
+      "glowIntensity": 1.3,
+      "pulseEnabled": true,
+      "pulseSpeed": 1,
+      "pulseAmount": 0.12,
+      "pillStyle": {
+        "bgColor": "#002A5C",
+        "textColor": "#ffffff",
+        "borderColor": "#a855f7",
+        "opacity": 0.88,
+        "size": 1,
+        "glowEnabled": false,
+        "glowColor": "#a855f7",
+        "glowIntensity": 1
+      }
+    },
+    "audio": {
+      "showCustomImage": true,
+      "showShapeIcon": false,
+      "showPortalRing": false,
+      "showLabel": false,
+      "active": true,
+      "displayMode": "icon",
+      "iconShape": "image",
+      "iconColor": "#f59e0b",
+      "iconSize": 1.05,
+      "imageUrl": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/headphones.png",
+      "flatOnFloor": false,
+      "glowEnabled": true,
+      "glowColor": "#f59e0b",
+      "glowShape": "circle",
+      "glowSize": 1.6,
+      "glowOpacity": 0.6,
+      "glowIntensity": 1.2,
+      "pulseEnabled": false,
+      "pulseSpeed": 1.2,
+      "pulseAmount": 0.15,
+      "pillStyle": {
+        "bgColor": "#002A5C",
+        "textColor": "#ffffff",
+        "borderColor": "#f59e0b",
+        "opacity": 0.88,
+        "size": 1,
+        "glowEnabled": false,
+        "glowColor": "#f59e0b",
+        "glowIntensity": 1
+      }
+    }
+  },
+  "savedIconUrls": [
+    {
+      "name": "Ken Morgan Logo on Sphere",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/KenMorganLogoOnSphere.png"
+    },
+    {
+      "name": "Silver 3D Sphere",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/silversphere.png"
+    },
+    {
+      "name": "Ken Morgan Logo",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/KenMorganLogoBestOneTransparent.png"
+    },
+    {
+      "name": "Arrow on Sphere",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/arrowonsphere.png"
+    },
+    {
+      "name": "Sphere Arrows",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/spherearrows.png"
+    },
+    {
+      "name": "Vortex Portal",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/vortex.png"
+    },
+    {
+      "name": "Compass",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/compass.png"
+    },
+    {
+      "name": "Forward Arrow",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/forwardarrow.png"
+    },
+    {
+      "name": "Forward Arrow Steeper",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/forwardarrowsteeper.png"
+    },
+    {
+      "name": "Forward Arrow Extreme",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/forwardarrowextreme.png"
+    },
+    {
+      "name": "3D Arrow Up",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/3darrowup.png"
+    },
+    {
+      "name": "3D Arrow Up Straight",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/3darrowupstraight.png"
+    },
+    {
+      "name": "Down Arrow",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/downarrow.png"
+    },
+    {
+      "name": "Left Arrow",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/leftarrow.png"
+    },
+    {
+      "name": "Right Arrow",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/rightarrow.png"
+    },
+    {
+      "name": "Upper-Left Arrow",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/upperleftarrow.png"
+    },
+    {
+      "name": "Upper-Right Arrow",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/upperrightarrow.png"
+    },
+    {
+      "name": "Down-Left Arrow",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/downleftarrow.png"
+    },
+    {
+      "name": "Down-Right Arrow",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/downrightarrow.png"
+    },
+    {
+      "name": "Directions",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/directions.png"
+    },
+    {
+      "name": "Info",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/info.png"
+    },
+    {
+      "name": "WWW Web Link",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/wwwlink.png"
+    },
+    {
+      "name": "Document",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/document.png"
+    },
+    {
+      "name": "Floor Plan",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/floorplan.png"
+    },
+    {
+      "name": "Open House",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/openhouse.png"
+    },
+    {
+      "name": "Earth / Globe",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/earth.png"
+    },
+    {
+      "name": "Video Icon",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/videoicon.png"
+    },
+    {
+      "name": "360° Camera",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/360camera.png"
+    },
+    {
+      "name": "Camera",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/camera.png"
+    },
+    {
+      "name": "Photos",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/photos.png"
+    },
+    {
+      "name": "Headphones / Audio",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/headphones.png"
+    },
+    {
+      "name": "Palm Tree",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/palmtree.png"
+    },
+    {
+      "name": "Cruise Ship",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/cruiseship.png"
+    },
+    {
+      "name": "Anchor / Cruise",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/anchorcruise.png"
+    },
+    {
+      "name": "Suitcase",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/suitcase.png"
+    },
+    {
+      "name": "Backpack",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/backpack.png"
+    },
+    {
+      "name": "Camping",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/camping.png"
+    },
+    {
+      "name": "Odyssey",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/odyssey.png"
+    },
+    {
+      "name": "Fleetwood Americana",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/fleetwoodamericana.png"
+    }
+  ],
+  "savedVideoUrls": [
+    {
+      "name": "Background Web Video (GitHub)",
+      "url": "https://raw.githubusercontent.com/KenMorganRealEstate/Home/main/backgroundvideoforweb.mp4"
+    }
+  ],
+  "savedAudioUrls": [
+    {
+      "name": "Limelight",
+      "url": "https://kenmorganrealestate.github.io/mygames/limelight.mp3"
+    },
+    {
+      "name": "Subdivisions",
+      "url": "https://kenmorganrealestate.github.io/mygames/subdivisions.mp3"
+    },
+    {
+      "name": "Tom Sawyer",
+      "url": "https://kenmorganrealestate.github.io/mygames/tsawyer.mp3"
+    },
+    {
+      "name": "YYZ",
+      "url": "https://kenmorganrealestate.github.io/mygames/yyz.mp3"
+    },
+    {
+      "name": "Something For Nothing",
+      "url": "https://kenmorganrealestate.github.io/mygames/somethingfornothing.mp3"
+    },
+    {
+      "name": "Best I Can",
+      "url": "https://kenmorganrealestate.github.io/mygames/bestican.mp3"
+    },
+    {
+      "name": "Stick It Out",
+      "url": "https://kenmorganrealestate.github.io/mygames/stickitout.mp3"
+    },
+    {
+      "name": "Twilight Zone",
+      "url": "https://kenmorganrealestate.github.io/mygames/twilightzone.mp3"
+    }
+  ],
+  "savedLinkUrls": [
+    {
+      "url": "https://www.kenmorgan.ca",
+      "label": "Ken Morgan Real Estate",
+      "btnText": "Visit kenmorgan.ca ↗",
+      "description": "Listings, Waterdown/Burlington/Hamilton market info & contact details.",
+      "openDirect": false
+    },
+    {
+      "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "label": "Sample Floor Plan PDF",
+      "btnText": "Open Floor Plan PDF ↗",
+      "description": "Placeholder PDF document — swap this URL with your real property floor plan or brochure.",
+      "openDirect": false
+    },
+    {
+      "url": "https://www.realtor.ca",
+      "label": "Browse Realtor.ca",
+      "btnText": "View on Realtor.ca ↗",
+      "description": "Placeholder MLS / property listing link.",
+      "openDirect": true
+    }
+  ]
+}
