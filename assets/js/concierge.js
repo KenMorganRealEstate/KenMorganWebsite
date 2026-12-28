@@ -743,7 +743,7 @@
             addChips([
                 { label: 'Free Home Evaluation', onClick: () => startValuationFlow() },
                 { label: 'See Selling Blueprint', onClick: () => { window.location.href = `${ROOT_PREFIX}sellers/`; } },
-                { label: 'Sold Showcase Example', onClick: () => { window.location.href = `${ROOT_PREFIX}past-sales/18-1750-creek-way/`; } },
+                { label: 'Sold Showcase Example', onClick: () => { window.location.href = `${ROOT_PREFIX}past-sales/burlington-corner-townhome/`; } },
             ]);
         });
     }

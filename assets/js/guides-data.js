@@ -75,7 +75,7 @@ window.KM_GUIDES = [
             "Transparency always wins: clearly labelling virtual staging protects your credibility during in-person showings."
         ],
         ctaText: "See 18-1750 Creek Way Showcase",
-        ctaHref: "../past-sales/18-1750-creek-way/",
+        ctaHref: "../past-sales/burlington-corner-townhome/",
         sections: [
             {
                 heading: "1. Why Buyers Struggle With Empty Rooms",

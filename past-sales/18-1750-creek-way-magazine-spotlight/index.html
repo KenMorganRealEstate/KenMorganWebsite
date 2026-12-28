@@ -331,7 +331,7 @@
         <!-- Background Video (MP4 with local poster fallback) -->
         <video
             src="https://raw.githubusercontent.com/KenMorganRealEstate/1750/main/Listing%201750-18%20Creek%20Way,%20Burlington.mp4"
-            poster="../18-1750-creek-way/images/exterior-hero.jpg"
+            poster="../burlington-corner-townhome/images/exterior-hero.jpg"
             class="absolute inset-0 w-full h-full object-cover opacity-70 pointer-events-none"
             autoplay
             loop
@@ -431,7 +431,7 @@
         </section>
 
         <!-- LUXURY PARALLAX VIDEO TOUR SECTION -->
-        <section id="video-tour" class="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center bg-fixed bg-center bg-cover reveal-element" style="background-image: url('../18-1750-creek-way/images/exterior-hero.jpg');">
+        <section id="video-tour" class="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center bg-fixed bg-center bg-cover reveal-element" style="background-image: url('../burlington-corner-townhome/images/exterior-hero.jpg');">
             <!-- Dark Overlay for contrast -->
             <div class="absolute inset-0 bg-[#001e42]/60 transition-colors duration-700 hover:bg-[#001e42]/40"></div>
 
@@ -684,7 +684,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-stone-200 border border-stone-200">
                     <a href="https://www.burlington.ca/" target="_blank" rel="noopener noreferrer" class="group block bg-white relative overflow-hidden">
                         <div class="aspect-[4/3] overflow-hidden relative bg-stone-100">
-                            <img src="../18-1750-creek-way/images/exterior-hero.jpg" alt="About Burlington" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-90 group-hover:opacity-100" />
+                            <img src="../burlington-corner-townhome/images/exterior-hero.jpg" alt="About Burlington" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-90 group-hover:opacity-100" />
                             <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition duration-500"></div>
                         </div>
                         <div class="p-8 text-center bg-white relative z-10 -mt-10 mx-6 border border-stone-100 transition-transform duration-500 group-hover:-translate-y-2">
@@ -931,7 +931,7 @@ const videoURL = "https://raw.githubusercontent.com/KenMorganRealEstate/1750/mai
 function openCinematicVideo() {
     videoModal.classList.remove('opacity-0', 'pointer-events-none');
     document.body.style.overflow = 'hidden';
-    videoContainer.innerHTML = `<video class="w-full h-full object-cover outline-none" controls autoplay playsinline poster="../18-1750-creek-way/images/exterior-hero.jpg"><source src="${videoURL}" type="video/mp4">Your browser does not support the video tag.</video>`;
+    videoContainer.innerHTML = `<video class="w-full h-full object-cover outline-none" controls autoplay playsinline poster="../burlington-corner-townhome/images/exterior-hero.jpg"><source src="${videoURL}" type="video/mp4">Your browser does not support the video tag.</video>`;
 }
 function closeCinematicVideo() {
     videoModal.classList.add('opacity-0', 'pointer-events-none');
@@ -941,7 +941,7 @@ function closeCinematicVideo() {
 if (openVideoBtn) openVideoBtn.addEventListener('click', openCinematicVideo);
 if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeCinematicVideo);
 if (videoModal) videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeCinematicVideo(); });
-const IMG = "../18-1750-creek-way/images/";
+const IMG = "../burlington-corner-townhome/images/";
 const properties = [
     { id: "front-1", category: "exterior", type: "standard", name: "Front Exterior", thumbnail: IMG + "Front_real.jpg", images: { real: IMG + "Front_real.jpg" } },
     { id: "front-2", category: "exterior", type: "standard", name: "Front Exterior 2", thumbnail: IMG + "Front_2_real.jpg", images: { real: IMG + "Front_2_real.jpg" } },
@@ -1239,7 +1239,7 @@ const properties = [
     <!-- TEMPORARY HIDDEN TEST SWITCHER (Not in main nav; compare all 4 versions easily) -->
     <div class="hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-1 bg-brand-navyDeep/95 backdrop-blur-md border border-brand-lime/50 rounded-full p-1.5 shadow-2xl">
         <span class="px-2.5 text-[9px] font-bold uppercase tracking-[0.2em] text-brand-lime">Preview:</span>
-        <a href="../18-1750-creek-way/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">Original</a><a href="../18-1750-creek-way-pair-slider/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">V1: Pair Slider</a><a href="../18-1750-creek-way-triple-curtain/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">V2: Triple Curtain</a><a href="../18-1750-creek-way-magazine-spotlight/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors bg-brand-lime text-brand-navy font-bold">V3: Magazine Spotlight</a>
+        <a href="../burlington-corner-townhome/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">Original</a><a href="../18-1750-creek-way-pair-slider/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">V1: Pair Slider</a><a href="../18-1750-creek-way-triple-curtain/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors text-stone-300 hover:text-white hover:bg-white/10">V2: Triple Curtain</a><a href="../18-1750-creek-way-magazine-spotlight/" class="px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors bg-brand-lime text-brand-navy font-bold">V3: Magazine Spotlight</a>
     </div>
     <script src="../../assets/js/concierge.js?v=20261224f" defer></script>
 </body>

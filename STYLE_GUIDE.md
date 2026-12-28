@@ -57,7 +57,7 @@ Keep the **brand DNA consistent**, while making **every page feel purpose-built*
 - **Main Site Pages** (`Home`, `Listings`, `Sellers`, `Buyers`, `Tools`, `Testimonials`, `About`, `Contact`):
   - Share the full top navigation bar, brand palette, typography, and dark obsidian footer.
   - Each page gets its own unique hero composition, section rhythm, and visual focal point.
-- **Property & Past Sales Microsites** (`past-sales/18-1750-creek-way/` and future featured listing microsites):
+- **Property & Past Sales Microsites** (`past-sales/burlington-corner-townhome/` and future featured listing microsites):
   - Use a focused, distraction-free header (Ken Morgan logo, subtle return link to `kenmorgan.ca`, and CASORA logo) so the property remains the star.
   - For past sales, label the badge **Sold Showcase** (or **Featured Past Sale**) and direct inquiry CTAs to the **Contact** page (*"Sell With This Level of Marketing"*).
 
@@ -81,7 +81,7 @@ Every page shares the same sticky white flagship header (`h-20 md:h-24`) featuri
 
 ### Live in Background (Hidden From Main Menu Until Ready)
 - **Past Sales** — `past-sales/index.html` (`kenmorgan.ca/past-sales/`)
-  - First showcase: `past-sales/18-1750-creek-way/index.html` (`kenmorgan.ca/past-sales/18-1750-creek-way/`)
+  - First showcase: `past-sales/burlington-corner-townhome/index.html` (`kenmorgan.ca/past-sales/burlington-corner-townhome/`)
   - Directly linkable from the **Sellers** page and shareable with prospective listing clients. Add to the main nav once 3–4 showcases are live.
 
 ---
