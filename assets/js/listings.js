@@ -475,6 +475,7 @@
         const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
         const propType = (el.typeSelect?.value || '').trim().toLowerCase();
         const sortBy = el.sortSelect?.value || 'newest';
+        const mf = getMoreFilters();
 
         let minPrice = 0;
         let maxPrice = Infinity;
@@ -493,6 +494,7 @@
                 if (!Number.isFinite(beds) || beds < minBeds) return false;
             }
             if (propType && !String(item.property_type || '').toLowerCase().includes(propType)) return false;
+            if (!matchesMoreFilters(item, mf)) return false;
             if (keyword) {
                 const haystack = [
                     item.id,
@@ -929,9 +931,19 @@
                         class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
-                    <span class="absolute top-0 right-0 rounded-bl-lg bg-brand-lime text-brand-navy text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 shadow">
-                        For Sale
-                    </span>
+                    <div class="absolute top-0 right-0 flex items-center">
+                        <button
+                            type="button"
+                            data-action="toggle-save"
+                            data-listing-key="${keyAttr}"
+                            aria-label="${isListingSaved(listing.key || listing.id) ? 'Remove from saved homes' : 'Save home'}"
+                            aria-pressed="${isListingSaved(listing.key || listing.id) ? 'true' : 'false'}"
+                            class="w-9 h-8 flex items-center justify-center bg-black/55 hover:bg-black/75 backdrop-blur-sm text-base transition-colors cursor-pointer ${isListingSaved(listing.key || listing.id) ? 'text-rose-400' : 'text-white/90 hover:text-rose-300'}"
+                        >${isListingSaved(listing.key || listing.id) ? '&#9829;' : '&#9825;'}</button>
+                        <span class="bg-brand-lime text-brand-navy text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1.5 shadow">
+                            For Sale
+                        </span>
+                    </div>
                     <span class="absolute bottom-3 left-3 rounded-r-md bg-brand-navy/95 backdrop-blur-sm text-white border-l-2 border-brand-lime px-3.5 py-1.5 text-base font-semibold tracking-tight shadow-lg">
                         ${escapeHtml(formatCurrency(listing.price))}
                     </span>
@@ -1394,6 +1406,7 @@
     function renderDetailView() {
         const listing = state.activeListing;
         if (!listing || !el.detailView) return;
+        recordRecentlyViewed(listing);
 
         const photos = getListingPhotos(listing);
         const currentPhoto = photos[state.activePhotoIndex] || PLACEHOLDER_IMG;
@@ -2610,10 +2623,222 @@
         el.inquiryForm?.addEventListener('submit', handleModalInquirySubmit);
     }
 
+    // =========================================================================
+    // LAYER 1 & 2: SAVED HOMES, RECENTLY VIEWED & MORE FILTERS (ADDITIVE)
+    // =========================================================================
+    const KM_SAVED_KEY = 'km_saved_listings_v1';
+    const KM_RECENT_KEY = 'km_recent_listings_v1';
+
+    function readJsonList(key) {
+        try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { return []; }
+    }
+    function writeJsonList(key, arr) {
+        try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {}
+    }
+    function compactListing(item) {
+        return {
+            key: String(item.key || item.id || ''),
+            id: String(item.id || ''),
+            address: String(formatCleanAddress(item.address || '')),
+            city: String(item.city || ''),
+            price: Number(item.price) || 0,
+            beds: item.beds ?? '',
+            baths: item.baths ?? '',
+            photo: getListingPhotos(item)[0] || PLACEHOLDER_IMG,
+        };
+    }
+    function isListingSaved(key) {
+        const k = String(key || '');
+        if (!k) return false;
+        return readJsonList(KM_SAVED_KEY).some((x) => x.key === k || (x.id && x.id === k));
+    }
+    function updateSavedCount() {
+        const c = document.getElementById('mls-saved-count');
+        if (c) c.textContent = String(readJsonList(KM_SAVED_KEY).length);
+    }
+    function toggleSaveByKey(key) {
+        const k = String(key || '');
+        if (!k) return;
+        const saved = readJsonList(KM_SAVED_KEY);
+        const idx = saved.findIndex((x) => x.key === k || (x.id && x.id === k));
+        if (idx >= 0) {
+            saved.splice(idx, 1);
+        } else {
+            const found = state.allListings.find((x) => String(x.key || x.id) === k || String(x.id) === k) || state.activeListing;
+            if (!found) return;
+            saved.unshift(compactListing(found));
+        }
+        writeJsonList(KM_SAVED_KEY, saved);
+        updateSavedCount();
+        document.querySelectorAll(`[data-action="toggle-save"][data-listing-key="${CSS.escape(k)}"]`).forEach((btn) => {
+            const on = isListingSaved(k);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.innerHTML = on ? '&#9829;' : '&#9825;';
+            btn.classList.toggle('text-rose-400', on);
+            btn.classList.toggle('text-white/90', !on);
+        });
+    }
+    function renderSavedModal() {
+        const list = document.getElementById('mls-saved-list');
+        if (!list) return;
+        const saved = readJsonList(KM_SAVED_KEY);
+        if (!saved.length) {
+            list.innerHTML = '<div class="text-center py-10 text-stone-500 text-sm font-light">No homes saved yet. Tap the <span class="text-rose-500">&#9825;</span> heart icon on any listing to bookmark it here.</div>';
+            return;
+        }
+        list.innerHTML = saved.map((s) => `
+            <div class="flex items-center gap-4 border border-stone-200 rounded-xl p-3 bg-white hover:border-brand-lime transition-colors">
+                <img src="${escapeHtml(s.photo || PLACEHOLDER_IMG)}" alt="${escapeHtml(s.address)}" class="w-24 h-16 object-cover rounded-lg bg-brand-navy shrink-0" />
+                <div class="min-w-0 flex-1">
+                    <p class="font-serif text-base text-brand-navy truncate">${escapeHtml(s.address || 'Listing')}</p>
+                    <p class="text-xs text-stone-500">${escapeHtml(s.city)} &middot; <strong class="text-brand-navy">${escapeHtml(formatCurrency(s.price))}</strong>${s.id ? ` &middot; MLS&reg; ${escapeHtml(s.id)}` : ''}</p>
+                </div>
+                <button type="button" data-action="saved-open" data-listing-key="${escapeHtml(s.key || s.id)}" class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-navy hover:text-brand-lime px-2 py-1 cursor-pointer">View</button>
+                <button type="button" data-action="saved-remove" data-listing-key="${escapeHtml(s.key || s.id)}" aria-label="Remove saved home" class="text-stone-400 hover:text-rose-500 text-lg px-2 cursor-pointer">&times;</button>
+            </div>
+        `).join('');
+    }
+    function recordRecentlyViewed(item) {
+        if (!item) return;
+        const c = compactListing(item);
+        if (!c.key && !c.id) return;
+        const recent = readJsonList(KM_RECENT_KEY).filter((x) => x.key !== c.key && (!c.id || x.id !== c.id));
+        recent.unshift(c);
+        writeJsonList(KM_RECENT_KEY, recent.slice(0, 6));
+        renderRecentlyViewed();
+    }
+    function renderRecentlyViewed() {
+        const sec = document.getElementById('mls-recently-viewed');
+        const grid = document.getElementById('mls-recent-grid');
+        if (!sec || !grid) return;
+        const recent = readJsonList(KM_RECENT_KEY);
+        if (!recent.length) { sec.classList.add('hidden'); return; }
+        sec.classList.remove('hidden');
+        grid.innerHTML = recent.map((s) => `
+            <button type="button" data-action="recent-open" data-listing-key="${escapeHtml(s.key || s.id)}" class="text-left group rounded-xl overflow-hidden bg-stone-50 border border-stone-200 hover:border-brand-lime transition-colors cursor-pointer">
+                <div class="aspect-[3/2] bg-brand-navy overflow-hidden">
+                    <img src="${escapeHtml(s.photo || PLACEHOLDER_IMG)}" alt="${escapeHtml(s.address)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div class="p-2.5">
+                    <p class="text-xs font-semibold text-brand-navy truncate">${escapeHtml(formatCurrency(s.price))}</p>
+                    <p class="text-[11px] text-stone-500 truncate">${escapeHtml(s.address || s.city)}</p>
+                </div>
+            </button>
+        `).join('');
+    }
+    function getMoreFilters() {
+        const val = (id) => (document.getElementById(id)?.value || '').trim();
+        const chk = (id) => !!document.getElementById(id)?.checked;
+        return {
+            baths: parseFloat(val('mls-mf-baths')) || 0,
+            sqftMin: parseInt(val('mls-mf-sqft-min'), 10) || 0,
+            sqftMax: parseInt(val('mls-mf-sqft-max'), 10) || 0,
+            days: parseInt(val('mls-mf-days'), 10) || 0,
+            style: val('mls-mf-style').toLowerCase(),
+            condoMax: parseFloat(val('mls-mf-condo-max')) || 0,
+            taxMax: parseFloat(val('mls-mf-tax-max')) || 0,
+            yearMin: parseInt(val('mls-mf-year-min'), 10) || 0,
+            garage: chk('mls-mf-garage'),
+            pool: chk('mls-mf-pool'),
+            fireplace: chk('mls-mf-fireplace'),
+            waterfront: chk('mls-mf-waterfront'),
+            basement: chk('mls-mf-basement'),
+        };
+    }
+    function updateMoreFiltersBadge() {
+        const mf = getMoreFilters();
+        const count = [mf.baths, mf.sqftMin, mf.sqftMax, mf.days, mf.style, mf.condoMax, mf.taxMax, mf.yearMin, mf.garage, mf.pool, mf.fireplace, mf.waterfront, mf.basement].filter(Boolean).length;
+        const badge = document.getElementById('mls-more-filters-count');
+        if (badge) { badge.textContent = String(count); badge.classList.toggle('hidden', count === 0); }
+    }
+    function matchesMoreFilters(item, mf) {
+        if (!mf) return true;
+        if (mf.baths > 0) { const b = Number(item.baths); if (!Number.isFinite(b) || b < mf.baths) return false; }
+        if (mf.sqftMin > 0) { const sq = Number(item.sqft); if (!Number.isFinite(sq) || sq < mf.sqftMin) return false; }
+        if (mf.sqftMax > 0) { const sq = Number(item.sqft); if (!Number.isFinite(sq) || sq > mf.sqftMax) return false; }
+        if (mf.days > 0) {
+            const dt = Date.parse(item.listed_date || item.modified || '');
+            if (!dt || (Date.now() - dt) > mf.days * 86400000) return false;
+        }
+        if (mf.style && !String(item.style || '').toLowerCase().includes(mf.style) && !String(item.property_type || '').toLowerCase().includes(mf.style)) return false;
+        if (mf.condoMax > 0) { const cf = Number(item.condo_fee); if (Number.isFinite(cf) && cf > mf.condoMax) return false; }
+        if (mf.taxMax > 0) { const tx = Number(item.tax_annual); if (!Number.isFinite(tx) || tx > mf.taxMax) return false; }
+        if (mf.yearMin > 0) { const yr = parseInt(item.year_built, 10); if (!Number.isFinite(yr) || yr < mf.yearMin) return false; }
+        if (mf.garage && !item.garage) return false;
+        if (mf.pool && !item.pool) return false;
+        if (mf.fireplace && !item.fireplace) return false;
+        if (mf.waterfront && !item.waterfront) return false;
+        if (mf.basement && !/finish/i.test(String(item.basement || ''))) return false;
+        return true;
+    }
+    function bindEnhancements() {
+        updateSavedCount();
+        renderRecentlyViewed();
+
+        // Capture heart clicks before card click opens detail view
+        document.addEventListener('click', (e) => {
+            const saveBtn = e.target.closest('[data-action="toggle-save"]');
+            if (saveBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleSaveByKey(saveBtn.dataset.listingKey);
+                return;
+            }
+            const rmBtn = e.target.closest('[data-action="saved-remove"]');
+            if (rmBtn) {
+                toggleSaveByKey(rmBtn.dataset.listingKey);
+                renderSavedModal();
+                return;
+            }
+            const openBtn = e.target.closest('[data-action="saved-open"], [data-action="recent-open"]');
+            if (openBtn) {
+                const k = openBtn.dataset.listingKey;
+                document.getElementById('mls-saved-modal')?.classList.add('hidden');
+                const found = state.allListings.find((x) => String(x.key || x.id) === k || String(x.id) === k);
+                if (found) openDetailByKey(found.key || found.id);
+                else if (k) window.location.href = `?listing=${encodeURIComponent(k)}`;
+            }
+        }, true);
+
+        const mfToggle = document.getElementById('mls-more-filters-toggle');
+        const mfPanel = document.getElementById('mls-more-filters-panel');
+        mfToggle?.addEventListener('click', () => {
+            const hidden = mfPanel.classList.toggle('hidden');
+            mfToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+        });
+        ['mls-mf-baths','mls-mf-sqft-min','mls-mf-sqft-max','mls-mf-days','mls-mf-style','mls-mf-condo-max','mls-mf-tax-max','mls-mf-year-min','mls-mf-garage','mls-mf-pool','mls-mf-fireplace','mls-mf-waterfront','mls-mf-basement'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('change', () => { updateMoreFiltersBadge(); applyFilters(true); });
+        });
+        document.getElementById('mls-mf-clear')?.addEventListener('click', () => {
+            ['mls-mf-baths','mls-mf-sqft-min','mls-mf-sqft-max','mls-mf-days','mls-mf-style','mls-mf-condo-max','mls-mf-tax-max','mls-mf-year-min'].forEach((id) => { const x = document.getElementById(id); if (x) x.value = ''; });
+            ['mls-mf-garage','mls-mf-pool','mls-mf-fireplace','mls-mf-waterfront','mls-mf-basement'].forEach((id) => { const x = document.getElementById(id); if (x) x.checked = false; });
+            updateMoreFiltersBadge();
+            applyFilters(true);
+        });
+
+        const savedModal = document.getElementById('mls-saved-modal');
+        document.getElementById('mls-saved-toggle')?.addEventListener('click', () => { renderSavedModal(); savedModal?.classList.remove('hidden'); });
+        document.getElementById('mls-saved-close')?.addEventListener('click', () => savedModal?.classList.add('hidden'));
+        savedModal?.addEventListener('click', (e) => { if (e.target === savedModal) savedModal.classList.add('hidden'); });
+        document.getElementById('mls-saved-clear')?.addEventListener('click', () => { writeJsonList(KM_SAVED_KEY, []); updateSavedCount(); renderSavedModal(); applyFilters(false); });
+        document.getElementById('mls-saved-send')?.addEventListener('click', () => {
+            const saved = readJsonList(KM_SAVED_KEY);
+            if (!saved.length) return;
+            savedModal?.classList.add('hidden');
+            const summary = saved.map((s) => `• ${s.address} (${formatCurrency(s.price)})${s.id ? ` — MLS® #${s.id}` : ''}`).join('\n');
+            const first = state.allListings.find((x) => String(x.key || x.id) === saved[0].key) || saved[0];
+            openInquiryByKey(first.key || first.id);
+            const msgEl = document.getElementById('mls-inq-message');
+            if (msgEl) msgEl.value = `Hi Ken, I saved these homes on kenmorgan.ca and would love your thoughts / recent comparable sales:\n\n${summary}`;
+        });
+        document.getElementById('mls-clear-recent')?.addEventListener('click', () => { writeJsonList(KM_RECENT_KEY, []); renderRecentlyViewed(); });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         cacheElements();
         if (!el.gridContainer) return;
         bindEvents();
+        bindEnhancements();
         loadListings();
     });
 })();
