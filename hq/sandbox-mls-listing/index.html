@@ -81,7 +81,10 @@
                     <span id="sb-save-heart" class="text-sm leading-none">&#9825;</span>
                     <span id="sb-save-label">Save</span>
                 </button>
-                <a id="sb-alerts-link" href="../../listings/#buyer-alerts" class="hidden sm:inline-flex rounded-lg border border-stone-300 hover:border-brand-navy bg-white text-brand-navy px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors items-center gap-1">Alerts</a>
+                <a id="sb-alerts-link" href="../../listings/#buyer-alerts" class="hidden sm:inline-flex rounded-lg border border-stone-300 hover:border-brand-navy bg-white text-brand-navy px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    <span id="sb-alerts-label">Alerts</span>
+                </a>
                 <a href="#sb-map" class="hidden lg:inline-flex rounded-lg border border-stone-300 hover:border-brand-navy bg-white text-brand-navy px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors items-center">Map &amp; Street View</a>
                 <div class="relative inline-flex">
                     <button id="sb-share-btn" type="button" class="rounded-lg border border-stone-300 hover:border-brand-navy bg-white text-brand-navy px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer">
@@ -176,10 +179,9 @@
             document.getElementById('sb-bar-title').textContent = item.address || item.city;
             document.getElementById('sb-bar-price').textContent = money(item.price);
             const alertsLink = document.getElementById('sb-alerts-link');
-            if (alertsLink) {
-                alertsLink.href = item.city ? `../../listings/?city=${encodeURIComponent(item.city)}#buyer-alerts` : '../../listings/#buyer-alerts';
-                alertsLink.textContent = item.city ? `Alerts: ${item.city}` : 'Alerts';
-            }
+            const alertsLabel = document.getElementById('sb-alerts-label');
+            if (alertsLink) alertsLink.href = item.city ? `../../listings/?city=${encodeURIComponent(item.city)}#buyer-alerts` : '../../listings/#buyer-alerts';
+            if (alertsLabel) alertsLabel.textContent = item.city ? `Alerts: ${item.city}` : 'Alerts';
             const realtorUrl = item.url || `https://www.realtor.ca/`;
             const similar = allListings
                 .filter((x) => String(x.id) !== String(item.id) && String(x.city || '').toLowerCase() === String(item.city || '').toLowerCase() && Number(x.price) > 0 && x.photo)
@@ -253,16 +255,26 @@
                     </div>
                 </section>
 
-                <!-- INTERACTIVE HORIZONTAL THUMBNAIL STRIP (best of main MLS® view) -->
-                ${photos.length > 1 ? `
-                <section class="bg-brand-navyDeep border-b border-white/10 py-3">
-                    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-                        <div class="flex gap-2 overflow-x-auto pb-1">
-                            ${photos.map((p, i) => `
-                                <button type="button" data-open-lb="${i}" class="shrink-0 w-24 h-16 rounded-lg overflow-hidden border border-white/20 hover:border-brand-lime transition-colors cursor-pointer bg-black/40">
-                                    <img src="${esc(p)}" alt="Photo ${i + 1}" class="w-full h-full object-cover" loading="lazy" />
-                                </button>`).join('')}
+                <!-- DEEP-NAVY INTERACTIVE PHOTO VIEWER (exact feel of main live /listings/ page) -->
+                ${photos.length > 0 ? `
+                <section class="bg-[#001E42] border-b border-white/10 py-6 sm:py-8">
+                    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
+                        <div class="relative flex items-center justify-center">
+                            <button type="button" id="sb-gal-prev" aria-label="Previous photo" class="hidden sm:flex absolute left-2 lg:left-6 z-10 w-11 h-11 rounded-full border border-white/30 bg-black/35 hover:bg-brand-lime hover:text-brand-navy hover:border-brand-lime text-white items-center justify-center transition-colors cursor-pointer">&larr;</button>
+                            <div class="relative w-full max-w-[920px] aspect-[16/10] rounded-lg overflow-hidden bg-black/40 shadow-2xl">
+                                <img id="sb-gal-main" src="${esc(photos[0])}" alt="${esc(fullAddr)}" class="w-full h-full object-contain cursor-zoom-in" />
+                                <button type="button" id="sb-gal-expand" class="absolute bottom-3 left-3 rounded-full bg-black/70 hover:bg-brand-lime hover:text-brand-navy text-white border border-white/25 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer">Expand Photo</button>
+                                <span id="sb-gal-counter" class="absolute bottom-3 right-3 rounded-full bg-black/70 text-white px-3 py-1 text-[10px] font-semibold tracking-[0.12em]">1 / ${photos.length}</span>
+                            </div>
+                            <button type="button" id="sb-gal-next" aria-label="Next photo" class="hidden sm:flex absolute right-2 lg:right-6 z-10 w-11 h-11 rounded-full border border-white/30 bg-black/35 hover:bg-brand-lime hover:text-brand-navy hover:border-brand-lime text-white items-center justify-center transition-colors cursor-pointer">&rarr;</button>
                         </div>
+                        ${photos.length > 1 ? `
+                        <div class="flex gap-2 overflow-x-auto pt-4 pb-1 justify-start lg:justify-center">
+                            ${photos.map((p, i) => `
+                                <button type="button" data-gal-idx="${i}" class="sb-thumb shrink-0 w-24 h-16 rounded-md overflow-hidden border-2 ${i === 0 ? 'border-brand-lime' : 'border-white/15 hover:border-white/50'} transition-colors cursor-pointer bg-black/40">
+                                    <img src="${esc(p)}" alt="Thumbnail ${i + 1}" class="w-full h-full object-cover" loading="lazy" />
+                                </button>`).join('')}
+                        </div>` : ''}
                     </div>
                 </section>` : ''}
 
@@ -471,6 +483,28 @@
             };
             ['sb-dp', 'sb-rate', 'sb-amort'].forEach((id) => document.getElementById(id)?.addEventListener('input', updateCalc));
             updateCalc();
+
+            // Inline deep-navy gallery wiring
+            let galIdx = 0;
+            const setGal = (nextIdx) => {
+                if (!photos.length) return;
+                galIdx = (nextIdx + photos.length) % photos.length;
+                const mainImg = document.getElementById('sb-gal-main');
+                const counter = document.getElementById('sb-gal-counter');
+                if (mainImg) mainImg.src = photos[galIdx];
+                if (counter) counter.textContent = `${galIdx + 1} / ${photos.length}`;
+                document.querySelectorAll('.sb-thumb').forEach((th, i) => {
+                    th.classList.toggle('border-brand-lime', i === galIdx);
+                    th.classList.toggle('border-white/15', i !== galIdx);
+                });
+            };
+            document.getElementById('sb-gal-prev')?.addEventListener('click', () => setGal(galIdx - 1));
+            document.getElementById('sb-gal-next')?.addEventListener('click', () => setGal(galIdx + 1));
+            document.getElementById('sb-gal-expand')?.addEventListener('click', () => openLb(galIdx));
+            document.getElementById('sb-gal-main')?.addEventListener('click', () => openLb(galIdx));
+            document.querySelectorAll('.sb-thumb').forEach((th) => {
+                th.addEventListener('click', () => setGal(Number(th.dataset.galIdx)));
+            });
         }
 
         // Lightbox controls
