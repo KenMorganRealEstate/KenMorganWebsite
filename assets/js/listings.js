@@ -2157,8 +2157,7 @@
                             <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-stone-100">
                                 <div>
                                     <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-1">Listing Source</span>
-                                    <p class="text-xs text-stone-500 font-light leading-snug">Verify complete official details on REALTOR.ca.</p>
-                                    <a href="${escapeHtml(realtorUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-navy underline hover:text-brand-lime">View on REALTOR.ca &rarr;</a>
+                                    <p class="text-[11px] text-stone-500 font-light leading-snug">Listing data provided via CREA&rsquo;s Data Distribution Facility (DDF&reg;).</p>
                                 </div>
                                 <a
                                     href="${escapeHtml(realtorUrl)}"
