@@ -1904,9 +1904,7 @@
                 </div>
             </div>
 
-            ${
-                new URLSearchParams(window.location.search).get('hero') === '1'
-                    ? `<!-- SANDBOX PREVIEW: Full-Bleed Cinematic Hero (?hero=1 only; live listings untouched) -->
+            <!-- Full-Bleed Cinematic Hero -->
             <section class="relative bg-brand-navyDeep text-white min-h-[460px] lg:min-h-[540px] flex items-end overflow-hidden border-b border-white/10">
                 <img src="${escapeHtml(getPrimaryPhoto(listing))}" alt="${escapeHtml(fullAddr)}" class="absolute inset-0 w-full h-full object-cover opacity-80" />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#00142A] via-[#00142A]/45 to-[#00142A]/15"></div>
@@ -1939,9 +1937,7 @@
                             .join('')}
                     </div>
                 </div>
-            </section>`
-                    : ''
-            }
+            </section>
 
             <!-- Dark Navy Cinematic Gallery Stage + Scrollable Thumbnails -->
             ${
