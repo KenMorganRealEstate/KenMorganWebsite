@@ -496,6 +496,7 @@
         }
 
         const filtered = state.allListings.filter((item) => {
+            if (state.officeOnly && !/casora/i.test(String(item.office || ''))) return false;
             if (city && String(item.city || '').trim().toLowerCase() !== city) return false;
             const price = Number(item.price) || 0;
             if (price < minPrice || price > maxPrice) return false;
@@ -551,6 +552,12 @@
 
     function resetFilters() {
         state.activeCityFilter = '';
+        state.officeOnly = false;
+        const offPill = document.getElementById('mls-office-pill');
+        if (offPill) {
+            offPill.classList.remove('bg-brand-navy', 'text-white', 'border-brand-lime', 'km-pill-glow');
+            offPill.classList.add('bg-[#f4f7ec]', 'text-brand-navy', 'border-brand-lime/70');
+        }
         if (el.searchInput) el.searchInput.value = '';
         if (el.citySelect) el.citySelect.value = '';
         if (el.priceSelect) el.priceSelect.value = '';
@@ -1758,6 +1765,21 @@
         const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapAddressQuery}`;
         const googleEmbedUrl = `https://maps.google.com/maps?q=${hasCoords ? `${latNum},${lngNum}` : mapAddressQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
         const streetEmbedUrl = hasCoords ? `https://maps.google.com/maps?q=&layer=c&cbll=${latNum},${lngNum}&cbp=11,0,0,0,0&output=svembed` : '';
+        const nearTarget = hasCoords ? `${latNum},${lngNum}` : mapAddressQuery;
+        const nbhdLinks = [
+            { label: 'Schools Nearby', href: `https://www.google.com/maps/search/schools/@${nearTarget},14z` },
+            { label: 'Parks & Trails', href: `https://www.google.com/maps/search/parks/@${nearTarget},14z` },
+            { label: 'GO Transit & Commute', href: `https://www.google.com/maps/search/GO+station+transit/@${nearTarget},12z` },
+            { label: 'Grocery & Dining', href: `https://www.google.com/maps/search/grocery+restaurants/@${nearTarget},14z` },
+            { label: 'Coffee & Essentials', href: `https://www.google.com/maps/search/coffee/@${nearTarget},14z` },
+        ];
+        if (!hasCoords) {
+            nbhdLinks[0].href = `https://www.google.com/maps/search/${encodeURIComponent('schools near ' + fullAddr)}`;
+            nbhdLinks[1].href = `https://www.google.com/maps/search/${encodeURIComponent('parks near ' + fullAddr)}`;
+            nbhdLinks[2].href = `https://www.google.com/maps/search/${encodeURIComponent('GO station near ' + fullAddr)}`;
+            nbhdLinks[3].href = `https://www.google.com/maps/search/${encodeURIComponent('grocery and restaurants near ' + fullAddr)}`;
+            nbhdLinks[4].href = `https://www.google.com/maps/search/${encodeURIComponent('coffee near ' + fullAddr)}`;
+        }
 
         const locationSectionHtml = `
             <section id="mls-detail-map-section" class="bg-stone-100 border-t border-b border-stone-200 py-14 sm:py-16 scroll-mt-24">
@@ -1789,7 +1811,11 @@
                         ` : ''}
                     </div>
                     ${hasCoords ? '<div id="mls-detail-nearby-wrap" class="hidden"><div id="mls-detail-map" class="w-full h-[380px] rounded-xl overflow-hidden border border-stone-200 bg-white shadow-sm"></div><p class="text-[11px] text-stone-400 font-light mt-2">Green pin shows this listing; navy pins show up to 25 nearby active listings for quick neighbourhood price context.</p></div>' : ''}
-                    <p class="text-[11px] text-stone-400 font-light mt-2">Note: Street View availability depends on Google&rsquo;s coverage for this street (rural or new-build addresses may open a blank pane — use &ldquo;Open in Google Maps&rdquo; above).</p>
+                    <div class="mt-5 pt-4 border-t border-stone-200/80 flex flex-wrap items-center gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mr-1">Explore This Neighbourhood:</span>
+                        ${nbhdLinks.map((n) => `<a href="${escapeHtml(n.href)}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white hover:bg-brand-navy hover:text-white border border-stone-300 hover:border-brand-navy text-brand-navy px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">${escapeHtml(n.label)} &#8599;</a>`).join('')}
+                    </div>
+                    <p class="text-[11px] text-stone-400 font-light mt-2.5">Note: Street View availability depends on Google&rsquo;s coverage for this street (rural or new-build addresses may open a blank pane — use &ldquo;Open in Google Maps&rdquo; above).</p>
                 </div>
             </section>
         `;
@@ -1860,10 +1886,17 @@
                             <span aria-hidden="true">&#128276;</span>
                             <span>Alerts${listing.city ? `: ${escapeHtml(listing.city)}` : ''}</span>
                         </button>
-                        <button type="button" data-action="share-listing" class="rounded-lg inline-flex items-center gap-1.5 bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
-                            <span id="mls-share-label">Share</span>
-                        </button>
+                        <div class="relative inline-flex">
+                            <button type="button" data-action="share-listing" class="rounded-lg inline-flex items-center gap-1.5 bg-white border border-stone-300 hover:border-brand-navy text-brand-navy px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                                <span id="mls-share-label">Share</span>
+                            </button>
+                            <div class="mls-share-menu hidden absolute right-0 top-full mt-2 w-56 rounded-xl bg-white border border-stone-200 shadow-xl p-2 z-50">
+                                <button type="button" data-action="copy-listing-url" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Copy Shareable Link</button>
+                                <a href="mailto:?subject=${encodeURIComponent(`Take a look at ${fullAddr} (${formatCurrency(listing.price)})`)}&amp;body=${encodeURIComponent(`I found this listing on KenMorgan.ca and wanted to share it with you:\n\n${fullAddr}\n${formatCurrency(listing.price)}\n${window.location.href}`)}" class="block px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors">Email to a Friend &rarr;</a>
+                                <button type="button" data-action="native-share-listing" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Share via Text / App&hellip;</button>
+                            </div>
+                        </div>
                         <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="rounded-lg inline-flex items-center justify-center bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors whitespace-nowrap">
                             Book a Showing
                         </a>
@@ -1969,7 +2002,7 @@
                             <button type="button" data-action="share-listing" class="rounded-lg border border-stone-300 hover:border-brand-navy text-brand-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer inline-flex items-center gap-1.5">
                                 <span id="mls-share-label-bar">Share Link</span>
                             </button>
-                            <div id="mls-share-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl bg-white border border-stone-200 shadow-xl p-2 z-50">
+                            <div id="mls-share-menu" class="mls-share-menu hidden absolute right-0 top-full mt-2 w-56 rounded-xl bg-white border border-stone-200 shadow-xl p-2 z-50">
                                 <button type="button" data-action="copy-listing-url" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Copy Shareable Link</button>
                                 <a id="mls-share-email" href="mailto:?subject=${encodeURIComponent(`Take a look at ${fullAddr} (${formatCurrency(listing.price)})`)}&amp;body=${encodeURIComponent(`I found this listing on KenMorgan.ca and wanted to share it with you:\n\n${fullAddr}\n${formatCurrency(listing.price)}\n${window.location.href}`)}" class="block px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors">Email to a Friend &rarr;</a>
                                 <button type="button" data-action="native-share-listing" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Share via Text / App&hellip;</button>
@@ -2672,16 +2705,18 @@
                     document.getElementById('buyer-alerts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }, 140);
             } else if (action === 'share-listing') {
-                const menu = document.getElementById('mls-share-menu');
-                if (menu) menu.classList.toggle('hidden');
+                const targetMenu = event.target.closest('.relative')?.querySelector('.mls-share-menu') || document.getElementById('mls-share-menu');
+                const wasOpen = targetMenu && !targetMenu.classList.contains('hidden');
+                document.querySelectorAll('.mls-share-menu').forEach((m) => m.classList.add('hidden'));
+                if (targetMenu && !wasOpen) targetMenu.classList.remove('hidden');
             } else if (action === 'copy-listing-url') {
-                const labelEl = document.getElementById('mls-share-label-bar') || document.getElementById('mls-share-label');
-                const menu = document.getElementById('mls-share-menu');
+                const labelEl = event.target.closest('.relative')?.querySelector('#mls-share-label, #mls-share-label-bar') || document.getElementById('mls-share-label-bar') || document.getElementById('mls-share-label');
+                const prevText = labelEl ? labelEl.textContent : 'Share Link';
                 const showCopied = () => {
-                    if (menu) menu.classList.add('hidden');
+                    document.querySelectorAll('.mls-share-menu').forEach((m) => m.classList.add('hidden'));
                     if (labelEl) {
                         labelEl.textContent = '✓ Link Copied!';
-                        setTimeout(() => { labelEl.textContent = 'Share Link'; }, 2400);
+                        setTimeout(() => { labelEl.textContent = prevText; }, 2400);
                     }
                 };
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3401,6 +3436,30 @@
                 updateSavedSearchCount();
                 renderSavedSearchesModal();
             }
+        });
+
+        // Wire "Our Office Listings" pill (filters local feed to Casora Realty Inc., Brokerage)
+        const officePill = document.getElementById('mls-office-pill');
+        officePill?.addEventListener('click', () => {
+            const next = !state.officeOnly;
+            state.officeOnly = next;
+            if (next) {
+                state.activeCityFilter = '';
+                if (el.typeSelect) el.typeSelect.value = '';
+                document.querySelectorAll('.mls-area-pill').forEach((p) => {
+                    p.classList.remove('bg-brand-navy', 'text-white', 'border-brand-lime', 'km-pill-glow');
+                    p.classList.add('bg-white', 'text-brand-navy', 'border-stone-200');
+                });
+                if (state.mode === 'canada') setMode('local');
+            }
+            officePill.classList.toggle('bg-brand-navy', next);
+            officePill.classList.toggle('text-white', next);
+            officePill.classList.toggle('border-brand-lime', next);
+            officePill.classList.toggle('km-pill-glow', next);
+            officePill.classList.toggle('bg-[#f4f7ec]', !next);
+            officePill.classList.toggle('text-brand-navy', !next);
+            officePill.classList.toggle('border-brand-lime/70', !next);
+            applyFilters(true);
         });
 
         // Intercept card clicks in Select Mode so cards check/uncheck instead of opening detail view
