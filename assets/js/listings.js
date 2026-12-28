@@ -2762,7 +2762,19 @@
             const dt = Date.parse(item.listed_date || item.modified || '');
             if (!dt || (Date.now() - dt) > mf.days * 86400000) return false;
         }
-        if (mf.style && !String(item.style || '').toLowerCase().includes(mf.style) && !String(item.property_type || '').toLowerCase().includes(mf.style)) return false;
+        if (mf.style) {
+            const st = String(item.style || '').toLowerCase();
+            const stories = Number(item.stories) || 0;
+            const rmLow = String(item.remarks || '').toLowerCase();
+            if (mf.style === 'bungalow' && !st.includes('bungalow')) return false;
+            else if (mf.style === '1.5-storey' && stories !== 1.5) return false;
+            else if (mf.style === '2-storey' && stories !== 2 && stories !== 2.5) return false;
+            else if (mf.style === '3-storey' && stories !== 3) return false;
+            else if (mf.style === 'contemporary' && !st.includes('contemporary')) return false;
+            else if (mf.style === 'cape-cod' && !st.includes('cape cod')) return false;
+            else if (mf.style === 'split' && !(st.includes('multi-level') || /backsplit|sidesplit|multi-?level/.test(rmLow))) return false;
+            else if (mf.style === 'condo' && !(Number(item.condo_fee) > 0 || /condominium|condo corp|apartment/.test(rmLow))) return false;
+        }
         if (mf.condoMax > 0) { const cf = Number(item.condo_fee); if (!Number.isFinite(cf) || cf <= 0 || cf > mf.condoMax) return false; }
         if (mf.taxMax > 0) { const tx = Number(item.tax_annual); if (!Number.isFinite(tx) || tx <= 0 || tx > mf.taxMax) return false; }
         if (mf.yearMin > 0) { const yr = parseInt(item.year_built, 10); if (!Number.isFinite(yr) || yr < mf.yearMin) return false; }
