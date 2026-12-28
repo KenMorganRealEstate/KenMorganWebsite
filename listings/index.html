@@ -121,7 +121,7 @@
     <script src="../assets/js/site.js" defer></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin="" defer></script>
-    <script src="../assets/js/listings.js?v=20261228g" defer></script>
+    <script src="../assets/js/listings.js?v=20261228h" defer></script>
     <link rel="canonical" href="https://kenmorgan.ca/listings/">
     <!-- Open Graph / Social Sharing Preview -->
     <meta property="og:type" content="website">
@@ -357,6 +357,9 @@
                         <button id="mls-saved-toggle" type="button" class="rounded-full inline-flex items-center gap-1.5 bg-white hover:bg-rose-50 border border-stone-300 hover:border-rose-300 text-brand-navy px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap cursor-pointer">
                             <span aria-hidden="true" class="text-rose-500">&#9829;</span>
                             <span>Saved (<span id="mls-saved-count">0</span>)</span>
+                        </button>
+                        <button id="mls-select-toggle" type="button" aria-pressed="false" class="rounded-full inline-flex items-center gap-1.5 bg-white hover:bg-[#f4f7ec] border border-stone-300 hover:border-brand-lime text-brand-navy px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap cursor-pointer">
+                            <span>Select Homes</span>
                         </button>
                         <a href="#buyer-alerts" class="rounded-full inline-flex items-center gap-1.5 bg-[#f4f7ec] hover:bg-brand-lime border border-brand-lime/60 text-brand-navy px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] transition-colors whitespace-nowrap">
                             <span>Set Up Alerts</span>
@@ -798,6 +801,14 @@
 
         </div><!-- /#mls-browse-view -->
     </main>
+
+    <!-- FLOATING SELECT HOMES ACTION BAR (Visible only when Select Homes is active) -->
+    <div id="mls-select-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[105] bg-brand-navy/95 backdrop-blur-md text-white rounded-full border border-brand-lime/60 shadow-2xl px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-center gap-3 max-w-[94vw]">
+        <span id="mls-select-status" class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-lime whitespace-nowrap">0 of 6 Selected</span>
+        <button id="mls-select-save" type="button" class="rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap">Save to Favorites</button>
+        <button id="mls-select-send" type="button" class="rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap">Send to Ken &rarr;</button>
+        <button id="mls-select-cancel" type="button" class="text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-300 hover:text-white underline cursor-pointer whitespace-nowrap">Cancel</button>
+    </div>
 
     <!-- SAVED HOMES MODAL (localStorage + Send to Ken) -->
     <div id="mls-saved-modal" class="hidden fixed inset-0 z-[115] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mls-saved-heading">

@@ -2889,6 +2889,135 @@
             }
         });
         document.getElementById('mls-clear-recent')?.addEventListener('click', () => { writeJsonList(KM_RECENT_KEY, []); renderRecentlyViewed(); });
+
+        // Select Homes mode (opt-in, max 6 homes)
+        const MAX_SELECT = 6;
+        let selectMode = false;
+        const selectedKeys = new Set();
+        const selectToggleBtn = document.getElementById('mls-select-toggle');
+        const selectBar = document.getElementById('mls-select-bar');
+        const selectStatus = document.getElementById('mls-select-status');
+
+        function openBatchInquiry(items, labelNoun) {
+            if (!items.length) return;
+            const summary = items.map((s) => `• ${s.address} (${formatCurrency(s.price)})${s.id ? ` — MLS® #${s.id}` : ''}`).join('\n');
+            const first = state.allListings.find((x) => String(x.key || x.id) === items[0].key) || items[0];
+            openInquiryByKey(first.key || first.id);
+            const msgEl = document.getElementById('mls-inq-message');
+            if (msgEl) msgEl.value = `Hi Ken, I'd love your thoughts and recent comparable sales on ${items.length === 1 ? 'this home' : `these ${items.length} homes`} from kenmorgan.ca:\n\n${summary}`;
+            if (items.length > 1) {
+                const subjEl = document.getElementById('mls-inquiry-subject');
+                if (subjEl) subjEl.value = `${labelNoun} Inquiry (${items.length} Properties) — KenMorgan.ca`;
+                const cardEl = document.getElementById('mls-inquiry-property-card');
+                if (cardEl) {
+                    cardEl.innerHTML = `
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime mb-3">Sending ${items.length} ${labelNoun}</p>
+                        <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                            ${items.map((s) => `
+                                <div class="flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-lg p-2">
+                                    <img src="${escapeHtml(s.photo || PLACEHOLDER_IMG)}" alt="${escapeHtml(s.address)}" class="w-12 h-9 object-cover rounded shrink-0 bg-brand-navy" />
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-medium text-white truncate">${escapeHtml(s.address || s.city)}</p>
+                                        <p class="text-[10px] text-stone-300">${escapeHtml(formatCurrency(s.price))}${s.id ? ` &middot; MLS&reg; ${escapeHtml(s.id)}` : ''}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function syncSelectUI() {
+            if (selectToggleBtn) {
+                selectToggleBtn.setAttribute('aria-pressed', selectMode ? 'true' : 'false');
+                selectToggleBtn.textContent = selectMode ? 'Done Selecting' : 'Select Homes';
+                selectToggleBtn.classList.toggle('bg-brand-navy', selectMode);
+                selectToggleBtn.classList.toggle('text-white', selectMode);
+                selectToggleBtn.classList.toggle('bg-white', !selectMode);
+                selectToggleBtn.classList.toggle('text-brand-navy', !selectMode);
+            }
+            if (selectBar) selectBar.classList.toggle('hidden', !selectMode);
+            if (selectStatus) selectStatus.textContent = `${selectedKeys.size} of ${MAX_SELECT} Selected`;
+            document.querySelectorAll('#mls-grid article[data-listing-key]').forEach((card) => {
+                const k = card.dataset.listingKey;
+                const picked = selectMode && selectedKeys.has(k);
+                card.classList.toggle('ring-2', picked);
+                card.classList.toggle('ring-brand-lime', picked);
+                card.classList.toggle('border-brand-lime', picked);
+                let badge = card.querySelector('.km-select-badge');
+                if (selectMode) {
+                    if (!badge) {
+                        badge = document.createElement('span');
+                        badge.className = 'km-select-badge absolute top-2 left-2 z-10 w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold shadow transition-colors';
+                        const imgWrap = card.querySelector('.relative');
+                        if (imgWrap) imgWrap.appendChild(badge);
+                    }
+                    badge.textContent = picked ? '✓' : '';
+                    badge.classList.toggle('bg-brand-lime', picked);
+                    badge.classList.toggle('border-brand-lime', picked);
+                    badge.classList.toggle('text-brand-navy', picked);
+                    badge.classList.toggle('bg-black/45', !picked);
+                    badge.classList.toggle('border-white/80', !picked);
+                    badge.classList.toggle('text-transparent', !picked);
+                } else if (badge) {
+                    badge.remove();
+                }
+            });
+        }
+
+        function exitSelectMode() {
+            selectMode = false;
+            selectedKeys.clear();
+            syncSelectUI();
+        }
+
+        selectToggleBtn?.addEventListener('click', () => {
+            selectMode = !selectMode;
+            if (!selectMode) selectedKeys.clear();
+            syncSelectUI();
+        });
+        document.getElementById('mls-select-cancel')?.addEventListener('click', exitSelectMode);
+        document.getElementById('mls-select-save')?.addEventListener('click', () => {
+            let added = 0;
+            selectedKeys.forEach((k) => { if (!isListingSaved(k)) { toggleSaveByKey(k); added++; } });
+            if (selectStatus) selectStatus.textContent = added ? `Saved ${added} to Favorites!` : 'Already in Favorites';
+            setTimeout(() => { if (selectMode && selectStatus) selectStatus.textContent = `${selectedKeys.size} of ${MAX_SELECT} Selected`; }, 1800);
+        });
+        document.getElementById('mls-select-send')?.addEventListener('click', () => {
+            if (!selectedKeys.size) {
+                if (selectStatus) selectStatus.textContent = 'Tap up to 6 homes first';
+                return;
+            }
+            const items = [];
+            selectedKeys.forEach((k) => {
+                const found = state.allListings.find((x) => String(x.key || x.id) === k || String(x.id) === k) || state.canadaListings.find((x) => String(x.key || x.id) === k || String(x.id) === k);
+                if (found) items.push(compactListing(found));
+            });
+            exitSelectMode();
+            openBatchInquiry(items, 'Selected Homes');
+        });
+
+        // Intercept card clicks in Select Mode so cards check/uncheck instead of opening detail view
+        document.addEventListener('click', (e) => {
+            if (!selectMode) return;
+            const card = e.target.closest('#mls-grid article[data-listing-key]');
+            if (!card) return;
+            if (e.target.closest('[data-action="toggle-save"]')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const k = card.dataset.listingKey;
+            if (selectedKeys.has(k)) {
+                selectedKeys.delete(k);
+            } else if (selectedKeys.size < MAX_SELECT) {
+                selectedKeys.add(k);
+            } else {
+                if (selectStatus) selectStatus.textContent = `Max ${MAX_SELECT} per inquiry`;
+                setTimeout(() => { if (selectMode && selectStatus) selectStatus.textContent = `${selectedKeys.size} of ${MAX_SELECT} Selected`; }, 1800);
+                return;
+            }
+            syncSelectUI();
+        }, true);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
