@@ -2541,9 +2541,12 @@
       </section>
     </div>
 
-    <div class="p-3.5 border-t border-white/15 bg-black/30 shrink-0">
-      <button id="btn-export-index" class="w-full py-2.5 px-4 rounded-xl bg-[#A4C214] hover:bg-[#95db25] text-[#002A5C] font-bold text-xs uppercase tracking-wider shadow-lg transition">
-        Export Multi-Scene 360° index.html
+    <div class="p-3.5 border-t border-white/15 bg-black/30 shrink-0 space-y-2">
+      <button id="btn-save-tour-folder" type="button" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#002A5C] font-bold text-xs uppercase tracking-wider shadow-lg transition">
+        📁 Save Tour Folder (Chrome)
+      </button>
+      <button id="btn-export-index" class="w-full py-2 px-4 rounded-xl bg-[#A4C214] hover:bg-[#95db25] text-[#002A5C] font-bold text-[11px] uppercase tracking-wider shadow transition">
+        Export Standalone index.html Only
       </button>
     </div>
     <div id="studio-resize-e" class="studio-resize-e" title="Drag to resize Studio width"></div>
@@ -20678,7 +20681,76 @@
       a.download = "index.html";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      flashStudioToast("✅ Exported standalone v13 Shadows & 3D client index.html");
+      flashStudioToast("✅ Exported client index.html (Mini-Map ON — drop into hq/pano-studio/exports/<tour-name>/)");
+    });
+
+    document.getElementById("btn-save-tour-folder")?.addEventListener("click", async () => {
+      if (!window.showDirectoryPicker) {
+        flashStudioToast("⚠️ Folder picker requires Chrome/Edge. Use Export Standalone index.html instead.");
+        return;
+      }
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+        const writeFile = async (filename, contents) => {
+          const cleanName = String(filename || "").replace(/^\.\//, "").replace(/^\/+/, "").split(/[\\/]/).pop();
+          if (!cleanName) return false;
+          const fh = await dirHandle.getFileHandle(cleanName, { create: true });
+          const writable = await fh.createWritable();
+          await writable.write(contents);
+          await writable.close();
+          return true;
+        };
+
+        // 1. Write client-facing index.html
+        const html = generateClientIndexHtml(CONFIG);
+        await writeFile("index.html", html);
+
+        // 2. Write editable project.json
+        const payload = { version: 14, savedAt: new Date().toISOString(), activeSceneIndex, config: cloneConfigForHistory() };
+        await writeFile("project.json", JSON.stringify(payload, null, 2));
+
+        // 3. Copy any local blob: / data: scene photos & videos currently loaded in memory
+        let assetCount = 0;
+        const written = new Set(["index.html", "project.json"]);
+        const saveFromUrl = async (url, fallbackName) => {
+          if (!url || (!url.startsWith("blob:") && !url.startsWith("data:"))) return;
+          const fname = String(fallbackName || "").replace(/^\.\//, "").split(/[\\/]/).pop();
+          if (!fname || written.has(fname)) return;
+          const resp = await fetch(url);
+          const blob = await resp.blob();
+          if (await writeFile(fname, blob)) { written.add(fname); assetCount++; }
+        };
+
+        for (const sc of (CONFIG.scenes || [])) {
+          const blobUrl = (typeof sceneBlobOverrides !== "undefined") ? sceneBlobOverrides.get(sc.id) : null;
+          if (blobUrl) {
+            const target = sc.isVideo ? (sc.videoUrl || sc.file || `${sc.id}.mp4`) : (sc.file || sc.url || sc.imageUrl || `${sc.id}.jpg`);
+            await saveFromUrl(blobUrl, target);
+          }
+          if (sc.file && /^data:/i.test(sc.file)) {
+            await saveFromUrl(sc.file, `${slugify(sc.name || sc.id)}.jpg`);
+          }
+          if (sc.imageUrl && /^data:/i.test(sc.imageUrl)) {
+            await saveFromUrl(sc.imageUrl, `${slugify(sc.name || sc.id)}.jpg`);
+          }
+        }
+
+        // 4. Copy any embedded data: floorplan images used by the Mini-Map
+        if (CONFIG.floorPlans && typeof CONFIG.floorPlans === "object") {
+          for (const [fl, fp] of Object.entries(CONFIG.floorPlans)) {
+            const fpUrl = typeof fp === "string" ? fp : (fp && fp.url);
+            if (fpUrl && (fpUrl.startsWith("blob:") || fpUrl.startsWith("data:"))) {
+              await saveFromUrl(fpUrl, `floorplan-${slugify(fl)}.png`);
+            }
+          }
+        }
+
+        flashStudioToast(`✅ Saved index.html, project.json${assetCount ? ` + ${assetCount} asset(s)` : ""} into "${dirHandle.name}"`);
+      } catch (err) {
+        if (err && err.name === "AbortError") return; // user cancelled picker
+        console.error(err);
+        flashStudioToast("⚠️ Could not save folder: " + (err?.message || err));
+      }
     });
 
     // =========================================================================
