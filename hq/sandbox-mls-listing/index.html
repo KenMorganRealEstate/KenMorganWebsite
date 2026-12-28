@@ -182,6 +182,20 @@
             const alertsLabel = document.getElementById('sb-alerts-label');
             if (alertsLink) alertsLink.href = item.city ? `../../listings/?city=${encodeURIComponent(item.city)}#buyer-alerts` : '../../listings/#buyer-alerts';
             if (alertsLabel) alertsLabel.textContent = item.city ? `Alerts: ${item.city}` : 'Alerts';
+            const keyFeatures = [
+                item.property_type && `Type: ${item.property_type}`,
+                item.style && `Style: ${item.style}`,
+                item.sqft && `Living Area: ${Number(item.sqft).toLocaleString('en-CA')} Sq Ft`,
+                item.beds != null && `${item.beds} Bedroom${item.beds === 1 ? '' : 's'}`,
+                item.baths != null && `${item.baths} Bathroom${item.baths === 1 ? '' : 's'}`,
+                item.cooling && `Cooling: ${item.cooling}`,
+                item.heating && `Heating: ${item.heating}`,
+                item.basement && `Basement: ${item.basement}`,
+                item.parking != null && `Parking: ${item.parking} Total`,
+                item.fireplace && `Fireplace: ${item.fireplace}`,
+                item.pool && `Pool: ${item.pool}`,
+                item.year_built && `Year Built: ${item.year_built}`,
+            ].filter(Boolean);
             const realtorUrl = item.url || `https://www.realtor.ca/`;
             const similar = allListings
                 .filter((x) => String(x.id) !== String(item.id) && String(x.city || '').toLowerCase() === String(item.city || '').toLowerCase() && Number(x.price) > 0 && x.photo)
@@ -295,6 +309,20 @@
                                 </div>
                             </div>` : ''}
 
+                            <!-- KEY FEATURES 3-COLUMN CHECKMARK GRID (exact style from main MLS® view) -->
+                            ${keyFeatures.length ? `
+                            <div>
+                                <span class="block text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] mb-1">Highlights</span>
+                                <h2 class="font-serif text-3xl font-light text-brand-navy mb-5">Key Features</h2>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                                    ${keyFeatures.map((feat) => `
+                                        <div class="flex items-center gap-2.5 rounded-lg bg-white border border-stone-200 px-3.5 py-2.5 text-xs text-stone-700 font-medium shadow-sm">
+                                            <span class="w-5 h-5 rounded-full bg-brand-lime/20 text-brand-navy inline-flex items-center justify-center text-[10px] font-bold shrink-0">&#10003;</span>
+                                            <span class="truncate">${esc(feat)}</span>
+                                        </div>`).join('')}
+                                </div>
+                            </div>` : ''}
+
                             <article class="rounded-2xl bg-white border border-stone-200 p-7 sm:p-9 shadow-sm">
                                 <span class="block text-brand-lime text-[10px] font-bold uppercase tracking-[0.26em] mb-2">Property Overview</span>
                                 <h2 class="font-serif text-3xl font-light text-brand-navy mb-5">Inside ${esc(item.address || 'This Home')}</h2>
@@ -400,8 +428,18 @@
                                     <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" onerror="this.style.display='none'" alt="Ken Morgan" class="w-14 h-14 rounded-full object-cover border-2 border-brand-lime bg-white/10" />
                                     <div>
                                         <p class="font-serif text-xl leading-tight">Ken Morgan</p>
-                                        <p class="text-[10px] uppercase tracking-[0.18em] text-brand-lime">Sales Representative</p>
-                                        <p class="text-[11px] text-stone-300">Casora Realty Inc., Brokerage</p>
+                                        <p class="text-[10px] uppercase tracking-[0.18em] text-brand-lime">REALTOR&reg; &middot; Sales Representative</p>
+                                        <p class="text-[11px] text-stone-300 mt-0.5">Casora Realty Inc., Brokerage</p>
+                                    </div>
+                                </div>
+                                <div class="border-t border-b border-white/15 py-3 mb-4 space-y-1.5 text-xs">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[10px] uppercase tracking-[0.16em] text-brand-lime font-semibold">Direct</span>
+                                        <a href="tel:9056301225" class="text-white font-medium hover:text-brand-lime">905-630-1225</a>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[10px] uppercase tracking-[0.16em] text-brand-lime font-semibold">Email</span>
+                                        <a href="mailto:sales@kenmorgan.ca" class="text-white font-medium hover:text-brand-lime">sales@kenmorgan.ca</a>
                                     </div>
                                 </div>
                                 <p class="text-xs text-stone-200 font-light leading-relaxed mb-4">Request a private showing, comparable sales, or the full property package directly &mdash; 100% private.</p>
