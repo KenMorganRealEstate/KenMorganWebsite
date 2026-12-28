@@ -20722,16 +20722,17 @@
         };
 
         for (const sc of (CONFIG.scenes || [])) {
+          const exactName = sc.isVideo ? (sc.videoUrl || sc.file || `${sc.id}.mp4`) : (sc.file || sc.url || sc.imageUrl || `${sc.id}.jpg`);
           const blobUrl = (typeof sceneBlobOverrides !== "undefined") ? sceneBlobOverrides.get(sc.id) : null;
           if (blobUrl) {
-            const target = sc.isVideo ? (sc.videoUrl || sc.file || `${sc.id}.mp4`) : (sc.file || sc.url || sc.imageUrl || `${sc.id}.jpg`);
-            await saveFromUrl(blobUrl, target);
+            await saveFromUrl(blobUrl, exactName);
           }
           if (sc.file && /^data:/i.test(sc.file)) {
-            await saveFromUrl(sc.file, `${slugify(sc.name || sc.id)}.jpg`);
+            await saveFromUrl(sc.file, sc.url || sc.imageUrl || `${sc.id}.jpg`);
           }
           if (sc.imageUrl && /^data:/i.test(sc.imageUrl)) {
-            await saveFromUrl(sc.imageUrl, `${slugify(sc.name || sc.id)}.jpg`);
+            const fallback = (sc.file && !/^data:/i.test(sc.file)) ? sc.file : (sc.url && !/^data:/i.test(sc.url) ? sc.url : `${slugify(sc.name || sc.id)}.jpg`);
+            await saveFromUrl(sc.imageUrl, fallback);
           }
         }
 
@@ -20741,6 +20742,19 @@
             const fpUrl = typeof fp === "string" ? fp : (fp && fp.url);
             if (fpUrl && (fpUrl.startsWith("blob:") || fpUrl.startsWith("data:"))) {
               await saveFromUrl(fpUrl, `floorplan-${slugify(fl)}.png`);
+            }
+          }
+        }
+
+        // 5. Copy any local .glb/.gltf 3D models, linked docs/PDFs, and audio loaded in memory
+        for (const mapRef of [
+          typeof modelBlobOverrides !== "undefined" ? modelBlobOverrides : null,
+          typeof linkBlobOverrides !== "undefined" ? linkBlobOverrides : null,
+          typeof audioBlobOverrides !== "undefined" ? audioBlobOverrides : null,
+        ]) {
+          if (mapRef && mapRef.size) {
+            for (const [relPath, blobUrl] of mapRef.entries()) {
+              await saveFromUrl(blobUrl, relPath);
             }
           }
         }
