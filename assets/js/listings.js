@@ -472,7 +472,7 @@
         const keyword = (el.searchInput?.value || '').trim().toLowerCase();
         const city = ((state.activeCityFilter || '') || (el.citySelect?.value || '')).trim().toLowerCase();
         const priceRange = (el.priceSelect?.value || '').trim();
-        const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
+        const bedsFilter = parseBedsFilter(el.bedsSelect?.value);
         const propType = (el.typeSelect?.value || '').trim().toLowerCase();
         const sortBy = el.sortSelect?.value || 'newest';
         const mf = getMoreFilters();
@@ -489,10 +489,7 @@
             if (city && String(item.city || '').trim().toLowerCase() !== city) return false;
             const price = Number(item.price) || 0;
             if (price < minPrice || price > maxPrice) return false;
-            if (minBeds > 0) {
-                const beds = Number(item.beds);
-                if (!Number.isFinite(beds) || beds < minBeds) return false;
-            }
+            if (!matchesBedsFilter(item.beds, bedsFilter)) return false;
             if (propType && !String(item.property_type || '').toLowerCase().includes(propType)) return false;
             if (!matchesMoreFilters(item, mf)) return false;
             if (keyword) {
@@ -546,7 +543,7 @@
         if (el.searchInput) el.searchInput.value = '';
         if (el.citySelect) el.citySelect.value = '';
         if (el.priceSelect) el.priceSelect.value = '';
-        if (el.bedsSelect) el.bedsSelect.value = '';
+        if (el.bedsSelect) el.bedsSelect.value = '0';
         if (el.typeSelect) el.typeSelect.value = '';
         if (el.sortSelect) el.sortSelect.value = 'newest';
         if (state.mode === 'canada') {
@@ -594,11 +591,27 @@
         }
     }
 
+    function parseBedsFilter(raw) {
+        const s = String(raw || '').trim();
+        if (s.startsWith('exact:')) {
+            const count = parseInt(s.slice(6), 10) || 0;
+            return { exact: true, count };
+        }
+        return { exact: false, count: parseInt(s, 10) || 0 };
+    }
+
+    function matchesBedsFilter(itemBeds, bedsFilter) {
+        if (!bedsFilter || bedsFilter.count <= 0) return true;
+        const beds = Number(itemBeds);
+        if (!Number.isFinite(beds)) return false;
+        return bedsFilter.exact ? beds === bedsFilter.count : beds >= bedsFilter.count;
+    }
+
     function applyCanadaFiltersAndRender(resetPage = false) {
         if (resetPage) state.currentPage = 1;
         const keyword = (el.searchInput?.value || '').trim().toLowerCase();
         const priceRange = (el.priceSelect?.value || '').trim();
-        const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
+        const bedsFilter = parseBedsFilter(el.bedsSelect?.value);
         const propType = (el.typeSelect?.value || '').trim().toLowerCase();
         const sortBy = el.sortSelect?.value || 'newest';
         const mf = getMoreFilters();
@@ -614,7 +627,7 @@
         const filtered = state.canadaListings.filter((item) => {
             const price = Number(item.price) || 0;
             if (price < minPrice || price > maxPrice) return false;
-            if (minBeds > 0 && !(Number(item.beds) >= minBeds)) return false;
+            if (!matchesBedsFilter(item.beds, bedsFilter)) return false;
             if (propType && !String(item.property_type || '').toLowerCase().includes(propType)) return false;
             if (!matchesMoreFilters(item, mf)) return false;
             if (keyword) {
@@ -647,7 +660,7 @@
         const n = bounds.getNorth().toFixed(4);
         const e = bounds.getEast().toFixed(4);
         const priceRange = (el.priceSelect?.value || '').trim();
-        const minBeds = parseInt(el.bedsSelect?.value || '0', 10) || 0;
+        const minBeds = parseBedsFilter(el.bedsSelect?.value).count;
         const key = `${s},${w},${n},${e}|${priceRange}|${minBeds}`;
         if (!force && key === state.canadaLastBboxKey) return;
         state.canadaLastBboxKey = key;
