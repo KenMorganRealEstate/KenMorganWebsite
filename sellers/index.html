@@ -642,7 +642,10 @@
 
                     <div class="lg:col-span-7 bg-white text-slate-800 p-8 md:p-12 shadow-2xl border-t-4 border-brand-lime">
                         <h3 class="font-serif text-3xl font-light text-brand-navy mb-2">Tell Me About Your Property</h3>
-                        <p class="text-stone-500 text-sm font-light mb-8">Your details stay strictly confidential and go straight to Ken.</p>
+                        <p class="text-stone-500 text-sm font-light mb-4">Your details stay strictly confidential and go straight to Ken.</p>
+                        <div class="mb-7 border-l-2 border-brand-lime bg-stone-50 px-4 py-3 text-xs text-stone-600 font-light leading-relaxed">
+                            Skip the automated &ldquo;60-second&rdquo; calculators built to capture leads with ballpark numbers that are often off by <strong class="font-medium text-brand-navy">10&ndash;25%</strong>. Algorithms can&rsquo;t see your renovations, basement, or street appeal&mdash;share a few optional details below and I&rsquo;ll prepare a real, human-reviewed market evaluation.
+                        </div>
 
                         <form id="seller-valuation-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
                             <!-- Live Web3Forms Access Key (delivers to sales@kenmorgan.ca) -->
@@ -687,6 +690,52 @@
                                         <option value="6–12 Months">6&ndash;12 Months</option>
                                         <option value="Just Curious About Value">Just Curious About Value</option>
                                     </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-400 mb-3">Home Snapshot <span class="font-light normal-case tracking-normal">(Optional &mdash; helps sharpen your comparables)</span></p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                    <div>
+                                        <label for="val-type" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Property Type</label>
+                                        <select id="val-type" name="property_type" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3.5 py-3 text-sm font-light bg-stone-50">
+                                            <option value="">Not specified</option>
+                                            <option value="Detached">Detached</option>
+                                            <option value="Semi-Detached">Semi-Detached</option>
+                                            <option value="Townhouse">Townhouse</option>
+                                            <option value="Condo / Apartment">Condo / Apartment</option>
+                                            <option value="Bungalow">Bungalow</option>
+                                            <option value="Rural / Acreage">Rural / Acreage</option>
+                                            <option value="Multi-Family">Multi-Family</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="val-beds" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Bedrooms</label>
+                                        <select id="val-beds" name="bedrooms" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3.5 py-3 text-sm font-light bg-stone-50">
+                                            <option value="">Not specified</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5+">5+</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="val-baths" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Bathrooms</label>
+                                        <select id="val-baths" name="bathrooms" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3.5 py-3 text-sm font-light bg-stone-50">
+                                            <option value="">Not specified</option>
+                                            <option value="1">1</option>
+                                            <option value="1.5">1.5</option>
+                                            <option value="2">2</option>
+                                            <option value="2.5">2.5</option>
+                                            <option value="3">3</option>
+                                            <option value="4+">4+</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="val-sqft" class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-navy mb-2">Approx. Sq Ft</label>
+                                        <input id="val-sqft" name="approx_sqft" type="text" placeholder="e.g., 1,850" class="w-full border border-stone-300 focus:border-brand-navy focus:ring-0 focus:outline-none px-3.5 py-3 text-sm font-light bg-stone-50" />
+                                    </div>
                                 </div>
                             </div>
 
