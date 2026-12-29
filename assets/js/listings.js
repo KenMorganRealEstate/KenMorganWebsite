@@ -3233,6 +3233,9 @@
         const selectToggleBtn = document.getElementById('mls-select-toggle');
         const selectBar = document.getElementById('mls-select-bar');
         const selectStatus = document.getElementById('mls-select-status');
+        const selectEmailOwnerBtn = document.getElementById('mls-select-email-owner');
+        const isOwnerCheck = () => { try { return localStorage.getItem('km_owner_mode_v1') === '1'; } catch { return false; } };
+        if (selectEmailOwnerBtn && isOwnerCheck()) selectEmailOwnerBtn.classList.remove('hidden');
 
         function openBatchInquiry(items, labelNoun) {
             if (!items.length) return;
@@ -3320,6 +3323,39 @@
             if (selectStatus) selectStatus.textContent = added ? `Saved ${added} to Favorites!` : 'Already in Favorites';
             setTimeout(() => { if (selectMode && selectStatus) selectStatus.textContent = `${selectedKeys.size} of ${MAX_SELECT} Selected`; }, 1800);
         });
+        document.getElementById('mls-select-email-owner')?.addEventListener('click', () => {
+            if (!selectedKeys.size) {
+                if (selectStatus) selectStatus.textContent = 'Tap up to 6 homes first';
+                return;
+            }
+            const items = [];
+            selectedKeys.forEach((k) => {
+                const found = state.allListings.find((x) => String(x.key || x.id) === k || String(x.id) === k) || state.canadaListings.find((x) => String(x.key || x.id) === k || String(x.id) === k);
+                if (found) items.push(found);
+            });
+            const mlsIds = items.map((x) => String(x.id || '').trim()).filter(Boolean);
+            if (!mlsIds.length) return;
+            const n = mlsIds.length;
+            const url = `${window.location.origin}${window.location.pathname}?keyword=${encodeURIComponent(mlsIds.join(','))}&type=#mls-search`;
+            const headline = n === 1 ? '1 Hand-Picked Home For You' : `${n} Hand-Picked Homes For You`;
+            const btnLabel = n === 1 ? 'View This Selected Home →' : `View Your ${n} Selected Homes →`;
+            const richHtml = `<table cellpadding="0" cellspacing="0" border="0" style="max-width:520px;width:100%;font-family:Arial,Helvetica,sans-serif;border:1px solid #e5e7eb;border-top:4px solid #A4C214;border-radius:8px;background:#ffffff;"><tr><td style="padding:20px 24px 10px 24px;"><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A4C214;margin-bottom:6px;">Curated By Ken Morgan</div><div style="font-family:Georgia,serif;font-size:21px;color:#002A5C;margin-bottom:8px;">${escapeHtml(headline)}</div><div style="font-size:13px;color:#475569;line-height:1.55;margin-bottom:16px;">Browse full photo galleries, Street View, neighbourhood details, and the live mortgage calculator &mdash; zero login or sign-up required.</div><a href="${escapeHtml(url)}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 22px;border-radius:6px;">${escapeHtml(btnLabel)}</a></td></tr><tr><td style="padding:10px 24px 16px 24px;font-size:11px;color:#64748b;border-top:1px solid #f1f5f9;">Ken Morgan, REALTOR&reg; &middot; Sales Representative &middot; Casora Realty Inc., Brokerage &middot; 905-630-1225</td></tr></table>`;
+            const plainTxt = `${headline}\nBrowse photos, Street View & mortgage calculator (zero login required):\n${url}\n\nKen Morgan, REALTOR® | Sales Representative | Casora Realty Inc., Brokerage | 905-630-1225`;
+            if (window.ClipboardItem && navigator.clipboard?.write) {
+                const ci = new ClipboardItem({
+                    'text/html': new Blob([richHtml], { type: 'text/html' }),
+                    'text/plain': new Blob([plainTxt], { type: 'text/plain' }),
+                });
+                navigator.clipboard.write([ci]).catch(() => navigator.clipboard?.writeText(plainTxt));
+            } else {
+                navigator.clipboard?.writeText(plainTxt).catch(() => {});
+            }
+            if (selectEmailOwnerBtn) {
+                selectEmailOwnerBtn.textContent = '✓ Paste in Gmail!';
+                setTimeout(() => { selectEmailOwnerBtn.textContent = 'Copy Email Button'; }, 2200);
+            }
+        });
+
         document.getElementById('mls-select-send')?.addEventListener('click', () => {
             if (!selectedKeys.size) {
                 if (selectStatus) selectStatus.textContent = 'Tap up to 6 homes first';
@@ -3626,8 +3662,10 @@
                     if (mf.basement) p.set('basement', '1');
                     const url = `${window.location.origin}${window.location.pathname}?${p.toString()}#mls-search`;
                     const kwStr = String(s.keyword || '');
-                    const mlsCount = kwStr.includes(',') ? kwStr.split(',').map((t) => t.trim()).filter(Boolean).length : 0;
-                    const btnLabel = mlsCount > 1 ? `View Your ${mlsCount} Selected Homes →` : 'View Your Matching Homes →';
+                    const kwTokens = kwStr.includes(',') ? kwStr.split(',').map((t) => t.trim()).filter(Boolean) : [];
+                    const isAllMlsIds = kwTokens.length > 1 && kwTokens.every((t) => /^[a-z]?\d{6,}$/i.test(t));
+                    const mlsCount = isAllMlsIds ? kwTokens.length : 0;
+                    const btnLabel = mlsCount > 1 ? `View Your ${mlsCount} Selected Homes →` : 'View Matching Homes →';
                     const headline = mlsCount > 1 ? `${mlsCount} Hand-Picked Homes For You` : (s.name || 'Homes Selected For You');
                     const richHtml = `<table cellpadding="0" cellspacing="0" border="0" style="max-width:520px;width:100%;font-family:Arial,Helvetica,sans-serif;border:1px solid #e5e7eb;border-top:4px solid #A4C214;border-radius:8px;background:#ffffff;"><tr><td style="padding:20px 24px 10px 24px;"><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A4C214;margin-bottom:6px;">Curated By Ken Morgan</div><div style="font-family:Georgia,serif;font-size:21px;color:#002A5C;margin-bottom:8px;">${escapeHtml(headline)}</div><div style="font-size:13px;color:#475569;line-height:1.55;margin-bottom:16px;">Browse full photo galleries, Street View, neighbourhood details, and the live mortgage calculator &mdash; zero login or sign-up required.</div><a href="${escapeHtml(url)}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 22px;border-radius:6px;">${escapeHtml(btnLabel)}</a></td></tr><tr><td style="padding:10px 24px 16px 24px;font-size:11px;color:#64748b;border-top:1px solid #f1f5f9;">Ken Morgan, REALTOR&reg; &middot; Sales Representative &middot; Casora Realty Inc., Brokerage &middot; 905-630-1225</td></tr></table>`;
                     const plainTxt = `${headline}\nBrowse photos, Street View & mortgage calculator (zero login required):\n${url}\n\nKen Morgan, REALTOR® | Sales Representative | Casora Realty Inc., Brokerage | 905-630-1225`;
