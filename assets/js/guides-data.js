@@ -265,7 +265,7 @@ window.KM_GUIDES = [
     {
         id: "first-14-days-strategic-pricing",
         category: "Selling",
-        image: "../assets/images/shared/evaluation-blueprint.png",
+        image: "../assets/images/shared/valuation-blueprint.png",
         readTime: "6 min read",
         title: "The First 14 Days on Market: Why Strategic Pricing Wins",
         summary: "Buyer activity peaks immediately after launch. Understand price brackets, market psychology, and why chasing the market downward almost always costs more equity.",
