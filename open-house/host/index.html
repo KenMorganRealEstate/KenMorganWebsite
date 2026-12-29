@@ -55,6 +55,41 @@
             </div>
         </div>
 
+        <!-- QUICK HOST CHECKLIST (hidden when printing) -->
+        <details open class="bg-white border border-stone-200 border-l-4 border-l-brand-lime p-5 sm:p-6 shadow-sm mb-8">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer select-none">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-brand-lime block">Before You Print &amp; Host</span>
+                    <h2 class="font-serif text-xl sm:text-2xl text-brand-navy font-light">2-Minute Open House Checklist</h2>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400">Toggle &#9662;</span>
+            </summary>
+            <div class="mt-4 pt-4 border-t border-stone-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700 leading-relaxed">
+                <label class="flex items-start gap-2.5 cursor-pointer bg-stone-50 border border-stone-200 p-3">
+                    <input type="checkbox" class="mt-0.5 accent-[#002A5C] shrink-0" />
+                    <span><strong class="text-brand-navy">1. Written Permission (RECO):</strong> Get a quick text/email OK from the listing agent before printing or sharing their listing.
+                        <button type="button" onclick="navigator.clipboard?.writeText('Thanks for letting me host the open house at [Address]! Is it OK if I use a digital QR sign-in sheet pointing to your listing details with full credit to [Listing Brokerage]?'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy Permission Text',1800);" class="block mt-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-navy underline hover:text-brand-lime cursor-pointer">Copy Permission Text</button>
+                    </span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer bg-stone-50 border border-stone-200 p-3">
+                    <input type="checkbox" class="mt-0.5 accent-[#002A5C] shrink-0" />
+                    <span><strong class="text-brand-navy">2. Load the Listing Below:</strong> Use <strong>Option 1</strong> for active MLS&reg; listings (auto-fills specs &amp; brokerage) or <strong>Option 2</strong> for exclusive/off-market listings.</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer bg-stone-50 border border-stone-200 p-3">
+                    <input type="checkbox" class="mt-0.5 accent-[#002A5C] shrink-0" />
+                    <span><strong class="text-brand-navy">3. Print &amp; Test-Scan:</strong> Pick <em>Full 8.5&times;11 Sign</em> or <em>Folded Table Tent</em> below, then scan the QR code with your phone camera before leaving.</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer bg-stone-50 border border-stone-200 p-3">
+                    <input type="checkbox" class="mt-0.5 accent-[#002A5C] shrink-0" />
+                    <span><strong class="text-brand-navy">4. On-Site Check-In:</strong> Guests scan, sign in (CASL consent included!), and unlock your Full Listing &amp; live Mortgage Calculator &mdash; zero paper clipboards.</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer bg-stone-50 border border-stone-200 p-3 md:col-span-2">
+                    <input type="checkbox" class="mt-0.5 accent-[#002A5C] shrink-0" />
+                    <span><strong class="text-brand-navy">5. Automatic Follow-Up Pipeline:</strong> Every sign-in emails your inbox as <code class="bg-white border border-stone-200 px-1">[Open House Sign-In]</code> and auto-logs into your private <strong>Ken Morgan CRM OS</strong> for one-click Drive Deal Rooms &amp; HTML follow-up drafts (never auto-sent).</span>
+                </label>
+            </div>
+        </details>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <!-- LEFT: CONTROLS -->
             <div class="lg:col-span-7 space-y-6">
