@@ -107,6 +107,16 @@
         <!-- CHECKLIST STAGES -->
         <div id="sop-stages" class="space-y-5"></div>
 
+        <!-- QUICK DRIVE REFERENCE LIBRARY -->
+        <section class="rounded-2xl bg-white border border-stone-200 p-5 shadow-sm flex flex-wrap items-center gap-2.5 no-print">
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy mr-1">Brokerage Reference Library:</span>
+            <a href="https://drive.google.com/file/d/18EZm19hJPkH1Hl-s0pVI7flqP-bkH2jZ/view" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-300 hover:border-brand-lime bg-stone-50 px-3.5 py-1.5 text-[11px] font-semibold text-brand-navy">Master Forms Checklist &#8599;</a>
+            <a href="https://drive.google.com/file/d/1DF659mLjJVlGXFz7ARS3uCa5DUCo7xb8/view" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-300 hover:border-brand-lime bg-stone-50 px-3.5 py-1.5 text-[11px] font-semibold text-brand-navy">Casora FINTRAC Policy &#8599;</a>
+            <a href="https://drive.google.com/file/d/13-UVvRexgmeeJUYKlnHTopnYpn8rs1Rl/view" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-300 hover:border-brand-lime bg-stone-50 px-3.5 py-1.5 text-[11px] font-semibold text-brand-navy">OREA Clauses PDF &#8599;</a>
+            <a href="https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-brand-lime bg-[#f7fbe9] px-3.5 py-1.5 text-[11px] font-semibold text-brand-navy">Public RECO Info Guide &#8599;</a>
+            <a href="https://forms.mgcs.gov.on.ca/en/dataset/047-2229" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-300 hover:border-brand-lime bg-stone-50 px-3.5 py-1.5 text-[11px] font-semibold text-brand-navy">Ontario Standard Lease &#8599;</a>
+        </section>
+
         <!-- LONE WOLF WEBFORMS + AUTHENTISIGN QUICK PLAYBOOK -->
         <section class="rounded-2xl bg-gradient-to-br from-[#001833] to-[#002A5C] text-white p-6 sm:p-8 shadow-lg border-t-4 border-t-brand-lime">
             <span class="block text-brand-lime text-[10px] font-bold uppercase tracking-[0.24em] mb-1">Standard Digital Signing Workflow</span>
@@ -284,6 +294,70 @@
             }
         };
 
+        const L = {
+            reco: 'https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/',
+            newList: 'https://drive.google.com/file/d/11Ab55KOzhz41AQyXVjpWAzKUEsH1Jaig/view',
+            dealSum: 'https://drive.google.com/file/d/1y-nMDJXt54-R2EYu5p1oKUSMQcYHpgkP/view',
+            f271: 'https://drive.google.com/file/d/1Gf7I0P5WLF1skVu9yVefzVZ8ErdVUvql/view',
+            f272: 'https://drive.google.com/file/d/181y7M4mowaafp-SwkhiUPh6S1e3Musth/view',
+            f371: 'https://drive.google.com/file/d/10Bj7isXCA246uxM7dIhy18WWFEyFKVzm/view',
+            f372: 'https://drive.google.com/file/d/17eBDIp3fT2gTa1_m0B-tcMIgJM_0lKY1/view',
+            f244: 'https://drive.google.com/file/d/1v6usyptTZt-mMcmBrHmEnT7YKc4mC1Xa/view',
+            f630: 'https://drive.google.com/file/d/1Sb03o9LUSGgzYkarKfOHgkgiUGgAW8uT/view',
+            f631: 'https://drive.google.com/file/d/1kWXFFGDQ0DjPd7owVK45t_kPXeZE6Ob7/view',
+            f634: 'https://drive.google.com/file/d/13vMlBjM4WlhtQSyM_eEH86pqlVT1K59l/view',
+            f635: 'https://drive.google.com/file/d/1rpmGE5OBDmtmH1UNb-dioWJY5jfXeCpk/view',
+            p290: 'https://drive.google.com/file/d/1V6gaLZgKscZR4h_-btnfh56cg-3CJJDw/view',
+            p291: 'https://drive.google.com/file/d/1xXnyxZx9FZYLB9CSOHgphiRWuO67doeQ/view',
+            p292: 'https://drive.google.com/file/d/1yBTWHjZuA0dA3ngHVsj_RzD6UROGKPff/view',
+            p296: 'https://drive.google.com/file/d/1bTFsvTv_mV4dEFxvtHAPU0p4IML4sXmZ/view',
+            f100: 'https://drive.google.com/file/d/1_xWgKi_fbwqg-2QVKOlnUoaVfuXX-17-/view',
+            f101: 'https://drive.google.com/file/d/1V0V0kn4rMSc8VkburcSY0mCFRocoAcPI/view',
+            f400: 'https://drive.google.com/file/d/1P2U289z4Q4y5fzFz_IOjm8IQbyoeJXkS/view',
+            f320: 'https://drive.google.com/file/d/1hoksG_3PKFsAwgZF-rl1g9MTJQNLU/view',
+            f324: 'https://drive.google.com/file/d/1EktzEVuDiXtqWMiXTwoJAhK-ssbwJCMx/view',
+            f160: 'https://drive.google.com/file/d/10etOYrZovP3urZHZ098aVpEP0xlSC2dC/view',
+            f161: 'https://drive.google.com/file/d/1VwhUSCsHveKAtWXkc2Jt14TEISqzczgL/view',
+            f127: 'https://drive.google.com/file/d/155Wcck_OQa7wt5sYDTczNY4lTAl0XyHQ/view',
+            f120: 'https://drive.google.com/file/d/1m1iLo29myxgKTkyaP_W62EF8bmeKgEpn/view',
+            f404: 'https://drive.google.com/file/d/1JutHDeQqZM9T0Ad5Y7nUPzlxTP_IzFqu/view',
+            f403: 'https://drive.google.com/file/d/1Z_uRZ_P7mG9gGb2nL3lOGk4I_U6K5O0m/view',
+            lease: 'https://forms.mgcs.gov.on.ca/en/dataset/047-2229',
+        };
+        const formLinks = (text) => {
+            const out = [];
+            const add = (label, url) => out.push([label, url]);
+            if (/New Listing Information Sheet/.test(text)) add('Drive Form', L.newList);
+            if (/Deal Summary/.test(text)) add('Deal Summary', L.dealSum);
+            if (/RECO Information Guide/.test(text)) add('Public Guide', L.reco);
+            if (/Form 271/.test(text)) add('Form 271', L.f271);
+            if (/Form 272/.test(text)) add('Form 272', L.f272);
+            if (/Form 371/.test(text)) add('Form 371', L.f371);
+            if (/Form 372/.test(text)) add('Form 372', L.f372);
+            if (/Form 244/.test(text)) add('Form 244', L.f244);
+            if (/Form 630/.test(text)) add('Form 630', L.f630);
+            if (/Form 631/.test(text)) add('Form 631', L.f631);
+            if (/Form 634/.test(text)) add('Form 634', L.f634);
+            if (/Form 635/.test(text)) add('Form 635', L.f635);
+            if (/PropTx 290/.test(text)) add('PropTx 290', L.p290);
+            if (/PropTx 291/.test(text)) add('PropTx 291', L.p291);
+            if (/PropTx 292/.test(text)) add('PropTx 292', L.p292);
+            if (/PropTx 296/.test(text)) add('PropTx 296', L.p296);
+            if (/Form 100/.test(text)) add('Form 100', L.f100);
+            if (/Form 101/.test(text)) add('Form 101', L.f101);
+            if (/Form 400/.test(text)) add('Form 400', L.f400);
+            if (/Form 320/.test(text)) add('Form 320', L.f320);
+            if (/Form 324/.test(text)) add('Form 324', L.f324);
+            if (/OREA 160/.test(text)) add('Form 160', L.f160);
+            if (/OREA 161/.test(text)) add('Form 161', L.f161);
+            if (/OREA 127/.test(text)) add('Form 127', L.f127);
+            if (/Amendment/.test(text)) add('Form 120', L.f120);
+            if (/Form 124|Fulfillment/.test(text)) add('404 (Lease)', L.f404);
+            if (/Form 123|Waiver/.test(text)) add('403 (Lease)', L.f403);
+            if (/Ontario Standard Lease/.test(text)) add('Official Form', L.lease);
+            return out;
+        };
+
         let activeTab = 'list-freehold';
         const readState = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } };
         const saveState = (s) => { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch {} };
@@ -308,12 +382,15 @@
                     const key = `${si}_${ii}`;
                     total++;
                     if (checks[key]) done++;
+                    const links = formLinks(it[0]);
+                    const linksHtml = links.length ? `<div class="flex flex-wrap gap-1.5 mt-1.5 no-print">${links.map(([lbl, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 rounded-full border border-brand-navy/25 bg-white hover:border-brand-lime hover:bg-[#f7fbe9] px-2.5 py-0.5 text-[10px] font-semibold text-brand-navy transition-colors">${lbl} &#8599;</a>`).join('')}</div>` : '';
                     return `
                         <label class="flex items-start gap-3 p-3 rounded-xl border ${checks[key] ? 'bg-[#f7fbe9] border-brand-lime/60' : 'bg-stone-50/70 border-stone-200 hover:border-brand-navy/40'} transition-colors cursor-pointer">
                             <input type="checkbox" data-key="${key}" ${checks[key] ? 'checked' : ''} class="sop-chk mt-0.5 w-4 h-4 accent-[#002A5C] shrink-0" />
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <p class="text-xs sm:text-sm font-medium ${checks[key] ? 'text-stone-500 line-through' : 'text-brand-navy'}">${it[0]}</p>
                                 <p class="text-[11px] text-stone-500 font-light mt-0.5">${it[1]}</p>
+                                ${linksHtml}
                             </div>
                         </label>`;
                 }).join('');
