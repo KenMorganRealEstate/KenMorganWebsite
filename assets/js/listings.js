@@ -3234,6 +3234,9 @@
         const selectBar = document.getElementById('mls-select-bar');
         const selectStatus = document.getElementById('mls-select-status');
         const selectEmailOwnerBtn = document.getElementById('mls-select-email-owner');
+        const _ownerP = new URLSearchParams(window.location.search).get('owner');
+        if (_ownerP === '1') { try { localStorage.setItem('km_owner_mode_v1', '1'); } catch {} }
+        else if (_ownerP === '0') { try { localStorage.removeItem('km_owner_mode_v1'); } catch {} }
         const isOwnerCheck = () => { try { return localStorage.getItem('km_owner_mode_v1') === '1'; } catch { return false; } };
         if (selectEmailOwnerBtn && isOwnerCheck()) selectEmailOwnerBtn.classList.remove('hidden');
 
