@@ -113,7 +113,7 @@ window.KM_GUIDES = [
     {
         id: "ontario-closing-costs",
         category: "Financing",
-        image: "../assets/images/shared/roi-investment-matrix.png",
+        image: "../assets/images/shared/valuation-blueprint.png",
         readTime: "8 min read",
         title: "Ontario Closing Costs & First-Time Buyer Rebates Explained",
         summary: "Budget accurately beyond your down payment—including progressive Land Transfer Tax brackets, legal fees, title insurance, adjustments, and up to $4,000 in provincial rebates.",
@@ -265,7 +265,7 @@ window.KM_GUIDES = [
     {
         id: "first-14-days-strategic-pricing",
         category: "Selling",
-        image: "../assets/images/shared/valuation-blueprint.png",
+        image: "../assets/images/shared/roi-investment-matrix.png",
         readTime: "6 min read",
         title: "The First 14 Days on Market: Why Strategic Pricing Wins",
         summary: "Buyer activity peaks immediately after launch. Understand price brackets, market psychology, and why chasing the market downward almost always costs more equity.",
