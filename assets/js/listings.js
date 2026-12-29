@@ -1540,7 +1540,8 @@
         const ohStorageKey = `km_oh_unlocked_${listing.id || listing.key || 'open'}`;
         let ohUnlocked = false;
         try { ohUnlocked = sessionStorage.getItem(ohStorageKey) === '1'; } catch (_) { ohUnlocked = false; }
-        const showOhOverlay = isOpenHouseMode && !ohUnlocked;
+        const ohPreviewBypass = new URLSearchParams(window.location.search).get('preview') === '1';
+        const showOhOverlay = isOpenHouseMode && !ohUnlocked && !ohPreviewBypass;
         const updatedStr = formatTimestamp(listing.modified);
         const initDownDollar = priceNum * (state.calcDownPct / 100);
         const initMonthly = calcCanadianMonthlyPayment(priceNum, state.calcDownPct, state.calcRatePct, state.calcAmortYears);
@@ -1952,7 +1953,7 @@
                                     <p class="text-[11px] text-stone-500">${escapeHtml([listing.city, formatCurrency(listing.price)].filter(Boolean).join(' · '))}</p>
                                 </div>
                             </div>
-                            <p class="text-xs text-stone-600 font-light leading-relaxed mb-4">Sign in below to view all photos, specs, map &amp; mortgage calculator for this home:</p>
+                            <p class="text-xs text-stone-600 font-light leading-relaxed mb-4">Out of respect for the homeowners welcoming guests today, please take a quick moment to register below to unlock the full photo gallery, specs, and calculator.</p>
                             <form id="oh-gate-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
                                 <input type="hidden" name="access_key" value="${WEB3FORMS_KEY}">
                                 <input type="hidden" name="subject" value="${escapeHtml(`[Open House Sign-In] ${fullAddr}${listing.id ? ` (MLS# ${listing.id})` : ''}`)}">

@@ -149,6 +149,9 @@
                         Preview Guest Page &#8599;
                     </a>
                 </div>
+                <a id="setup-bypass-link" href="../" target="_blank" rel="noopener" class="w-full block border border-brand-lime bg-[#f7fbe9] hover:bg-brand-lime text-brand-navy py-2 text-[10px] font-bold uppercase tracking-[0.15em] transition-colors">
+                    Host Preview (Skip Sign-In Form) &#8599;
+                </a>
             </div>
         </div>
     </div>
@@ -172,13 +175,14 @@
                 <img id="pf-qr" src="" alt="Scan to Sign In" class="w-52 h-52 object-contain" />
             </div>
             <p class="font-serif text-2xl text-brand-navy">Scan for Full Photos, Specs &amp; Sign-In</p>
-            <p class="text-[11px] text-stone-500 uppercase tracking-[0.18em] mt-1">Instant Access &middot; Private &middot; No Spam</p>
+            <p class="text-[11px] text-stone-600 max-w-md mt-1.5 leading-snug">Out of respect for the homeowners welcoming guests today, please take a quick moment to register to unlock the full gallery, specs, and calculator.</p>
+            <p class="text-[10px] text-stone-500 uppercase tracking-[0.18em] mt-1">Instant Access &middot; Private &middot; No Spam</p>
         </div>
         <div class="w-full border-t border-stone-200 pt-4 flex items-center justify-center gap-4">
             <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="Ken Morgan" class="w-16 h-16 rounded-full object-cover object-top border-2 border-brand-lime" />
             <div class="text-left">
                 <div class="font-serif text-xl text-brand-navy leading-tight">Ken Morgan, REALTOR&reg;</div>
-                <div class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Sales Representative &middot; Casora Realty Inc.</div>
+                <div class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Sales Representative &middot; Casora Realty Inc., Brokerage</div>
                 <div class="text-xs text-brand-navy font-medium mt-0.5">905-630-1225 &middot; sales@kenmorgan.ca &middot; kenmorgan.ca</div>
             </div>
         </div>
@@ -196,7 +200,7 @@
                 <span class="block text-[10px] font-bold uppercase tracking-[0.28em] text-brand-lime">Welcome &middot; Open House</span>
                 <h2 id="pt-address-back" class="font-serif text-2xl text-brand-navy leading-tight">Welcome to Today&rsquo;s Open House</h2>
                 <p id="pt-meta-back" class="text-[11px] uppercase tracking-[0.16em] text-stone-500 font-semibold"></p>
-                <p class="text-xs text-slate-600 pt-2">Scan the QR code for every photo, full property specs, and quick mobile sign-in.</p>
+                <p class="text-[11px] text-slate-600 pt-2 leading-snug">Out of respect for the homeowners welcoming guests today, please scan the QR code to register briefly and unlock the full gallery, specs &amp; calculator.</p>
                 <div class="flex items-center gap-2.5 pt-3 border-t border-stone-200 mt-3">
                     <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="" class="w-11 h-11 rounded-full object-cover object-top border border-brand-lime" />
                     <div class="text-[10.5px] leading-snug">
@@ -228,7 +232,7 @@
                 <span class="block text-[10px] font-bold uppercase tracking-[0.28em] text-brand-lime">Welcome &middot; Open House</span>
                 <h2 id="pt-address-front" class="font-serif text-2xl text-brand-navy leading-tight">Welcome to Today&rsquo;s Open House</h2>
                 <p id="pt-meta-front" class="text-[11px] uppercase tracking-[0.16em] text-stone-500 font-semibold"></p>
-                <p class="text-xs text-slate-600 pt-2">Scan the QR code for every photo, full property specs, and quick mobile sign-in.</p>
+                <p class="text-[11px] text-slate-600 pt-2 leading-snug">Out of respect for the homeowners welcoming guests today, please scan the QR code to register briefly and unlock the full gallery, specs &amp; calculator.</p>
                 <div class="flex items-center gap-2.5 pt-3 border-t border-stone-200 mt-3">
                     <img src="../../assets/images/shared/ken-morgan-suit-headshot.png" alt="" class="w-11 h-11 rounded-full object-cover object-top border border-brand-lime" />
                     <div class="text-[10.5px] leading-snug">
@@ -291,6 +295,8 @@
                 document.getElementById('setup-qr-img').src = qr;
                 document.getElementById('setup-share-url').value = url;
                 document.getElementById('setup-preview-link').href = url;
+                const bypassEl = document.getElementById('setup-bypass-link');
+                if (bypassEl) bypassEl.href = url + (url.includes('?') ? '&' : '?') + 'preview=1';
 
                 document.getElementById('pf-address').textContent = title;
                 document.getElementById('pf-meta').textContent = meta;
