@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Private Deal Execution &amp; Compliance SOP | Ken Morgan (Casora Realty Inc., Brokerage)</title>
+    <link rel="icon" type="image/png" href="../../favicon-96x96.png" sizes="96x96" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#002A5C',
+                            navyDeep: '#001833',
+                            lime: '#A4C214',
+                            limeHover: '#B5D41B',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { background: #F5F5F0; color: #1C1917; font-family: 'Inter', system-ui, sans-serif; }
+        .tab-active { background: #002A5C; color: #FFFFFF; border-color: #A4C214; }
+        .tab-idle { background: #FFFFFF; color: #002A5C; border-color: #D6D3D1; }
+        .tab-idle:hover { border-color: #002A5C; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #FFFFFF !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- PRIVATE HQ HEADER -->
+    <header class="bg-brand-navyDeep text-white border-b-4 border-brand-lime">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block rounded-full bg-brand-lime text-brand-navy px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] mb-2">Private HQ SOP &middot; noindex, nofollow</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-light leading-tight">Deal Execution &amp; Compliance Guide</h1>
+                    <p class="text-xs sm:text-sm text-stone-300 font-light mt-1">Official <strong>Casora Realty Inc., Brokerage</strong> checklists + Lone Wolf (WebForms &amp; Authentisign) workflow.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <a href="../crm-os/Dashboard.html" class="rounded-lg border border-white/25 hover:border-brand-lime text-white hover:text-brand-lime px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors">CRM OS</a>
+                    <a href="../../open-house/host/" class="rounded-lg border border-white/25 hover:border-brand-lime text-white hover:text-brand-lime px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors">Open House Tool</a>
+                    <button id="btn-print" type="button" class="rounded-lg bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] cursor-pointer">Print / PDF</button>
+                </div>
+            </div>
+
+            <!-- ACTIVE DEAL CONTEXT BAR -->
+            <div class="mt-6 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                    <label for="deal-client" class="block text-[9px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Client Name (Local Only)</label>
+                    <input id="deal-client" type="text" placeholder="e.g., Jane & John Smith" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-brand-lime" />
+                </div>
+                <div>
+                    <label for="deal-addr" class="block text-[9px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Property Address (Local Only)</label>
+                    <input id="deal-addr" type="text" placeholder="e.g., 123 Maple Ave, Burlington" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-brand-lime" />
+                </div>
+                <div>
+                    <label for="deal-close" class="block text-[9px] font-bold uppercase tracking-[0.2em] text-brand-lime mb-1">Key Date / Closing</label>
+                    <input id="deal-close" type="text" placeholder="e.g., Closing May 15 · Cond. Apr 20" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-brand-lime" />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- DEAL TYPE TABS -->
+        <div class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Select deal type">
+            <button type="button" data-tab="list-freehold" class="sop-tab tab-active rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Listing &middot; Freehold</button>
+            <button type="button" data-tab="list-condo" class="sop-tab tab-idle rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Listing &middot; Condo</button>
+            <button type="button" data-tab="buy-freehold" class="sop-tab tab-idle rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Buyer &middot; Freehold</button>
+            <button type="button" data-tab="buy-condo" class="sop-tab tab-idle rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Buyer &middot; Condo</button>
+            <button type="button" data-tab="lease-landlord" class="sop-tab tab-idle rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Lease &middot; Landlord</button>
+            <button type="button" data-tab="lease-tenant" class="sop-tab tab-idle rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Lease &middot; Tenant</button>
+        </div>
+
+        <!-- PROGRESS BAR & QUICK ACTIONS -->
+        <div class="rounded-2xl bg-white border border-stone-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex-1">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span id="sop-active-label" class="font-bold uppercase tracking-[0.14em] text-brand-navy">Listing &middot; Freehold</span>
+                    <span id="sop-progress-text" class="text-stone-500 font-medium">0 / 0 Complete (0%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-stone-100 overflow-hidden">
+                    <div id="sop-progress-bar" class="h-full bg-gradient-to-r from-[#002A5C] to-[#A4C214] transition-all duration-300" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print shrink-0">
+                <button id="btn-copy-prep" type="button" class="rounded-lg border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Copy Client E-Sign Email</button>
+                <button id="btn-reset-tab" type="button" class="rounded-lg border border-stone-300 text-stone-500 hover:border-rose-400 hover:text-rose-600 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Reset Checkmarks</button>
+            </div>
+        </div>
+
+        <!-- CHECKLIST STAGES -->
+        <div id="sop-stages" class="space-y-5"></div>
+
+        <!-- LONE WOLF WEBFORMS + AUTHENTISIGN QUICK PLAYBOOK -->
+        <section class="rounded-2xl bg-gradient-to-br from-[#001833] to-[#002A5C] text-white p-6 sm:p-8 shadow-lg border-t-4 border-t-brand-lime">
+            <span class="block text-brand-lime text-[10px] font-bold uppercase tracking-[0.24em] mb-1">Standard Digital Signing Workflow</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-light mb-5">Lone Wolf (WebForms) &amp; Authentisign SOP</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs leading-relaxed">
+                <div class="rounded-xl bg-white/10 border border-white/15 p-4">
+                    <p class="text-brand-lime font-bold uppercase tracking-[0.16em] text-[10px] mb-1">Step 1 · Create Kit</p>
+                    <p class="text-stone-200 font-light">Open WebForms → create new Transaction Kit named <strong>[Address] – [Client Last Name]</strong> → apply matching Casora template.</p>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 p-4">
+                    <p class="text-brand-lime font-bold uppercase tracking-[0.16em] text-[10px] mb-1">Step 2 · Verify Details</p>
+                    <p class="text-stone-200 font-light">Confirm legal description, full legal names, <strong>Casora Realty Inc., Brokerage</strong>, Designated Rep fields, dates, and Schedule A clauses.</p>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 p-4">
+                    <p class="text-brand-lime font-bold uppercase tracking-[0.16em] text-[10px] mb-1">Step 3 · Send Authentisign</p>
+                    <p class="text-stone-200 font-light">Send <strong>RECO Info Guide</strong> first before signing representation agreements. Set signing order (Client 1 → Client 2 → Brokerage/Rep).</p>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 p-4">
+                    <p class="text-brand-lime font-bold uppercase tracking-[0.16em] text-[10px] mb-1">Step 4 · Archive to Drive</p>
+                    <p class="text-stone-200 font-light">Download signed PDFs + Authentisign certificate → file into the client's <strong>Google Drive Deal Room</strong> (01–05 folders) + submit to Casora!</p>
+                </div>
+            </div>
+        </section>
+
+        <p class="text-[11px] text-center text-stone-500 pb-6">
+            Private internal reference built from Casora Realty Inc., Brokerage official checklists. Always confirm edge cases (estates, POA, corporate buyers, interboarding, or RECO disclosures) with your Broker of Record. Checkmarks stay strictly inside your browser's local storage — nothing is transmitted anywhere.
+        </p>
+    </main>
+
+    <script>
+    (function () {
+        const STORE_KEY = 'km_deal_sop_v1';
+        const DATA = {
+            'list-freehold': {
+                label: 'Listing · For Sale (Freehold)',
+                stages: [
+                    { title: '1. Pre-Listing & Representation (Mandatory Before Marketing)', items: [
+                        ['CASORA! New Listing Information Sheet', 'Required for all listings'],
+                        ['RECO Information Guide', 'Deliver & review BEFORE signing representation agreement (TRESA)'],
+                        ['OREA Form 271 – Seller Designated Representation Agreement + Schedule A', 'Verify dates, commission, holdover, and Designated Rep naming'],
+                        ['FINTRAC Form 630 (Individual) — OR Form 631 (Corporation + Articles of Incorporation)', 'Verify original photo ID & occupation'],
+                        ['FINTRAC Form 634 – Politically Exposed Person (PEP)', 'Required if applicable'],
+                        ['BrokerBay Appointment & Offer Instructions', 'Set showing notice, hours, and offer rules'],
+                    ]},
+                    { title: '2. Board Upload & Special Situations', items: [
+                        ['Cornerstone: ITSO MLS Property Information Form (Residential Sale & Lease)', 'Required when listing on Cornerstone'],
+                        ['Seller Direction – Lockbox Directions', 'Required when listing on Cornerstone'],
+                        ['TRREB / Interboard: PropTx 290 – Freehold – Sale + TRREB CC Payment Form', 'If listing or interboarding on TRREB'],
+                        ['Photos Uploaded (50 max) + RECO Virtual Staging Labels', 'Clearly label any digitally altered / virtually staged photos'],
+                        ['OREA Form 244 – Seller’s Direction (if holding offers)', 'MANDATORY & must be uploaded to the listing'],
+                        ['If applicable: OREA 161 (Registrant Disclosure – Disposition), Probate/Certificate (Estate), or POA copy', 'Upload/attach when triggered'],
+                    ]},
+                    { title: '3. Offer Accepted, Conditions & Post-Closing', items: [
+                        ['CASORA! Deal Summary', 'Submit promptly to brokerage'],
+                        ['OREA Form 100 – Agreement of Purchase & Sale + All Schedules', 'Verify initials, irrevocability, chattels/fixtures & deposit terms'],
+                        ['OREA Form 320 – Confirmation of Cooperation & Representation', 'Check commission & representation boxes'],
+                        ['If applicable: OREA 160 (Acquisition Disclosure) or OREA 127 (No-Conditions Buyer Ack.)', 'Confirm with Broker of Record if triggered'],
+                        ['OREA Form 124 (Notice of Fulfillment) OR Form 123 (Waiver) / Amendment', 'Track every deadline inside CRM OS'],
+                        ['Post-Close: Dated Written Consent (Effective + Expiry) before advertising "Sold"', 'RECO Bulletin 5.4 — archive in Drive 05. Lawyer & Closing Docs'],
+                    ]},
+                ]
+            },
+            'list-condo': {
+                label: 'Listing · For Sale (Condo)',
+                stages: [
+                    { title: '1. Pre-Listing & Representation (Mandatory Before Marketing)', items: [
+                        ['CASORA! New Listing Information Sheet', 'Required for all listings'],
+                        ['RECO Information Guide', 'Deliver & review BEFORE signing Form 271'],
+                        ['OREA Form 271 – Seller Designated Representation Agreement + Schedule A', 'Confirm unit, parking, locker & legal description'],
+                        ['FINTRAC Form 630 (Individual) — OR Form 631 (Corporation + Articles)', 'Verify ID & occupation'],
+                        ['FINTRAC Form 634 – Politically Exposed Person (PEP)', 'If applicable'],
+                        ['BrokerBay Appointment & Offer Instructions', 'Include concierge/key-fob access instructions'],
+                    ]},
+                    { title: '2. Condo Board Upload & Special Situations', items: [
+                        ['Cornerstone: ITSO MLS Property Information Form + Seller Lockbox Direction', 'Include exact condo fees & what is covered'],
+                        ['TRREB / Interboard: PropTx 291 – Condo – Sale + TRREB CC Payment Form', 'Note Condo form 291 (not 290!)'],
+                        ['Photos Uploaded (50 max) + RECO Virtual Staging Labels', 'Confirm amenity photo permissions'],
+                        ['OREA Form 244 – Seller’s Direction (if holding offers)', 'MANDATORY & upload to listing'],
+                        ['If applicable: OREA 161, Power of Attorney, or Estate Probate docs', 'Attach before going live'],
+                    ]},
+                    { title: '3. Offer Accepted & Closing', items: [
+                        ['CASORA! Deal Summary', 'Submit to brokerage'],
+                        ['OREA Form 101 – Agreement of Purchase & Sale (CONDO) + Schedules', 'Verify parking/locker numbers & Status Certificate clause'],
+                        ['OREA Form 320 – Confirmation of Cooperation', 'Confirm fee & representation'],
+                        ['If applicable: OREA 160 / OREA 127 / Form 124 (Fulfillment) / Form 123 (Waiver)', 'Save Authentisign PDFs to Drive Deal Room'],
+                        ['Status Certificate Package delivered to buyer’s lawyer', 'Confirm receipt & deadline tracking'],
+                        ['Post-Close: Dated Written Consent before advertising "Sold"', 'RECO Bulletin 5.4 compliance'],
+                    ]},
+                ]
+            },
+            'buy-freehold': {
+                label: 'Buyer · Freehold Purchase',
+                stages: [
+                    { title: '1. Buyer Onboarding & Representation', items: [
+                        ['RECO Information Guide', 'Deliver & review BEFORE signing Form 371'],
+                        ['OREA Form 371 – Buyer Designated Representation Agreement + Schedule A', 'Confirm territory, term & holdover'],
+                        ['FINTRAC Form 630 (Individual) — OR Form 631 (Corporation + Articles)', 'Verify original photo ID'],
+                        ['FINTRAC Form 634 – Politically Exposed Person (PEP)', 'If applicable'],
+                    ]},
+                    { title: '2. Offer, Acceptance & Deposit', items: [
+                        ['OREA Form 100 – Agreement of Purchase & Sale + Schedules', 'Verify chattels, fixtures, rental items & conditions'],
+                        ['OREA Form 320 – Confirmation of Cooperation', 'Confirm cooperating commission & representation'],
+                        ['CASORA! Deal Summary / Trade Input Form', 'Submit accepted deal to brokerage'],
+                        ['FINTRAC Form 635 – Receipt of Funds Record', 'MANDATORY whenever deposit funds are handled'],
+                        ['MLS Printout + Deposit Receipt from Listing Brokerage', 'Save copy in Drive 02. Offers & Agreements'],
+                        ['If applicable: OREA 160 (Acquisition) or OREA 127 (No-Conditions Ack.)', 'Attach when triggered'],
+                    ]},
+                    { title: '3. Conditions & Closing', items: [
+                        ['Inspection / Financing / Lawyer Review completed on time', 'Track dates in CRM OS + Calendar'],
+                        ['OREA Form 124 (Notice of Fulfillment) OR Form 123 (Waiver) / Amendment', 'Send signed copies to listing agent + lawyer'],
+                        ['Send complete package to Buyer’s Lawyer + schedule pre-closing walkthrough', 'File in Drive 05. Lawyer & Closing Docs'],
+                        ['Post-Close: Move to Past Clients + Google Review ask + 1-year anniversary reminder', 'Trigger CRM OS follow-up'],
+                    ]},
+                ]
+            },
+            'buy-condo': {
+                label: 'Buyer · Condo Purchase',
+                stages: [
+                    { title: '1. Buyer Onboarding & Representation', items: [
+                        ['RECO Information Guide', 'Deliver & review BEFORE signing Form 371'],
+                        ['OREA Form 371 – Buyer Designated Representation Agreement + Schedule A', 'Confirm territory & term'],
+                        ['FINTRAC Form 630 (Individual) — OR Form 631 (Corporation + Articles)', 'Verify ID'],
+                        ['FINTRAC Form 634 – Politically Exposed Person (PEP)', 'If applicable'],
+                    ]},
+                    { title: '2. Condo Offer, Deposit & Status Certificate', items: [
+                        ['OREA Form 101 – Agreement of Purchase & Sale (CONDO) + Schedules', 'Confirm unit, parking, locker, maintenance fees & Status Cert. condition'],
+                        ['OREA Form 320 – Confirmation of Cooperation', 'Verify representation & commission'],
+                        ['CASORA! Deal Summary / Trade Input Form', 'Submit to brokerage'],
+                        ['FINTRAC Form 635 – Receipt of Funds Record', 'MANDATORY for deposit record'],
+                        ['MLS Printout + Deposit Receipt from Listing Brokerage', 'Archive in Drive'],
+                        ['If applicable: OREA 160 / OREA 127', 'Confirm if triggered'],
+                    ]},
+                    { title: '3. Lawyer Review & Closing', items: [
+                        ['Status Certificate & Reserve Fund Study reviewed by lawyer', 'Check special assessments, lawsuits & pet/rental rules'],
+                        ['OREA Form 124 (Fulfillment) OR Form 123 (Waiver) / Amendment', 'Send before conditional expiry'],
+                        ['Complete package to Buyer’s Lawyer + key/fob walkthrough', 'File in Drive 05. Lawyer & Closing Docs'],
+                    ]},
+                ]
+            },
+            'lease-landlord': {
+                label: 'Lease · Landlord Listing',
+                stages: [
+                    { title: '1. Landlord Representation & MLS Upload', items: [
+                        ['RECO Information Guide', 'Deliver & review BEFORE signing representation'],
+                        ['OREA Form 272 – Landlord Representation Agreement + Schedule A', 'Confirm lease term, included utilities & deposit'],
+                        ['PropTx 296 (Freehold Lease) OR PropTx 292 (Condo Lease)', 'Match property type'],
+                        ['OREA Form 244 – Seller/Landlord Direction', 'If applicable'],
+                        ['BrokerBay Showing & Application Instructions', 'List required tenant docs (credit, job letter, refs)'],
+                    ]},
+                    { title: '2. Accepted Lease & Compliance', items: [
+                        ['OREA Form 400 – Agreement to Lease + Schedules', 'Review tenant screening docs before acceptance'],
+                        ['OREA Form 324 – Confirmation of Cooperation (Tenant / Landlord)', 'Lease-specific Form 324'],
+                        ['Ontario Standard Lease Form', 'Mandatory residential lease form in Ontario'],
+                        ['Notice of Fulfillment / Waiver / Amendment + Deposit Receipt', 'Archive signed PDFs in Drive Deal Room'],
+                    ]},
+                ]
+            },
+            'lease-tenant': {
+                label: 'Lease · Tenant Representation',
+                stages: [
+                    { title: '1. Tenant Onboarding & Offer', items: [
+                        ['RECO Information Guide', 'Deliver & review BEFORE signing Form 372'],
+                        ['OREA Form 372 – Tenant Representation Agreement + Schedule A', 'Confirm term & criteria'],
+                        ['Trade Input Form / CASORA! Deal Summary', 'Submit accepted lease to brokerage'],
+                        ['Tenant Package Ready: Credit Report, Employment Letter, Pay Stubs, References', 'Redact SIN before sending!'],
+                    ]},
+                    { title: '2. Lease Execution & Closing', items: [
+                        ['OREA Form 400 – Agreement to Lease + Schedules', 'Confirm utilities, parking, locker & key deposit'],
+                        ['OREA Form 324 – Confirmation of Cooperation (Tenant / Landlord)', 'Lease-specific form'],
+                        ['Ontario Standard Lease Form', 'Confirm receipt & signatures'],
+                        ['Notice of Fulfillment / Waiver / Amendment (if applicable)', 'Save in Drive'],
+                        ['MLS Printout + Deposit Receipt from Listing Brokerage', 'Archive complete lease package'],
+                    ]},
+                ]
+            }
+        };
+
+        let activeTab = 'list-freehold';
+        const readState = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } };
+        const saveState = (s) => { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch {} };
+
+        const st = readState();
+        ['deal-client', 'deal-addr', 'deal-close'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.value = st[id] || '';
+            el.addEventListener('input', () => { const cur = readState(); cur[id] = el.value; saveState(cur); });
+        });
+
+        function renderTab() {
+            const cfg = DATA[activeTab];
+            const cur = readState();
+            const checks = cur['checks_' + activeTab] || {};
+            document.getElementById('sop-active-label').textContent = cfg.label;
+            let total = 0, done = 0;
+
+            document.getElementById('sop-stages').innerHTML = cfg.stages.map((stage, si) => {
+                const itemsHtml = stage.items.map((it, ii) => {
+                    const key = `${si}_${ii}`;
+                    total++;
+                    if (checks[key]) done++;
+                    return `
+                        <label class="flex items-start gap-3 p-3 rounded-xl border ${checks[key] ? 'bg-[#f7fbe9] border-brand-lime/60' : 'bg-stone-50/70 border-stone-200 hover:border-brand-navy/40'} transition-colors cursor-pointer">
+                            <input type="checkbox" data-key="${key}" ${checks[key] ? 'checked' : ''} class="sop-chk mt-0.5 w-4 h-4 accent-[#002A5C] shrink-0" />
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-medium ${checks[key] ? 'text-stone-500 line-through' : 'text-brand-navy'}">${it[0]}</p>
+                                <p class="text-[11px] text-stone-500 font-light mt-0.5">${it[1]}</p>
+                            </div>
+                        </label>`;
+                }).join('');
+                return `
+                    <section class="rounded-2xl bg-white border border-stone-200 p-5 sm:p-6 shadow-sm">
+                        <h2 class="font-serif text-xl sm:text-2xl text-brand-navy font-light mb-4">${stage.title}</h2>
+                        <div class="space-y-2">${itemsHtml}</div>
+                    </section>`;
+            }).join('');
+
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('sop-progress-text').textContent = `${done} / ${total} Complete (${pct}%)`;
+            document.getElementById('sop-progress-bar').style.width = `${pct}%`;
+
+            document.querySelectorAll('.sop-chk').forEach((chk) => {
+                chk.addEventListener('change', () => {
+                    const s = readState();
+                    const map = s['checks_' + activeTab] || {};
+                    map[chk.dataset.key] = chk.checked;
+                    s['checks_' + activeTab] = map;
+                    saveState(s);
+                    renderTab();
+                });
+            });
+        }
+
+        document.querySelectorAll('.sop-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeTab = btn.dataset.tab;
+                document.querySelectorAll('.sop-tab').forEach((b) => {
+                    const active = b.dataset.tab === activeTab;
+                    b.classList.toggle('tab-active', active);
+                    b.classList.toggle('tab-idle', !active);
+                });
+                renderTab();
+            });
+        });
+
+        document.getElementById('btn-reset-tab').addEventListener('click', () => {
+            if (!confirm('Clear all checkmarks for this deal type?')) return;
+            const s = readState();
+            delete s['checks_' + activeTab];
+            saveState(s);
+            renderTab();
+        });
+
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+        document.getElementById('btn-copy-prep').addEventListener('click', (e) => {
+            const addr = document.getElementById('deal-addr').value.trim() || '[Property Address]';
+            const client = document.getElementById('deal-client').value.trim() || 'there';
+            const msg = `Hi ${client},\n\nTo keep everything simple, secure, and completely paperless for ${addr}, I've sent your documents through our encrypted e-signature platform (Lone Wolf / Authentisign).\n\nStep 1: You'll first receive Ontario's official RECO Information Guide—please review that before we sign any representation paperwork.\nStep 2: Once you're ready, simply click each highlighted tab to sign electronically from your phone or computer.\n\nIf you have any questions about a single line, call or text me directly at 905-630-1225 anytime—happy to walk through every clause together!\n\nBest,\nKen Morgan, REALTOR®\nSales Representative | Casora Realty Inc., Brokerage`;
+            navigator.clipboard?.writeText(msg).catch(() => {});
+            const btn = e.currentTarget;
+            btn.textContent = 'Copied Email!';
+            setTimeout(() => { btn.textContent = 'Copy Client E-Sign Email'; }, 2000);
+        });
+
+        renderTab();
+    })();
+    </script>
+</body>
+</html>
