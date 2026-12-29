@@ -3434,6 +3434,7 @@
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <button type="button" data-action="run-saved-search" data-search-uid="${escapeHtml(s.uid)}" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Run Search</button>
                             <button type="button" data-action="copy-saved-search" data-search-uid="${escapeHtml(s.uid)}" class="rounded-lg border border-brand-navy/30 hover:border-brand-lime hover:bg-[#f7fbe9] text-brand-navy px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer">Copy Link</button>
+                            <button type="button" data-action="copy-saved-email-card" data-search-uid="${escapeHtml(s.uid)}" title="Copies a branded HTML button card ready to paste (Ctrl+V) into Gmail" class="rounded-lg border border-brand-lime bg-[#f7fbe9] hover:bg-brand-lime text-brand-navy px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer">Email Button</button>
                             <button type="button" data-action="delete-saved-search" data-search-uid="${escapeHtml(s.uid)}" aria-label="Delete saved search" class="rounded-lg border border-stone-300 hover:border-rose-400 hover:text-rose-600 text-stone-500 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer">Remove</button>
                         </div>
                     </div>
@@ -3589,6 +3590,53 @@
                     navigator.clipboard?.writeText(url).catch(() => {});
                     copyBtn.textContent = '✓ Copied!';
                     setTimeout(() => { copyBtn.textContent = 'Copy Link'; }, 2000);
+                }
+                return;
+            }
+            const emailCardBtn = e.target.closest('[data-action="copy-saved-email-card"]');
+            if (emailCardBtn) {
+                const uid = emailCardBtn.dataset.searchUid;
+                const s = readJsonList(KM_SAVED_SEARCHES_KEY).find((x) => x.uid === uid);
+                if (s) {
+                    const p = new URLSearchParams();
+                    if (s.city) p.set('city', s.city);
+                    if (s.keyword) p.set('keyword', s.keyword);
+                    if (s.price) p.set('price', s.price);
+                    if (s.beds && s.beds !== '0') p.set('beds', s.beds);
+                    if (s.type !== undefined) p.set('type', s.type || '');
+                    if (s.sort && s.sort !== 'newest') p.set('sort', s.sort);
+                    const mf = s.mf || {};
+                    if (mf.baths > 0) p.set('baths', String(mf.baths));
+                    if (mf.sqftMin > 0) p.set('sqftMin', String(mf.sqftMin));
+                    if (mf.sqftMax > 0) p.set('sqftMax', String(mf.sqftMax));
+                    if (mf.days > 0) p.set('days', String(mf.days));
+                    if (mf.style) p.set('style', mf.style);
+                    if (mf.condoMax > 0) p.set('condoMax', String(mf.condoMax));
+                    if (mf.taxMax > 0) p.set('taxMax', String(mf.taxMax));
+                    if (mf.yearMin > 0) p.set('yearMin', String(mf.yearMin));
+                    if (mf.garage) p.set('garage', '1');
+                    if (mf.pool) p.set('pool', '1');
+                    if (mf.fireplace) p.set('fireplace', '1');
+                    if (mf.waterfront) p.set('waterfront', '1');
+                    if (mf.basement) p.set('basement', '1');
+                    const url = `${window.location.origin}${window.location.pathname}?${p.toString()}#mls-search`;
+                    const kwStr = String(s.keyword || '');
+                    const mlsCount = kwStr.includes(',') ? kwStr.split(',').map((t) => t.trim()).filter(Boolean).length : 0;
+                    const btnLabel = mlsCount > 1 ? `View Your ${mlsCount} Selected Homes →` : 'View Your Matching Homes →';
+                    const headline = mlsCount > 1 ? `${mlsCount} Hand-Picked Homes For You` : (s.name || 'Homes Selected For You');
+                    const richHtml = `<table cellpadding="0" cellspacing="0" border="0" style="max-width:520px;width:100%;font-family:Arial,Helvetica,sans-serif;border:1px solid #e5e7eb;border-top:4px solid #A4C214;border-radius:8px;background:#ffffff;"><tr><td style="padding:20px 24px 10px 24px;"><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A4C214;margin-bottom:6px;">Curated By Ken Morgan</div><div style="font-family:Georgia,serif;font-size:21px;color:#002A5C;margin-bottom:8px;">${escapeHtml(headline)}</div><div style="font-size:13px;color:#475569;line-height:1.55;margin-bottom:16px;">Browse full photo galleries, Street View, neighbourhood details, and the live mortgage calculator &mdash; zero login or sign-up required.</div><a href="${escapeHtml(url)}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 22px;border-radius:6px;">${escapeHtml(btnLabel)}</a></td></tr><tr><td style="padding:10px 24px 16px 24px;font-size:11px;color:#64748b;border-top:1px solid #f1f5f9;">Ken Morgan, REALTOR&reg; &middot; Sales Representative &middot; Casora Realty Inc., Brokerage &middot; 905-630-1225</td></tr></table>`;
+                    const plainTxt = `${headline}\nBrowse photos, Street View & mortgage calculator (zero login required):\n${url}\n\nKen Morgan, REALTOR® | Sales Representative | Casora Realty Inc., Brokerage | 905-630-1225`;
+                    if (window.ClipboardItem && navigator.clipboard?.write) {
+                        const item = new ClipboardItem({
+                            'text/html': new Blob([richHtml], { type: 'text/html' }),
+                            'text/plain': new Blob([plainTxt], { type: 'text/plain' }),
+                        });
+                        navigator.clipboard.write([item]).catch(() => navigator.clipboard?.writeText(plainTxt));
+                    } else {
+                        navigator.clipboard?.writeText(plainTxt).catch(() => {});
+                    }
+                    emailCardBtn.textContent = '✓ Paste in Gmail!';
+                    setTimeout(() => { emailCardBtn.textContent = 'Email Button'; }, 2400);
                 }
                 return;
             }
