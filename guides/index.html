@@ -357,12 +357,28 @@
                         <div class="p-7 md:p-8 flex flex-col flex-1">
                             <h2 class="font-serif text-2xl font-light text-brand-navy group-hover:text-brand-lime transition-colors leading-snug mb-3">${g.title}</h2>
                             <p class="text-sm text-stone-500 font-light leading-relaxed mb-7">${g.summary}</p>
-                            <span class="mt-auto inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-navy group-hover:text-brand-lime transition-colors">
+                            <div class="mt-auto flex items-center justify-between gap-2"><span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-navy group-hover:text-brand-lime transition-colors">
                                 <span>Read Full Guide</span>
                                 <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-                            </span>
+                            </span>${(() => { try { const op = new URLSearchParams(window.location.search).get('owner'); if (op === '1') localStorage.setItem('km_owner_mode_v1', '1'); else if (op === '0') localStorage.removeItem('km_owner_mode_v1'); return localStorage.getItem('km_owner_mode_v1') === '1'; } catch { return false; } })() ? `<button type="button" data-owner-guide-idx="${guides.indexOf(g)}" class="rounded-md border border-brand-lime bg-[#f7fbe9] hover:bg-brand-lime text-brand-navy px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] cursor-pointer">Email Card</button>` : ''}</div>
                         </div>
                     `;
+                    const ownerBtn = card.querySelector('[data-owner-guide-idx]');
+                    if (ownerBtn) {
+                        ownerBtn.addEventListener('click', (ev) => {
+                            ev.stopPropagation();
+                            const url = `${window.location.origin}/guides/#${encodeURIComponent(g.id || '')}`;
+                            const richHtml = `<table cellpadding="0" cellspacing="0" border="0" style="max-width:520px;width:100%;font-family:Arial,Helvetica,sans-serif;border:1px solid #e5e7eb;border-top:4px solid #A4C214;border-radius:8px;background:#ffffff;"><tr><td style="padding:18px 22px 12px 22px;"><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A4C214;margin-bottom:4px;">Real Estate Guide &middot; ${g.readTime || 'Playbook'}</div><div style="font-family:Georgia,serif;font-size:20px;color:#002A5C;margin-bottom:6px;">${g.title}</div><div style="font-size:12.5px;color:#475569;line-height:1.5;margin-bottom:14px;">${g.summary}</div><a href="${url}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 18px;border-radius:6px;">Read Full Guide &rarr;</a></td></tr><tr><td style="padding:10px 22px 14px 22px;font-size:11px;color:#64748b;border-top:1px solid #f1f5f9;">Ken Morgan, REALTOR&reg; &middot; Sales Representative &middot; Casora Realty Inc., Brokerage &middot; 905-630-1225</td></tr></table>`;
+                            const plainTxt = `${g.title}\n${g.summary}\n${url}\n\nKen Morgan, REALTOR® | Sales Representative | Casora Realty Inc., Brokerage | 905-630-1225`;
+                            if (window.ClipboardItem && navigator.clipboard?.write) {
+                                navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([richHtml], { type: 'text/html' }), 'text/plain': new Blob([plainTxt], { type: 'text/plain' }) })]).catch(() => navigator.clipboard?.writeText(plainTxt));
+                            } else {
+                                navigator.clipboard?.writeText(plainTxt).catch(() => {});
+                            }
+                            ownerBtn.textContent = '✓ Copied!';
+                            setTimeout(() => { ownerBtn.textContent = 'Email Card'; }, 2000);
+                        });
+                    }
                     card.addEventListener('click', () => openGuide(g));
                     grid.appendChild(card);
                 });

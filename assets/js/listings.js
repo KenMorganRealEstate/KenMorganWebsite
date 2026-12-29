@@ -1939,6 +1939,7 @@
                                 <button type="button" data-action="copy-listing-url" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Copy Shareable Link</button>
                                 <a href="mailto:?subject=${encodeURIComponent(`Take a look at ${fullAddr} (${formatCurrency(listing.price)})`)}&amp;body=${encodeURIComponent(`I found this listing on KenMorgan.ca and wanted to share it with you:\n\n${fullAddr}\n${formatCurrency(listing.price)}\n${window.location.href}`)}" class="block px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors">Email to a Friend &rarr;</a>
                                 <button type="button" data-action="native-share-listing" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Share via Text / App&hellip;</button>
+                                ${(() => { try { return localStorage.getItem('km_owner_mode_v1') === '1'; } catch { return false; } })() ? `<button type="button" data-action="owner-copy-single-card" class="w-full text-left px-3 py-2.5 mt-1 rounded-lg text-xs font-bold text-brand-navy bg-[#f7fbe9] border border-brand-lime hover:bg-brand-lime transition-colors cursor-pointer">Copy Email Card (Owner)</button>` : ''}
                             </div>
                         </div>
                         <a href="${escapeHtml(inquiryHref)}" data-action="open-inquiry" data-listing-key="${keyAttr}" class="rounded-lg inline-flex items-center justify-center bg-brand-lime hover:bg-brand-limeHover text-brand-navy px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors whitespace-nowrap">
@@ -2085,6 +2086,7 @@
                                 <button type="button" data-action="copy-listing-url" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Copy Shareable Link</button>
                                 <a id="mls-share-email" href="mailto:?subject=${encodeURIComponent(`Take a look at ${fullAddr} (${formatCurrency(listing.price)})`)}&amp;body=${encodeURIComponent(`I found this listing on KenMorgan.ca and wanted to share it with you:\n\n${fullAddr}\n${formatCurrency(listing.price)}\n${window.location.href}`)}" class="block px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors">Email to a Friend &rarr;</a>
                                 <button type="button" data-action="native-share-listing" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-stone-100 transition-colors cursor-pointer">Share via Text / App&hellip;</button>
+                                ${(() => { try { return localStorage.getItem('km_owner_mode_v1') === '1'; } catch { return false; } })() ? `<button type="button" data-action="owner-copy-single-card" class="w-full text-left px-3 py-2.5 mt-1 rounded-lg text-xs font-bold text-brand-navy bg-[#f7fbe9] border border-brand-lime hover:bg-brand-lime transition-colors cursor-pointer">Copy Email Card (Owner)</button>` : ''}
                             </div>
                         </div>
                     </div>
@@ -2833,6 +2835,32 @@
                     document.execCommand('copy');
                     tmp.remove();
                     showCopied();
+                }
+            } else if (action === 'owner-copy-single-card') {
+                document.querySelectorAll('.mls-share-menu').forEach((m) => m.classList.add('hidden'));
+                const it = state.activeListing;
+                if (!it) return;
+                const addr = [it.address, it.city, it.province || 'ON'].filter(Boolean).join(', ');
+                const priceTxt = formatCurrency(it.price);
+                const specs = [it.beds != null ? `${it.beds} Bed` : '', it.baths != null ? `${it.baths} Bath` : '', it.sqft ? `${Number(it.sqft).toLocaleString('en-CA')} Sq Ft` : ''].filter(Boolean).join(' · ');
+                const imgUrl = getPrimaryPhoto(it);
+                const pageUrl = `${window.location.origin}/listings/?listing=${encodeURIComponent(it.id || it.key || '')}`;
+                const richHtml = `<table cellpadding="0" cellspacing="0" border="0" style="max-width:520px;width:100%;font-family:Arial,Helvetica,sans-serif;border:1px solid #e5e7eb;border-top:4px solid #A4C214;border-radius:8px;overflow:hidden;background:#ffffff;">${imgUrl ? `<tr><td style="padding:0;"><a href="${escapeHtml(pageUrl)}"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(addr)}" style="width:100%;max-height:260px;object-fit:cover;display:block;border:0;" /></a></td></tr>` : ''}<tr><td style="padding:18px 22px 12px 22px;"><div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A4C214;margin-bottom:4px;">Hand-Picked For You</div><div style="font-family:Georgia,serif;font-size:21px;color:#002A5C;margin-bottom:4px;">${escapeHtml(addr)}</div><div style="font-size:16px;font-weight:700;color:#002A5C;margin-bottom:6px;">${escapeHtml(priceTxt)}${specs ? ` <span style="font-size:12px;font-weight:400;color:#64748b;">&nbsp;&middot;&nbsp;${escapeHtml(specs)}</span>` : ''}</div><div style="font-size:12px;color:#475569;line-height:1.5;margin-bottom:14px;">Explore every photo, Street View, neighbourhood highlights, and the live mortgage calculator &mdash; zero login required.</div><a href="${escapeHtml(pageUrl)}" style="display:inline-block;background:#002A5C;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:11px 20px;border-radius:6px;">View Full Property Showcase &rarr;</a></td></tr><tr><td style="padding:10px 22px 14px 22px;font-size:11px;color:#64748b;border-top:1px solid #f1f5f9;">Ken Morgan, REALTOR&reg; &middot; Sales Representative &middot; Casora Realty Inc., Brokerage &middot; 905-630-1225</td></tr></table>`;
+                const plainTxt = `${addr} — ${priceTxt}${specs ? ` (${specs})` : ''}\n${pageUrl}\n\nKen Morgan, REALTOR® | Sales Representative | Casora Realty Inc., Brokerage | 905-630-1225`;
+                if (window.ClipboardItem && navigator.clipboard?.write) {
+                    const ci = new ClipboardItem({
+                        'text/html': new Blob([richHtml], { type: 'text/html' }),
+                        'text/plain': new Blob([plainTxt], { type: 'text/plain' }),
+                    });
+                    navigator.clipboard.write([ci]).catch(() => navigator.clipboard?.writeText(plainTxt));
+                } else {
+                    navigator.clipboard?.writeText(plainTxt).catch(() => {});
+                }
+                const labelEl = document.getElementById('mls-share-label') || document.getElementById('mls-share-label-bar');
+                if (labelEl) {
+                    const prev = labelEl.textContent;
+                    labelEl.textContent = '✓ Card Copied!';
+                    setTimeout(() => { labelEl.textContent = prev; }, 2200);
                 }
             } else if (action === 'native-share-listing') {
                 const menu = document.getElementById('mls-share-menu');
