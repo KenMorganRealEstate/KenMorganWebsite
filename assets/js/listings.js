@@ -3336,7 +3336,12 @@
 
         // Saved Searches (100% private localStorage)
         const KM_SAVED_SEARCHES_KEY = 'km_saved_searches_v1';
+        const KM_OWNER_KEY = 'km_owner_mode_v1';
         const MAX_SAVED_SEARCHES = 20;
+        const ownerParam = new URLSearchParams(window.location.search).get('owner');
+        if (ownerParam === '1') { try { localStorage.setItem(KM_OWNER_KEY, '1'); } catch {} }
+        else if (ownerParam === '0') { try { localStorage.removeItem(KM_OWNER_KEY); } catch {} }
+        const isOwnerMode = () => { try { return localStorage.getItem(KM_OWNER_KEY) === '1'; } catch { return false; } };
 
         function updateSavedSearchCount() {
             const list = readJsonList(KM_SAVED_SEARCHES_KEY);
@@ -3434,7 +3439,7 @@
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <button type="button" data-action="run-saved-search" data-search-uid="${escapeHtml(s.uid)}" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Run Search</button>
                             <button type="button" data-action="copy-saved-search" data-search-uid="${escapeHtml(s.uid)}" class="rounded-lg border border-brand-navy/30 hover:border-brand-lime hover:bg-[#f7fbe9] text-brand-navy px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer">Copy Link</button>
-                            <button type="button" data-action="copy-saved-email-card" data-search-uid="${escapeHtml(s.uid)}" title="Copies a branded HTML button card ready to paste (Ctrl+V) into Gmail" class="rounded-lg border border-brand-lime bg-[#f7fbe9] hover:bg-brand-lime text-brand-navy px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer">Email Button</button>
+                            ${isOwnerMode() ? `<button type="button" data-action="copy-saved-email-card" data-search-uid="${escapeHtml(s.uid)}" title="Owner only: copies a branded HTML button card ready to paste (Ctrl+V) into Gmail" class="rounded-lg border border-brand-lime bg-[#f7fbe9] hover:bg-brand-lime text-brand-navy px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer">Email Button</button>` : ''}
                             <button type="button" data-action="delete-saved-search" data-search-uid="${escapeHtml(s.uid)}" aria-label="Delete saved search" class="rounded-lg border border-stone-300 hover:border-rose-400 hover:text-rose-600 text-stone-500 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer">Remove</button>
                         </div>
                     </div>
