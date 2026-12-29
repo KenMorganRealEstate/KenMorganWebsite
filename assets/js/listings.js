@@ -3431,8 +3431,9 @@
                             </div>
                             ${dt ? `<p class="text-[10px] text-stone-400 mt-1.5">Saved ${escapeHtml(dt)} &middot; Stored locally in this browser</p>` : ''}
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <button type="button" data-action="run-saved-search" data-search-uid="${escapeHtml(s.uid)}" class="rounded-lg bg-brand-navy hover:bg-brand-lime text-white hover:text-brand-navy px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer">Run Search</button>
+                            <button type="button" data-action="copy-saved-search" data-search-uid="${escapeHtml(s.uid)}" class="rounded-lg border border-brand-navy/30 hover:border-brand-lime hover:bg-[#f7fbe9] text-brand-navy px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer">Copy Link</button>
                             <button type="button" data-action="delete-saved-search" data-search-uid="${escapeHtml(s.uid)}" aria-label="Delete saved search" class="rounded-lg border border-stone-300 hover:border-rose-400 hover:text-rose-600 text-stone-500 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer">Remove</button>
                         </div>
                     </div>
@@ -3556,6 +3557,39 @@
                 const uid = runBtn.dataset.searchUid;
                 const found = readJsonList(KM_SAVED_SEARCHES_KEY).find((x) => x.uid === uid);
                 runSavedSearch(found);
+                return;
+            }
+            const copyBtn = e.target.closest('[data-action="copy-saved-search"]');
+            if (copyBtn) {
+                const uid = copyBtn.dataset.searchUid;
+                const s = readJsonList(KM_SAVED_SEARCHES_KEY).find((x) => x.uid === uid);
+                if (s) {
+                    const p = new URLSearchParams();
+                    if (s.city) p.set('city', s.city);
+                    if (s.keyword) p.set('keyword', s.keyword);
+                    if (s.price) p.set('price', s.price);
+                    if (s.beds && s.beds !== '0') p.set('beds', s.beds);
+                    if (s.type !== undefined) p.set('type', s.type || '');
+                    if (s.sort && s.sort !== 'newest') p.set('sort', s.sort);
+                    const mf = s.mf || {};
+                    if (mf.baths > 0) p.set('baths', String(mf.baths));
+                    if (mf.sqftMin > 0) p.set('sqftMin', String(mf.sqftMin));
+                    if (mf.sqftMax > 0) p.set('sqftMax', String(mf.sqftMax));
+                    if (mf.days > 0) p.set('days', String(mf.days));
+                    if (mf.style) p.set('style', mf.style);
+                    if (mf.condoMax > 0) p.set('condoMax', String(mf.condoMax));
+                    if (mf.taxMax > 0) p.set('taxMax', String(mf.taxMax));
+                    if (mf.yearMin > 0) p.set('yearMin', String(mf.yearMin));
+                    if (mf.garage) p.set('garage', '1');
+                    if (mf.pool) p.set('pool', '1');
+                    if (mf.fireplace) p.set('fireplace', '1');
+                    if (mf.waterfront) p.set('waterfront', '1');
+                    if (mf.basement) p.set('basement', '1');
+                    const url = `${window.location.origin}${window.location.pathname}?${p.toString()}#mls-search`;
+                    navigator.clipboard?.writeText(url).catch(() => {});
+                    copyBtn.textContent = '✓ Copied!';
+                    setTimeout(() => { copyBtn.textContent = 'Copy Link'; }, 2000);
+                }
                 return;
             }
             const delBtn = e.target.closest('[data-action="delete-saved-search"]');
