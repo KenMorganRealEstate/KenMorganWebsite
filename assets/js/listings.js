@@ -388,9 +388,13 @@
                 });
         }
         el.typeSelect.innerHTML = base.join('');
-        // Default initial load to Single Family (residential) unless user already chose another type
-        if (!state._didDefaultType && Array.from(el.typeSelect.options).some((o) => o.value === 'Single Family')) {
+        // Default initial load to Single Family unless URL specifies type or a multi-MLS/keyword search
+        const urlParamsInit = new URLSearchParams(window.location.search);
+        const hasUrlTypeOrKw = urlParamsInit.has('type') || !!(urlParamsInit.get('keyword') || urlParamsInit.get('q') || '').trim();
+        if (!state._didDefaultType && !hasUrlTypeOrKw && Array.from(el.typeSelect.options).some((o) => o.value === 'Single Family')) {
             el.typeSelect.value = 'Single Family';
+            state._didDefaultType = true;
+        } else {
             state._didDefaultType = true;
         }
         const mfType = document.getElementById('mls-mf-type');
@@ -426,6 +430,36 @@
         if (queryKeyword && el.searchInput) {
             el.searchInput.value = queryKeyword;
         }
+        // Hydrate full shareable filter criteria from URL params (Mini OneHome links!)
+        const setSel = (node, val) => { if (node && val !== null && val !== undefined) node.value = val; };
+        const setId = (id, val) => { const n = document.getElementById(id); if (n && val) n.value = val; };
+        const setChk = (id, flag) => { const n = document.getElementById(id); if (n && flag === '1') n.checked = true; };
+        if (params.get('price')) setSel(el.priceSelect, params.get('price'));
+        if (params.get('beds')) setSel(el.bedsSelect, params.get('beds'));
+        if (params.has('type')) setSel(el.typeSelect, params.get('type') || '');
+        if (params.get('sort')) setSel(el.sortSelect, params.get('sort'));
+        setId('mls-mf-baths', params.get('baths'));
+        setId('mls-mf-sqft-min', params.get('sqftMin'));
+        setId('mls-mf-sqft-max', params.get('sqftMax'));
+        setId('mls-mf-days', params.get('days'));
+        setId('mls-mf-style', params.get('style'));
+        setId('mls-mf-condo-max', params.get('condoMax'));
+        setId('mls-mf-tax-max', params.get('taxMax'));
+        setId('mls-mf-year-min', params.get('yearMin'));
+        setChk('mls-mf-garage', params.get('garage'));
+        setChk('mls-mf-pool', params.get('pool'));
+        setChk('mls-mf-fireplace', params.get('fireplace'));
+        setChk('mls-mf-waterfront', params.get('waterfront'));
+        setChk('mls-mf-basement', params.get('basement'));
+        if (params.get('office') === 'casora') {
+            state.officeOnly = true;
+            const offPill = document.getElementById('mls-office-pill');
+            if (offPill) {
+                offPill.classList.add('bg-brand-navy', 'text-white', 'border-brand-lime', 'km-pill-glow');
+                offPill.classList.remove('bg-[#f4f7ec]', 'text-brand-navy', 'border-brand-lime/70');
+            }
+        }
+        if (typeof syncCoreFiltersToPanel === 'function') syncCoreFiltersToPanel();
         if (queryCity) {
             state.activeCityFilter = queryCity;
             if (el.searchInput) el.searchInput.value = '';
@@ -517,7 +551,16 @@
                     .filter(Boolean)
                     .join(' ')
                     .toLowerCase();
-                if (!haystack.includes(keyword)) return false;
+                const isMultiComma = keyword.includes(',');
+                const rawTokens = isMultiComma
+                    ? keyword.split(',').map((t) => t.trim()).filter(Boolean)
+                    : keyword.split(/\s+/).filter(Boolean);
+                const allMlsTokens = rawTokens.length > 1 && rawTokens.every((t) => /^[a-z]?\d{6,}$/i.test(t));
+                if (isMultiComma || allMlsTokens) {
+                    if (!rawTokens.some((tok) => haystack.includes(tok))) return false;
+                } else {
+                    if (!haystack.includes(keyword)) return false;
+                }
             }
             return true;
         });
@@ -3456,6 +3499,40 @@
             renderSavedSearchesModal();
             document.getElementById('mls-saved-searches-modal')?.classList.remove('hidden');
             setTimeout(() => document.getElementById('mls-save-search-name')?.focus(), 80);
+        });
+        document.getElementById('mls-mf-copy-link')?.addEventListener('click', () => {
+            const p = new URLSearchParams();
+            const cityVal = (state.activeCityFilter || el.citySelect?.value || '').trim();
+            const kwVal = (el.searchInput?.value || '').trim();
+            if (state.officeOnly) p.set('office', 'casora');
+            if (cityVal) p.set('city', cityVal);
+            if (kwVal) p.set('keyword', kwVal);
+            if (el.priceSelect?.value) p.set('price', el.priceSelect.value);
+            if (el.bedsSelect?.value && el.bedsSelect.value !== '0') p.set('beds', el.bedsSelect.value);
+            if (el.typeSelect) p.set('type', el.typeSelect.value || '');
+            if (el.sortSelect?.value && el.sortSelect.value !== 'newest') p.set('sort', el.sortSelect.value);
+            const mf = getMoreFilters();
+            if (mf.baths > 0) p.set('baths', String(mf.baths));
+            if (mf.sqftMin > 0) p.set('sqftMin', String(mf.sqftMin));
+            if (mf.sqftMax > 0) p.set('sqftMax', String(mf.sqftMax));
+            if (mf.days > 0) p.set('days', String(mf.days));
+            if (mf.style) p.set('style', mf.style);
+            if (mf.condoMax > 0) p.set('condoMax', String(mf.condoMax));
+            if (mf.taxMax > 0) p.set('taxMax', String(mf.taxMax));
+            if (mf.yearMin > 0) p.set('yearMin', String(mf.yearMin));
+            if (mf.garage) p.set('garage', '1');
+            if (mf.pool) p.set('pool', '1');
+            if (mf.fireplace) p.set('fireplace', '1');
+            if (mf.waterfront) p.set('waterfront', '1');
+            if (mf.basement) p.set('basement', '1');
+            if (state.view === 'map') p.set('view', 'map');
+            const url = `${window.location.origin}${window.location.pathname}?${p.toString()}#mls-search`;
+            navigator.clipboard?.writeText(url).catch(() => {});
+            const lbl = document.getElementById('mls-mf-copy-label');
+            if (lbl) {
+                lbl.textContent = '✓ Link Copied!';
+                setTimeout(() => { lbl.textContent = 'Copy Search Link'; }, 2200);
+            }
         });
         document.getElementById('mls-saved-searches-close')?.addEventListener('click', () => {
             document.getElementById('mls-saved-searches-modal')?.classList.add('hidden');
