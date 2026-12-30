@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="../../favicon-96x96.png" sizes="96x96" />
+  <title>Start-to-Finish Deal Tutorial | Private HQ — Ken Morgan, REALTOR®</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #00142b;
+      --navy: #002A5C;
+      --navy-mid: #0b3a75;
+      --lime: #A4C214;
+      --lime-bright: #bde01e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #dce3ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 24, 51, 0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--navy); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: #e2e8f0;
+      color: var(--navy-deep);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    /* Sticky HQ Top Bar */
+    .hq-bar {
+      position: sticky; top: 0; z-index: 120;
+      background: var(--navy-deep); color: #fff;
+      border-bottom: 2px solid var(--lime);
+      padding: 0.55rem 1rem; font-size: 0.78rem;
+    }
+    .hq-bar-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    }
+    .hq-badge {
+      background: var(--lime); color: var(--navy); font-weight: 800;
+      font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.14em;
+      padding: 0.2rem 0.65rem; border-radius: 999px;
+    }
+    .hq-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .hq-btn {
+      color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06); padding: 0.28rem 0.65rem;
+      border-radius: 7px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+    }
+    .hq-btn:hover { background: rgba(255,255,255,0.16); text-decoration: none; }
+    .hq-btn-lime { background: var(--lime); color: var(--navy); border-color: var(--lime); font-weight: 800; }
+    .hq-btn-lime:hover { background: var(--lime-bright); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, #0d417d 100%);
+      color: #fff; padding: 2.75rem 1.25rem 2.25rem;
+    }
+    .hero-inner { max-width: 1240px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; color: var(--lime); font-size: 0.72rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 0.55rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; margin: 0 0 0.75rem;
+    }
+    .hero p { margin: 0; max-width: 820px; color: #cbd5e1; font-size: 1rem; }
+
+    /* Track Tabs */
+    .tabs-bar {
+      background: #fff; border-bottom: 1px solid var(--border);
+      position: sticky; top: 44px; z-index: 100;
+      padding: 0.7rem 1.25rem; overflow-x: auto; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,24,51,0.04);
+    }
+    .tabs-inner { max-width: 1240px; margin: 0 auto; display: flex; gap: 0.5rem; }
+    .tab-btn {
+      padding: 0.52rem 1rem; border-radius: 999px;
+      border: 1.5px solid var(--border); background: #f8fafc;
+      color: var(--navy); font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease; flex-shrink: 0;
+    }
+    .tab-btn:hover { border-color: var(--navy); background: #eef4fb; }
+    .tab-btn.active {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+      box-shadow: 0 6px 18px rgba(0,42,92,0.22);
+    }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 1.85rem 1.25rem 4rem; }
+    .track-panel { display: none; }
+    .track-panel.active { display: block; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.65rem;
+      box-shadow: var(--shadow); margin-bottom: 1.5rem;
+    }
+    .step-badge {
+      display: inline-block; background: var(--navy); color: var(--lime);
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.14em; padding: 0.22rem 0.68rem; border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem; color: var(--navy); margin: 0 0 0.6rem;
+    }
+    h3 { font-size: 1.02rem; color: var(--navy); margin: 1.15rem 0 0.4rem; }
+    .lead { color: var(--muted); font-size: 0.96rem; margin: 0 0 1rem; }
+
+    .callout {
+      border-radius: 12px; padding: 0.95rem 1.15rem; margin: 1rem 0; font-size: 0.9rem;
+    }
+    .callout-gold { background: #fefce8; border: 1px solid #fde047; border-left: 4px solid #ca8a04; color: #713f12; }
+    .callout-red { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; color: #7f1d1d; }
+    .callout-green { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; color: #14532d; }
+    .callout-navy { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--navy); color: #1e3a8a; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.95rem; }
+    .mini-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem 1.1rem; border-top: 3px solid var(--lime);
+    }
+    .mini-box strong { display: block; color: var(--navy); font-size: 0.92rem; margin-bottom: 0.25rem; }
+    .mini-box p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    ol.steps, ul.clean { margin: 0.5rem 0 0; padding-left: 1.35rem; }
+    ol.steps li, ul.clean li { margin-bottom: 0.55rem; font-size: 0.93rem; }
+
+    .script {
+      background: #0f172a; color: #f8fafc; border-radius: 12px;
+      padding: 1rem 1.15rem; border-left: 4px solid var(--lime); margin: 0.9rem 0;
+      font-size: 0.89rem; font-style: italic;
+    }
+    .script-label {
+      font-style: normal; font-size: 0.68rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--lime);
+      margin-bottom: 0.35rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    }
+    .copy-btn {
+      background: var(--lime); color: var(--navy); border: 0; padding: 0.24rem 0.62rem;
+      border-radius: 6px; font-size: 0.68rem; font-weight: 800; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--lime-bright); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 0.7rem 0.8rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--navy); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
+
+    footer { text-align: center; color: var(--dim); font-size: 0.8rem; padding: 1rem 1rem 2.5rem; }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .tabs-bar { top: 0; position: static; }
+    }
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .card { padding: 1.2rem; }
+    }
+    @media print {
+      .hq-bar, .tabs-bar, .copy-btn { display: none !important; }
+      body { background: #fff; }
+      .track-panel { display: block !important; page-break-after: always; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hq-bar">
+    <div class="hq-bar-inner">
+      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+        <span class="hq-badge">Private HQ</span>
+        <strong>Start-to-Finish Deal Tutorial</strong>
+        <span style="color:#94a3b8;">· Zero-Jargon 2026 Ontario Guide (noindex)</span>
+      </div>
+      <div class="hq-links">
+        <a class="hq-btn" href="../index.html" target="_blank" rel="noopener">HQ Home</a>
+        <a class="hq-btn" href="../playbook/" target="_blank" rel="noopener">Quick Playbook</a>
+        <a class="hq-btn" href="../deal-sop/" target="_blank" rel="noopener">49 Forms &amp; PDFs</a>
+        <a class="hq-btn" href="https://pr.transactiondesk.com/" target="_blank" rel="noopener">WEBForms® ↗</a>
+        <a class="hq-btn" href="../crm-os/Dashboard.html" target="_blank" rel="noopener">CRM OS</a>
+        <button class="hq-btn hq-btn-lime" type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Welcome Back to 2026 Ontario Real Estate · TRESA + Digital Workflow</span>
+      <h1>The Plain-English, Start-to-Finish Deal Tutorial</h1>
+      <p>Written as if you've only ever used paper and wet ink. Pick your deal track below to walk through every single step from the first hello → kitchen table → WEBForms® &amp; Authentisign → FINTRACKER app → offers &amp; sign-backs → closing → keep-in-touch — with zero guesswork.</p>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Deal Track Tabs">
+    <div class="tabs-inner">
+      <button class="tab-btn active" type="button" data-tab="overview">0. Big Picture &amp; Digital Habits</button>
+      <button class="tab-btn" type="button" data-tab="fl">1. Freehold Listing</button>
+      <button class="tab-btn" type="button" data-tab="cl">2. Condo Listing</button>
+      <button class="tab-btn" type="button" data-tab="fb">3. Freehold Buyer</button>
+      <button class="tab-btn" type="button" data-tab="cb">4. Condo Buyer</button>
+      <button class="tab-btn" type="button" data-tab="wf">5. WEBForms® + Authentisign + CYA</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 0: OVERVIEW -->
+    <div class="track-panel active" id="tab-overview">
+      <div class="card">
+        <span class="step-badge">Rule #1 — Never Lose a File</span>
+        <h2>Where Do Signed Documents Live? (The 4-Bucket System)</h2>
+        <p class="lead">Instead of wondering <em>"Is that in WEBForms, my email, or Google Drive?"</em> — use these 4 exact buckets on every deal, in order:</p>
+        <div class="grid-4">
+          <div class="mini-box">
+            <strong>1. WEBForms® &amp; Authentisign</strong>
+            <p><strong>Your Workshop &amp; Pen.</strong> Draft forms using your <code>AG</code> templates, send for e-signatures, and get the official Authentisign signing certificate.</p>
+          </div>
+          <div class="mini-box">
+            <strong>2. Google Drive Deal Room</strong>
+            <p><strong>Your Permanent Filing Cabinet.</strong> Download executed PDFs into <code>KM Real Estate Clients / Year / Last, First — Address</code> (5 folders). You own these forever.</p>
+          </div>
+          <div class="mini-box">
+            <strong>3. Casora Brokerage Portal</strong>
+            <p><strong>Your Compliance Drop Box.</strong> Upload the finished signed bundle within <strong>24 hours</strong> so Carol &amp; Bob verify the trade and pay you out.</p>
+          </div>
+          <div class="mini-box">
+            <strong>4. FINTRACKER App</strong>
+            <p><strong>Mandatory ID &amp; Funds Vault.</strong> Free app (Board: <strong>Cornerstone</strong>). Auto-sends directly to Casora. <em>No FINTRAC PDFs accepted since Dec 1, 2026!</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Paper → 2026 Digital</span>
+        <h2>Quick Translator: What Replaced Wet Ink?</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What You Used 5+ Years Ago</th><th>What You Use Today (2026 Casora Standard)</th></tr></thead>
+            <tbody>
+              <tr><td>Old Form 810 (Working with a REALTOR®)</td><td><strong>RECO Information Guide</strong> (official Ontario guide) — explain &amp; share <em>before</em> services begin, then get signed Acknowledgement.</td></tr>
+              <tr><td>Brokerage Rep (`Form 200` / `Form 300`)</td><td><strong>TRESA Designated Representation:</strong> <strong><code>Form 271</code></strong> (Seller Freehold &amp; Condo) &amp; <strong><code>Form 371</code></strong> (Buyer Freehold &amp; Condo).</td></tr>
+              <tr><td>Paper FINTRAC PDFs (`630 / 631 / 634`)</td><td><strong>FINTRACKER App</strong> (iPhone / Android, Board: <strong>Cornerstone</strong>) — mandatory since Dec 1, 2026!</td></tr>
+              <tr><td>Wet ink at the kitchen table / scanning PDFs</td><td><strong>Hybrid Move:</strong> Bring <strong>1 printed copy</strong> to flip through together comfortably, then tap yellow boxes in <strong>Authentisign</strong> on their phone/tablet (or send right after!).</td></tr>
+              <tr><td>Filing cabinet drawer in your office</td><td><strong>Google Drive Deal Room</strong> (5 numbered folders) + Casora portal upload within 24 hrs.</td></tr>
+              <tr><td>Secret phone recordings / memory</td><td><strong>CRM Brain Dump + 2-line confirming email</strong> — builds trust, zero creepiness, ironclad timestamped trail!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Kitchen-Table Magic</span>
+        <h2>The Seamless "Bring Paper, Sign Digital" Method</h2>
+        <p class="lead">You never have to look clunky fumbling with a laptop at someone's kitchen table. Here is the smooth, confident 2026 flow:</p>
+        <ol class="steps">
+          <li><strong>Before you drive over:</strong> Send your short branded <strong><code>1. RECO INFO GUIDE</code></strong> email draft so they've already had the official link in their inbox (or hand them a crisp printed booklet when you sit down).</li>
+          <li><strong>At the kitchen table:</strong> Bring <strong>1 clean printed copy</strong> of the RECO Guide + a blank/sample Listing Agreement so they can physically flip pages and see what they're signing — feels classic, calm, and transparent.</li>
+          <li><strong>Say this simple line:</strong> <em>"I always bring a paper copy so you can read it comfortably, and to save you scanning or losing pages, we do the actual signatures electronically on your phone or email in about 2 minutes."</em></li>
+          <li><strong>Have your <code>AG</code> template pre-loaded in WEBForms®</strong> before you leave home (fill in their names &amp; address ahead of time!). When they say "let's do it", enter price/dates, hit <strong>Authentisign → Send</strong> right from your laptop/tablet, and they can sign either right there in 2 minutes or later that evening with zero pressure!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- TAB 1: FREEHOLD LISTING -->
+    <div class="track-panel" id="tab-fl">
+      <div class="card">
+        <span class="step-badge">Freehold Listing · Step 1</span>
+        <h2>First Contact → Lead Intake → Kitchen-Table Prep</h2>
+        <ol class="steps">
+          <li><strong>First hello / call:</strong> Listen 80%, ask timing, motivation, repairs/updates, and target move date.</li>
+          <li><strong>Immediately after hanging up:</strong> Do a <strong>Field Brain Dump</strong> → creates your Drive Deal Room (5 folders), `.vcf`, CRM row, branded Gmail Draft, and Day 3 / Day 7 / Day 14 Calendar reminders.</li>
+          <li><strong>Before the listing appointment:</strong> Pull 3–5 Sold comps (90 days), 2–4 Active competitors, 1–2 Expired/Terminated, and check <strong>GeoWarehouse</strong> so you know every exact legal name on title.</li>
+          <li><strong>Pre-load <code>AG Casora Freehold Listing</code></strong> in WEBForms® (22 forms in exact deal order + 6 Casora docs, including <code>Casora Listing Agrement Schedule A.docx</code>).</li>
+        </ol>
+        <div class="script">
+          <div class="script-label"><span>What to Say When Presenting the RECO Guide</span><button class="copy-btn" type="button" data-copy="Before we sign anything or give pricing strategy as your agent, Ontario requires me to walk you through the RECO Information Guide. It simply explains in plain English how I represent only your best interests under Designated Representation, what our confidentiality rules are, and your options. Take a quick look — no commitment just to read it.">Copy</button></div>
+          “Before we sign anything or give pricing strategy as your agent, Ontario requires me to walk you through the RECO Information Guide. It simply explains in plain English how I represent only your best interests under Designated Representation, what our confidentiality rules are, and your options. Take a quick look — no commitment just to read it.”
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Freehold Listing · Step 2</span>
+        <h2>Signing Package (Send First Inside Authentisign)</h2>
+        <ol class="steps">
+          <li>Open your transaction created from <strong><code>AG Casora Freehold Listing</code></strong>.</li>
+          <li>Fill in &amp; check these core forms first:
+            <ul class="clean">
+              <li><code>RECO Information Guide</code> (Acknowledgement)</li>
+              <li><code>Form 271</code> — Seller Designated Representation Agreement + <strong><code>Casora Listing Agrement Schedule A.docx</code></strong></li>
+              <li><code>Form 220</code> — SPIS Declaration (check the box confirming whether Seller is providing SPIS)</li>
+              <li><code>Form 244</code> — Seller's Direction re: Property/Offers (if holding offers or setting presentation instructions)</li>
+              <li><code>Form 207</code> + <code>Seller Direction - Lockbox Directions</code></li>
+              <li><code>ITSO MLS® Property Information Form</code> + <code>PropTx 290</code> (verify owned vs. <strong>rental</strong> furnace, AC, hot water tank, solar, softener + exact monthly fee!)</li>
+              <li><em>Only if applicable:</em> <code>Form 161</code> (if you/family own it) · <code>Form 209</code> (if Seller wants open-offer sharing of competing offer substance)</li>
+            </ul>
+          </li>
+          <li><strong>Check those boxes → click the Pen / Authentisign icon → place Signatures/Initials/Dates → Send!</strong></li>
+          <li><strong>Right there in person:</strong> Open the <strong>FINTRACKER app</strong> (Board: <strong>Cornerstone</strong>) → scan EVERY registered owner's valid photo ID → confirm occupation (specific!) + Third-Party + PEP/HIO! <em>(High-Risk Country Advisory: if applicable, call Bob Van De Vrande first!)</em></li>
+          <li><strong>After signing:</strong> Save executed PDFs into Drive <code>01. RECO Guide &amp; FINTRAC</code> &amp; <code>02. Offers &amp; Agreements</code>, and upload to the <strong>Casora brokerage portal</strong> within <strong>24 hours</strong>!</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Freehold Listing · Step 3</span>
+        <h2>Pre-Launch → Marketing → Open House</h2>
+        <ol class="steps">
+          <li>Book photographer / drone / video / floor plans (plus <strong>Pano Studio 360°</strong> if layout shines). Capture clean empty angles if doing virtual staging.</li>
+          <li>Get <strong>written email approval</strong> from Seller on photos, MLS® remarks, price &amp; launch date → save in <code>04. Marketing, Photos &amp; Video</code>.</li>
+          <li>Complete <code>CASORA NEW LISTINGS INFORMATION SHEET.pdf</code> + BrokerBay setup (`BROKER BAY APPT AND OFFER INSTRUCTIONS`).</li>
+          <li><strong>Launch (target Thu AM):</strong> Verify live sync on `kenmorgan.ca`, print 50–100 neighbourhood flyers (no Canada Post!), do your door-knock loop, launch <strong>$10–$20/day Meta Ad</strong> (Housing category), and run your Open House via <a href="../../open-house/host/" target="_blank" rel="noopener">Open House Tool ↗</a>.</li>
+          <li>Send a <strong>short Friday/Monday Seller Update</strong> every week (showings, feedback, online/ad reach, competing sales, next recommendation).</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Freehold Listing · Step 4</span>
+        <h2>Offers, Negotiation, Firm, Closing &amp; Follow-Up</h2>
+        <ol class="steps">
+          <li>When an offer arrives, verify it includes <code>Form 100</code>, <code>Form 801</code> (Offer Summary), <code>Form 320</code>, and check deposit amount/deadline, irrevocable time, chattels/fixtures &amp; rental assumptions.</li>
+          <li>Multiple Rep? Complete <strong><code>Form 325</code></strong> (Seller Multiple Rep Consent) <em>before</em> proceeding.</li>
+          <li>If countering/signing back, adjust directly in PDF/Authentisign, initial every change, confirm exact irrevocable date/time, and send back with clean cover email.</li>
+          <li><strong>Accepted!</strong> File signed APS + deposit proof in Drive <code>02. Offers &amp; Agreements</code> → enter <strong>every conditional deadline</strong> in Google Calendar with <strong>48-hr reminders</strong> → submit <strong>Receipt of Funds via FINTRACKER app</strong>!</li>
+          <li>During conditions: track <code>Form 124</code> (Fulfillment), <code>Form 123</code> (Waiver), <code>Form 120</code> (Amendment), or <code>Form 122</code> (Mutual Release if deal falls apart).</li>
+          <li><strong>Firm!</strong> Send full firm bundle to Seller's lawyer + Casora via <strong><code>CASORA DEAL SUMMARY</code></strong>.</li>
+          <li><strong>Post-Close:</strong> <strong>RECO 5.4 — get dated written consent</strong> (effective + expiry dates) <em>before</em> posting any "Just Sold" ad! Then Day +7 Google Review ask → Day +30 check-in → Day +365 home-anniversary reminder.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- TAB 2: CONDO LISTING -->
+    <div class="track-panel" id="tab-cl">
+      <div class="card">
+        <span class="step-badge">Condo Listing · What's Different?</span>
+        <h2>Every Extra Condo Step (Don't Miss These!)</h2>
+        <p class="lead">Follow the exact same flow as <strong>Freehold Listing</strong>, using your <strong><code>AG Casora Condo Listing</code></strong> template — plus these Condo-specific must-haves:</p>
+        <ol class="steps">
+          <li><strong>Use <code>PropTx 291</code></strong> (Condo MLS® Data Info Form) instead of `290`, plus your ITSO `MLS® Property Information Form`.</li>
+          <li><strong>Check <code>Form 221</code></strong> (Condominium SPIS Schedule) alongside `Form 220` declaration.</li>
+          <li><strong>Order the Status Certificate UP FRONT</strong> (through property management, usually ~$100, takes ~10 business days) — having it ready removes buyer fear and shaves 10 days off conditional risk! Save PDF into Drive <code>03. Inspections &amp; Status Cert</code>.</li>
+          <li><strong>Verify Parking &amp; Locker EXACTLY:</strong> Is each spot <em>deeded (owned with its own PIN)</em>, <em>exclusive use</em>, or <em>assigned/rented</em>? Check exact level &amp; unit number on MPAC/Status Cert!</li>
+          <li><strong>Verify Condo Fees &amp; Inclusions:</strong> Heat, Hydro, Water, Building Insurance, Common Elements, Cable/Internet — and confirm any <strong>known pending special assessments</strong> or pet/BBQ/rental restrictions.</li>
+          <li><strong>Elevator Booking &amp; Move-In Rules:</strong> Tell sellers early about moving deposits/elevator reservations so Closing Day has zero surprises.</li>
+          <li><strong>Keep-in-Touch &amp; RECO 5.4:</strong> Same exact closing + Day +7 / +30 / +365 cadence as Freehold!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- TAB 3: FREEHOLD BUYER -->
+    <div class="track-panel" id="tab-fb">
+      <div class="card">
+        <span class="step-badge">Freehold Buyer · Step 1</span>
+        <h2>First Coffee / Lead → Mortgage Pre-Approval → RECO &amp; `371`</h2>
+        <ol class="steps">
+          <li><strong>Brain Dump immediately</strong> after first contact → creates Drive Deal Room + CRM row + branded Gmail Draft with live MLS® links (`Owner Mode`).</li>
+          <li><strong>Before touring seriously:</strong> Confirm <strong>mortgage pre-approval</strong> (dollar limit, down payment, closing flexibility) and introduce a trusted local mortgage broker if needed.</li>
+          <li><strong>Share &amp; explain <code>RECO Information Guide</code></strong> <em>before</em> writing offers or giving representation advice.</li>
+          <li><strong>Run <code>FINTRACKER</code> app</strong> (Board: <strong>Cornerstone</strong>) to verify EVERY buyer's photo ID + specific occupation + Third-Party + PEP/HIO!</li>
+          <li><strong>Create transaction from <code>AG Casora Freehold Buyer Offer</code></strong> in WEBForms® and execute <strong><code>Form 371</code></strong> (Buyer Designated Rep) + <strong><code>Casora_Buyer representation_Schedule_A.docx</code></strong> via Authentisign.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Freehold Buyer · Step 2</span>
+        <h2>Writing the Offer (`Form 100` + Schedule A + `801`)</h2>
+        <ol class="steps">
+          <li>Always pull <strong>recent sold comps</strong> &amp; check <strong>GeoWarehouse</strong> (owner names, lot size, easements, PIN) before suggesting a price.</li>
+          <li>Fill out <strong><code>Form 100</code></strong> (Freehold APS) + <strong><code>Casora_Buyer representation_Schedule_A.docx</code></strong> + <strong><code>Form 801</code></strong> (Offer Summary) + <strong><code>Form 320</code></strong> (Co-op Confirmation).</li>
+          <li>Double-check every protective condition in <strong>Schedule A</strong>:
+            <ul class="clean">
+              <li><strong>Financing</strong> (typically 5 bus. days — sole &amp; absolute discretion)</li>
+              <li><strong>Home Inspection</strong> (typically 5 bus. days — right to cancel + full deposit refund)</li>
+              <li><strong>Insurance Condition</strong> (older homes, knob-and-tube, poly-B, wood stoves, oil tanks)</li>
+              <li><strong>Rural?</strong> Well potability, flow rate &amp; septic inspection</li>
+              <li><strong>Rental Items?</strong> Never let buyers inherit a hidden furnace/AC/solar buyout!</li>
+              <li><strong>2–3 Pre-Closing Visits</strong> + vacant/broom-swept + working order of appliances on closing</li>
+            </ul>
+          </li>
+          <li>Send to buyer via <strong>Authentisign</strong> → deliver signed offer + <code>801</code> to Listing Agent cleanly before the offer presentation deadline!</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Freehold Buyer · Step 3</span>
+        <h2>Sign-Backs → Conditions → Keys → Keep-in-Touch</h2>
+        <ol class="steps">
+          <li><strong>If countered (sign-back):</strong> Explain each crossed-out/initialed change clearly, update irrevocable time, send via Authentisign for buyer initials, and deliver back!</li>
+          <li><strong>Accepted!</strong> Deliver deposit cheque/draft/wire per <code>Deposit CASORA REALTY INC. DEPOSIT INSTRUCTIONS.pdf</code> within the exact deadline → submit <strong>Receipt of Funds via FINTRACKER app</strong>!</li>
+          <li>Save everything in Drive <code>02. Offers &amp; Agreements</code> + book inspector/appraiser immediately + set <strong>48-hr advance alerts</strong> in Google Calendar for every condition.</li>
+          <li>Before expiry: send <strong><code>Form 124</code></strong> (Notice of Fulfillment) or <strong><code>Form 123</code></strong> (Waiver) + Confirmation of Delivery — or <strong><code>Form 122</code></strong> (Mutual Release) if backing out.</li>
+          <li><strong>Firm!</strong> Send full package to Buyer's Lawyer + Mortgage Broker + <strong><code>CASORA DEAL SUMMARY</code></strong> to Casora within 24 hrs.</li>
+          <li><strong>24–72 hrs pre-closing:</strong> Final walkthrough (check appliances, no new damage, empty/clean, keys/remotes). Celebrate closing → Day +7 Google Review → Day +30 check-in → Day +365 anniversary!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- TAB 4: CONDO BUYER -->
+    <div class="track-panel" id="tab-cb">
+      <div class="card">
+        <span class="step-badge">Condo Buyer · What's Different?</span>
+        <h2>Every Extra Condo Buyer Step (Protect Your Client!)</h2>
+        <p class="lead">Follow the exact same flow as <strong>Freehold Buyer</strong>, using your <strong><code>AG Casora Condo Buyer Offer</code></strong> template — plus these critical Condo protections:</p>
+        <ol class="steps">
+          <li><strong>Use <code>Form 101</code></strong> (Condominium Resale APS) instead of `Form 100`.</li>
+          <li><strong>MANDATORY Condition — Status Certificate &amp; Lawyer Review (typically 10 business days):</strong> Never waive blindly without understanding reserve fund health, pending lawsuits, special assessments, and condo fee hikes! Save the PDF into Drive <code>03. Inspections &amp; Status Cert</code> and send straight to Buyer's lawyer the same day.</li>
+          <li><strong>Check Rules BEFORE Offering:</strong> Pet size/count limits, BBQ rules, short-term/long-term rental restrictions, smoking bylaws, and guest parking rules.</li>
+          <li><strong>Verify Parking &amp; Locker:</strong> Exact level, spot number, and whether <em>deeded</em> vs. <em>exclusive use</em> — confirm it matches the MLS® remarks AND the Status Certificate!</li>
+          <li><strong>Verify Monthly Condo Fee Inclusions:</strong> Heat, hydro, water, parking, locker, building insurance, internet/cable.</li>
+          <li><strong>Closing Prep:</strong> Remind buyer to book the <strong>moving elevator</strong> with property management early + confirm condo insurance (including loss-assessment &amp; deductible coverage!).</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- TAB 5: WEBFORMS + AUTHENTISIGN + CYA -->
+    <div class="track-panel" id="tab-wf">
+      <div class="card">
+        <span class="step-badge">Click-by-Click · Zero Confusion</span>
+        <h2>Using WEBForms® + Authentisign From Scratch</h2>
+        <ol class="steps">
+          <li>Log in to <a href="https://pr.transactiondesk.com/" target="_blank" rel="noopener">CREA WEBForms® ↗</a> (or via ITSO SSO).</li>
+          <li>Click <strong>Transactions</strong> (left menu) → <strong>Add (+)</strong> (top right).</li>
+          <li>Name it clearly: <em><code>123 Main St — Smith Listing</code></em> (or <em><code>45 Oak Ave — Jones Offer</code></em>).</li>
+          <li>Pick your matching template: <code>AG Casora Freehold Listing</code>, <code>AG Casora Condo Listing</code>, <code>AG Casora Freehold Buyer Offer</code>, or <code>AG Casora Condo Buyer Offer</code>.</li>
+          <li>Paste the <strong>MLS® #</strong> if one exists so TransactionDesk auto-fills property details → click <strong>Save</strong>.</li>
+          <li>Open each form you need in the <strong>exact top-to-bottom order we built for you</strong>, fill in blanks, double-check names match GeoWarehouse title &amp; exact irrevocable time, and click <strong>Save</strong>.</li>
+          <li>Check the boxes next to every <strong>Form + Casora PDF</strong> you want signed → click the <strong>Pen / Authentisign icon</strong>!</li>
+          <li>Inside Authentisign: <strong>1. Details</strong> (name + signing order + Return Folder) → <strong>2. Participants</strong> (<strong>ALWAYS add yourself — Ken Morgan, <code>sales@kenmorgan.ca</code> — as <em>Listing Salesperson</em> or <em>Co-operating Salesperson</em></strong> alongside your client, otherwise Authentisign skips your Commission Trust, Authorized-to-Bind &amp; Deposit Instructions boxes!) → <strong>3. Documents</strong> (verify page order) → <strong>4. Design</strong> (drag Signature, Initials &amp; Date onto every custom PDF line — OREA forms auto-place most tags, still inspect EVERY page!) → <strong>Next → Send!</strong></li>
+          <li><strong>Pro Time-Saver — Authentisign <em>Layouts</em> (for Casora's custom PDFs!):</strong> Custom files like <code>Casora Listing Agrement Schedule A.docx</code> and <code>Casora_Buyer representation_Schedule_A.docx</code> don't have built-in signature tags. The <strong>first time</strong> you drag Signature / Initials / Date boxes onto a Casora PDF inside <em>Design</em>, click the <strong>Layouts icon → Save as Layout</strong> (e.g., <em>Casora Listing Sch A</em>). On every future deal, click <strong>Apply Layout</strong> — all boxes snap into place in 1 second!</li>
+          <li><strong>After signing:</strong> Authentisign emails you the executed PDF + certificate → download straight into your <strong>Google Drive Deal Room</strong> (`01.` / `02.`) → upload to <strong>Casora brokerage portal within 24 hours</strong>!</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Take a Breath · Early Days Rhythm</span>
+        <h2>Calm Weekly Game Plan (Even With Zero Listings Yet)</h2>
+        <p class="lead">You do <strong>NOT</strong> need to do everything at once. Just repeat these <strong>3 simple habits every week</strong>:</p>
+        <ol class="steps">
+          <li><strong>1 simple 45-second phone video / week</strong> — pick one topic from <code>kenmorgan.ca/guides/</code>, a quick neighbourhood walk, or <em>"What $900K buys in Burlington right now."</em> (With 28 years behind a mic, your voice alone stands out instantly!)</li>
+          <li><strong>1 Open House / weekend</strong> — host another agent's listing using <a href="../../open-house/host/" target="_blank" rel="noopener">Open House Tool ↗</a> + your 2-Minute Checklist + hand-deliver 20 nearby flyers.</li>
+          <li><strong>30-minute Follow-Up Block (Tue/Thu)</strong> — clear your <strong>Google Calendar</strong> reminders + <strong>KM Real Estate CRM</strong> drafts. <em>Skip Google Ads until you have active inventory; save Meta Ads ($10–$20/day) for real listings &amp; open houses!</em></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <span class="step-badge">Cover Your Butt (CYA)</span>
+        <h2>Call Notes, Recording Rules &amp; Audit-Proof Habits</h2>
+        <div class="callout callout-gold">
+          <strong>Should You Record Client Phone Calls?</strong> While Canada's Criminal Code permits one-party consent, <strong>secretly recording real estate clients destroys trust</strong> and creates unnecessary privacy/brokerage risk. If you ever *do* want to record a call/Zoom (e.g., training or complex walk-through), <strong>ask permission upfront</strong> so consent is clearly recorded.
+        </div>
+        <div class="callout callout-green">
+          <strong>The Better, Ironclad 60-Second Habit (Used by Top Producers):</strong> After any important phone call, text agreement, or verbal instruction, do a quick <strong>Field Brain Dump → CRM OS log</strong> and send a <strong>friendly 2-line confirming email</strong>:
+        </div>
+        <div class="script">
+          <div class="script-label"><span>2-Line "Cover Your Butt" Confirming Email</span><button class="copy-btn" type="button" data-copy="Hi [NAME], thanks for the quick call! Just putting our chat in writing so we're both on the same page: [SUMMARY — e.g., we're holding offers until Tuesday at 5 PM / adjusting list price to $899,000]. Just reply 'Looks good' or give me a shout at 905-630-1225 if you'd like to tweak anything.">Copy</button></div>
+          “Hi [NAME], thanks for the quick call! Just putting our chat in writing so we're both on the same page: [SUMMARY — e.g., we're holding offers until Tuesday at 5 PM / adjusting list price to $899,000]. Just reply 'Looks good' or give me a shout at 905-630-1225 if you'd like to tweak anything.”
+        </div>
+        <div class="callout callout-red">
+          <strong>Non-Negotiable Casora Rules (Dec 2026):</strong>
+          <ul class="clean" style="margin-top:0.35rem;">
+            <li><strong>FINTRACKER App ONLY:</strong> Zero FINTRAC PDFs accepted since Dec 1, 2026. Board = <strong>Cornerstone</strong>.</li>
+            <li><strong>High-Risk Country Advisory (Dec 4, 2026):</strong> Consult Broker of Record <strong>Bob Van De Vrande</strong> <em>before proceeding</em> with clients from high-risk jurisdictions (DPRK, Iran, Myanmar, Islamic State, Afghanistan, Ukraine/Russia, Middle East advisory list).</li>
+            <li><strong>RECO Bulletin 5.4:</strong> Dated written consent (effective + expiry dates) <em>before</em> posting any "SOLD" ad or flyer!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Private Internal Tutorial · Ken Morgan, Sales Representative · Casora Realty Inc., Brokerage (Independently Owned &amp; Operated) · Never index publicly.
+  </footer>
+
+  <script>
+    (() => {
+      const btns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.track-panel');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          btns.forEach(b => b.classList.toggle('active', b === btn));
+          panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        const orig = btn.textContent;
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(btn.getAttribute('data-copy') || '');
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+          } catch {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
