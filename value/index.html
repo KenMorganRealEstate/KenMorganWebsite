@@ -49,44 +49,58 @@
 </head>
 <body class="bg-stone-100 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- SLIM HEADER -->
-    <header class="bg-white border-b border-stone-200 sticky top-0 z-40">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="../index.html"><img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-11 w-auto object-contain" /></a>
-            <div class="flex items-center gap-4">
-                <a href="tel:9056301225" class="hidden sm:inline-block text-xs font-semibold uppercase tracking-[0.16em] text-brand-navy hover:text-brand-lime">905-630-1225</a>
-                <a href="../index.html"><img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 w-auto object-contain" /></a>
+    <!-- SLIM LUXURY HEADER (Focused landing page + clear Full Website link) -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-stone-200 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <a href="../index.html" class="flex items-center shrink-0" aria-label="Ken Morgan Real Estate Home">
+                <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-11 sm:h-14 w-auto object-contain transition-transform duration-300 hover:scale-105" />
+            </a>
+            <div class="flex items-center gap-3 sm:gap-5">
+                <a href="../index.html" class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-navy hover:text-white border border-brand-navy/25 hover:bg-brand-navy px-3 py-1.5 transition-colors whitespace-nowrap">
+                    &larr; Full Website
+                </a>
+                <a href="tel:9056301225" class="hidden md:inline-block text-xs font-semibold uppercase tracking-[0.16em] text-brand-navy hover:text-brand-lime transition-colors whitespace-nowrap">905-630-1225</a>
+                <a href="../index.html" class="hidden sm:inline-block shrink-0" aria-label="Casora Realty Inc.">
+                    <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-7 sm:h-8 w-auto object-contain" />
+                </a>
             </div>
         </div>
     </header>
 
     <main class="flex-1">
-        <!-- HERO -->
-        <section class="relative bg-brand-navy text-white overflow-hidden">
-            <img src="../assets/images/luxury/luxury-streetscape-twilight.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center opacity-45 pointer-events-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/95 via-brand-navy/75 to-brand-navyDeep/65 pointer-events-none"></div>
-            <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16 text-center">
-                <span class="inline-block text-brand-lime text-[10px] font-bold uppercase tracking-[0.28em] border border-brand-lime/50 px-3 py-1 mb-4">
+        <!-- CINEMATIC HERO -->
+        <section class="relative bg-brand-navyDeep text-white overflow-hidden">
+            <img src="../assets/images/luxury/luxury-streetscape-twilight.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center opacity-70 pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/95 via-brand-navy/65 to-brand-navyDeep/45 pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-20 text-center">
+                <span class="inline-block text-brand-lime text-[10px] font-bold uppercase tracking-[0.28em] border border-brand-lime/60 bg-brand-navyDeep/40 backdrop-blur-sm px-3.5 py-1.5 mb-5">
                     Local Equity Snapshot &middot; No Obligation
                 </span>
-                <h1 id="val-headline" class="font-serif text-3xl sm:text-5xl font-light text-white leading-tight mb-3">
+                <h1 id="val-headline" class="font-serif text-3xl sm:text-5xl md:text-[3.4rem] font-light text-white leading-[1.12] mb-4 drop-shadow-sm">
                     Curious What Homes in Your Area Are Selling For?
                 </h1>
-                <p class="text-stone-200 text-sm sm:text-base font-light max-w-xl mx-auto">
-                    Online estimates guess. Get a real, street-level snapshot built from active competition and recent comparable sales &mdash; straight from me.
+                <p class="text-stone-200 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
+                    Online estimates guess. Get a real, street-level <strong class="text-white font-medium">home evaluation</strong> built from active competition and recent comparable sales &mdash; straight from me.
                 </p>
 
+                <!-- Trust Micro-Strip -->
+                <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-6 text-[10.5px] uppercase tracking-[0.18em] text-stone-200/90">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>Real Human Analysis</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>Street-Level Comps</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span>100% Private &middot; Zero Spam</span>
+                </div>
+
                 <!-- Live Local Snapshot Strip -->
-                <div id="val-stats-strip" class="hidden grid-cols-3 gap-2.5 max-w-lg mx-auto mt-7">
-                    <div class="bg-white/10 backdrop-blur border border-white/15 py-2.5 px-2">
+                <div id="val-stats-strip" class="hidden grid-cols-3 gap-3 max-w-lg mx-auto mt-8">
+                    <div class="bg-brand-navyDeep/55 backdrop-blur-md border border-white/20 py-3 px-2">
                         <div id="vs-count" class="font-serif text-xl sm:text-2xl text-brand-lime leading-none">—</div>
                         <div class="text-[9px] uppercase tracking-[0.16em] text-stone-300 mt-1">Active Now</div>
                     </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 py-2.5 px-2">
+                    <div class="bg-brand-navyDeep/55 backdrop-blur-md border border-white/20 py-3 px-2">
                         <div id="vs-avg" class="font-serif text-xl sm:text-2xl text-white leading-none">—</div>
                         <div class="text-[9px] uppercase tracking-[0.16em] text-stone-300 mt-1">Avg List Price</div>
                     </div>
-                    <div class="bg-white/10 backdrop-blur border border-white/15 py-2.5 px-2">
+                    <div class="bg-brand-navyDeep/55 backdrop-blur-md border border-white/20 py-3 px-2">
                         <div id="vs-dom" class="font-serif text-xl sm:text-2xl text-white leading-none">—</div>
                         <div class="text-[9px] uppercase tracking-[0.16em] text-stone-300 mt-1">Avg Days Active</div>
                     </div>
@@ -95,7 +109,7 @@
         </section>
 
         <!-- TWO-TAB CAPTURE CARD -->
-        <section class="max-w-xl mx-auto px-4 sm:px-6 -mt-6 pb-16 relative z-20">
+        <section class="max-w-xl mx-auto px-4 sm:px-6 -mt-8 pb-12 relative z-20">
             <div class="bg-white shadow-xl border-t-4 border-brand-lime p-6 sm:p-8">
                 <div class="flex items-center gap-3 pb-4 mb-5 border-b border-stone-200">
                     <img src="../assets/images/shared/ken-morgan-suit-headshot.png" alt="Ken Morgan" class="w-12 h-12 rounded-full object-cover object-top border-2 border-brand-lime shrink-0" />
@@ -201,20 +215,88 @@
                     100% private &mdash; every request comes straight to my inbox only, never shared with third-party ad networks.
                 </p>
 
-                <div class="mt-5 pt-4 border-t border-stone-200 flex flex-wrap justify-center gap-4 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand-navy">
+                <div class="mt-5 pt-4 border-t border-stone-200 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand-navy">
                     <a id="val-browse-link" href="../listings/" class="hover:text-brand-lime underline">Browse Live Listings</a>
                     <a href="../guides/" class="hover:text-brand-lime underline">Free Guides</a>
                     <a href="../tools/home-financing-toolkit/" class="hover:text-brand-lime underline">Calculators</a>
+                    <a href="../index.html" class="hover:text-brand-lime underline">Full Website</a>
                 </div>
             </div>
+        </section>
 
-            <div class="mt-7 text-center text-[10.5px] text-stone-500 leading-relaxed space-y-1.5">
-                <p class="font-medium text-stone-600">Ken Morgan, REALTOR&reg;, Sales Representative &middot; Casora Realty Inc., Brokerage, Independently Owned &amp; Operated</p>
-                <p>Not intended to solicit buyers or sellers currently under contract with a brokerage. Review the official <a href="https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-navy">RECO Information Guide &#8599;</a> before services begin.</p>
-                <p>MLS&reg;, Multiple Listing Service&reg;, and REALTOR&reg; are trademarks owned or licensed by CREA. <a href="../terms/" class="underline hover:text-brand-navy">Terms &amp; Privacy</a></p>
+        <!-- HOW IT WORKS (3-STEP VISUAL STRIP) -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+            <div class="text-center mb-7">
+                <span class="text-[10px] font-bold uppercase tracking-[0.26em] text-brand-lime block mb-1.5">Simple &amp; No-Pressure</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-light text-brand-navy">What Happens After You Submit</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white border border-stone-200 border-t-4 border-t-brand-navy p-6 shadow-sm">
+                    <div class="font-serif text-3xl text-brand-lime leading-none mb-2">01</div>
+                    <h3 class="font-serif text-lg text-brand-navy mb-1.5">Share Your Street</h3>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed">Your address comes straight to my inbox only &mdash; no automated spam funnels or third-party hand-offs.</p>
+                </div>
+                <div class="bg-white border border-stone-200 border-t-4 border-t-brand-navy p-6 shadow-sm">
+                    <div class="font-serif text-3xl text-brand-lime leading-none mb-2">02</div>
+                    <h3 class="font-serif text-lg text-brand-navy mb-1.5">I Pull Real Comps</h3>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed">I review actual nearby sales, active competition, lot value, and current days-on-market in your pocket.</p>
+                </div>
+                <div class="bg-white border border-stone-200 border-t-4 border-t-brand-lime p-6 shadow-sm">
+                    <div class="font-serif text-3xl text-brand-lime leading-none mb-2">03</div>
+                    <h3 class="font-serif text-lg text-brand-navy mb-1.5">Private Value Brief</h3>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed">You receive a clear, honest home evaluation &mdash; whether you&rsquo;re moving soon or just tracking equity.</p>
+                </div>
             </div>
         </section>
     </main>
+
+    <!-- MATCHING DARK LUXURY FOOTER -->
+    <footer class="relative bg-[#050505] text-stone-400 py-12 overflow-hidden border-t-4 border-brand-lime">
+        <video src="../assets/video/ambient-bg.mp4" class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none mix-blend-screen" autoplay loop muted playsinline aria-hidden="true"></video>
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-center border-b border-white/10 pb-8 mb-6">
+                <div class="flex justify-center md:justify-start">
+                    <a href="../index.html">
+                        <img src="../assets/images/logos/ken-morgan-logo.png" alt="Ken Morgan Real Estate" class="h-20 md:h-24 w-auto hover:brightness-110 hover:scale-105 transition-all duration-300" />
+                    </a>
+                </div>
+                <div class="text-center flex flex-col items-center">
+                    <h4 class="text-white font-serif text-2xl font-light mb-1.5 tracking-wide">Ken Morgan, REALTOR&reg;</h4>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-stone-400 mb-1.5">Sales Representative</p>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-brand-lime mb-4">Burlington &middot; Oakville &middot; Waterdown &middot; Hamilton &middot; Ancaster</p>
+                    <div class="flex flex-col gap-2 text-xs font-medium tracking-[0.15em] uppercase mb-5">
+                        <a href="tel:9056301225" class="hover:text-white transition-colors">Direct: 905-630-1225</a>
+                        <a href="tel:9053324111" class="hover:text-white transition-colors">Office: 905-332-4111</a>
+                        <a href="mailto:sales@kenmorgan.ca" class="hover:text-white transition-colors">sales@kenmorgan.ca</a>
+                        <span class="text-stone-500 normal-case tracking-wide">2465 Walkers Line, Burlington, ON L7M 4K4</span>
+                    </div>
+                    <a href="../index.html" class="inline-flex items-center gap-2 border border-brand-lime/70 text-brand-lime hover:bg-brand-lime hover:text-brand-navyDeep px-5 py-2 text-[10.5px] font-bold uppercase tracking-[0.18em] transition-colors">
+                        Explore Full Website &rarr;
+                    </a>
+                </div>
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <a href="../index.html" aria-label="Ken Morgan Real Estate Home" class="inline-block">
+                        <img src="../assets/images/logos/casora-primary-blue.png" alt="Casora Realty Inc." class="h-12 md:h-14 w-auto mb-3 object-contain hover:brightness-110 transition-all" />
+                    </a>
+                    <p class="text-[11px] text-stone-500 font-light tracking-wide">Casora Realty Inc., Brokerage<br>Independently Owned &amp; Operated</p>
+                </div>
+            </div>
+            <nav aria-label="Footer quick links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-stone-400 pb-6 mb-5 border-b border-white/10">
+                <a href="../index.html" class="text-[#A4C214] hover:text-white transition-colors">Home</a>
+                <a href="../listings/" class="hover:text-[#A4C214] transition-colors">Search MLS&reg;</a>
+                <a href="../sellers/" class="hover:text-[#A4C214] transition-colors">Sellers</a>
+                <a href="../buyers/" class="hover:text-[#A4C214] transition-colors">Buyers</a>
+                <a href="../communities/" class="hover:text-[#A4C214] transition-colors">Communities</a>
+                <a href="../guides/" class="hover:text-[#A4C214] transition-colors">Guides</a>
+                <a href="../contact/" class="hover:text-[#A4C214] transition-colors">Contact</a>
+            </nav>
+            <div class="text-[11px] text-center max-w-3xl mx-auto text-stone-500 font-light leading-relaxed space-y-2">
+                <p class="uppercase tracking-wider">&copy; 2026 Ken Morgan Real Estate &middot; Casora Realty Inc., Brokerage, Independently Owned &amp; Operated.</p>
+                <p>Not intended to solicit buyers or sellers currently under contract. Information deemed reliable but not guaranteed. MLS&reg;, Multiple Listing Service&reg;, and REALTOR&reg; trademarks are owned or licensed by CREA.</p>
+                <p><a href="https://www.reco.on.ca/consumers/things-you-need-to-know/reco-information-guide/" target="_blank" rel="noopener noreferrer" class="text-[#A4C214] hover:underline font-medium">RECO Information Guide &#8599;</a> &middot; <a href="../terms/" class="text-[#A4C214] hover:underline font-medium">Terms of Use &amp; Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
 
     <script>
         (function () {
