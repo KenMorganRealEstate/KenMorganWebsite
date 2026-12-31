@@ -116,6 +116,12 @@ def build_page(item: dict, slug: str) -> str:
     esc_office = html.escape(office)
     esc_mls = html.escape(mls_id)
 
+    esc_remarks = html.escape(remarks) if remarks else ""
+    esc_specs = html.escape(specs_str) if specs_str else ""
+    esc_type = html.escape(prop_type)
+    remarks_html = f'<p class="remarks">{esc_remarks}</p>' if esc_remarks else ""
+    specs_html = f'<p class="specs">{esc_specs} &middot; {esc_type}</p>' if esc_specs else f'<p class="specs">{esc_type}</p>'
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -135,25 +141,37 @@ def build_page(item: dict, slug: str) -> str:
     <meta name="twitter:description" content="{esc_desc}" />
     <meta name="twitter:image" content="{esc_photo}" />
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-    <meta http-equiv="refresh" content="0; url={target}" />
     <style>
-        body {{ margin:0; font-family:Inter,system-ui,sans-serif; background:#001833; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; text-align:center; }}
-        .card {{ max-width:520px; width:100%; background:#002A5C; border:1px solid rgba(164,194,20,0.45); border-radius:16px; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,0.45); }}
-        img {{ width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:10px; margin-bottom:16px; background:#001833; }}
-        h1 {{ font-family:Georgia,serif; font-weight:400; font-size:24px; margin:0 0 6px; }}
-        .price {{ color:#A4C214; font-size:20px; font-weight:700; margin:0 0 8px; }}
-        .meta {{ font-size:12px; color:#cbd5e1; margin:0 0 18px; }}
-        a {{ display:inline-block; background:#A4C214; color:#002A5C; font-weight:700; text-decoration:none; padding:11px 22px; border-radius:8px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; }}
+        body {{ margin:0; font-family:Inter,system-ui,sans-serif; background:#001833; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }}
+        .card {{ max-width:720px; width:100%; background:#002A5C; border:1px solid rgba(164,194,20,0.45); border-radius:18px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,0.45); }}
+        img {{ width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px; margin-bottom:18px; background:#001833; display:block; }}
+        .kicker {{ color:#A4C214; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 6px; }}
+        h1 {{ font-family:Georgia,serif; font-weight:400; font-size:28px; line-height:1.2; margin:0 0 8px; }}
+        .price {{ color:#A4C214; font-size:24px; font-weight:700; margin:0 0 6px; }}
+        .specs {{ font-size:14px; color:#e2e8f0; margin:0 0 14px; font-weight:600; }}
+        .remarks {{ font-size:14.5px; line-height:1.65; color:#dbeafe; margin:0 0 18px; text-align:left; }}
+        .meta {{ font-size:12px; color:#cbd5e1; margin:0 0 20px; }}
+        .btns {{ display:flex; flex-wrap:wrap; gap:10px; }}
+        .btn-primary {{ display:inline-block; background:#A4C214; color:#002A5C; font-weight:700; text-decoration:none; padding:12px 22px; border-radius:8px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; }}
+        .btn-ghost {{ display:inline-block; border:1px solid rgba(255,255,255,0.3); color:#fff; font-weight:600; text-decoration:none; padding:12px 18px; border-radius:8px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }}
+        .legal {{ margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.14); font-size:11px; color:#94a3b8; line-height:1.5; }}
     </style>
-    <script>window.location.replace({json.dumps(target_js)});</script>
 </head>
 <body>
     <main class="card">
         <img src="{esc_photo}" alt="{esc_addr}" />
+        <p class="kicker">MLS&reg; {esc_mls} &middot; {esc_type}</p>
         <h1>{esc_addr}</h1>
         <p class="price">{esc_price}</p>
-        <p class="meta">MLS&reg; {esc_mls} &middot; Listed by {esc_office}</p>
-        <a href="{target}">View Full Property Showcase &rarr;</a>
+        {specs_html}
+        {remarks_html}
+        <p class="meta">Listed by {esc_office} &middot; Presented by Ken Morgan, Sales Representative, Casora Realty Inc., Brokerage</p>
+        <div class="btns">
+            <a class="btn-primary" href="{target}">View Full Interactive Tour, Map &amp; Street View &rarr;</a>
+            <a class="btn-ghost" href="{SITE_URL}/contact/">Ask Ken / Book a Showing</a>
+            <a class="btn-ghost" href="{SITE_URL}/listings/">Search All MLS&reg;</a>
+        </div>
+        <p class="legal">Details deemed reliable but not guaranteed. Not intended to solicit buyers or sellers currently under contract with a brokerage. The trademarks MLS&reg;, Multiple Listing Service&reg;, and the associated logos are owned by CREA. Direct: 905-630-1225 &middot; Office: 905-332-4111 &middot; sales@kenmorgan.ca</p>
     </main>
 </body>
 </html>
