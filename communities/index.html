@@ -408,6 +408,7 @@
                 {
                     name: "Burlington",
                     image: "../assets/images/communities/burlington.jpg",
+                    hoverVideo: "../assets/video/communities/burlington.mp4",
                     region: "Halton Region",
                     tagline: "Waterfront Polish Meets Escarpment Calm",
                     population: "186,948",
@@ -421,6 +422,7 @@
                 {
                     name: "Oakville",
                     image: "../assets/images/communities/oakville.jpg",
+                    hoverVideo: "../assets/video/communities/oakville.mp4",
                     region: "Halton Region",
                     tagline: "Harbour Heritage & Architectural Distinction",
                     population: "182,520",
@@ -460,6 +462,7 @@
                 {
                     name: "Waterdown",
                     image: "../assets/images/communities/waterdown.jpg",
+                    hoverVideo: "../assets/video/communities/waterdown.mp4",
                     region: "Hamilton Area",
                     tagline: "Growing Escarpment Hub With Small-Town Warmth",
                     population: "30,000+",
@@ -670,10 +673,11 @@
                     card.innerHTML = `
                         <div class="relative aspect-[16/10] bg-brand-navy overflow-hidden w-full border-b-2 border-brand-lime">
                             <img src="${c.image}" alt="${c.name}, Ontario" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            ${c.hoverVideo ? `<video data-src="${c.hoverVideo}" muted loop playsinline preload="none" aria-hidden="true" class="hover-vid absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 pointer-events-none"></video>` : ''}
                             <div class="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/95 via-brand-navy/35 to-transparent"></div>
                             <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                                 <span class="text-[9px] font-semibold uppercase tracking-[0.2em] bg-brand-lime text-brand-navy px-2.5 py-1">${c.region}</span>
-                                <span class="text-[10px] font-semibold text-white bg-brand-navyDeep/80 backdrop-blur-sm px-2.5 py-1">Pop. ${c.population}</span>
+                                <span class="text-[10px] font-semibold text-white bg-brand-navyDeep/80 backdrop-blur-sm px-2.5 py-1">${c.hoverVideo ? '&#9654; ' : ''}Pop. ${c.population}</span>
                             </div>
                             <h2 class="absolute bottom-3 left-4 right-4 font-serif text-2xl font-light text-white group-hover:text-brand-lime transition-colors drop-shadow">${c.name}</h2>
                         </div>
@@ -688,6 +692,23 @@
                             </span>
                         </div>
                     `;
+                    if (c.hoverVideo) {
+                        const vid = card.querySelector('video.hover-vid');
+                        if (vid) {
+                            card.addEventListener('mouseenter', () => {
+                                if (!vid.src) vid.src = vid.getAttribute('data-src');
+                                const p = vid.play();
+                                if (p && p.catch) p.catch(() => {});
+                                vid.classList.remove('opacity-0');
+                                vid.classList.add('opacity-100');
+                            });
+                            card.addEventListener('mouseleave', () => {
+                                vid.classList.remove('opacity-100');
+                                vid.classList.add('opacity-0');
+                                setTimeout(() => { if (vid.classList.contains('opacity-0')) vid.pause(); }, 350);
+                            });
+                        }
+                    }
                     card.addEventListener('click', () => openModal(idx));
                     grid.appendChild(card);
                 });
